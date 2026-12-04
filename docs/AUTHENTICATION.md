@@ -6,10 +6,11 @@ existing row in `admin_users`; Google metadata cannot grant a staff role.
 
 ## Production configuration
 
-- Google Cloud project: `voidfill` (`gen-lang-client-0593769349`).
-- OAuth web client: `VoidFill Web`.
+- Google Cloud project ID: `gen-lang-client-0593769349`.
+- OAuth web client: `SkillStitch Web`.
 - Public client ID: `895013381788-isf38v6gdulj84mdtuqp2jr92l9cuh9b.apps.googleusercontent.com`.
-- JavaScript origins: `https://void-fill.vercel.app`, `http://localhost:3000` and `http://localhost:3001`.
+- JavaScript origins include `https://skillstitch.vercel.app`, the previous
+  production origin, and local ports 3000 and 3001.
 - Google redirect URI: `https://duklscnzisneioiwgfao.supabase.co/auth/v1/callback`.
 - Google provider is enabled in the SkillStitch Supabase project.
 - Its client secret is stored in the Supabase provider settings, never in source
@@ -21,8 +22,9 @@ existing row in `admin_users`; Google metadata cannot grant a staff role.
   `https://skillstitch.vercel.app/auth/callback**`, and the legacy
   `https://void-fill.vercel.app/auth/callback**`.
 - Google audience is **External / In production**. Basic Google sign-in is no
-  longer restricted to the test-user list. Branding uses the production homepage
-  and `https://void-fill.vercel.app/privacy`.
+  longer restricted to the test-user list. The updated OAuth branding uses
+  `https://skillstitch.vercel.app` and `https://skillstitch.vercel.app/privacy`.
+  Google requires brand verification before it shows the updated name.
 
 The browser constructs its callback from its current origin, so both allowed local
 ports work. The app only requests Google name, email and profile access. The
