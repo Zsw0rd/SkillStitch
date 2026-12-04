@@ -6,6 +6,7 @@ import { AssessmentDraftBoundary } from "@/components/AssessmentDraftBoundary";
 
 export const metadata: Metadata = {
   title: "SkillStitch",
+  verification: { google: "L2l1oZCdix5ernNGhxijKGVEFMMbKTZNTlCU4l52Alg" },
   description: "AI-Powered Skill Gap Identifier",
 };
 
