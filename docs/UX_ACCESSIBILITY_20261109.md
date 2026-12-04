@@ -2,7 +2,7 @@
 
 This is the pre-publication evidence snapshot. The final source, hosted preview,
 production deployment and subsequent Chrome/performance acceptance are recorded
-in the [release record for PR 11](https://github.com/Zsw0rd/VoidFill/pull/11).
+in the [release record for PR 11](https://github.com/Zsw0rd/SkillStitch/pull/11).
 Later hosted results do not relabel these earlier screenshots as live evidence.
 
 ## Evidence and scope

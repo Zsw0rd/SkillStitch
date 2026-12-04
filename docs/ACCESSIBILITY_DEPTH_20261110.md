@@ -72,7 +72,7 @@ them. In a disposable learner workspace, Chrome displayed the full Learning &
 Development Coordinator name, moved keyboard focus from Your activity to
 Learning stage, and measured a document width equal to the 306-pixel client
 width. The app's viewport was 320 CSS pixels. The release record has the
-production verification. [Practical Studio change](https://github.com/Zsw0rd/VoidFill/pull/13)
+production verification. [Practical Studio change](https://github.com/Zsw0rd/SkillStitch/pull/13)
 
 ## Native Chrome zoom and media preferences
 

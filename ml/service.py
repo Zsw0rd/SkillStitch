@@ -369,7 +369,7 @@ async def lifespan(app: FastAPI):
     engine = None
 
 
-app = FastAPI(title="VoidFill local ML", lifespan=lifespan, docs_url=None, redoc_url=None)
+app = FastAPI(title="SkillStitch local ML", lifespan=lifespan, docs_url=None, redoc_url=None)
 
 
 @app.middleware("http")

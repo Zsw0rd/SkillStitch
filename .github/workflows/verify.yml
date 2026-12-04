@@ -1,4 +1,4 @@
-name: Verify VoidFill
+name: Verify SkillStitch
 
 on:
   push:

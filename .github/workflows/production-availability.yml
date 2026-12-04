@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: '24'
       - name: Check public production contracts without credentials
-        run: node scripts/check-production.mjs --base https://void-fill.vercel.app --live --output ml/runtime/availability.json
+        run: node scripts/check-production.mjs --base https://skillstitch.vercel.app --live --output ml/runtime/availability.json
       - name: Preserve record-free diagnostic report
         if: always()
         uses: actions/upload-artifact@v4

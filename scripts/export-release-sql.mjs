@@ -31,7 +31,7 @@ const prerequisiteCheck = prerequisites.length ? `
   ) then
     raise exception 'An earlier release is missing or has a different checksum';
   end if;` : "";
-const sql=`-- VoidFill ${scopeUpgrade ? "resource progress" : "applied-learning"} release. One atomic transaction.
+const sql=`-- SkillStitch ${scopeUpgrade ? "resource progress" : "applied-learning"} release. One atomic transaction.
 -- ${scopeUpgrade ? "Requires the recorded earlier releases. Existing learner rows are preserved." : "Apply during the documented initial learning cutover."}
 begin;
 select pg_advisory_xact_lock(hashtextextended('vf-schema-release',0));

@@ -7,7 +7,7 @@ descriptions do not override the current architecture.
 ## Previous release baseline
 
 The verified production baseline for this follow-up is merged commit `f8ffd92`
-from [PR 11](https://github.com/Zsw0rd/VoidFill/pull/11). Deployment
+from [PR 11](https://github.com/Zsw0rd/SkillStitch/pull/11). Deployment
 `dpl_4NUE1j6QxXgKaBAZDA7rnXy29hdn` serves
 [void-fill.vercel.app](https://void-fill.vercel.app). The earlier local commits
 remain on `codex/archive-local-main-20261107`.
@@ -65,7 +65,7 @@ and publication gates are recorded in
 [the engineering follow-up](ENGINEERING_IMPROVEMENTS_20261109.md). Source changes
 and synthetic tests alone do not prove that a candidate is live or that Vercel
 retained its model archive between builds; use the actual source, deployment and
-acceptance evidence in [the PR 11 release record](https://github.com/Zsw0rd/VoidFill/pull/11).
+acceptance evidence in [the PR 11 release record](https://github.com/Zsw0rd/SkillStitch/pull/11).
 
 ## Where to look
 

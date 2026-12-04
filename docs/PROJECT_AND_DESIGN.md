@@ -1,10 +1,10 @@
-# VoidFill: project map and UI redesign
+# SkillStitch: project map and UI redesign
 
 Reviewed from the local repository on 1 November 2026 and updated on 5 November 2026. This document describes the inspected branches, application behavior, and the implemented design. Cloud deployment details are in `CLOUD_DEPLOYMENT.md`; the selected Living Atlas design and browser verification are recorded in the project-root `design-qa.md`.
 
 ## Product and users
 
-VoidFill helps learners move from a career goal to a measurable learning plan. Its core loop is:
+SkillStitch helps learners move from a career goal to a measurable learning plan. Its core loop is:
 
 1. Create an account and describe a student or professional background.
 2. Choose a supported target role. Optionally import and review resume fields.

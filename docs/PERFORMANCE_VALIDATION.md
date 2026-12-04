@@ -31,7 +31,7 @@ belong in the release record; removing a dependency alone does not prove a speed
 ```text
 node scripts/load-learning.mjs --help
 node scripts/load-learning.mjs --base http://localhost:3000 --clients 4 --rounds 2
-node scripts/load-learning.mjs --base https://void-fill.vercel.app --live --clients 4 --rounds 2
+node scripts/load-learning.mjs --base https://skillstitch.vercel.app --live --clients 4 --rounds 2
 ```
 
 The staged workload uses 1, 2 and 4 independent sessions. Each round generates
@@ -53,7 +53,7 @@ reports. Output stays in ignored `ml/runtime`; existing reports are not replaced
 Real-account mode is separate:
 
 ```text
-node scripts/load-learning.mjs --base https://void-fill.vercel.app --live --mode real --clients 2 --rounds 2 --sessions ml/runtime/private-test-sessions.json --acknowledge-real-accounts
+node scripts/load-learning.mjs --base https://skillstitch.vercel.app --live --mode real --clients 2 --rounds 2 --sessions ml/runtime/private-test-sessions.json --acknowledge-real-accounts
 ```
 
 The private input has version `1`, the exact `origin` and a `sessions` array
@@ -83,7 +83,7 @@ diagnostics from establishing an SLA or maximum user capacity.
 
 ```text
 node scripts/load-learning.mjs --base http://localhost:3000 --workload resume --clients 2 --rounds 2
-node scripts/load-learning.mjs --base https://void-fill.vercel.app --live --workload resume --clients 2 --rounds 2
+node scripts/load-learning.mjs --base https://skillstitch.vercel.app --live --workload resume --clients 2 --rounds 2
 ```
 
 The optional resume workload adds a fictional one-page text PDF before each core
@@ -176,7 +176,7 @@ is shared and sampling is incomplete. No diagnostic threshold fired in this
 window; this is not proof of a provisioned memory margin or an uptime SLA.
 
 These results, hosted CI run IDs and production deployment ID are retained in
-[PR 9](https://github.com/Zsw0rd/VoidFill/pull/9). They establish the measured
+[PR 9](https://github.com/Zsw0rd/SkillStitch/pull/9). They establish the measured
 workloads, not maximum capacity or support for arbitrary numbers of real users.
 
 ### Broader local-only workload
@@ -267,7 +267,7 @@ record-free JSON report is retained as a CI artifact for three days. The script
 needs no npm dependencies or production secrets:
 
 ```text
-node scripts/check-production.mjs --base https://void-fill.vercel.app --live --output ml/runtime/public-check.json
+node scripts/check-production.mjs --base https://skillstitch.vercel.app --live --output ml/runtime/public-check.json
 ```
 
 A successful public check proves reachability and unauthenticated boundaries.

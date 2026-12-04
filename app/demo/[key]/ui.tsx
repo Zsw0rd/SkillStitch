@@ -61,7 +61,7 @@ export function DemoEntry({ entryKey }: { entryKey: string }) {
         <p className="eyebrow mb-3">Explore a fresh workspace</p>
         <h1 className="page-title">Take a look around.</h1>
         <p className="page-description">
-          Experience how VoidFill brings learning, progress, and guidance
+          Experience how SkillStitch brings learning, progress, and guidance
           together. Each demo starts fresh.
         </p>
       </div>
@@ -182,7 +182,7 @@ export function DemoEntry({ entryKey }: { entryKey: string }) {
       <footer className="flex items-center justify-between pt-8 text-[10px] text-muted">
         <span>Try a direction. See what’s possible.</span>
         <Link href="/" className="section-link">
-          Back to VoidFill
+          Back to SkillStitch
           <ArrowRight size={12} />
         </Link>
       </footer>

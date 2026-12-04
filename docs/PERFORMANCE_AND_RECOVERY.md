@@ -17,7 +17,7 @@ confirmed cold-start measurement or service-level commitment. Demo storage and
 authentication differ from real-account costs. No real learner records were used.
 
 Reproduce a bounded local probe with `npm run test:latency`. Production requires
-an explicit `--live --base https://void-fill.vercel.app`; the script refuses other
+an explicit `--live --base https://skillstitch.vercel.app`; the script refuses other
 remote origins. It accepts 2–8 samples per operation, logs no cookies or request
 bodies, and cleans up its disposable session. The server-only demo entry key is
 read from the existing local environment, never sent through command arguments.

@@ -1,4 +1,4 @@
-# VoidFill local ML
+# SkillStitch local ML
 
 This document retains the local research/training history. Current deployment,
 database integrity and release status are summarized in

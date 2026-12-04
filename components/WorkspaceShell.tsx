@@ -142,7 +142,7 @@ export function WorkspaceShell({
   }, []);
   useEffect(() => {
     const previous = document.title;
-    document.title = `${pageTitle} · VoidFill`;
+    document.title = `${pageTitle} · SkillStitch`;
     return () => { document.title = previous; };
   }, [pageTitle]);
   useEffect(() => {

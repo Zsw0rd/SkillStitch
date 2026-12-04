@@ -11,7 +11,7 @@ test("read-only soak has its own immutable and explicit traffic envelope", () =>
   const plan=workspaceReadPlan();
   assert.equal(plan.clients,2);assert.equal(plan.requests,36);assert.equal(plan.deadline_ms,60000);assert.equal(plan.pause_ms,1000);
   assert.equal(Object.isFrozen(plan),true);assert.equal(Object.isFrozen(plan.stages),true);
-  for(const origin of ["https://other.invalid","https://user:secret@void-fill.vercel.app","https://void-fill.vercel.app/path","https://void-fill.vercel.app?x=1","http://void-fill.vercel.app"])assert.throws(()=>workspaceReadPlan({origin}));
+  for(const origin of ["https://other.invalid","https://user:secret@skillstitch.vercel.app","https://skillstitch.vercel.app/path","https://skillstitch.vercel.app?x=1","http://skillstitch.vercel.app"])assert.throws(()=>workspaceReadPlan({origin}));
   assert.throws(()=>workspaceReadPlan({requests:1000} as any));
 });
 

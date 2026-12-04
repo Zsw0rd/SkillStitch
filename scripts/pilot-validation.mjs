@@ -8,7 +8,7 @@ import {spawnSync} from "node:child_process";
 import {PilotError, LEVELS, TASK_CARDS, buildReviewPack, digest, emptyRecords, recordTemplates, aggregateRecords, createPrivateDirectory, privatePath, readPrivateJson, writePrivateJson, reviewerMarkdown, validatePack} from "../lib/pilotValidation.mjs";
 
 const ROOT=realpathSync(fileURLToPath(new URL("../",import.meta.url)));
-const HELP=`VoidFill anonymous pilot tools (offline; no requests sent)
+const HELP=`SkillStitch anonymous pilot tools (offline; no requests sent)
 
 node --import tsx scripts/pilot-validation.mjs prepare --output ml/runtime/pilot/<new-name>
   [--environment local_demo|preview_demo|production_own_account]

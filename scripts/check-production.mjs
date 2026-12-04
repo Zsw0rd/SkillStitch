@@ -12,7 +12,7 @@ try {
     if(["--base","--output"].includes(name)){if(!args[index+1]||args[index+1].startsWith("--"))throw new Error("Missing option value.");options[name]=args[++index];}else options[name]=true;
   }
   if(options["--help"]||!options["--base"]) {
-    console.log("No requests sent. node scripts/check-production.mjs --base https://void-fill.vercel.app --live [--output ml/runtime/availability.json]");
+    console.log("No requests sent. node scripts/check-production.mjs --base https://skillstitch.vercel.app --live [--output ml/runtime/availability.json]");
     console.log("Six public checks, no credentials, at most one retry per failure. This does not test private inference or authenticated-user capacity.");process.exit(0);
   }
   let output;

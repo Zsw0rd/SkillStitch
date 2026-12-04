@@ -39,7 +39,7 @@ def check(resource, system_tls=False):
             if int(status) >= 400:
                 result["error"] = "HTTP error; automated-request blocking is possible"
             return result
-        request = urllib.request.Request(resource["url"], headers={"User-Agent": "VoidFill-resource-check/1.0 (+educational-link-validation)"})
+        request = urllib.request.Request(resource["url"], headers={"User-Agent": "SkillStitch-resource-check/1.0 (+educational-link-validation)"})
         with urllib.request.urlopen(request, timeout=25) as response:
             html = response.read(250000).decode("utf8", errors="replace")
             title = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)

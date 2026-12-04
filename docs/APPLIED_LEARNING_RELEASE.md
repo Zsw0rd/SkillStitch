@@ -68,7 +68,7 @@ validation. Misses and methodology are recorded in the career reports.
 - [Performance baseline, quotas and recovery limits](PERFORMANCE_AND_RECOVERY.md)
 - [Hosted CI and release process](RELEASE_CHECKLIST.md)
 
-All three hosted check groups passed in [GitHub Actions run 42339041780](https://github.com/Zsw0rd/VoidFill/actions/runs/42339041780)
+All three hosted check groups passed in [GitHub Actions run 42339041780](https://github.com/Zsw0rd/SkillStitch/actions/runs/42339041780)
 for source `53e178edca5424178d3a2d0e26b381f4e4b02876`. The hosted model selection
 passed 65 tests and all seven Chromium journeys passed. The real OCR check uses
 Pillow's bundled scalable font on Windows and Linux; offline research checks are

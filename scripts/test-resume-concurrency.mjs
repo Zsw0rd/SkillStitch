@@ -5,8 +5,8 @@ import { syntheticResumePdf } from "../lib/performanceFixtures.mjs";
 
 const origin = new URL(process.env.TEST_BASE_URL || "http://localhost:3000");
 const local = origin.protocol === "http:" && ["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname);
-const hosted = origin.protocol === "https:" && (origin.hostname === "void-fill.vercel.app" || /^void-fill-[a-z0-9-]+-zsw0rds-projects\.vercel\.app$/.test(origin.hostname));
-assert.ok((local || hosted) && !origin.username && !origin.password && !origin.search && !origin.hash && origin.pathname === "/", "Use the configured VoidFill application or its owned preview origin.");
+const hosted = origin.protocol === "https:" && (origin.hostname === "skillstitch.vercel.app" || /^skillstitch-[a-z0-9-]+-zsw0rds-projects\.vercel\.app$/.test(origin.hostname));
+assert.ok((local || hosted) && !origin.username && !origin.password && !origin.search && !origin.hash && origin.pathname === "/", "Use the configured SkillStitch application or its owned preview origin.");
 configure();
 assert.ok(process.env.DEMO_ENTRY_KEY, "Existing private demo access is required.");
 const jars = [{ cookies: new Map() }, { cookies: new Map() }];
