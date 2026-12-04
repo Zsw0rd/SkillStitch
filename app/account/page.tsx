@@ -7,7 +7,7 @@ import { demoToken } from "@/lib/demo/server";
 import { ACCOUNT_REQUEST_COLUMNS } from "@/lib/account";
 import { AccountControls } from "./ui";
 
-export const metadata = { title: "Account & privacy · VoidFill" };
+export const metadata = { title: "Account & privacy · SkillStitch" };
 export const dynamic = "force-dynamic";
 
 export default async function AccountPage() {

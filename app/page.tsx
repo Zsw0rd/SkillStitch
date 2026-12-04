@@ -215,7 +215,7 @@ export default function Home() {
       </section>
       <footer className="landing-footer">
         <span>
-          © {new Date().getFullYear()} VoidFill. Always a work in progress.
+          © {new Date().getFullYear()} SkillStitch. Always a work in progress.
         </span>
         <div className="flex gap-6">
           <Link href="/privacy">Privacy</Link>

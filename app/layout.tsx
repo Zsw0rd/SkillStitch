@@ -5,7 +5,7 @@ import { DemoSession } from "@/components/DemoSession";
 import { AssessmentDraftBoundary } from "@/components/AssessmentDraftBoundary";
 
 export const metadata: Metadata = {
-  title: "VoidFill",
+  title: "SkillStitch",
   description: "AI-Powered Skill Gap Identifier",
 };
 

@@ -133,7 +133,7 @@ function LoginForm() {
       </form>
       <div className="mt-7 border-t border-line pt-6 text-xs text-muted leading-6">
         <p>
-          New to VoidFill?{" "}
+          New to SkillStitch?{" "}
           <Link
             href="/auth/signup"
             className="font-semibold text-ink hover:underline"

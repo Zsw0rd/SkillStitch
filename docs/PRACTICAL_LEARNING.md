@@ -46,7 +46,7 @@ Switching activities with unsaved changes is blocked; leaving the page triggers
 the browser's unsaved-changes prompt. Drafts are saved explicitly, not on every
 keystroke.
 
-Links are not downloaded, copied or executed by VoidFill. They open in a new tab
+Links are not downloaded, copied or executed by SkillStitch. They open in a new tab
 with `noopener noreferrer`. A stored link can point to content that later changes
 or loses access; the saved explanation and rubric are the review record. Binary
 file uploads are not part of this release.

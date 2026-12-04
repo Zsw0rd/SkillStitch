@@ -1,4 +1,6 @@
-# VoidFill - AI Skill Gap Analyser
+# SkillStitch - AI Skill Gap Analyser
+
+[Live application](https://skillstitch.vercel.app)
 
 AI-powered skill-gap tracking platform built with Next.js + Supabase.
 

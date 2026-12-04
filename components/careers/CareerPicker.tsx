@@ -80,7 +80,7 @@ export function CareerPicker({roles, skills, value, onChange, disabled = false, 
       {coverage && <div className="career-coverage"><BookOpen size={16} /><span><strong>{coverage.covered} of {coverage.total}</strong> core areas have knowledge checks.{coverage.review > 0 && ` ${coverage.review} specialist areas need additional content or practical review.`}</span></div>}
       <div className="career-skill-tags">{profile?.requirements.map(item => {const skill = careerSkillForKey(item.skill)!; return <span key={item.skill} className={skill.topic ? "" : "needs-review"}>{skill.topic ? <BookOpen size={12} /> : <PenLine size={12} />}{skill.name}</span>;})}</div>
       {personal && value.focusIds.length === 0 && <p className="career-required-note">Choose at least one focus skill below before saving this goal.</p>}
-      {profile && <details className="career-source"><summary>About this career profile</summary><p>VoidFill&apos;s curated foundation profile is related to <a href={profile.occupation.url} target="_blank" rel="noopener noreferrer">{profile.occupation.title}</a> in O*NET. Requirements vary by employer and country. Learning targets are curriculum goals.</p></details>}
+      {profile && <details className="career-source"><summary>About this career profile</summary><p>SkillStitch&apos;s curated foundation profile is related to <a href={profile.occupation.url} target="_blank" rel="noopener noreferrer">{profile.occupation.title}</a> in O*NET. Requirements vary by employer and country. Learning targets are curriculum goals.</p></details>}
     </div>}
 
     <details ref={focusDetails} className="career-focus" open={personal || value.focusIds.length > 0 ? true : undefined}>

@@ -1,4 +1,4 @@
-# VoidFill Site Documentation
+# SkillStitch Site Documentation
 
 Last reviewed from source: 2026-05-05
 
@@ -13,7 +13,7 @@ learning assessments and recommendations use the local ML service.
 
 ## 1. Product Overview
 
-VoidFill is an AI-powered skill gap analysis platform for students and working professionals. The site helps a learner choose a target role, measure skill readiness through adaptive tests, generate a prioritized roadmap, get AI course/resource recommendations, review AI insights, and communicate with either an AI mentor or an assigned human mentor.
+SkillStitch is an AI-powered skill gap analysis platform for students and working professionals. The site helps a learner choose a target role, measure skill readiness through adaptive tests, generate a prioritized roadmap, get AI course/resource recommendations, review AI insights, and communicate with either an AI mentor or an assigned human mentor.
 
 The application is built as a Next.js 14 App Router project with Supabase for authentication, Postgres data, row-level security, and storage. Gemini is used server-side for question generation, resource recommendations, skill gap analysis, AI chat, and chat moderation.
 
@@ -79,7 +79,7 @@ The README says `supabase/actualused/used.sql` is the active setup path. Other S
 Root layout:
 
 - `app/layout.tsx` imports global CSS and mounts the global toast renderer.
-- Metadata title is `VoidFill`.
+- Metadata title is `SkillStitch`.
 
 Public landing/auth layout:
 

@@ -1,7 +1,7 @@
 # Vercel + Supabase deployment
 
-Production hostname: `https://void-fill.vercel.app`. The existing Vercel project
-is `void-fill` in `zsw0rds-projects`; its plan is Hobby.
+Production hostname: `https://skillstitch.vercel.app`. The existing Vercel project
+is `skillstitch` in `zsw0rds-projects`; its plan is Hobby.
 
 ## Runtime
 
@@ -144,10 +144,10 @@ This release does not automatically reconcile old partially failed submissions.
 Resume uploads are limited to 4 MiB in both client and server so multipart requests
 fit Vercel's 4.5 MB request limit. Parsing and OCR still run in the Python service.
 
-Google OAuth's audience is External / In production. Its web origin is
-`https://void-fill.vercel.app`; Google redirects through the existing Supabase
-callback. Supabase Site URL is the production origin and its allowlist includes
-`https://void-fill.vercel.app/auth/callback**` plus the existing localhost callbacks.
+Google OAuth's audience is External / In production. Google redirects through
+the existing Supabase callback. Supabase Site URL is the production origin and
+its allowlist includes `https://skillstitch.vercel.app/auth/callback**`, the
+previous production callback, and the existing localhost callbacks.
 Google branding points to `/privacy`. The provider requests basic name, email and
 profile information; staff authorization still comes from `admin_users`.
 

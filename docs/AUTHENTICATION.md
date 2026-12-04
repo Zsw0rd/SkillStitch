@@ -4,20 +4,21 @@ Email/password and Google use the same profile bootstrap and role routing. Googl
 is available on learner login, signup and staff login. Staff access requires an
 existing row in `admin_users`; Google metadata cannot grant a staff role.
 
-## Configured environment (1 November 2026)
+## Production configuration
 
 - Google Cloud project: `voidfill` (`gen-lang-client-0593769349`).
 - OAuth web client: `VoidFill Web`.
 - Public client ID: `895013381788-isf38v6gdulj84mdtuqp2jr92l9cuh9b.apps.googleusercontent.com`.
 - JavaScript origins: `https://void-fill.vercel.app`, `http://localhost:3000` and `http://localhost:3001`.
 - Google redirect URI: `https://duklscnzisneioiwgfao.supabase.co/auth/v1/callback`.
-- Google provider is enabled in the VoidFill Supabase project.
+- Google provider is enabled in the SkillStitch Supabase project.
 - Its client secret is stored in the Supabase provider settings, never in source
   code or a `NEXT_PUBLIC_*` environment variable.
-- Supabase Site URL is `https://void-fill.vercel.app`.
+- Supabase Site URL is `https://skillstitch.vercel.app`.
 - Supabase redirect allowlist includes
   `http://localhost:3000/auth/callback**` and
-  `http://localhost:3001/auth/callback**` and
+  `http://localhost:3001/auth/callback**`,
+  `https://skillstitch.vercel.app/auth/callback**`, and the legacy
   `https://void-fill.vercel.app/auth/callback**`.
 - Google audience is **External / In production**. Basic Google sign-in is no
   longer restricted to the test-user list. Branding uses the production homepage
@@ -78,7 +79,7 @@ recorded in `VALIDATION_AND_OPERATIONS.md`; the HTTP auth script also checks
 callback errors, cancellation, return-path validation and POST-only logout.
 
 On 11 November, Chrome repeated the production callback on the release from
-[PR 12](https://github.com/Zsw0rd/VoidFill/pull/12). The returning staff account
+[PR 12](https://github.com/Zsw0rd/SkillStitch/pull/12). The returning staff account
 reached its admin dashboard and opened My learners. The returning college
 account reached its learner dashboard from both the login and signup forms.
 Google Cloud showed the audience as **External / In production**. The original

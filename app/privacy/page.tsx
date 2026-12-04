@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { Brand } from "@/components/Brand";
 
-export const metadata = { title: "Privacy notice · VoidFill" };
+export const metadata = { title: "Privacy notice · SkillStitch" };
 
 export default function PrivacyPage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">
       <Brand />
       <p className="eyebrow mt-12 mb-4">Your information</p>
-      <h1>Privacy at VoidFill.</h1>
+      <h1>Privacy at SkillStitch.</h1>
       <p className="mt-4 text-sm text-muted">Updated 1 November 2026</p>
       <div className="mt-9 space-y-8 text-sm leading-7 text-muted">
         <section>
@@ -16,10 +16,10 @@ export default function PrivacyPage() {
             Your account and learning activity
           </h2>
           <p>
-            VoidFill uses your account email, profile details, career goals,
+            SkillStitch uses your account email, profile details, career goals,
             assessment results and learning activity to provide your learning
             workspace. Signing in with Google shares basic account information
-            such as your name, email address and profile picture. VoidFill does
+            such as your name, email address and profile picture. SkillStitch does
             not request access to your Gmail or Google Drive.
           </p>
         </section>
@@ -73,7 +73,7 @@ export default function PrivacyPage() {
           <p>
             You can edit your profile, sign out, and revoke Google access in
             your Google Account settings. Revoking Google access does not delete
-            existing VoidFill records. In{" "}
+            existing SkillStitch records. In{" "}
             <Link className="text-forest underline" href="/account">Account &amp; privacy</Link>
             {" "}you can download your application data and submit or cancel an
             account deletion request. A request is reviewed by an administrator;

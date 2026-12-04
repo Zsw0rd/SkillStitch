@@ -35,9 +35,9 @@ export function safeNextPath(value: unknown, fallback = "/dashboard") {
   )
     return fallback;
   try {
-    const url = new URL(value, "https://voidfill.invalid");
+    const url = new URL(value, "https://skillstitch.invalid");
     if (
-      url.origin !== "https://voidfill.invalid" ||
+      url.origin !== "https://skillstitch.invalid" ||
       (!LEARNER_PATHS.has(url.pathname) && !STAFF_PATHS.has(url.pathname))
     )
       return fallback;

@@ -5,7 +5,7 @@ import { createAuthServerClient } from "@/lib/supabase/server";
 import { RECOVERY_COOKIE, validRecoveryGrant } from "@/lib/auth/recovery";
 import { ResetPasswordForm } from "./ui";
 
-export const metadata = { title: "Choose a new password · VoidFill" };
+export const metadata = { title: "Choose a new password · SkillStitch" };
 export const dynamic = "force-dynamic";
 
 export default async function ResetPasswordPage() {

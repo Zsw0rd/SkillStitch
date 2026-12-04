@@ -8,7 +8,7 @@ import { isAdministrator } from "@/lib/auth/staff";
 import { AccountRequestInbox } from "./ui";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Account requests · VoidFill" };
+export const metadata = { title: "Account requests · SkillStitch" };
 
 export default async function AccountRequestPage({ searchParams }: { searchParams: Promise<{ view?: string; page?: string }> }) {
   if (await demoToken()) return <AdminShell><section className="panel p-8"><h1 className="page-title">Account requests.</h1><p className="mt-4 text-sm leading-7 text-muted">Real account requests are unavailable in temporary demos.</p></section></AdminShell>;

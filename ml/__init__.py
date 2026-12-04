@@ -1,1 +1,1 @@
-"""VoidFill's local learning retrieval and assessment service."""
+"""SkillStitch's local learning retrieval and assessment service."""

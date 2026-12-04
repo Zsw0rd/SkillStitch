@@ -9,22 +9,22 @@ const questions=Array.from({length:10},(_,index)=>({id:`q-${index}`,options:["On
 const assessment={questions,assessment_token:"synthetic-sealed-assessment-token-with-no-user-data"};
 
 test("probe origins and live traffic are explicitly bounded before a request",()=>{
-  for(const origin of ["https://other.invalid","https://void-fill.vercel.app?token=x","https://user:secret@void-fill.vercel.app","https://void-fill.vercel.app/path"])assert.throws(()=>probePlan({origin,live:true}));
-  assert.throws(()=>probePlan({origin:"https://void-fill.vercel.app"}));
-  assert.throws(()=>probePlan({origin:"https://void-fill.vercel.app",live:true,rounds:3}));
-  assert.throws(()=>probePlan({origin:"https://void-fill.vercel.app",live:true,mode:"real",clients:3}));
+  for(const origin of ["https://other.invalid","https://skillstitch.vercel.app?token=x","https://user:secret@skillstitch.vercel.app","https://skillstitch.vercel.app/path"])assert.throws(()=>probePlan({origin,live:true}));
+  assert.throws(()=>probePlan({origin:"https://skillstitch.vercel.app"}));
+  assert.throws(()=>probePlan({origin:"https://skillstitch.vercel.app",live:true,rounds:3}));
+  assert.throws(()=>probePlan({origin:"https://skillstitch.vercel.app",live:true,mode:"real",clients:3}));
   assert.throws(()=>probePlan({clients:0}));
   assert.throws(()=>probePlan({rounds:11}));
   assert.throws(()=>probePlan({clients:17}));
-  assert.throws(()=>probePlan({origin:"https://void-fill.vercel.app",live:true,clients:8}));
+  assert.throws(()=>probePlan({origin:"https://skillstitch.vercel.app",live:true,clients:8}));
   assert.throws(()=>probePlan({mode:"real",clients:8}));
   assert.deepEqual(probePlan({clients:16,rounds:4}).stages,[1,2,4,8,16]);
   assert.equal(probePlan({clients:16,rounds:4}).requests,372);
   assert.throws(()=>probePlan({pauseMs:2001}));
-  assert.throws(()=>probePlan({origin:"https://void-fill.vercel.app",live:true,pauseMs:1}));
+  assert.throws(()=>probePlan({origin:"https://skillstitch.vercel.app",live:true,pauseMs:1}));
   assert.throws(()=>probePlan({mode:"real",pauseMs:1}));
   assert.equal(probePlan({clients:16,rounds:10,pauseMs:2000}).requests,930);
-  const plan=probePlan({origin:"https://void-fill.vercel.app",live:true});
+  const plan=probePlan({origin:"https://skillstitch.vercel.app",live:true});
   assert.deepEqual(plan.stages,[1,2,4]);assert.equal(plan.requests,42);
   const help=spawnSync(process.execPath,["scripts/load-learning.mjs","--help"],{encoding:"utf8"});
   assert.equal(help.status,0);assert.match(help.stdout,/No requests sent/);
