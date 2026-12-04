@@ -1,6 +1,6 @@
 # SkillStitch - AI Skill Gap Analyser
 
-[Live application](https://skillstitch.vercel.app)
+[Live application](https://skillstitch.in)
 
 AI-powered skill-gap tracking platform built with Next.js + Supabase.
 

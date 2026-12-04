@@ -1,7 +1,11 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Brand } from "@/components/Brand";
 
-export const metadata = { title: "Privacy notice · SkillStitch" };
+export const metadata: Metadata = {
+  title: "Privacy notice · SkillStitch",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPage() {
   return (
