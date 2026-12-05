@@ -1,8 +1,9 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { createAdminClient } from "./supabase/admin";
+import { subscriptionScope } from "./subscriptionScope";
 
 export type SubscriptionAccess = { enabled: boolean; tier: "free" | "pro" };
-type SubscriptionUser = Pick<User, "id">;
+type SubscriptionUser = Pick<User, "id" | "email" | "email_confirmed_at">;
 type ProFeatureAccess = "available" | "upgrade" | "unavailable";
 
 const privateHeaders = { "Cache-Control": "private, no-store" };
@@ -20,8 +21,8 @@ function isDemoSession(client: unknown) {
 
 /** Call only with the user verified by this server client. */
 export async function getSubscriptionAccess(client: SupabaseClient, user: SubscriptionUser): Promise<SubscriptionAccess> {
-  if (process.env.SKILLSTITCH_SUBSCRIPTIONS_ENABLED !== "true") return { enabled: false, tier: "free" };
-  const mode = process.env.RAZORPAY_SUBSCRIPTIONS_MODE?.trim();
+  const { mode, enabled } = subscriptionScope(user);
+  if (!enabled) return { enabled: false, tier: "free" };
   if (isDemoSession(client) || (mode !== "test" && mode !== "live")) return { enabled: true, tier: "free" };
 
   try {
