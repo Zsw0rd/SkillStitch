@@ -35,6 +35,8 @@ const learnerGroups = [
       { href: "/dashboard", icon: LayoutDashboard, label: "Overview" },
       { href: "/resume", icon: FileUp, label: "Resume studio" },
       { href: "/careers", icon: Compass, label: "Career explorer" },
+      { href: "/careers/job-gap", icon: ClipboardCheck, label: "Job gap analysis" },
+      { href: "/skill-passport", icon: ShieldCheck, label: "Skill Passport" },
     ],
   },
   {

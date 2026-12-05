@@ -4,16 +4,16 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { type AssessmentDraft, type AssessmentPurpose, type DraftSlot, bindAssessmentDraftOwner, browserDraftStorage, readAssessmentDraft, recoveredAssessmentAnswers, removeAssessmentDraft, saveAssessmentDraft } from "@/lib/assessmentDrafts";
 
 export type ResumedAssessment = {
-  purpose: AssessmentPurpose; expires_at: number; difficulty: number;
+  purpose: AssessmentPurpose; expires_at: number; difficulty: number; skill_id?: string;
   questions: { id: string; prompt: string; options: string[]; difficulty: number; skill_name: string }[];
   target?: { skillId: string; skillName: string; course?: { id: string; title: string } };
 };
 type Options = {
-  ownerId: string; contextKey: string; slot: DraftSlot; disabled?: boolean;
+  ownerId: string; contextKey: string; slot: DraftSlot; disabled?: boolean; focusSkillId?: string;
   onRestore: (session: ResumedAssessment, draft: AssessmentDraft) => void;
 };
 
-export function useAssessmentDraft({ ownerId, contextKey, slot, disabled = false, onRestore }: Options) {
+export function useAssessmentDraft({ ownerId, contextKey, slot, disabled = false, focusSkillId, onRestore }: Options) {
   const restore = useRef(onRestore); restore.current = onRestore;
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState("");
@@ -55,6 +55,10 @@ export function useAssessmentDraft({ ownerId, contextKey, slot, disabled = false
           return;
         }
         if (!session.questions?.length || !Number.isFinite(session.expires_at) || session.expires_at <= Date.now() || session.purpose !== draft.purpose) throw new Error("Invalid restored session");
+        if ((slot === "practice" || slot === "focused-practice") && session.skill_id !== focusSkillId) {
+          removeAssessmentDraft(storage, slot); setMessage("This draft belongs to a different practice session. Start a new check."); setReady(true);
+          return;
+        }
         const safeDraft = { ...draft, expiresAt: session.expires_at, index: Math.min(draft.index, session.questions.length - 1), answers: recoveredAssessmentAnswers(draft.answers, session.questions) };
         setExpiresAt(session.expires_at);
         restore.current(session, safeDraft);
@@ -64,7 +68,7 @@ export function useAssessmentDraft({ ownerId, contextKey, slot, disabled = false
       }
     })();
     return () => { controller.abort(); };
-  }, [contextKey, disabled, ownerId, restoreAttempt, slot]);
+  }, [contextKey, disabled, focusSkillId, ownerId, restoreAttempt, slot]);
 
   const persist = useCallback((draft: Omit<AssessmentDraft, "version" | "ownerId" | "contextKey">) => {
     if (draft.expiresAt <= Date.now()) return;

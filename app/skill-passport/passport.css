@@ -1,0 +1,35 @@
+@media print {
+  body:has(.skill-passport) .workspace-sidebar,
+  body:has(.skill-passport) .workspace-header,
+  body:has(.skill-passport) .skip-link,
+  body .skill-passport .passport-navigation {
+    display: none;
+  }
+
+  body:has(.skill-passport) .workspace-body,
+  body:has(.skill-passport) .workspace-main {
+    width: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  body .skill-passport {
+    width: 100%;
+    max-width: none;
+    color: #111;
+  }
+
+  body .skill-passport .panel {
+    box-shadow: none;
+    background: white;
+  }
+
+  body .skill-passport h2 {
+    break-after: avoid;
+  }
+
+  body .skill-passport li {
+    break-inside: avoid;
+  }
+}

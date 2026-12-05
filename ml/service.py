@@ -27,6 +27,8 @@ from ml.career_catalogue import CATALOGUE, DIRECTORY, TOPICS, content_fingerprin
 from ml.telemetry import begin_request, finish_request, safe_operation, begin_initialization, finish_initialization
 from ml.assessment_selection import RESOURCE_ASSESSMENT_UNAVAILABLE, question_in_skill_scope, resource_question_indices
 from ml.resource_scopes import guide_for_resource, guide_only_question_ids
+from ml.sql_practical import QUERY_LIMIT, QueryError, evaluate_query
+from ml.focused_practice import authored_focused_questions
 
 class Skill(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -49,6 +51,7 @@ class AssessmentRequest(RecommendationRequest):
     context: str = Field(default="", max_length=2000)
     purpose: Literal["skill", "course"] = "skill"
     resource_url: str = Field(default="", max_length=2000)
+    focused: bool = False
 
 
 class AnalysisRequest(RecommendationRequest):
@@ -313,6 +316,12 @@ class LearningEngine:
                 raise HTTPException(422, {"code": RESOURCE_ASSESSMENT_UNAVAILABLE})
             raise HTTPException(422, "No question-bank coverage for the requested skills")
         selected, seen = [], set()
+        focused = request.focused and not resource_scoped and len(request.skills) == 1
+        if focused:
+            skill = request.skills[0]
+            selected = authored_focused_questions(self.topic(skill.name), effective_difficulty, rng, request.count // 2)
+            for question in selected:
+                question.update(skill_id=skill.id, skill_name=skill.name)
         while len(selected) < request.count:
             added = False
             for pool in pools:
@@ -330,7 +339,7 @@ class LearningEngine:
             if not added:
                 break
         rng.shuffle(selected)
-        return {"questions": selected, "difficulty": effective_difficulty, "difficultyLabel": ["", "Easy", "Moderate", "Intermediate", "Hard", "Expert"][effective_difficulty], "question_source": "explicitly linked resource questions" if resource_scoped else "retrieved curriculum and original authored knowledge scenarios; practical work reviewed separately", "unsupported_skills": unsupported, "model": self.report["model"]}
+        return {"questions": selected, "difficulty": effective_difficulty, "difficultyLabel": ["", "Easy", "Moderate", "Intermediate", "Hard", "Expert"][effective_difficulty], "question_source": "explicitly linked resource questions" if resource_scoped else "focused workplace scenarios and eligible skill questions" if focused else "retrieved curriculum and original authored knowledge scenarios; practical work reviewed separately", "unsupported_skills": unsupported, "model": self.report["model"]}
 
     def analyze(self, request: AnalysisRequest) -> dict:
         recommendations = self.recommend(request)
@@ -353,6 +362,7 @@ class LearningEngine:
 engine: LearningEngine | None = None
 engine_lock = threading.Lock()
 resume_slots = threading.BoundedSemaphore(2)
+sql_slots = threading.BoundedSemaphore(2)
 
 
 @asynccontextmanager
@@ -439,6 +449,23 @@ def resume_parse(file: UploadFile = File(...)):
         resume_slots.release()
 
 
+class SqlPracticeRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    sql: str = Field(min_length=1, max_length=QUERY_LIMIT)
+
+
+@app.post("/practical/sql", dependencies=[Depends(authorize)])
+def sql_practice(request: SqlPracticeRequest):
+    if not sql_slots.acquire(blocking=False):
+        raise HTTPException(429, "SQL sandbox is busy")
+    try:
+        return evaluate_query(request.sql)
+    except QueryError as error:
+        raise HTTPException(400, str(error)) from None
+    finally:
+        sql_slots.release()
+
+
 @app.post("/guest/{operation}", dependencies=[Depends(authorize)])
 async def guest_operation(operation: str, request: Request, x_demo_token: str = Header(default="")):
     raw = await request.body()
@@ -474,4 +501,6 @@ async def guest_operation(operation: str, request: Request, x_demo_token: str = 
         return guests.ledger(x_demo_token, body)
     if operation == "practical":
         return guests.practical(x_demo_token, body)
+    if operation == "practical-runs":
+        return guests.practical_runs(x_demo_token, body)
     raise HTTPException(404, "Unknown demo operation")

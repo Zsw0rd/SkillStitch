@@ -14,12 +14,30 @@ async function call(jar, path, body, expected = 200, extraHeaders = {}) {
 }
 try {
   await call({}, "/api/practical", undefined, 401);
+  await call({}, "/api/practical/results", { receipt: "unsigned" }, 401);
   const a = {}, b = {}, mentor = {}; jars.push(a, b, mentor);
   for (const jar of [a, b]) {
     await call(jar, "/api/demo/start", {key: process.env.DEMO_ENTRY_KEY, role: 0});
     await call(jar, "/api/demo/lease", {tab: "practical-http-test"});
   }
   const profile = (await call(a, "/api/demo/db", {table: "profiles", single: "required"})).data;
+  const exercise = await call(a, "/api/practical/spreadsheet", { formulas: {
+    G2: "=SUM(1000)", H2: "", G3: "", H3: "", G4: "", H4: "", G5: "",
+  } });
+  assert.equal(exercise.passed, 0);
+  assert.ok(exercise.receipt);
+  const saveRun = { receipt: exercise.receipt };
+  await call(b, "/api/practical/results", saveRun, 400);
+  await call(a, "/api/practical/results", { ...saveRun, checks: [true] }, 400);
+  const record = await call(a, "/api/practical/results", saveRun);
+  assert.deepEqual(await call(a, "/api/practical/results", saveRun), record);
+  const evidence = (await call(a, "/api/skill-passport")).executablePracticalResults;
+  assert.equal(evidence.length, 1);
+  assert.equal(evidence[0].id, record.id);
+  assert.equal(evidence[0].checks.length, 7);
+  assert.equal(evidence[0].challengeVersion, "supplier-invoice-review-v1");
+  assert.ok(!JSON.stringify(evidence).includes("=SUM(1000)"));
+  assert.equal((await call(b, "/api/skill-passport")).executablePracticalResults.length, 0);
   const before = (await call(a, "/api/demo/db", {table: "user_stats"})).data;
   const draft = {action: "save", expected_version: 0, role_id: profile.target_role_id, level: "foundation", content: "Synthetic HTTP evidence: I documented choices, created a fictional example and checked two independent cases before identifying a limitation.", links: ["https://example.com/synthetic-project"]};
   const saved = (await call(a, "/api/practical", draft)).project;
@@ -58,7 +76,7 @@ try {
   const mentorPage = await fetch(base + "/admin/mentor/reviews", {headers: {Cookie: mentor.cookie}, redirect: "manual"});
   assert.equal(mentorPage.status, 200);
   assert.ok((await mentorPage.text()).includes("Help good work get better."));
-  console.log("Practical HTTP acceptance passed: private drafts, strict inputs, origin checks, no XP changes, mentor isolation, criterion feedback, immutable review and both workspaces.");
+  console.log("Practical HTTP acceptance passed: owner-scoped executable results, idempotent saves, private drafts, strict inputs, origin checks, no XP changes, mentor isolation, criterion feedback, immutable review and both workspaces.");
 } finally {
   for (const jar of jars) if (jar.cookie) await call(jar, "/api/demo/end", {}).catch(() => {});
 }

@@ -136,6 +136,26 @@ class GuestStore:
                 self.sessions[self.digest(token)] = previous
                 raise
 
+    def practical_runs(self, token, body):
+        with self.lock:
+            session = self.get(token)
+            runs = session.setdefault("practical_runs", {})
+            action = body.get("action")
+            if action == "list":
+                ordered = sorted(runs.values(), key=lambda row: (row["saved_at"], row["id"]), reverse=True)
+                return {"rows": copy.deepcopy(ordered[:25])}
+            row = body.get("row")
+            if action != "save" or not isinstance(row, dict) or row.get("user_id") != session["user"]["id"]:
+                raise HTTPException(400, "Invalid practical result")
+            identifier = str(uuid.UUID(row["id"]))
+            if identifier in runs:
+                return {"id": identifier}
+            if len(runs) >= 100:
+                raise HTTPException(429, "Demo practical result limit reached")
+            runs[identifier] = {"id": identifier, "checked_at": row["checked_at"], "challenge_version": row["challenge_version"],
+                                "checks": copy.deepcopy(row["checks"]), "saved_at": datetime.now(timezone.utc).isoformat()}
+            return {"id": identifier}
+
     def query(self, token, query):
         with self.lock:
             session = self.get(token)

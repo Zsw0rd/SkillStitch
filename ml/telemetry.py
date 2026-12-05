@@ -41,7 +41,7 @@ def process_memory():
 
 def safe_operation(path):
     return {"/health": "health", "/assessment": "assessment", "/recommend": "recommendation",
-            "/analyze": "insight", "/resume/parse": "resume"}.get(path, "guest" if path.startswith("/guest/") else "other")
+            "/analyze": "insight", "/resume/parse": "resume", "/practical/sql": "sql_practical"}.get(path, "guest" if path.startswith("/guest/") else "other")
 
 
 def finish_request(start, operation, status):
