@@ -1,4 +1,5 @@
 // Small synthetic end-to-end probe. Never logs session capabilities or input bodies.
+import { PRODUCTION_ORIGIN } from "../lib/siteOrigin.mjs";
 import { performance } from "node:perf_hooks";
 import { writeFileSync } from "node:fs";
 import { configure } from "./runtime.mjs";
@@ -9,7 +10,7 @@ const value = (name, fallback) => { const index = args.indexOf(name); return ind
 const target = new URL(value("--base", "http://localhost:3000"));
 if (target.username || target.password || target.search || target.hash || target.pathname !== "/") throw new Error("Use an origin without credentials, query or path.");
 const local = ["localhost", "127.0.0.1", "[::1]"].includes(target.hostname);
-if (!local && (!args.includes("--live") || target.origin !== "https://skillstitch.vercel.app")) throw new Error("Remote probing requires --live and the configured production origin.");
+if (!local && (!args.includes("--live") || target.origin !== PRODUCTION_ORIGIN)) throw new Error("Remote probing requires --live and the configured production origin.");
 if (!process.env.DEMO_ENTRY_KEY) throw new Error("Configure the server-only demo entry key first.");
 const samples = Number(value("--samples", "3"));
 if (!Number.isInteger(samples) || samples < 2 || samples > 8) throw new Error("Use 2–8 samples per endpoint.");

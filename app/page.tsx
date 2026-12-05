@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import {
   ArrowDown,
   ArrowRight,
@@ -14,6 +15,8 @@ import {
   Target,
 } from "lucide-react";
 import { Brand } from "@/components/Brand";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

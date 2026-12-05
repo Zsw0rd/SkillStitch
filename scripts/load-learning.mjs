@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { PRODUCTION_ORIGIN } from "../lib/siteOrigin.mjs";
 // Bounded, explicit diagnostics. No grade submission, profile edits or credential output.
 import fs from "node:fs";
 import { resolve,relative,sep,dirname } from "node:path";
@@ -61,7 +62,7 @@ try {
   const args=options(process.argv.slice(2));
   if(args["--help"]) {
     console.log("No requests sent. Bounded learning probe: node scripts/load-learning.mjs --base http://localhost:3000 --clients 4 --rounds 2");
-    console.log("Production demos additionally require --live --base https://skillstitch.vercel.app. They do not measure real-account capacity.");
+    console.log(`Production demos additionally require --live --base ${PRODUCTION_ORIGIN}. They do not measure real-account capacity.`);
     console.log("Local disposable demos support staged concurrency up to sixteen clients and ten rounds (three-minute deadline). Production remains capped at four demo clients; use --clients 16 --rounds 4 only against loopback.");
     console.log("For a longer local-only run use --clients 16 --rounds 10 --pause-ms 2000 (930 workload requests, approximately 90 seconds of scheduled pauses plus request time). Pauses are rejected in production and real mode.");
     console.log("Real mode requires --mode real --sessions ml/runtime/<private>.json --acknowledge-real-accounts and controlled, separately authenticated test users. Never extract browser cookies or put sessions in command arguments/source/CI artifacts.");

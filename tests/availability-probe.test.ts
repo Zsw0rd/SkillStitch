@@ -23,5 +23,6 @@ test("unsafe login redirects, private bodies and transient failures never leak a
   }});
   assert.equal(report.success,false);assert.equal(calls,8);assert.equal(report.checks.filter(row=>!row.ok).length,2);
   assert.ok(!JSON.stringify(report).includes("secret")&&!JSON.stringify(report).includes("private.example"));
-  assert.throws(()=>publicProbeOrigin("https://other.invalid",{live:true}));assert.throws(()=>publicProbeOrigin("https://skillstitch.vercel.app"));
+  assert.throws(()=>publicProbeOrigin("https://other.invalid",{live:true}));assert.throws(()=>publicProbeOrigin("https://skillstitch.in"));
+  assert.equal(publicProbeOrigin("https://skillstitch.in",{live:true}),"https://skillstitch.in");
 });

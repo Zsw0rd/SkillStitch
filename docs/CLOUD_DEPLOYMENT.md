@@ -1,6 +1,6 @@
 # Vercel + Supabase deployment
 
-Production hostname: `https://skillstitch.vercel.app`. The existing Vercel project
+Production hostname: `https://skillstitch.in`. The existing Vercel project
 is `skillstitch` in `zsw0rds-projects`; its plan is Hobby.
 
 ## Runtime
@@ -146,8 +146,8 @@ fit Vercel's 4.5 MB request limit. Parsing and OCR still run in the Python servi
 
 Google OAuth's audience is External / In production. Google redirects through
 the existing Supabase callback. Supabase Site URL is the production origin and
-its allowlist includes `https://skillstitch.vercel.app/auth/callback**`, the
-previous production callback, and the existing localhost callbacks.
+its allowlist includes `https://skillstitch.in/auth/callback**`, the
+previous production callbacks, and the existing localhost callbacks.
 Google branding points to `/privacy`. The provider requests basic name, email and
 profile information; staff authorization still comes from `admin_users`.
 

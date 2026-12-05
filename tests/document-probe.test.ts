@@ -10,9 +10,9 @@ const hooks={renew:async()=>{},snapshot:async()=>({profile:{direction:"fictional
 
 test("document matrix confines origins, negative cases and total upload count",()=>{
   const local=documentProbePlan();assert.equal(local.requests,16);assert.equal(local.clients,2);assert.equal(local.deadline_ms,180000);
-  const hosted=documentProbePlan({origin:"https://skillstitch.vercel.app",live:true});assert.equal(hosted.requests,10);assert.equal(hosted.cases.length,8);assert.ok(hosted.cases.every(id=>!id.startsWith("reject-")));
-  for(const origin of ["https://other.invalid","https://skillstitch.vercel.app/path","https://user:secret@skillstitch.vercel.app","https://skillstitch.vercel.app?x=1"])assert.throws(()=>documentProbePlan({origin,live:true}));
-  assert.throws(()=>documentProbePlan({origin:"https://skillstitch.vercel.app"}));
+  const hosted=documentProbePlan({origin:"https://skillstitch.in",live:true});assert.equal(hosted.requests,10);assert.equal(hosted.cases.length,8);assert.ok(hosted.cases.every(id=>!id.startsWith("reject-")));
+  for(const origin of ["https://other.invalid","https://skillstitch.in/path","https://user:secret@skillstitch.vercel.app","https://skillstitch.in?x=1"])assert.throws(()=>documentProbePlan({origin,live:true}));
+  assert.throws(()=>documentProbePlan({origin:"https://skillstitch.in"}));
   const help=spawnSync(process.execPath,["scripts/test-document-matrix.mjs","--help"],{encoding:"utf8"});assert.equal(help.status,0);assert.match(help.stdout,/No requests sent/);
 });
 
