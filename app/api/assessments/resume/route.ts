@@ -6,6 +6,7 @@ import { getLearningContext } from "@/lib/learningContext";
 import { LearningError } from "@/lib/localMl";
 import { readBoundedText, RequestBodyError } from "@/lib/requestBody";
 import { withApiTelemetry } from "@/lib/apiOperations";
+import { isProAssessment, requireProAccess } from "@/lib/subscriptionEntitlements";
 
 const inputSchema = z.object({
   purpose: z.enum(["daily", "practice", "course", "skill"]),
@@ -21,6 +22,10 @@ async function handlePOST(request: Request) {
     if (!input.success) return NextResponse.json({ error: "Invalid assessment draft." }, { status: 400 });
     const context = await getLearningContext(client, user.id);
     const session = resumeAssessment(user.id, input.data.assessment_token, input.data.purpose, context.assessmentContext);
+    if (isProAssessment(session.purpose, session.difficulty, session.skill_id)) {
+      const denied = await requireProAccess(client, user);
+      if (denied) return denied;
+    }
     let target: { skillId: string; skillName: string; course?: { id: string; title: string } } | undefined;
     if (session.purpose === "course" || session.purpose === "skill") {
       const skill = context.skills.find(row => row.id === session.skill_id);

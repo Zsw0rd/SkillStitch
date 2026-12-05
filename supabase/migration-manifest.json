@@ -15,6 +15,7 @@
     "supabase/migrations/20261108120000_account_requests.sql",
     "supabase/migrations/20261110130000_resource_progress_scope.sql",
     "supabase/migrations/20261110130100_ungraded_resource_seed.sql",
-    "supabase/migrations/20261205120000_practical_run_results.sql"
+    "supabase/migrations/20261205120000_practical_run_results.sql",
+    "supabase/migrations/20261205130000_subscriptions.sql"
   ]
 }

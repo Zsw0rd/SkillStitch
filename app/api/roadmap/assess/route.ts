@@ -8,6 +8,7 @@ import { createAssessment } from "@/lib/assessments";
 import { careerAssessmentDifficulty } from "@/lib/careerCatalog";
 import { loadCourseAssessmentContext } from "@/lib/assessmentSelection";
 import { FOCUSED_PRACTICE_COUNT, loadFocusedPracticeSkill } from "@/lib/focusedPractice";
+import { isProAssessment, requireProAccess } from "@/lib/subscriptionEntitlements";
 
 const inputSchema = z.object({ purpose: z.enum(["practice", "course", "skill"]), skill_id: z.string().uuid().optional(), course_id: z.string().uuid().optional(), focus_skill_id: z.string().uuid().optional() })
   .refine(value => !value.focus_skill_id || value.purpose === "practice");
@@ -16,13 +17,17 @@ async function handlePOST(req: Request) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "unauthorized" }, { status: 401 });
-  const budgetResponse = await operationBudget(supabase, user.id, "assessment");
-  if (budgetResponse) return budgetResponse;
   const parsed = inputSchema.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid assessment request." }, { status: 400 });
+  const { focus_skill_id: focusId } = parsed.data;
+  if (focusId) {
+    const denied = await requireProAccess(supabase, user);
+    if (denied) return denied;
+  }
+  const budgetResponse = await operationBudget(supabase, user.id, "assessment");
+  if (budgetResponse) return budgetResponse;
   try {
     const body = parsed.data;
-    const focusId = body.focus_skill_id;
     const preparation = body.purpose === "practice" && !focusId
       ? await prepareAssessmentContext(supabase, user.id, "practice")
       : null;
@@ -53,6 +58,10 @@ async function handlePOST(req: Request) {
     const suggested = preparation ? preparation.difficulty : Math.max(1, Math.ceil((skills[0].score || 0) / 20));
     const skillScore = skills[0].score;
     const difficulty = focus ? (skillScore === null || skillScore < 60 ? 1 : skillScore < 80 ? 2 : 3) : careerAssessmentDifficulty(context.level, suggested);
+    if (!focusId && isProAssessment(body.purpose, difficulty)) {
+      const denied = await requireProAccess(supabase, user);
+      if (denied) return denied;
+    }
     const result = await callLocalMl("/assessment", { skills, role: context.role, count: focus ? FOCUSED_PRACTICE_COUNT : body.purpose === "course" && difficulty < 3 ? 12 : 10, difficulty, ...(focus ? { focused: true } : {}), context: courseTitle, purpose: body.purpose === "course" ? "course" : "skill", ...(resourceUrl ? {resource_url: resourceUrl} : {}) }, assessmentResponseSchema);
     const allowed = new Set(skills.map((s) => s.id));
     if (result.questions.some((q) => !allowed.has(q.skill_id))) throw new LearningError("Invalid assessment skill mapping.", 502);

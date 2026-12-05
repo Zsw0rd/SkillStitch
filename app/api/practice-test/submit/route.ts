@@ -7,6 +7,7 @@ import { gradeAssessment, submissionSchema } from "@/lib/assessments";
 import { applySkillResults } from "@/lib/learningContext";
 import { LearningError } from "@/lib/localMl";
 import { persistVerifiedAssessment } from "@/lib/assessmentPersistence";
+import { isProAssessment, requireProAccess } from "@/lib/subscriptionEntitlements";
 
 async function handlePOST(req: Request) {
   const supabase = await createClient();
@@ -23,6 +24,11 @@ async function handlePOST(req: Request) {
     );
   try {
     const grade = gradeAssessment(user.id, parsed.data, "practice");
+    const { purpose, difficulty, skillId } = grade.metadata;
+    if (isProAssessment(purpose, difficulty, skillId)) {
+      const denied = await requireProAccess(supabase, user);
+      if (denied) return denied;
+    }
     const result = await persistVerifiedAssessment(
       supabase, user.id, grade, parsed.data.answers,
       async () => {

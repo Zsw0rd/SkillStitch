@@ -49,6 +49,7 @@ def main():
         db.execute((ROOT / "supabase/tests/practical_run_results.sql").read_text())
         db.execute((ROOT / "supabase/tests/operation_limits.sql").read_text())
         db.execute((ROOT / "supabase/tests/account_requests.sql").read_text())
+        db.execute((ROOT / "supabase/tests/subscriptions.sql").read_text())
         skill = str(db.execute("select id from public.skills order by name limit 1").fetchone()[0])
         learners = [str(uuid4()), str(uuid4())]
         for learner in learners:
@@ -88,6 +89,19 @@ def main():
         practical_quota = list(pool.map(lambda _: consume(learners[0], "practical"), range(24)))
     assert sum(result["allowed"] for result in practical_quota) == 20, "Concurrent practical requests bypassed quota"
     assert consume(learners[1], "practical")["allowed"], "Practical writes exhausted another learner budget"
+
+    def subscribe_claim(_attempt):
+        with psycopg.connect(uri, autocommit=True) as connection:
+            return connection.execute("select public.vf_reserve_billing_checkout(%s,'test','monthly',%s)",
+                                      (learners[0], str(uuid4()))).fetchone()[0]
+
+    def sage_request(_attempt):
+        with psycopg.connect(uri, autocommit=True) as connection:
+            return connection.execute("select public.vf_consume_sage_budget(%s,10)", (learners[0],)).fetchone()[0]
+
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        assert sum(pool.map(subscribe_claim, range(12))) == 1, "Concurrent checkout created multiple claims"
+        assert sum(pool.map(sage_request, range(12))) == 10, "Concurrent Sage requests bypassed quota"
 
     # Real independent transactions: reassignment waits for the evidence-owner
     # lock held by a review, then revokes access instead of racing its check.

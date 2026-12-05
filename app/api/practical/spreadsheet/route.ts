@@ -7,6 +7,7 @@ import { issuePracticalRunReceipt } from "@/lib/practicalRunReceipt";
 import { FORMULA_LIMIT } from "@/lib/spreadsheetFormula";
 import { gradeInvoiceSheet } from "@/lib/spreadsheetPractical";
 import { createClient } from "@/lib/supabase/server";
+import { requireProAccess } from "@/lib/subscriptionEntitlements";
 
 const input = z.object({ formulas: z.record(z.enum(SHEET_CELLS), z.string().max(FORMULA_LIMIT)) }).strict();
 
@@ -14,6 +15,8 @@ export const POST = withApiTelemetry("spreadsheet_practical", async request => {
   const client = await createClient();
   const { data: { user } } = await client.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in to check your spreadsheet." }, { status: 401 });
+  const denied = await requireProAccess(client, user);
+  if (denied) return denied;
 
   let body: unknown;
   try {

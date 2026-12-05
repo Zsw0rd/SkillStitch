@@ -2,6 +2,7 @@ import { operationBudget, withApiTelemetry } from "@/lib/apiOperations";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { extractGeminiText, geminiUrl } from "@/lib/gemini";
+import { consumeSageBudget } from "@/lib/subscriptionEntitlements";
 
 async function handlePOST(req: Request) {
     const supabase = await createClient();
@@ -26,6 +27,21 @@ async function handlePOST(req: Request) {
 
     let convId = conversationId;
 
+    if (convId) {
+        const { data: conv } = await supabase
+            .from("chat_conversations")
+            .select("user_id")
+            .eq("id", convId)
+            .maybeSingle();
+
+        if (!conv || conv.user_id !== user.id) {
+            return NextResponse.json({ error: "Invalid conversation" }, { status: 403 });
+        }
+    }
+
+    const sageBudgetResponse = await consumeSageBudget(supabase, user);
+    if (sageBudgetResponse) return sageBudgetResponse;
+
     // Create conversation if new
     if (!convId) {
         const { data: conv, error: convErr } = await supabase
@@ -36,17 +52,6 @@ async function handlePOST(req: Request) {
 
         if (convErr) return NextResponse.json({ error: "Failed to create conversation" }, { status: 500 });
         convId = conv.id;
-    }
-
-    // Verify user owns this conversation
-    const { data: conv } = await supabase
-        .from("chat_conversations")
-        .select("user_id")
-        .eq("id", convId)
-        .maybeSingle();
-
-    if (!conv || conv.user_id !== user.id) {
-        return NextResponse.json({ error: "Invalid conversation" }, { status: 403 });
     }
 
     // Save the user message before generating the AI reply so history stays consistent.
