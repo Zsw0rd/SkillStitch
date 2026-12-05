@@ -6,6 +6,7 @@ import { verifyPracticalRunReceipt } from "@/lib/practicalRunReceipt";
 import { savePracticalRun } from "@/lib/practicalRunServer";
 import { readBoundedText, RequestBodyError } from "@/lib/requestBody";
 import { createClient } from "@/lib/supabase/server";
+import { requireProAccess } from "@/lib/subscriptionEntitlements";
 
 const input = z.object({ receipt: z.string().max(2000) }).strict();
 
@@ -13,6 +14,8 @@ export const POST = withApiTelemetry("save_practical_result", async request => {
   const client = await createClient();
   const { data: { user } } = await client.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in to save your result." }, { status: 401 });
+  const denied = await requireProAccess(client, user);
+  if (denied) return denied;
   let body: unknown;
   try {
     body = JSON.parse(await readBoundedText(request, 2100));

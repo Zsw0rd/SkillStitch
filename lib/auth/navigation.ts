@@ -16,6 +16,10 @@ export const LEARNER_PATHS = new Set([
   "/ai-insights",
   "/mentor-chat",
   "/account",
+  "/checkout",
+  "/roadmap/saved",
+  "/interview-prep",
+  "/performance",
 ]);
 const STAFF_PATHS = new Set([
   "/admin/dashboard",
@@ -42,7 +46,7 @@ export function safeNextPath(value: unknown, fallback = "/dashboard") {
     const url = new URL(value, "https://skillstitch.invalid");
     if (
       url.origin !== "https://skillstitch.invalid" ||
-      (!LEARNER_PATHS.has(url.pathname) && !STAFF_PATHS.has(url.pathname))
+      (url.pathname !== "/pricing" && !LEARNER_PATHS.has(url.pathname) && !STAFF_PATHS.has(url.pathname))
     )
       return fallback;
     return url.pathname + url.search;
@@ -62,7 +66,8 @@ export function signInDestination({
 }) {
   const requested = safeNextPath(next);
   const pathname = requested.split("?")[0];
-  if (pathname === "/account") return requested;
+  if (pathname === "/pricing") return requested;
+  if (pathname === "/account" || pathname === "/checkout") return requested;
   if (role === "mentor")
     return ["/admin/mentor", "/admin/mentor/chat", "/admin/mentor/reviews", "/admin/profile"].includes(
       pathname,

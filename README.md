@@ -88,9 +88,38 @@ npm run dev
 
 Open `http://localhost:3000`.
 
+### Razorpay test checkout
+The signed-in `/checkout` page offers a simulated INR ₹1 payment for testing
+Razorpay Standard Web Checkout. For local verification, create an ignored `.env` file
+for these credentials (the same
+variables also work in `.env.local`). Get the values from your Razorpay Dashboard
+in **Test Mode**:
+
+- `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` (server-side credentials)
+- `NEXT_PUBLIC_RAZORPAY_KEY_ID` (the matching public key ID used by Checkout.js)
+
+Start only the web app with `npm run dev:web`, sign in, then open
+`http://localhost:3000/checkout`. Checkout.js is loaded in the browser; the app
+creates an order through `POST /api/create-order` and sends the returned
+payment details to `POST /api/verify-payment`. Verification checks that the
+authenticated user owns the order and validates Razorpay's payment signature.
+
+Use Razorpay's documented [test UPI IDs for success and failure](https://razorpay.com/docs/payments/payments/test-upi-details)
+or a [test card](https://razorpay.com/docs/payments/payments/test-card-details).
+See the [Standard Checkout integration guide](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/)
+for account setup, Test Mode keys, and the browser Checkout.js flow. If you do
+not have a Razorpay account or Test Mode keys yet, create an account and generate
+test credentials in the Dashboard before running checkout.
+
 `npm run dev` starts the local ML service and the website together. See
 [local ML setup and architecture](docs/LOCAL_ML.md) for evaluation results, limitations,
 production configuration, and troubleshooting.
+
+### Free and Pro subscriptions
+
+Compare plans at `/pricing`. SkillStitch Pro costs ₹199 monthly or ₹1,499 yearly.
+Follow the [subscription setup](docs/SUBSCRIPTIONS.md) to apply the billing migration,
+configure recurring Razorpay plans, and run the Test Mode checkout before enabling billing.
 
 For deployment on Vercel and Supabase without a separate model host, see
 [cloud deployment and model optimization](docs/CLOUD_DEPLOYMENT.md).

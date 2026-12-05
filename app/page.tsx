@@ -27,6 +27,7 @@ export default function Home() {
           <a href="#how-it-works" className="hover:text-ink">
             The approach
           </a>
+          <Link href="/pricing" className="hover:text-ink">Pricing</Link>
           <Link href="/auth/admin-login" className="hover:text-ink">
             For mentors & teams{" "}
             <ArrowUpRight size={12} className="inline ml-1" />
@@ -221,6 +222,7 @@ export default function Home() {
           © {new Date().getFullYear()} SkillStitch. Always a work in progress.
         </span>
         <div className="flex gap-6">
+          <Link href="/pricing">Plans & billing</Link>
           <Link href="/privacy">Privacy</Link>
           <Link href="/auth/login">
             Your workspace <ArrowUpRight size={11} className="inline" />

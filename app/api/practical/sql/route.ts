@@ -6,6 +6,7 @@ import { mlServiceUrl } from "@/lib/mlServiceUrl";
 import { readBoundedText, RequestBodyError } from "@/lib/requestBody";
 import { issuePracticalRunReceipt } from "@/lib/practicalRunReceipt";
 import { SQL_PRACTICAL_VERSION } from "@/lib/practicalRun";
+import { requireProAccess } from "@/lib/subscriptionEntitlements";
 
 const query = z.object({ sql: z.string().trim().min(1).max(4000) }).strict();
 const resultSchema = z.object({
@@ -23,6 +24,8 @@ export const POST = withApiTelemetry("sql_practical", async request => {
   const client = await createClient();
   const { data: { user } } = await client.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in to run a query." }, { status: 401 });
+  const denied = await requireProAccess(client, user);
+  if (denied) return denied;
 
   let payload: z.infer<typeof query>;
   try {

@@ -25,6 +25,10 @@ import {
   X,
   FileUp,
   Compass,
+  Sparkles,
+  BarChart3,
+  ListTree,
+  MessagesSquare,
 } from "lucide-react";
 import { Brand } from "./Brand";
 
@@ -113,6 +117,11 @@ export function WorkspaceShell({
   const pendingArrivalFocus = useRef(true);
   const groups = role ? staffGroups(role) : learnerGroups;
   const navigationGroups = role && learnerAccess ? [...groups, {label: "Your own growth", items: [{href: "/dashboard", icon: BookOpen, label: "My learning workspace"}]}] : groups;
+  const workspaceGroups = !role ? [...navigationGroups, { label: "Pro tools", items: [
+    { href: "/roadmap/saved", icon: ListTree, label: "Saved roadmaps" },
+    { href: "/interview-prep", icon: MessagesSquare, label: "Interview prep" },
+    { href: "/performance", icon: BarChart3, label: "Detailed analytics" },
+  ] }] : navigationGroups;
   const profileHref = role ? "/admin/profile" : "/profile";
   const home = role
     ? role === "mentor"
@@ -120,7 +129,8 @@ export function WorkspaceShell({
       : "/admin/dashboard"
     : "/dashboard";
   const links = [
-    ...navigationGroups.flatMap((g) => g.items),
+    ...workspaceGroups.flatMap((g) => g.items),
+    { href: "/pricing", icon: Sparkles, label: "Plans & billing" },
     { href: profileHref, icon: User, label: "My profile" },
   ];
   const current = links
@@ -231,7 +241,7 @@ export function WorkspaceShell({
             : "Make room for growth"}
         </div>
         <nav aria-label="Main navigation" className="pb-6">
-          {navigationGroups.map((group) => (
+          {workspaceGroups.map((group) => (
             <div key={group.label}>
               <div className="nav-group-label">{group.label}</div>
               {group.items.map((item) => (

@@ -9,7 +9,7 @@ import { PracticalCaseInputs, PracticalCaseReferences } from "@/components/pract
 import { parsePracticalLinks } from "@/lib/practicalLinks";
 import type { PracticalBrief, PracticalSubmission, PracticalWorkspace } from "@/lib/practical";
 
-type Choice = {id: string; name: string; foundation: PracticalBrief; intermediate: PracticalBrief};
+type Choice = {id: string; name: string; foundation: PracticalBrief; intermediate: PracticalBrief | null};
 const date = (value: string) => new Date(value).toLocaleString(undefined, {dateStyle: "medium", timeStyle: "short"});
 async function change(body: unknown) {
   const response = await fetch("/api/practical", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
@@ -17,7 +17,7 @@ async function change(body: unknown) {
   if (!response.ok) throw new Error(result.error || "Could not save practical work.");
   return result;
 }
-export function PracticalStudio({initial, choices, initialRole, initialLevel}: {initial: PracticalWorkspace; choices: Choice[]; initialRole: string; initialLevel: CareerLevel}) {
+export function PracticalStudio({initial, choices, initialRole, initialLevel, advancedAccess}: {initial: PracticalWorkspace; choices: Choice[]; initialRole: string; initialLevel: CareerLevel; advancedAccess: "available" | "upgrade" | "unavailable"}) {
   const [workspace, setWorkspace] = useState(initial);
   const [roleId, setRoleId] = useState(choices.some(role => role.id === initialRole) ? initialRole : choices[0].id);
   const [level, setLevel] = useState<CareerLevel>(initialLevel);
@@ -36,8 +36,10 @@ export function PracticalStudio({initial, choices, initialRole, initialLevel}: {
   const writing = useRef(false);
   const [opened, setOpened] = useState<string | null>(null);
   const choice = choices.find(role => role.id === roleId)!;
-  const brief = project?.brief || choice[level];
+  const brief = project?.brief || choice[level] || choice.foundation;
   const history = workspace.submissions.filter(item => item.project_id === project?.id);
+  const canUseAdvanced = advancedAccess === "available";
+  const readOnly = level === "intermediate" && !canUseAdvanced;
   useEffect(() => {
     if (!busy && (message || error) && focusFeedback.current) {
       focusFeedback.current = false;
@@ -57,6 +59,7 @@ export function PracticalStudio({initial, choices, initialRole, initialLevel}: {
       requestAnimationFrame(() => feedback.current?.focus());
       return;
     }
+    if (nextLevel === "intermediate" && !canUseAdvanced && !workspace.projects.some(item => item.role_id === nextRole && item.level === "intermediate")) nextLevel = "foundation";
     const existing = workspace.projects.find(item => item.role_id === nextRole && item.level === nextLevel);
     setRoleId(nextRole); setLevel(nextLevel); setContent(existing?.content || ""); setLinks(existing?.links.join("\n") || ""); setConsent(false); setError(""); setLinkError(""); setMessage(""); setOpened(null);
   }
@@ -67,7 +70,7 @@ export function PracticalStudio({initial, choices, initialRole, initialLevel}: {
     setWorkspace(result);
   }
   async function save() {
-    if (writing.current) return;
+    if (writing.current || readOnly) return;
     const parsed = parsePracticalLinks(links);
     if (parsed.error) {
       setError(""); setMessage(""); setLinkError(parsed.error);
@@ -84,7 +87,7 @@ export function PracticalStudio({initial, choices, initialRole, initialLevel}: {
     finally {writing.current = false; setBusy("");}
   }
   async function submit() {
-    if (writing.current || !project || !workspace.mentor) return;
+    if (writing.current || readOnly || !project || !workspace.mentor) return;
     writing.current = true; focusFeedback.current = true;
     setBusy("submit"); setError(""); setMessage("");
     try {
@@ -122,16 +125,18 @@ export function PracticalStudio({initial, choices, initialRole, initialLevel}: {
           Learning stage
           <select id="practical-level" disabled={!!busy} value={level} onChange={event => select(roleId, event.target.value as CareerLevel)}>
             <option value="foundation">Foundation</option>
-            <option value="intermediate">Intermediate</option>
+            <option value="intermediate" disabled={!canUseAdvanced && !workspace.projects.some(item => item.role_id === roleId && item.level === "intermediate")}>Intermediate{!canUseAdvanced ? " · Pro" : ""}</option>
           </select>
         </label>
         <p>Viewing <strong>{choice.name}</strong>. Your career goal stays the same.</p>
       </div>
+      {!canUseAdvanced && <p className="practical-notice">{advancedAccess === "unavailable" ? "Could not check your plan for intermediate projects." : <>Intermediate projects are included with <Link className="secondary-link" href="/pricing">SkillStitch Pro</Link>.</>}{readOnly && " You can review your saved work and withdraw shared evidence."}</p>}
       <div className="practical-layout"><aside className="practical-brief"><span className="practical-chip">THE BRIEF · {level.toUpperCase()}</span><h2>{brief.title}</h2><p className="practical-instructions">{brief.instructions}</p><PracticalCaseInputs inputs={brief.case_inputs} /><PracticalCaseReferences sources={brief.case_sources} /><div className="practical-deliverable"><FileText size={18} /><div><h3>What to produce</h3><p>{brief.deliverable}</p></div></div><h3>Review checklist</h3><ol className="practical-checklist">{brief.rubric.map((criterion, index) => <li key={index}><span>{String(index + 1).padStart(2, "0")}</span>{criterion}</li>)}</ol><p className="practical-fineprint">{brief.note}</p><p className="practical-fineprint">Brief {brief.version}. Submitted copies keep this rubric, even when the curriculum changes.</p></aside>
+        {readOnly ? <section className="practical-editor"><h2 className="text-lg font-semibold">Your saved evidence</h2><p className="practical-evidence-copy">{content || "There is no text in this draft."}</p>{project?.links.map(link => <a key={link} href={link} target="_blank" rel="noopener noreferrer" className="practical-project-link">{link}<ArrowUpRight size={14} /></a>)}</section> :
         <section className="practical-editor" aria-labelledby="evidence-heading" aria-busy={!!busy}><div className="practical-section-heading"><div><p className="practical-eyebrow">YOUR WORKBENCH</p><h2 id="evidence-heading">Show your thinking.</h2></div><span className="practical-chip"><LockKeyhole size={13} /> {dirty ? "Unsaved changes" : "Private draft"}</span></div><p>Describe your work, decisions, results and what you would improve. Use fictional or anonymized examples.</p><label className="practical-field" htmlFor="practical-evidence"><span id="practical-evidence-label">Evidence and explanation</span><textarea disabled={!!busy} id="practical-evidence" aria-labelledby="practical-evidence-label" aria-describedby="practical-evidence-help" rows={12} maxLength={12000} value={content} onChange={event => {setContent(event.target.value); setDirty(true); setConsent(false); setMessage("");}} placeholder="What did you create? Why did you choose this approach? What happened, and what would you change?" /><span id="practical-evidence-help" className="practical-field-hint">{content.length.toLocaleString()} / 12,000 characters · at least 40 to share</span></label><label className="practical-field" htmlFor="practical-links"><span id="practical-links-label">Project links <span className="font-normal text-muted">(optional)</span></span><textarea ref={linksField} disabled={!!busy} aria-invalid={!!linkError || undefined} id="practical-links" aria-labelledby="practical-links-label" rows={3} value={links} onChange={event => {setLinks(event.target.value); setDirty(true); setConsent(false); setLinkError(""); setMessage("");}} placeholder="https://example.com/your-project" aria-describedby={linkError ? "practical-link-help practical-link-error" : "practical-link-help"} /><span id="practical-link-help" className="practical-field-hint">Up to 3 public HTTPS links, one per line. Check link permissions before sharing. SkillStitch does not copy linked files.</span>{linkError && <span id="practical-link-error" className="practical-field-error">{linkError}</span>}</label><div className="practical-save-row"><Button onClick={save} loading={busy === "save"} disabled={!!busy || (!dirty && !!project)}>Save private draft</Button><span>{project ? `Saved ${date(project.updated_at)}` : "Only you can see your draft"}</span></div><div className="practical-editor-feedback">{(message || error) && <p ref={feedback} tabIndex={-1} role={error ? "alert" : "status"} className={error ? "practical-error" : "practical-success"}>{!error && <CheckCircle2 size={17} />}{error || message}</p>}</div>
           <div className="practical-sharing"><ShieldCheck size={22} /><div><h3>Ready for a second pair of eyes?</h3>{workspace.mentor ? <><p>Share a saved copy with <strong>{workspace.mentor.name}</strong>. Draft edits stay private until you share another version.</p><label className="practical-consent"><input type="checkbox" checked={consent} disabled={dirty || !project || !!busy} onChange={event => setConsent(event.target.checked)} />I agree to share this evidence, its links and this rubric with my currently assigned mentor.</label><Button variant="soft" onClick={submit} loading={busy === "submit"} disabled={!!busy || !consent || dirty || !project || content.trim().length < 40}><Send size={15} /> Share for review</Button>{dirty && <p className="practical-field-hint">Save and review your changes before sharing.</p>}</> : <p>No mentor is assigned yet. You can keep building privately; an administrator can arrange an assignment. Nothing is shared automatically.</p>}</div></div>
           <p className="practical-fineprint">Practical feedback is separate from quiz scores and XP. A positive review applies to this activity; it is not a professional qualification. Private Career explorer reflections are never imported here.</p>
-        </section></div>
+        </section>}</div>
 
       <section className="practical-history"><div className="practical-section-heading"><div><p className="practical-eyebrow">THE ITERATION LOG</p><h2>Every version tells a story.</h2></div><span className="practical-chip">{history.length} shared {history.length === 1 ? "version" : "versions"}</span></div>{history.length === 0 ? <p className="practical-empty">Your shared versions and mentor feedback will appear here. Your draft stays above, ready when you are.</p> : history.map(submission => {
         const review = workspace.reviews.find(item => item.submission_id === submission.id);

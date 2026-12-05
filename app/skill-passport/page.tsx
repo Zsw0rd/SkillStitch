@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
+import { SubscriptionUpgrade } from "@/components/SubscriptionUpgrade";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
 import { loadSkillPassport } from "@/lib/skillPassportServer";
 import { focusedPracticeHref } from "@/lib/focusedPractice";
 import { hasKnowledgeCoverage } from "@/lib/careerCatalog";
+import { getProFeatureAccess } from "@/lib/subscriptionEntitlements";
 import "./passport.css";
 
 const dates = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
@@ -16,7 +18,7 @@ export default async function SkillPassportPage() {
   const client = await createClient();
   const { data: { user } } = await client.auth.getUser();
   if (!user) redirect("/auth/login");
-  const passport = await loadSkillPassport(client, user.id);
+  const [passport, access] = await Promise.all([loadSkillPassport(client, user.id), getProFeatureAccess(client, user)]);
 
   return <AppShell displayName={passport.learnerName || "Learner"}>
     <article className="skill-passport mx-auto max-w-5xl space-y-6">
@@ -27,7 +29,7 @@ export default async function SkillPassportPage() {
         <p className="mt-2 text-sm text-muted">{passport.status}</p>
         {passport.evidenceEnvironment === "temporary_demo" && <p className="mt-2 text-sm font-semibold">Temporary demo evidence</p>}
       </header>
-      <details className="panel p-5 passport-navigation">
+      {access === "available" ? <details className="panel p-5 passport-navigation">
         <summary className="cursor-pointer font-semibold">Download options</summary>
         <p className="mt-3 text-sm text-muted">The JSON includes the evidence below. Choose whether to include your submission text and links before sharing it. Review the downloaded file first.</p>
         <form action="/api/skill-passport" method="get" className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -35,7 +37,9 @@ export default async function SkillPassportPage() {
           <Button type="submit">Download passport JSON</Button>
         </form>
         <p className="mt-3 text-xs text-muted">For a readable copy, use your browser’s Print or Save as PDF option.</p>
-      </details>
+      </details> : <div className="passport-navigation">
+        <SubscriptionUpgrade feature="Download your Skill Passport" description="Export a shareable copy of your evidence with Pro." unavailable={access === "unavailable"} />
+      </div>}
       <section className="panel p-5 sm:p-6" aria-labelledby="passport-scores">
         <h2 id="passport-scores" className="text-lg font-semibold">Knowledge by skill</h2>
         <p className="mt-1 text-sm text-muted">Rolling scores from SkillStitch assessments.</p>

@@ -1,9 +1,11 @@
 import { redirect } from "next/navigation";
 import { AppShell } from "@/components/AppShell";
+import { SubscriptionUpgrade } from "@/components/SubscriptionUpgrade";
 import { createClient } from "@/lib/supabase/server";
 import { careerCatalogue, careerSkillForName } from "@/lib/careerCatalog";
 import { loadCareerRequirements } from "@/lib/careerRequirements";
 import type { JobSkill } from "@/lib/jobGap";
+import { getProFeatureAccess } from "@/lib/subscriptionEntitlements";
 import careerResources from "@/ml/data/careers/resources.json";
 import baseResources from "@/ml/data/resources.json";
 import { JobGap } from "./ui";
@@ -16,6 +18,11 @@ export default async function JobGapPage() {
     .select("onboarded,full_name,target_role_id,career_level,career_focus_skill_ids").eq("id", user.id).maybeSingle();
   if (error) throw new Error("Could not load your profile.");
   if (!profile?.onboarded) redirect("/onboarding");
+  const access = await getProFeatureAccess(client, user);
+  if (access !== "available") return <AppShell displayName={profile.full_name || "Learner"}>
+    <SubscriptionUpgrade feature="Job gap analysis" description="Compare a job description with your skills and find focused ways to prepare with Pro." unavailable={access === "unavailable"} />
+  </AppShell>;
+
   const [skills, scores, requirements] = await Promise.all([
     client.from("skills").select("id,name").order("name"),
     client.from("user_skill_scores").select("skill_id,score,updated_at").eq("user_id", user.id),
