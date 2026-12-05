@@ -7,8 +7,10 @@ import { assessmentResponseSchema, callLocalMl, LearningError } from "@/lib/loca
 import { createAssessment } from "@/lib/assessments";
 import { careerAssessmentDifficulty } from "@/lib/careerCatalog";
 import { loadCourseAssessmentContext } from "@/lib/assessmentSelection";
+import { FOCUSED_PRACTICE_COUNT, loadFocusedPracticeSkill } from "@/lib/focusedPractice";
 
-const inputSchema = z.object({ purpose: z.enum(["practice", "course", "skill"]), skill_id: z.string().uuid().optional(), course_id: z.string().uuid().optional() });
+const inputSchema = z.object({ purpose: z.enum(["practice", "course", "skill"]), skill_id: z.string().uuid().optional(), course_id: z.string().uuid().optional(), focus_skill_id: z.string().uuid().optional() })
+  .refine(value => !value.focus_skill_id || value.purpose === "practice");
 
 async function handlePOST(req: Request) {
   const supabase = await createClient();
@@ -20,15 +22,24 @@ async function handlePOST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "Invalid assessment request." }, { status: 400 });
   try {
     const body = parsed.data;
-    const preparation = body.purpose === "practice"
+    const focusId = body.focus_skill_id;
+    const preparation = body.purpose === "practice" && !focusId
       ? await prepareAssessmentContext(supabase, user.id, "practice")
       : null;
-    const context = preparation || await getLearningContext(supabase, user.id);
+    const [context, focus, focusScore] = await Promise.all([
+      preparation || getLearningContext(supabase, user.id),
+      focusId ? loadFocusedPracticeSkill(supabase, focusId) : null,
+      focusId ? supabase.from("user_skill_scores").select("score").eq("user_id", user.id).eq("skill_id", focusId).maybeSingle() : null,
+    ]);
     let skills = context.skills;
     let courseTitle = "";
     let courseId: string | undefined;
     let resourceUrl: string | undefined;
-    if (body.purpose === "course") {
+    if (focusId) {
+      if (!focus) throw new LearningError("Choose a supported skill for focused practice.", 400);
+      if (focusScore?.error) throw new LearningError("Could not load your knowledge score.", 503);
+      skills = [{ ...focus, score: focusScore?.data ? Number(focusScore.data.score) : null, target: 70, importance: 1 }];
+    } else if (body.purpose === "course") {
       if (!body.course_id) throw new LearningError("Choose a course to assess.", 400);
       const course = await loadCourseAssessmentContext(supabase, user.id, body.course_id, skills);
       skills = course.skills;
@@ -40,11 +51,12 @@ async function handlePOST(req: Request) {
     }
     if (!skills.length) throw new LearningError("This skill is not configured for your current role.", 400);
     const suggested = preparation ? preparation.difficulty : Math.max(1, Math.ceil((skills[0].score || 0) / 20));
-    const difficulty = careerAssessmentDifficulty(context.level, suggested);
-    const result = await callLocalMl("/assessment", { skills, role: context.role, count: body.purpose === "course" && difficulty < 3 ? 12 : 10, difficulty, context: courseTitle, purpose: body.purpose === "course" ? "course" : "skill", ...(resourceUrl ? {resource_url: resourceUrl} : {}) }, assessmentResponseSchema);
+    const skillScore = skills[0].score;
+    const difficulty = focus ? (skillScore === null || skillScore < 60 ? 1 : skillScore < 80 ? 2 : 3) : careerAssessmentDifficulty(context.level, suggested);
+    const result = await callLocalMl("/assessment", { skills, role: context.role, count: focus ? FOCUSED_PRACTICE_COUNT : body.purpose === "course" && difficulty < 3 ? 12 : 10, difficulty, ...(focus ? { focused: true } : {}), context: courseTitle, purpose: body.purpose === "course" ? "course" : "skill", ...(resourceUrl ? {resource_url: resourceUrl} : {}) }, assessmentResponseSchema);
     const allowed = new Set(skills.map((s) => s.id));
     if (result.questions.some((q) => !allowed.has(q.skill_id))) throw new LearningError("Invalid assessment skill mapping.", 502);
-    const session = createAssessment(user.id, result.questions, { purpose: body.purpose, difficulty: result.difficulty, contextKey: context.assessmentContext, ...(courseId ? { courseId } : {}), ...(body.purpose !== "practice" ? { skillId: skills[0].id } : {}) });
+    const session = createAssessment(user.id, result.questions, { purpose: body.purpose, difficulty: result.difficulty, contextKey: context.assessmentContext, ...(courseId ? { courseId } : {}), ...(focus || body.purpose !== "practice" ? { skillId: skills[0].id } : {}) });
     return NextResponse.json({ ...session, difficulty: result.difficulty, difficultyLabel: result.difficultyLabel, model: result.model, unsupported_skills: result.unsupported_skills });
   } catch (error) {
     console.error("Assessment preparation:", error instanceof Error ? error.message : error);

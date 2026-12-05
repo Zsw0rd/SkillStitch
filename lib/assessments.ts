@@ -34,7 +34,7 @@ export function createAssessment(userId: string, questions: LocalQuestion[], met
   return {
     assessment_token,
     expires_at: session.expiresAt,
-    questions: questions.map(({ correct_index, explanation, ...publicQuestion }) => publicQuestion),
+    questions: questions.map(({ correct_index, explanation, option_feedback, ...publicQuestion }) => publicQuestion),
   };
 }
 
@@ -68,7 +68,7 @@ export function resumeAssessment(userId: string, token: string, purpose: Metadat
     difficulty: metadata.difficulty,
     ...(metadata.courseId ? { course_id: metadata.courseId } : {}),
     ...(metadata.skillId ? { skill_id: metadata.skillId } : {}),
-    questions: session.questions.map(({ correct_index, explanation, ...question }) => question),
+    questions: session.questions.map(({ correct_index, explanation, option_feedback, ...question }) => question),
   };
 }
 
@@ -90,7 +90,9 @@ export function gradeAssessment(userId: string, input: z.infer<typeof submission
     if (is_correct) skill.correct++;
     skill.score = Math.round(skill.correct / skill.total * 100);
     skills.set(question.skill_id, skill);
-    return { id: question.id, correct_index: question.correct_index, explanation: question.explanation, is_correct };
+    const selectedFeedback = question.option_feedback?.[selected];
+    return { id: question.id, selected_index: selected, correct_index: question.correct_index, explanation: question.explanation, is_correct,
+      ...(selectedFeedback && !is_correct ? { selected_feedback: selectedFeedback } : {}) };
   });
   return { assessmentId: session.id, metadata: session.metadata, correct, total: session.questions.length, score: Math.round(correct / session.questions.length * 100), skills: Array.from(skills.values()), review };
 }

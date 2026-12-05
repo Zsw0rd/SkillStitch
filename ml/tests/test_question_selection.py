@@ -117,6 +117,24 @@ def test_every_career_still_has_ten_unique_questions_at_both_learning_levels(eng
             assert all(question["difficulty"] <= 2 if difficulty == 2 else question["difficulty"] == 3 for question in result["questions"])
 
 
+def test_focused_practice_covers_all_pilot_skills_without_cross_skill_questions(engine):
+    authored_topics = {"sql", "spreadsheets", "communication"}
+    for skill in CATALOGUE["skills"]:
+        for difficulty in (1, 3):
+            request = AssessmentRequest(skills=[{"id": skill["id"], "name": skill["name"]}], count=6,
+                                        difficulty=difficulty, focused=True)
+            result = engine.assessment(request)
+            questions = result["questions"]
+            authored = [q for q in questions if q["id"].startswith("focused-v1-")]
+            assert len(questions) == len({q["id"] for q in questions}) == 6, (skill["name"], difficulty)
+            assert all(q["skill_id"] == skill["id"] and q["skill_name"] == skill["name"] for q in questions)
+            assert len(authored) == (3 if skill["topic"] in authored_topics else 0)
+            for question in authored:
+                assert len(question["options"]) == len(set(question["options"])) == len(question["option_feedback"]) == 4
+                assert question["option_feedback"][question["correct_index"]] == question["explanation"]
+                assert question["difficulty"] <= 2 if difficulty <= 2 else question["difficulty"] == difficulty
+
+
 def test_resource_scope_requires_an_explicit_link_and_the_configured_topic():
     url = "https://example.com/python/containers"
     resources = [

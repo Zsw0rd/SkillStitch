@@ -1,4 +1,5 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
+import { isMissingPracticalRunTable } from "./practicalRun";
 
 export const ACCOUNT_REQUEST_COLUMNS = "id,status,requested_at,updated_at,staff_account,resolution,resolved_at";
 export const DELETION_STATUSES: Record<string, string> = { pending: "Request received", in_review: "Being reviewed", cancelled: "Cancelled by you", closed: "Review closed" };
@@ -33,6 +34,7 @@ const EXPORT_TABLES = [
   ["practical_drafts", "practical_projects", "id,role_id,level,brief,content,links,draft_version,created_at,updated_at", "user_id", "id"],
   ["practical_submissions", "practical_submissions", "id,project_id,revision,draft_version,brief,content,links,consented_at,submitted_at,withdrawn_at", "user_id", "id"],
   ["practical_feedback", "practical_reviews", "id,submission_id,verdict,feedback,criteria,created_at", "user_id", "id"],
+  ["executable_practical_results", "practical_run_results", "id,challenge_version,checks,checked_at,saved_at", "user_id", "id"],
   ["insights", "ai_insights", "analysis,meta,created_at,updated_at", "user_id", "id"],
   ["account_requests", "account_deletion_requests", ACCOUNT_REQUEST_COLUMNS, "user_id", "id"],
 ] as const;
@@ -52,6 +54,7 @@ export async function collectAccountExport(client: SupabaseClient, user: User, n
       for (const field of order.split(",")) query = query.order(field, { ascending: true });
       query = query.range(start, start + 499).abortSignal(deadline);
       const result = await query;
+      if (start === 0 && table === "practical_run_results" && isMissingPracticalRunTable(result.error)) return [];
       if (result.error || !Array.isArray(result.data)) throw new Error("Your complete export could not be prepared. Please try again later.");
       pageBytes += Buffer.byteLength(JSON.stringify(result.data), "utf8");
       if (pageBytes > 12 * 1024 * 1024) throw new Error("This account needs a larger assisted export. Contact support through the privacy notice.");

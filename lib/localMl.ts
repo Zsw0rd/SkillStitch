@@ -8,12 +8,13 @@ export const localQuestionSchema = z
     options: z.array(z.string().min(1).max(5000)).min(2).max(6),
     correct_index: z.number().int().min(0).max(5),
     explanation: z.string().max(10000),
+    option_feedback: z.array(z.string().min(1).max(1000)).min(2).max(6).optional(),
     skill_id: z.string().uuid(),
     skill_name: z.string().min(1).max(160),
     difficulty: z.number().int().min(1).max(5),
     source_url: z.string().url(),
   })
-  .refine((q) => q.correct_index < q.options.length, "Invalid answer key");
+  .refine((q) => q.correct_index < q.options.length && (!q.option_feedback || q.option_feedback.length === q.options.length), "Invalid answer key or feedback");
 
 export type LocalQuestion = z.infer<typeof localQuestionSchema>;
 export type LearningSkill = {

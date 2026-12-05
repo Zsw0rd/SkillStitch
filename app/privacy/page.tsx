@@ -52,7 +52,9 @@ export default function PrivacyPage() {
             version, your currently assigned mentor can see that evidence, its
             links and rubric and provide feedback. Reassignment does not share
             earlier versions with a new mentor. You can withdraw access to a
-            shared version; your own version and feedback history remain saved.
+            shared version. Your own version and feedback history remain saved.
+            Saved automated practical results include the exercise version, timing
+            and check outcomes. The saved record excludes query and formula text.
           </p>
         </section>
         <section>

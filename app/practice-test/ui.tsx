@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/toast/bus";
 import { Progress } from "@/components/ui/progress";
@@ -10,8 +10,6 @@ import { Badge } from "@/components/ui/badge";
 import {
   ArrowLeft,
   Dumbbell,
-  CheckCircle,
-  XCircle,
   TrendingUp,
   Sparkles,
   Loader2,
@@ -24,15 +22,7 @@ import { useAssessmentDraft } from "@/components/useAssessmentDraft";
 import { AssessmentDraftNotice } from "@/components/AssessmentDraftNotice";
 import { useQuestionNavigation } from "@/components/useQuestionNavigation";
 
-type Question = {
-  id: string;
-  prompt: string;
-  options: string[];
-  correct_index?: number;
-  difficulty: number;
-  skill_name: string;
-  explanation?: string;
-};
+import { PracticeFeedback, type PracticeQuestion } from "./feedback";
 
 interface Props {
   ownerId: string;
@@ -43,6 +33,7 @@ interface Props {
     created_at: string;
   }[];
   skillNames: string[];
+  focus: { id: string; name: string } | null;
 }
 
 const DIFF_LABELS = ["", "Easy", "Moderate", "Intermediate", "Hard", "Expert"];
@@ -54,23 +45,25 @@ const DIFF_TONES: Record<number, string> = {
   5: "bad",
 };
 
-export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillNames }: Props) {
-  const [stage, setStage] = useState<"start" | "quiz" | "review" | "done">(
+export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillNames, focus }: Props) {
+  const [stage, setStage] = useState<"start" | "quiz" | "done">(
     "start",
   );
   const [loading, setLoading] = useState(false);
-  const [questions, setQuestions] = useState<Question[]>([]);
+  const [questions, setQuestions] = useState<PracticeQuestion[]>([]);
   const [assessmentToken, setAssessmentToken] = useState("");
   const [index, setIndex] = useState(0);
   const { questionHeading, moveQuestion } = useQuestionNavigation(index, setIndex);
   const startHeading = useRef<HTMLHeadingElement>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (stage === "done") resultHeading.current?.focus(); }, [stage]);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<any>(null);
   const [submissionError, setSubmissionError] = useState<{message: string; restart: boolean} | null>(null);
   const [difficulty, setDifficulty] = useState(() =>
     computeAdaptiveDifficulty(recentAttempts),
   );
-  const draft = useAssessmentDraft({ ownerId, contextKey, slot: "practice", onRestore: (session, saved) => {
+  const draft = useAssessmentDraft({ ownerId, contextKey, slot: focus ? "focused-practice" : "practice", focusSkillId: focus?.id, onRestore: (session, saved) => {
     setQuestions(session.questions); setAssessmentToken(saved.token); setAnswers(saved.answers);
     setIndex(saved.index); setDifficulty(session.difficulty); setStage("quiz"); setSubmissionError(null);
   } });
@@ -83,7 +76,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
   const progress =
     stage === "quiz"
       ? (index / total) * 100
-      : stage === "done" || stage === "review"
+      : stage === "done"
         ? 100
         : 0;
 
@@ -91,24 +84,14 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
     if (!draft.ready || loading) return;
     resetTest();
     setLoading(true);
-    setResult(null);
-    setAnswers({});
-    setIndex(0);
 
     try {
-      const courseTitle =
-        skillNames.length > 0
-          ? `Practice test covering: ${skillNames.join(", ")}`
-          : "General programming skills practice";
-
       const res = await fetch("/api/roadmap/assess", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           purpose: "practice",
-          course_title: courseTitle,
-          skill_name: skillNames.join(", "),
-          is_skill_assessment: true,
+          ...(focus ? { focus_skill_id: focus.id } : {}),
         }),
       });
 
@@ -179,9 +162,9 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
 
       // Adjust difficulty for next test
       const scorePct = data.score || 0;
-      if (scorePct >= 80 && difficulty < 5) {
+      if (!focus && scorePct >= 80 && difficulty < 5) {
         setDifficulty((d) => Math.min(5, d + 1));
-      } else if (scorePct < 40 && difficulty > 1) {
+      } else if (!focus && scorePct < 40 && difficulty > 1) {
         setDifficulty((d) => Math.max(1, d - 1));
       }
 
@@ -234,15 +217,14 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 ref={startHeading} tabIndex={-1} className="page-title">The practice lab.</h1>
+            <h1 ref={startHeading} tabIndex={-1} className="page-title">{focus ? `Practice ${focus.name}` : "The practice lab."}</h1>
             <Badge tone="neutral">Practice</Badge>
           </div>
           <p className="mt-2 text-sm text-muted">
-            Try. Learn. Try again. Build confidence across the skills in your
-            roadmap.
+            {focus ? "A short knowledge check on one skill." : "Practice across your roadmap skills and use the feedback to choose what to study next."}
           </p>
         </div>
-        {stage === "start" && (
+        {stage === "start" && !focus && (
           <div className="flex items-center gap-3">
             <div className="text-sm text-muted">Difficulty:</div>
             <Badge tone={diffTone as any}>{DIFF_LABELS[difficulty]}</Badge>
@@ -255,8 +237,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
       {/* Start Screen */}
       {stage === "start" && !loading && (
         <div className="mt-8 space-y-4">
-          {/* Stats row */}
-          <div className="grid sm:grid-cols-3 gap-3">
+          {!focus && <div className="grid sm:grid-cols-3 gap-3">
             <Card className="bg-paper-soft">
               <CardContent className="p-5 text-center">
                 <div className="text-2xl font-bold text-forest">
@@ -283,28 +264,28 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
                 </div>
               </CardContent>
             </Card>
-          </div>
+          </div>}
 
           <Card>
             <CardContent className="p-8 text-center !bg-[#e8eddc] rounded-2xl">
               <Dumbbell className="w-12 h-12 text-muted mx-auto" />
               <h3 className="mt-4 text-lg font-semibold">
-                A little room to experiment.
+                {focus ? "Six questions and a review" : "Practice your roadmap skills"}
               </h3>
               <p className="mt-2 text-sm text-muted max-w-md mx-auto">
-                Repeat practice within the shared activity limits. Each session adapts to your
-                recent performance and helps update your skill profile.
-                {skillNames.length > 0 && (
+                {focus ? "Difficulty uses your saved score for this skill. Review your answers after submitting, then try again or practice the task." : "Each session adapts to your recent results and updates your skill profile."}
+                {!focus && skillNames.length > 0 && (
                   <span className="block mt-2 text-xs text-muted">
                     Skills: {skillNames.join(", ")}
                   </span>
                 )}
               </p>
-              <p className="mt-4 text-xs leading-6 text-muted">These questions check foundation knowledge. Explore specialist practice and reflection in <Link href="/careers" className="underline text-forest">Career explorer</Link>.</p>
+
               <Button disabled={!skillNames.length || !draft.ready} onClick={startTest} className="mt-6">
                 <Sparkles className="w-4 h-4" />
-                Start a practice session
+                {focus ? "Start focused practice" : "Start a practice session"}
               </Button>
+              {focus && <div><Link href="/careers/job-gap" prefetch={false} className="section-link mt-4">Back to job gap analysis</Link></div>}
             </CardContent>
           </Card>
         </div>
@@ -391,6 +372,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
         <div className="mt-8 space-y-5">
           <Card className="border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 to-paper">
             <CardContent className="p-8 text-center">
+              <h2 ref={resultHeading} tabIndex={-1} className="text-lg font-semibold mb-3">Practice results</h2>
               <div
                 className={`text-6xl font-bold ${result.score >= 60 ? "text-forest" : "text-rust"}`}
               >
@@ -422,71 +404,28 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
                 }
                 className="mt-3"
               >
-                {result.score >= 80
-                  ? "Ready for a new challenge"
-                  : result.score >= 60
-                    ? "Good work! Keep practicing"
-                    : result.score >= 40
-                      ? "Room for improvement"
-                      : "Difficulty decreased — review more"}
+                {result.correct_count === result.total_count ? "All answers correct" : "Review your missed answers"}
               </Badge>
             </CardContent>
           </Card>
 
-          {/* Question Review */}
-          <Card>
-            <CardHeader className="p-6 pb-0">
-              <h3 className="text-lg font-semibold">Question Review</h3>
-            </CardHeader>
-            <CardContent className="p-6 space-y-3">
-              {questions.map((q, qi) => {
-                const userAns = answers[q.id];
-                const isCorrect = userAns === q.correct_index;
-                return (
-                  <div
-                    key={qi}
-                    className={`rounded-xl border p-3 text-sm ${isCorrect ? "border-emerald-500/20 bg-emerald-500/5" : "border-rose-500/20 bg-rose-500/5"}`}
-                  >
-                    <div className="flex items-start gap-2">
-                      {isCorrect ? (
-                        <CheckCircle className="w-4 h-4 text-forest shrink-0 mt-0.5" />
-                      ) : (
-                        <XCircle className="w-4 h-4 text-rust shrink-0 mt-0.5" />
-                      )}
-                      <div>
-                        <div className="font-medium">{q.prompt}</div>
-                        {!isCorrect && q.correct_index !== undefined && (
-                          <div className="text-xs text-muted mt-1">
-                            Correct: {q.options[q.correct_index]}
-                          </div>
-                        )}
-                        {q.explanation && (
-                          <div className="text-xs text-muted mt-1">
-                            {q.explanation}
-                          </div>
-                        )}
-                        <div className="text-xs text-muted mt-1">
-                          Skill: {q.skill_name}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </CardContent>
-          </Card>
+          <PracticeFeedback questions={questions} answers={answers} focused={Boolean(focus)} />
 
-          <div className="flex gap-3">
-            <Button onClick={resetTest} className="flex-1">
+          <div className="flex flex-wrap gap-3">
+            <Button onClick={startTest}>
               <Dumbbell className="w-4 h-4" />
-              Start another session
+              Retry practice
             </Button>
+            {focus && <Link href="/careers/job-gap" prefetch={false} className="secondary-link">Return to job gap analysis</Link>}
+            {focus?.name === "SQL Fundamentals" && <Link href="/practical/sql" className="secondary-link">Apply it in the SQL sandbox</Link>}
+            {focus?.name === "Spreadsheet Analysis" && <Link href="/practical/spreadsheet" className="secondary-link">Apply it in spreadsheet practice</Link>}
             <Link
-              href="/skill-graph"
-              className="rounded-2xl bg-paper-soft hover:bg-paper-soft border border-line px-5 py-3 font-medium text-center transition flex items-center gap-2"
+              href="/skill-passport"
+              prefetch={false}
+              className="secondary-link"
             >
               <TrendingUp className="w-4 h-4" />
-              View Progress
+              Open Skill Passport
             </Link>
           </div>
         </div>

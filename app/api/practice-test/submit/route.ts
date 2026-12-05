@@ -1,5 +1,6 @@
 import { withApiTelemetry } from "@/lib/apiOperations";
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { isoDate, daysBetween } from "@/lib/date";
 import { gradeAssessment, submissionSchema } from "@/lib/assessments";
@@ -184,6 +185,8 @@ async function handlePOST(req: Request) {
         };
       },
     );
+    revalidatePath("/careers/job-gap");
+    revalidatePath("/skill-passport");
     return NextResponse.json(result);
   } catch (error) {
     console.error(

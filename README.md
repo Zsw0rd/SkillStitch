@@ -179,6 +179,12 @@ The 109M-parameter model experiment and its fine-tuning results are in
 - `/roadmap`
 - `/ai-insights`
 - `/mentor-chat`
+- `/careers/job-gap`
+- `/skill-passport`
+- `/practical/sql`
+- `/practical/spreadsheet`
+
+The Skill Passport exports a recent learning record. Practical Studio includes executable SQL and spreadsheet exercises on synthetic order and invoice data.
 
 ### Admin/Mentor
 - `/admin/dashboard`
@@ -204,6 +210,10 @@ The 109M-parameter model experiment and its fine-tuning results are in
 - Redirects logged-in users away from `/auth/login` and `/auth/signup` to the appropriate learner or staff workspace
 - Guards `/admin/**` by checking `admin_users` table
 - Uses Supabase cookie-based server session
+
+## Career pilot plan
+
+The [career pilot and placement plan](docs/CAREER_PILOT_PLAN.md) tracks job-specific preparation, learner evidence, practical assessment and placement workflows.
 
 ## Current Scope Notes
 - Local assessments hide answer keys until submission and grade them on the server.

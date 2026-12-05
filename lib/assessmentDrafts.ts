@@ -1,11 +1,12 @@
 import { z } from "zod";
+import { JOB_POSTING_DRAFT_KEY } from "./jobPostingDraft";
 
 export const ASSESSMENT_DRAFT_PREFIX = "vf-assessment-draft-v1:";
 const OWNER_KEY = "vf-assessment-owner-v1";
 const MAX_DRAFT_BYTES = 310000;
-export type DraftSlot = "daily" | "practice" | "roadmap";
+export type DraftSlot = "daily" | "practice" | "focused-practice" | "roadmap";
 export type DraftStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
-const slots: DraftSlot[] = ["daily", "practice", "roadmap"];
+const slots: DraftSlot[] = ["daily", "practice", "focused-practice", "roadmap"];
 const purposeSchema = z.enum(["daily", "practice", "course", "skill"]);
 export type AssessmentPurpose = z.infer<typeof purposeSchema>;
 
@@ -22,6 +23,7 @@ export type AssessmentDraft = z.infer<typeof draftSchema>;
 export function clearAssessmentDrafts(storage: DraftStorage) {
   try {
     for (const slot of slots) storage.removeItem(ASSESSMENT_DRAFT_PREFIX + slot);
+    storage.removeItem(JOB_POSTING_DRAFT_KEY);
     storage.removeItem(OWNER_KEY);
     return true;
   } catch { return false; }
@@ -53,7 +55,8 @@ export function pruneExpiredAssessmentDrafts(storage: DraftStorage, now = Date.n
 }
 
 function matchingSlot(slot: DraftSlot, purpose: AssessmentPurpose) {
-  return slot === "roadmap" ? purpose === "course" || purpose === "skill" : slot === purpose;
+  if (slot === "roadmap") return purpose === "course" || purpose === "skill";
+  return slot === "focused-practice" ? purpose === "practice" : slot === purpose;
 }
 
 export function saveAssessmentDraft(storage: DraftStorage, slot: DraftSlot, draft: AssessmentDraft, now = Date.now()) {

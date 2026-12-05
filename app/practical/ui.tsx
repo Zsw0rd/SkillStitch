@@ -105,6 +105,10 @@ export function PracticalStudio({initial, choices, initialRole, initialLevel}: {
   return <div className="practical-studio">
     <Link href="/roadmap" className="practical-back"><ArrowLeft size={15} /> Back to your atlas</Link>
     <header className="practical-heading"><div><p className="practical-eyebrow">FIELDWORK / LEARN BY DOING</p><h1>Turn learning into something real.</h1><p>Build a small piece of work, explain your choices, and improve it with mentor feedback.</p></div><span className="practical-stamp"><ClipboardList size={23} /> YOUR WORK<br />YOUR PROGRESS</span></header>
+    <div className="mb-4 flex flex-wrap gap-3">
+      <Link href="/practical/sql" className="secondary-link">Run a SQL challenge <ArrowUpRight size={15} /></Link>
+      <Link href="/practical/spreadsheet" className="secondary-link">Try spreadsheet practice <ArrowUpRight size={15} /></Link>
+    </div>
     {!workspace.available ? <section className="practical-notice" role="status"><h2>Practical work is being prepared</h2><p>Your existing learning and private reflections are available. This workspace will open once its database update is applied.</p><Link href="/careers" className="primary-link">Explore career activities</Link></section> : <>
       {workspace.demo && <p className="practical-notice">Disposable preview: work stays in this demo session. Live mentor sharing needs an assigned mentor.</p>}
       <div className="practical-selection">

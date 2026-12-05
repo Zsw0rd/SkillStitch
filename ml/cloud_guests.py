@@ -102,6 +102,8 @@ def execute(operation, token, body):
             result = store.ledger(token, body)
         elif operation == "practical":
             result = store.practical(token, body)
+        elif operation == "practical-runs":
+            result = store.practical_runs(token, body)
         else:
             raise HTTPException(404, "Unknown demo operation")
         updated = store.sessions.get(identifier)
