@@ -6,6 +6,7 @@ import { loadPracticalWorkspace, mutatePractical, PracticalError } from "@/lib/p
 import { operationBudget, withApiTelemetry } from "@/lib/apiOperations";
 import { readBoundedText } from "@/lib/requestBody";
 import { requireProAccess } from "@/lib/subscriptionEntitlements";
+import { subscriptionScope } from "@/lib/subscriptionScope";
 
 export const dynamic = "force-dynamic";
 function failure(error: unknown) {
@@ -36,7 +37,7 @@ async function handlePost(request: Request) {
     const text = await readBoundedText(request,80000);
     const parsed = practicalMutationSchema.safeParse(JSON.parse(text));
     if (!parsed.success) return NextResponse.json({error: parsed.error.issues[0]?.message || "Check your practical work details."}, {status: 400});
-    if (process.env.SKILLSTITCH_SUBSCRIPTIONS_ENABLED === "true") {
+    if (subscriptionScope(user).enabled) {
       let level = parsed.data.action === "save" ? parsed.data.level : undefined;
       if (parsed.data.action === "submit" && !(client as { __demoToken?: string }).__demoToken) {
         const project = await client.from("practical_projects").select("level").eq("id", parsed.data.project_id).eq("user_id", user.id).maybeSingle();

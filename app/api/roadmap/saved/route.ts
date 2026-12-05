@@ -4,6 +4,7 @@ import { createAuthServerClient } from "@/lib/supabase/server";
 import { sameOrigin } from "@/lib/demo/server";
 import { readBoundedText } from "@/lib/requestBody";
 import { requireProAccess } from "@/lib/subscriptionEntitlements";
+import { subscriptionScope } from "@/lib/subscriptionScope";
 
 const command = z.discriminatedUnion("action", [
   z.strictObject({ action: z.literal("save"), label: z.string().trim().min(1).max(80) }),
@@ -22,8 +23,8 @@ export async function POST(request: Request) {
   const client = await createAuthServerClient();
   const { data: { user } } = await client.auth.getUser();
   if (!user || user.is_anonymous) return respond({ error: "Sign in to manage saved roadmaps." }, 401);
-  const mode = process.env.RAZORPAY_SUBSCRIPTIONS_MODE?.trim();
-  if (process.env.SKILLSTITCH_SUBSCRIPTIONS_ENABLED !== "true" || (mode !== "test" && mode !== "live")) {
+  const { mode, enabled } = subscriptionScope(user);
+  if (!enabled || !mode) {
     return respond({ error: "Saved roadmaps are currently unavailable." }, 503);
   }
   const denied = await requireProAccess(client, user);

@@ -1,9 +1,11 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import Razorpay from "razorpay";
 import { z } from "zod";
-import { checkoutJson, checkoutUserId } from "@/lib/razorpayServer";
+import { checkoutJson } from "@/lib/razorpayServer";
 import { readBoundedBytes, RequestBodyError } from "@/lib/requestBody";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createAuthServerClient } from "@/lib/supabase/server";
+import { subscriptionScope } from "@/lib/subscriptionScope";
 
 const authorizationWindowSeconds = 30 * 60;
 const subscriptionId = z.string().regex(/^sub_[a-zA-Z0-9]{1,120}$/);
@@ -284,9 +286,16 @@ async function refreshSubscription(
 }
 
 async function requireUser() {
-  const userId = await checkoutUserId();
-  if (!userId) throw new BillingError("Sign in to manage your SkillStitch subscription.", 401);
-  return userId;
+  const client = await createAuthServerClient();
+  const { data: { user }, error } = await client.auth.getUser();
+  if (error || !user || user.is_anonymous) throw new BillingError("Sign in to manage your SkillStitch subscription.", 401);
+  const { mode, enabled } = subscriptionScope(user);
+  const configuration = billingConfiguration({
+    ...process.env,
+    RAZORPAY_SUBSCRIPTIONS_MODE: mode,
+    SKILLSTITCH_SUBSCRIPTIONS_ENABLED: enabled ? "true" : "false",
+  });
+  return { userId: user.id, configuration };
 }
 
 function requireSameOrigin(request: Request) {
@@ -303,8 +312,7 @@ function billingFailure(error: unknown) {
 
 export async function billingStatusResponse() {
   try {
-    const userId = await requireUser();
-    const configuration = billingConfiguration();
+    const { userId, configuration } = await requireUser();
     if (!configuration.mode) return checkoutJson(billingStatus(null, configuration));
     const db = createAdminClient();
     const row = await findSubscription(db, configuration.mode, "user_id", userId);
@@ -329,11 +337,10 @@ function subscriptionConflict(message: string): never {
 export async function subscribeResponse(request: Request) {
   try {
     requireSameOrigin(request);
-    const userId = await requireUser();
+    const { userId, configuration } = await requireUser();
     const parsed = subscriptionInput.safeParse(await readBillingJson(request));
     if (!parsed.success) throw new BillingError("Select monthly or yearly billing.", 400);
     const { interval } = parsed.data;
-    const configuration = billingConfiguration();
     const provider = createBillingProvider(configuration);
     if (!configuration.checkoutEnabled || !provider || !configuration.plans) {
       throw new BillingError("Subscription checkout is unavailable.", 503);
@@ -397,10 +404,9 @@ export async function subscribeResponse(request: Request) {
 export async function confirmSubscriptionResponse(request: Request) {
   try {
     requireSameOrigin(request);
-    const userId = await requireUser();
+    const { userId, configuration } = await requireUser();
     const input = confirmationInput.safeParse(await readBillingJson(request));
     if (!input.success) throw new BillingError("Provide valid Razorpay subscription details.", 400);
-    const configuration = billingConfiguration();
     const provider = createBillingProvider(configuration);
     if (!provider) throw new BillingError("Razorpay verification is unavailable.", 503);
     const db = createAdminClient();
@@ -418,11 +424,10 @@ export async function confirmSubscriptionResponse(request: Request) {
 export async function cancelSubscriptionResponse(request: Request) {
   try {
     requireSameOrigin(request);
-    const userId = await requireUser();
+    const { userId, configuration } = await requireUser();
     if (!z.strictObject({}).safeParse(await readBillingJson(request)).success) {
       throw new BillingError("Invalid cancellation request.", 400);
     }
-    const configuration = billingConfiguration();
     const provider = createBillingProvider(configuration);
     if (!provider) throw new BillingError("Subscription management is unavailable.", 503);
     const db = createAdminClient();
