@@ -19,6 +19,13 @@ If checkout runs behind preview protection, point Razorpay at a public installat
 - Use the Razorpay test dashboard to simulate a renewal, then confirm the paid-through date advances. Schedule cancellation from the site and confirm access continues through the paid period. Test successful and failed checkout, dismissal, and a duplicate webhook delivery.
 - Sage limits are 10 messages per UTC day on Free and 100 on Pro. The existing short-term usage protection still applies.
 
-For live use, create separate live plans and webhook credentials, use `RAZORPAY_SUBSCRIPTIONS_MODE=live` and matching live keys, and keep test data in a separate environment. Test Mode entitlements cannot grant live access. Before deleting a live subscriber’s account, ensure the mandate is terminal in Razorpay and the local billing row has been synchronized. The database protects against deleting an account while its live mandate is ongoing.
+## Enable Live Mode checkout
+
+1. Confirm Razorpay has approved the production checkout domain. Create Live Mode plans for ₹199 monthly and ₹1,499 yearly, both with interval `1` and currency `INR`. Verify the plan details in Live Mode before enabling sales. Set their IDs in `RAZORPAY_LIVE_PRO_MONTHLY_PLAN_ID` and `RAZORPAY_LIVE_PRO_YEARLY_PLAN_ID`.
+2. Set the server-only `RAZORPAY_LIVE_KEY_ID` and `RAZORPAY_LIVE_KEY_SECRET` to a matching Live Mode pair. If both are unset, a matching Live Mode pair in `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` is also accepted. Keep the existing Test Mode pair in those legacy variables on a shared host.
+3. Configure a Razorpay Live Mode webhook at `https://<production-host>/api/billing/webhook/live` with the subscription events listed above. Set its unique signing secret in `RAZORPAY_LIVE_SUBSCRIPTIONS_WEBHOOK_SECRET`. Leave the Test Mode webhook at `/api/billing/webhook`. On a host with both webhooks, set `RAZORPAY_SUBSCRIPTIONS_WEBHOOK_MODE=test` so Test Mode delivery continues after changing the checkout mode.
+4. Deploy the webhook configuration with sales off and confirm the Live Mode endpoint accepts correctly signed requests and rejects invalid signatures. Once the plans, production database migrations and webhook are verified, set `RAZORPAY_SUBSCRIPTIONS_MODE=live` and `SKILLSTITCH_SUBSCRIPTIONS_ENABLED=true` in Production and redeploy. The checkout API verifies the selected provider plan before creating a mandate. Only Live Mode payments grant live access.
+
+Before deleting a live subscriber’s account, ensure the mandate is terminal in Razorpay and the local billing row has been synchronized. The database protects against deleting an account while its live mandate is ongoing.
 
 [Razorpay Subscriptions integration](https://razorpay.com/docs/payments/subscriptions/integration-guide/) · [Subscription webhook events](https://razorpay.com/docs/webhooks/subscriptions/)

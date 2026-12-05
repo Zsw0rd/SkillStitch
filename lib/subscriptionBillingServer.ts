@@ -61,6 +61,7 @@ const terminalStatuses = new Set(["cancelled", "completed", "expired"]);
 
 type BillingMode = z.infer<typeof modeInput>;
 type BillingInterval = z.infer<typeof intervalInput>;
+type BillingEnvironment = Readonly<Record<string, string | undefined>>;
 type ProviderSubscription = z.infer<typeof providerSubscriptionInput>;
 type Confirmation = z.infer<typeof confirmationInput>;
 type AdminClient = ReturnType<typeof createAdminClient>;
@@ -99,14 +100,34 @@ class BillingError extends Error {
   }
 }
 
-export function billingConfiguration(env: Readonly<Record<string, string | undefined>> = process.env) {
+function billingCredentials(env: BillingEnvironment, mode: BillingMode | null) {
+  const liveKeyId = env.RAZORPAY_LIVE_KEY_ID?.trim();
+  const liveKeySecret = env.RAZORPAY_LIVE_KEY_SECRET?.trim();
+  // Select a credential pair as a unit so partial live configuration fails closed.
+  const useLivePair = mode === "live" && (!!liveKeyId || !!liveKeySecret);
+  const keyId = useLivePair ? liveKeyId : env.RAZORPAY_KEY_ID?.trim();
+  const keySecret = useLivePair ? liveKeySecret : env.RAZORPAY_KEY_SECRET?.trim();
+  return mode && keyId?.startsWith(`rzp_${mode}_`) && keySecret ? { keyId, keySecret } : null;
+}
+
+function billingWebhookSecret(env: BillingEnvironment, mode: BillingMode | null) {
+  const liveSecret = env.RAZORPAY_LIVE_SUBSCRIPTIONS_WEBHOOK_SECRET?.trim();
+  const testSecret = env.RAZORPAY_SUBSCRIPTIONS_WEBHOOK_SECRET?.trim();
+  // If both endpoints share a signing key, the request signature cannot distinguish them.
+  if (liveSecret && liveSecret === testSecret) return undefined;
+  if (mode === "live") return liveSecret;
+  if (mode === "test") return testSecret;
+  return undefined;
+}
+
+export function billingConfiguration(env: BillingEnvironment = process.env) {
   const mode = modeInput.safeParse(env.RAZORPAY_SUBSCRIPTIONS_MODE?.trim()).data ?? null;
-  const keyId = env.RAZORPAY_KEY_ID?.trim();
-  const keySecret = env.RAZORPAY_KEY_SECRET?.trim();
-  const webhookSecret = env.RAZORPAY_SUBSCRIPTIONS_WEBHOOK_SECRET?.trim();
-  const monthly = planId.safeParse(env.RAZORPAY_PRO_MONTHLY_PLAN_ID?.trim()).data;
-  const yearly = planId.safeParse(env.RAZORPAY_PRO_YEARLY_PLAN_ID?.trim()).data;
-  const credentials = mode && keyId?.startsWith(`rzp_${mode}_`) && keySecret ? { keyId, keySecret } : null;
+  const credentials = billingCredentials(env, mode);
+  const webhookSecret = billingWebhookSecret(env, mode);
+  const monthlyId = mode === "live" ? env.RAZORPAY_LIVE_PRO_MONTHLY_PLAN_ID : env.RAZORPAY_PRO_MONTHLY_PLAN_ID;
+  const yearlyId = mode === "live" ? env.RAZORPAY_LIVE_PRO_YEARLY_PLAN_ID : env.RAZORPAY_PRO_YEARLY_PLAN_ID;
+  const monthly = planId.safeParse(monthlyId?.trim()).data;
+  const yearly = planId.safeParse(yearlyId?.trim()).data;
   const plans = monthly && yearly && monthly !== yearly ? { monthly, yearly } : null;
   const checkoutEnabled = env.SKILLSTITCH_SUBSCRIPTIONS_ENABLED === "true" && !!(credentials && plans && webhookSecret);
   return { mode, credentials, plans, webhookSecret, checkoutEnabled };
@@ -120,6 +141,13 @@ function createBillingProvider(configuration: ReturnType<typeof billingConfigura
     ...credentials,
     client: new Razorpay({ key_id: credentials.keyId, key_secret: credentials.keySecret }),
   };
+}
+
+function webhookBillingConfiguration(endpoint: BillingMode) {
+  const legacyMode = process.env.RAZORPAY_SUBSCRIPTIONS_WEBHOOK_MODE?.trim()
+    || process.env.RAZORPAY_SUBSCRIPTIONS_MODE?.trim();
+  const mode = endpoint === "live" || legacyMode === "test" ? endpoint : undefined;
+  return billingConfiguration({ ...process.env, RAZORPAY_SUBSCRIPTIONS_MODE: mode });
 }
 
 function validHmac(secret: string, data: string | Uint8Array, provided: unknown) {
@@ -468,14 +496,9 @@ export async function cancelSubscriptionResponse(request: Request) {
   }
 }
 
-export async function subscriptionWebhookResponse(request: Request) {
+export async function subscriptionWebhookResponse(request: Request, endpoint: BillingMode) {
   try {
-    // A public webhook can receive sandbox events while checkout stays confined
-    // to the test environment. The normal billing mode always takes precedence.
-    const configuration = billingConfiguration({
-      ...process.env,
-      RAZORPAY_SUBSCRIPTIONS_MODE: process.env.RAZORPAY_SUBSCRIPTIONS_MODE || process.env.RAZORPAY_SUBSCRIPTIONS_WEBHOOK_MODE,
-    });
+    const configuration = webhookBillingConfiguration(endpoint);
     const provider = createBillingProvider(configuration);
     if (!provider || !configuration.webhookSecret) throw new BillingError("Subscription webhooks are unavailable.", 503);
     const raw = await readBoundedBytes(request, 64 * 1024);

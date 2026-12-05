@@ -2,4 +2,6 @@ import { subscriptionWebhookResponse } from "@/lib/subscriptionBillingServer";
 
 export const runtime = "nodejs";
 
-export const POST = subscriptionWebhookResponse;
+export function POST(request: Request) {
+  return subscriptionWebhookResponse(request, "test");
+}

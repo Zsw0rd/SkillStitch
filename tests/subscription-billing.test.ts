@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
 import test from "node:test";
+import { POST as liveWebhook } from "../app/api/billing/webhook/live/route";
+import { POST as testWebhook } from "../app/api/billing/webhook/route";
 import { readBoundedBytes } from "../lib/requestBody";
 import {
   billingConfiguration,
@@ -32,27 +34,60 @@ const invoice = {
 };
 const secret = "fixture-secret";
 const sign = (value: string | Uint8Array) => createHmac("sha256", secret).update(value).digest("hex");
+const testConfig = {
+  SKILLSTITCH_SUBSCRIPTIONS_ENABLED: "true",
+  RAZORPAY_SUBSCRIPTIONS_MODE: "test",
+  RAZORPAY_KEY_ID: "rzp_test_fixture",
+  RAZORPAY_KEY_SECRET: secret,
+  RAZORPAY_PRO_MONTHLY_PLAN_ID: "plan_month",
+  RAZORPAY_PRO_YEARLY_PLAN_ID: "plan_year",
+  RAZORPAY_SUBSCRIPTIONS_WEBHOOK_SECRET: "fixture-webhook",
+};
+const liveConfig = {
+  RAZORPAY_SUBSCRIPTIONS_MODE: "live",
+  RAZORPAY_LIVE_KEY_ID: "rzp_live_fixture",
+  RAZORPAY_LIVE_KEY_SECRET: "live-fixture-secret",
+  RAZORPAY_LIVE_PRO_MONTHLY_PLAN_ID: "plan_livemonth",
+  RAZORPAY_LIVE_PRO_YEARLY_PLAN_ID: "plan_liveyear",
+  RAZORPAY_LIVE_SUBSCRIPTIONS_WEBHOOK_SECRET: "live-fixture-webhook",
+};
 
 function providerSnapshot(overrides: Record<string, unknown> = {}) {
   return verifiedSubscription({ ...subscription, ...overrides }, "sub_current", "plan_month");
 }
 
 test("new checkout requires opt-in, matching Razorpay mode, both plans, and a webhook secret", () => {
-  const configured = {
-    SKILLSTITCH_SUBSCRIPTIONS_ENABLED: "true",
-    RAZORPAY_SUBSCRIPTIONS_MODE: "test",
-    RAZORPAY_KEY_ID: "rzp_test_fixture",
-    RAZORPAY_KEY_SECRET: secret,
-    RAZORPAY_PRO_MONTHLY_PLAN_ID: "plan_month",
-    RAZORPAY_PRO_YEARLY_PLAN_ID: "plan_year",
-    RAZORPAY_SUBSCRIPTIONS_WEBHOOK_SECRET: "fixture-webhook",
-  };
   assert.equal(billingConfiguration({}).checkoutEnabled, false);
-  assert.equal(billingConfiguration(configured).checkoutEnabled, true);
-  assert.equal(billingConfiguration({ ...configured, SKILLSTITCH_SUBSCRIPTIONS_ENABLED: "false" }).checkoutEnabled, false);
-  assert.equal(billingConfiguration({ ...configured, RAZORPAY_SUBSCRIPTIONS_MODE: "live" }).credentials, null);
-  assert.equal(billingConfiguration({ ...configured, RAZORPAY_SUBSCRIPTIONS_WEBHOOK_SECRET: "" }).checkoutEnabled, false);
-  assert.equal(billingConfiguration({ ...configured, RAZORPAY_PRO_YEARLY_PLAN_ID: "plan_month" }).checkoutEnabled, false);
+  assert.equal(billingConfiguration(testConfig).checkoutEnabled, true);
+  assert.equal(billingConfiguration({ ...testConfig, SKILLSTITCH_SUBSCRIPTIONS_ENABLED: "false" }).checkoutEnabled, false);
+  assert.equal(billingConfiguration({ ...testConfig, RAZORPAY_SUBSCRIPTIONS_MODE: "live" }).credentials, null);
+  assert.equal(billingConfiguration({ ...testConfig, RAZORPAY_SUBSCRIPTIONS_WEBHOOK_SECRET: "" }).checkoutEnabled, false);
+  assert.equal(billingConfiguration({ ...testConfig, RAZORPAY_PRO_YEARLY_PLAN_ID: "plan_month" }).checkoutEnabled, false);
+});
+
+test("live checkout requires its own plans and signing secret and selects an entire API pair", () => {
+  const env = { ...testConfig, ...liveConfig };
+  const configuration = billingConfiguration(env);
+  assert.equal(configuration.checkoutEnabled, true);
+  assert.deepEqual(configuration.credentials, { keyId: "rzp_live_fixture", keySecret: "live-fixture-secret" });
+  assert.deepEqual(configuration.plans, { monthly: "plan_livemonth", yearly: "plan_liveyear" });
+  assert.equal(configuration.webhookSecret, liveConfig.RAZORPAY_LIVE_SUBSCRIPTIONS_WEBHOOK_SECRET);
+
+  const legacy = {
+    ...env, RAZORPAY_KEY_ID: "rzp_live_legacy", RAZORPAY_KEY_SECRET: "legacy-fixture-secret",
+    RAZORPAY_LIVE_KEY_ID: undefined, RAZORPAY_LIVE_KEY_SECRET: undefined,
+  };
+  assert.deepEqual(billingConfiguration(legacy).credentials, {
+    keyId: "rzp_live_legacy", keySecret: "legacy-fixture-secret",
+  });
+  assert.equal(billingConfiguration({ ...legacy, RAZORPAY_LIVE_KEY_ID: "rzp_live_fixture" }).credentials, null);
+  assert.equal(billingConfiguration({ ...legacy, RAZORPAY_LIVE_KEY_SECRET: "partial-secret" }).credentials, null);
+  assert.equal(billingConfiguration({ ...env, RAZORPAY_LIVE_KEY_ID: "rzp_test_wrong" }).checkoutEnabled, false);
+  assert.equal(billingConfiguration({ ...env, RAZORPAY_LIVE_PRO_MONTHLY_PLAN_ID: undefined }).checkoutEnabled, false);
+  assert.equal(billingConfiguration({ ...env, RAZORPAY_LIVE_PRO_YEARLY_PLAN_ID: undefined }).checkoutEnabled, false);
+  assert.equal(billingConfiguration({ ...env, RAZORPAY_LIVE_SUBSCRIPTIONS_WEBHOOK_SECRET: undefined }).checkoutEnabled, false);
+  assert.equal(billingConfiguration({ ...env, SKILLSTITCH_SUBSCRIPTIONS_ENABLED: "false" }).checkoutEnabled, false);
+  assert.deepEqual(billingConfiguration({ ...liveConfig, ...testConfig }), billingConfiguration(testConfig));
 });
 
 test("Razorpay plans must match the advertised price, currency, cadence, and ID", () => {
@@ -92,6 +127,59 @@ test("webhook verification authenticates the exact bytes before reading the subs
   assert.throws(() => verifiedWebhookSubscription(Buffer.from(text + " "), sign(text), secret), /Invalid Razorpay webhook signature/);
   const unrelated = Buffer.from('{"event":"payment.authorized","payload":{}}');
   assert.equal(verifiedWebhookSubscription(unrelated, sign(unrelated), secret), null);
+});
+
+test("live and legacy webhooks verify their own raw signatures before looking up only their mode", async (t) => {
+  const env = {
+    ...testConfig, ...liveConfig,
+    SKILLSTITCH_SUBSCRIPTIONS_ENABLED: "false",
+    RAZORPAY_SUBSCRIPTIONS_WEBHOOK_MODE: "test",
+    NEXT_PUBLIC_SUPABASE_URL: "https://billing-fixture.example.test",
+    SUPABASE_SERVICE_ROLE_KEY: "fixture-service-role",
+  };
+  const prior = Object.fromEntries(Object.keys(env).map(key => [key, process.env[key]]));
+  Object.assign(process.env, env);
+  t.after(() => {
+    for (const [key, value] of Object.entries(prior)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  const queries: string[] = [];
+  t.mock.method(globalThis, "fetch", async (resource: string) => {
+    const url = new URL(resource);
+    assert.equal(url.origin, env.NEXT_PUBLIC_SUPABASE_URL);
+    assert.equal(url.pathname, "/rest/v1/billing_subscriptions");
+    assert.equal(url.searchParams.get("provider_subscription_id"), "eq.sub_current");
+    queries.push(url.searchParams.get("mode") ?? "");
+    return Response.json([]);
+  });
+  const raw = Buffer.from('{"event": "subscription.charged", "payload":{"subscription":{"entity":{"id":"sub_current"}}}}');
+  const request = (secret: string) => new Request("https://billing.example.test", {
+    method: "POST",
+    headers: { "x-razorpay-signature": createHmac("sha256", secret).update(raw).digest("hex") },
+    body: raw,
+  });
+  const testSecret = env.RAZORPAY_SUBSCRIPTIONS_WEBHOOK_SECRET;
+  const liveSecret = env.RAZORPAY_LIVE_SUBSCRIPTIONS_WEBHOOK_SECRET;
+  assert.equal((await liveWebhook(request(testSecret))).status, 401);
+  assert.equal((await testWebhook(request(liveSecret))).status, 401);
+  assert.deepEqual(queries, []);
+  assert.equal((await liveWebhook(request(liveSecret))).status, 200);
+  assert.equal((await testWebhook(request(testSecret))).status, 200);
+  assert.deepEqual(queries, ["eq.live", "eq.test"]);
+
+  delete process.env.RAZORPAY_LIVE_SUBSCRIPTIONS_WEBHOOK_SECRET;
+  assert.equal((await liveWebhook(request(testSecret))).status, 503);
+  process.env.RAZORPAY_LIVE_SUBSCRIPTIONS_WEBHOOK_SECRET = testSecret;
+  assert.equal((await liveWebhook(request(testSecret))).status, 503);
+  assert.equal((await testWebhook(request(testSecret))).status, 503);
+  process.env.RAZORPAY_LIVE_SUBSCRIPTIONS_WEBHOOK_SECRET = liveSecret;
+  delete process.env.RAZORPAY_SUBSCRIPTIONS_WEBHOOK_MODE;
+  assert.equal((await testWebhook(request(testSecret))).status, 503);
+  delete process.env.RAZORPAY_SUBSCRIPTIONS_MODE;
+  assert.equal((await liveWebhook(request(liveSecret))).status, 200);
+  assert.deepEqual(queries, ["eq.live", "eq.test", "eq.live"]);
 });
 
 test("only a fully paid invoice for the current Razorpay cycle extends verified access", () => {
