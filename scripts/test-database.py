@@ -51,6 +51,8 @@ def main():
         db.execute((ROOT / "supabase/tests/account_requests.sql").read_text())
         db.execute((ROOT / "supabase/tests/subscriptions.sql").read_text())
         db.execute((ROOT / "supabase/tests/sage_agent.sql").read_text(encoding="utf8"))
+        db.execute((ROOT / "supabase/tests/chat_conversation_type.sql").read_text(encoding="utf8"))
+        print("PASS chat conversation classification and existing mentor and clear flows")
         skill = str(db.execute("select id from public.skills order by name limit 1").fetchone()[0])
         learners = [str(uuid4()), str(uuid4())]
         for learner in learners:

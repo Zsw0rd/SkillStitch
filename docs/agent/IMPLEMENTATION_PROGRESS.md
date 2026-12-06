@@ -8,4 +8,6 @@ Local beta verification exercised the enabled route through Supabase Auth, synth
 
 ## Operations
 
-The controlled rollout requires a release decision, the shared Supabase migration, environment and database switches, and a cron schedule. The Gemini terms review identified audience and use-case restrictions. Confirm the cohort's eligibility and the production project's paid tier before enabling model calls. [Controlled beta rollout](BETA_ROLLOUT.md) · [Security and privacy](SECURITY.md)
+The shared Supabase migration is applied and deterministic Sage is live for the approved allow-list. Production checks covered two synthetic learner flows, an authenticated exclusion control, access through the owner's signed-in account, and manual cron execution. The daily Vercel cron is active. Verification of its first scheduled run is pending. [Hosted test results](TEST_RESULTS.md#hosted-deterministic-beta-verification)
+
+Both Sage model switches remain off. Before enabling Gemini, verify the production project's paid-tier billing and the cohort's eligibility under the provider terms. [Controlled beta rollout](BETA_ROLLOUT.md) · [Security and privacy](SECURITY.md)

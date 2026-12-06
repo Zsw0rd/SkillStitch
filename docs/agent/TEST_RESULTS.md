@@ -39,3 +39,30 @@ The [Handoff](HANDOFF.md) contains the original results and reproduction command
 | Account export HTTP response | Export contained the enrolled learner's Sage settings, plan and approval data. The response had private cache headers and excluded internal undo payloads and the other learner's goal. |
 | Global pause over HTTP | Unauthenticated cron returned HTTP 401. During the database pause, workspace state returned HTTP 503 and authorized cron reported `skipped: paused`. Direct service-role claims returned no jobs, and a queued fixture retained zero attempts. |
 | Worker cohort enforcement | A focused regression verified that a learner removed from the allow-list has their queued job cancelled before profile reads or plan changes. An enrolled learner's job still ran, and an empty allow-list retained its documented behavior. |
+
+## Release candidate
+
+Draft PR #21 at `ba1db61` passed 319 unit tests, a production build on Next.js 15.5.29, and the disposable PostgreSQL harness. The exact-head local HTTP smoke used two enrolled synthetic learners and one excluded learner in isolated Supabase Auth. It verified independent plans and exports, rejection of an attempt to approve another learner's proposal, cancellation of a job for an excluded learner, and preservation of the queue during a global pause. [Release candidate](https://github.com/Zsw0rd/SkillStitch/pull/21)
+
+All three hosted GitHub Actions checks and the Vercel preview checks passed for the draft candidate. [Hosted verification](https://github.com/Zsw0rd/SkillStitch/actions/runs/47634117323)
+
+During candidate preflight, production read-only checks matched all nine predecessor checksums. The Sage tables and migration entry were still absent, and the dashboard supplied only a connection template. The hosted verification below records the subsequent release.
+
+## Hosted deterministic beta verification
+
+- A host-verified TLS connection and a current-user Windows-encrypted PostgreSQL archive preceded the release. The archive contained the application and Auth tables, passed full archive decoding, and matched its original bytes after decryption. The production migration ledger recorded `d6b401cc291329b4123fd6e98efdcc8b21903fe8b123031814524af7cfd122f2`.
+- PR #21 merged as `828e4d1` and the production workflow passed. Vercel rejected the initial deploy because the CLI retained a trailing newline in the cron secret. Writing the exact environment values and redeploying the same commit recovered the release. [Reviewed PR](https://github.com/Zsw0rd/SkillStitch/pull/21) · [Production deployment](https://vercel.com/zsw0rds-projects/skillstitch/3QknKiWkcaT9DSnHRQVSu12PY76A)
+- Two synthetic learners passed hosted sign-in, independent plan generation, proposal approval, cross-account denial and private account exports. The authenticated exclusion control received HTTP 404. Signed-out and origin checks passed. Chromium confirmed access in the owner's signed-in Control Centre.
+- Authenticated cron passed with the runtime paused and after activation. The Vercel dashboard lists `/api/agent/cron` as active daily at 04:00 UTC. Its first scheduled invocation had yet to run when QA finished. [Vercel cron settings](https://vercel.com/zsw0rds-projects/skillstitch/schedules/cron-jobs)
+
+### December 6 hosted follow-up
+
+- Both enrolled synthetic learners signed in through hosted Supabase and received existing plans. A chat request for today's plan ran the deterministic `get_today_plan` action. An open-ended request returned the model-off fallback, and the other learner received HTTP 403 for the first learner's chat.
+- `Pause Sage` produced an undoable action. The other learner received HTTP 409 for the undo request. The owner undid the pause, restoring the original profile status, pause date and plan.
+- A non-owner's notification read request left the notification unread. The owner marked it read. A subsequent read-only database check confirmed the update, six completed Sage jobs and zero rows in the Sage model-call ledger.
+
+## Local chat privacy follow-up
+
+- `node scripts/test-sage-chat.mjs` exercises the normal Next.js routes against isolated Supabase Auth and PostgreSQL. The owned human thread regression failed before the fix and passed with the new migration active. Sage returned HTTP 403 without writing messages to that thread, returned a deterministic plan reply in an owned AI thread, and the human mentor endpoint still accepted a message in the human thread.
+- The disposable PostgreSQL 17 harness applied the full manifest, replayed the release migrations, and verified that authenticated users can create both conversation types and cannot change the type afterward. Normal mentor attachment and chat clearing passed.
+- All 319 unit tests passed. TypeScript and ESLint passed.

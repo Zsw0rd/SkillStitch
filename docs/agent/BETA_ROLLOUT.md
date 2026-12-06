@@ -1,6 +1,10 @@
 # Sage controlled beta rollout
 
-## Before release
+## Current production state
+
+The deterministic beta is live for the approved allow-list. The shared database migration, authenticated manual cron, and hosted learner checks passed. Vercel registered the daily worker at 04:00 UTC. Verification of the first scheduled dispatch is pending. Both Sage model switches remain off. [Hosted test results](TEST_RESULTS.md#hosted-deterministic-beta-verification)
+
+## Before a release
 
 - Select the reviewed application revision and an explicit list of eligible learner auth UUIDs. An empty `SKILLSTITCH_AGENT_BETA_USERS` allows every signed-in learner. Confirm the release target and verify the database backup. [Database releases](../DATABASE_RELEASES.md)
 - Keep both application flags and both database switches off for migration. Review the release manifest and file checksums with `node scripts/database.mjs upgrade`.
@@ -9,12 +13,12 @@
 
 ## Deterministic pilot
 
-1. Set `SKILLSTITCH_AGENT_BETA_USERS` to the approved comma-separated UUIDs and set the server-only `CRON_SECRET` to at least 24 characters. Keep `SKILLSTITCH_AGENT_LLM_ENABLED=false` and `agent_runtime_config.llm_enabled=false`.
-2. Enable `SKILLSTITCH_AGENT_ENABLED` and set `agent_runtime_config.enabled=true` for the singleton `where id` row. Deploy with `CRON_SECRET` set in the Vercel Production environment so Vercel sends it as a Bearer token to `GET /api/agent/cron`.
+1. Set `SKILLSTITCH_AGENT_BETA_USERS` to the approved comma-separated UUIDs and set the server-only `CRON_SECRET` to at least 24 characters. Supply exact values without trailing newlines when piping into the Vercel CLI. Keep `SKILLSTITCH_AGENT_LLM_ENABLED=false` and `agent_runtime_config.llm_enabled=false`.
+2. Enable `SKILLSTITCH_AGENT_ENABLED` and set `agent_runtime_config.enabled=true` for the singleton `where id` row. Set `CRON_SECRET` in the Vercel Production environment before deploying so Vercel sends it as a Bearer token to `GET /api/agent/cron`.
 3. Confirm `/api/agent/state` returns HTTP 200 for an enrolled learner and HTTP 404 `agent_unavailable` for a signed-in learner outside the cohort. Enable Sage from `/agent`, check its plan, approve or decline a proposal, and download an account export. Verify a mutation without an `Origin` header returns HTTP 403.
 4. Check that cron returns HTTP 401 without authorization. With authorization and a running beta, a successful response reports `enqueued`, `claimed`, `done`, `retried`, `dead`, and `cancelled`. Check queue age and status and investigate `agent_job_finish_failed` in application logs.
 
-Vercel Hobby dispatches the worker once daily between 04:00 and 04:59 UTC. Sage mutations can also start a bounded worker batch after the response. When `pg_cron` is available, the migration installs database jobs for sweeping and pruning. Preview deployments require a manual authorized GET. [Vercel cron management](https://vercel.com/docs/schedules/cron-jobs/manage-cron-jobs) · [Hobby timing limits](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing)
+Vercel Hobby dispatches the worker once daily between 04:00 and 04:59 UTC. Sage mutations can also start a bounded worker batch after the response. When `pg_cron` is available, the migration installs `vf-agent-schedule-sweep` and `vf-agent-prune` for database sweeps and pruning. Preview deployments use a manual authorized GET. [Vercel cron management](https://vercel.com/docs/schedules/cron-jobs/manage-cron-jobs) · [Hobby timing limits](https://vercel.com/docs/schedules/cron-jobs/usage-and-pricing)
 
 ```sql
 select status, count(*), min(run_after)

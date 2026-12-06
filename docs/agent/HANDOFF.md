@@ -2,7 +2,7 @@
 
 Resume from this file. Do not reconstruct context from the full chat. Source of truth: current code + this document. Architecture and security notes live in `ARCHITECTURE.md`, `DECISIONS.md`, `SECURITY.md`, `KNOWN_ISSUES.md`.
 
-**Feature flags default OFF.** Nothing in this work is production-enabled until env + DB switches are turned on and the migration is applied.
+**Feature flags default OFF.** The hosted deterministic beta is live for the approved cohort. Both Sage model switches remain off.
 
 ## December 6 continuation
 
@@ -12,7 +12,9 @@ Resume from this file. Do not reconstruct context from the full chat. Source of 
 - Recorded [Implementation plan](IMPLEMENTATION_PLAN.md), [Implementation progress](IMPLEMENTATION_PROGRESS.md) and [Model evaluation](MODEL_EVALUATION.md). Selected `gemini-3.1-flash-lite` as the default after it passed 35 of 40 live cases. Gemini 2.5 Flash-Lite returned HTTP 404 on the evaluation project.
 - Added the approval-hold notice, aligned worker expiry with the approval API, and made the database pause stop new worker claims. [Controlled beta rollout](BETA_ROLLOUT.md)
 - Verified the enabled deterministic flow against local Supabase in Chromium, including cohort access, evidence-driven approval behind newer activity, export, and global pause. [Test results](TEST_RESULTS.md)
-- The next rollout decision concerns a controlled beta. Follow the operations steps below after approval and confirm the cohort and Gemini usage are permitted before enabling model calls. [Security and privacy](SECURITY.md)
+- The controlled deterministic beta is live for two synthetic learners and the owner's confirmed account. PR #21 merged as `828e4d1`. The verified TLS connection and encrypted PostgreSQL backup preceded the hosted migration. Vercel deploy `dpl_3QknKiWkcaT9DSnHRQVSu12PY76A` serves the primary domain. Both model switch layers are off. An additional synthetic account verified the exclusion gate. [Released PR](https://github.com/Zsw0rd/SkillStitch/pull/21) · [Test results](TEST_RESULTS.md)
+- The hosted follow-up covered deterministic chat, pause and undo, and notification ownership with the two enrolled synthetic learners. The queue had six completed jobs and the Sage model-call ledger remained empty. [Hosted test results](TEST_RESULTS.md#hosted-deterministic-beta-verification)
+- The local follow-up on `codex/sage-beta-followup` keeps human mentor threads out of Sage chat. The AI reply endpoint checks conversation ownership and type, and an append-only database migration keeps a conversation's type fixed after creation. Review the paired application and database changes before releasing them. [Database releases](../DATABASE_RELEASES.md)
 
 ---
 
@@ -121,15 +123,13 @@ Originally recorded as `todo` tests in `tests/agent-core.test.ts`. Both now run 
 
 ## Controlled beta
 
-### Operations after an explicit release decision
+### Remaining checks
 
-- Apply the migration with `node scripts/database.mjs upgrade --apply` (`DATABASE_URL` and `psql` required).
-- Set `agent_runtime_config.enabled` and the application agent flag, with an optional `SKILLSTITCH_AGENT_BETA_USERS` list.
-- Set `CRON_SECRET` (at least 24 characters) and schedule `GET /api/agent/cron` with Bearer authentication. The scheduler requires explicit configuration.
-- Verify the migrated, enabled experience with an eligible test account. Confirm paid-tier Gemini billing and cohort eligibility before enabling LLM flags. [Security and privacy](SECURITY.md)
+- Inspect production logs for the first scheduled `GET /api/agent/cron` during the December 7, 2026 window of 04:00–04:59 UTC (09:30–10:29 IST). Confirm a successful invocation and inspect queue status after it runs. The authenticated manual invocation already passed. [Controlled beta rollout](BETA_ROLLOUT.md)
+- Before any model-enabled expansion, verify paid-tier Gemini billing and cohort eligibility. [Security and privacy](SECURITY.md)
+- Collect learner feedback and outcome evidence before changing planner weights or autonomy defaults. [Known issues](KNOWN_ISSUES.md)
 
 ### Should-do / polish
-- Include end-to-end checks for enabled actions and account export in the controlled beta smoke test. The local coverage uses fixture responses for enabled UI and authenticated SQL for export projections.
 - Planner: carried assess drop / review lane caps documented as intentional deviations in the planner worker report — leave unless product disagrees.
 
 ### Out of MVP (do not expand unless required)
