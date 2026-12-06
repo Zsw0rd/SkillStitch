@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { beginRuntimeObservation, privateRuntimeObservation } from "@/lib/runtimeTelemetry";
 
-export type LearningOperation = "assessment" | "recommendation" | "insight" | "resume" | "chat" | "practical";
+export type LearningOperation = "assessment" | "recommendation" | "insight" | "resume" | "chat" | "practical" | "agent";
 type SessionClient = { __demoToken?: string };
 
 /** Call only after getUser has verified the request identity. Never trust an id in the body. */
