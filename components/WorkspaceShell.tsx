@@ -7,6 +7,7 @@ import { activateModal, trapTabKey } from "@/lib/focusManagement";
 import {
   ArrowUpRight,
   BookOpen,
+  Bot,
   Brain,
   ChevronRight,
   ClipboardCheck,
@@ -58,6 +59,7 @@ const learnerGroups = [
       { href: "/skill-graph", icon: Radar, label: "Skill analytics" },
       { href: "/ai-insights", icon: Brain, label: "Learning insights" },
       { href: "/mentor-chat", icon: MessageCircle, label: "Mentor space" },
+      { href: "/agent", icon: Bot, label: "Sage agent" },
     ],
   },
 ];

@@ -37,6 +37,14 @@ const EXPORT_TABLES = [
   ["executable_practical_results", "practical_run_results", "id,challenge_version,checks,checked_at,saved_at", "user_id", "id"],
   ["insights", "ai_insights", "analysis,meta,created_at,updated_at", "user_id", "id"],
   ["account_requests", "account_deletion_requests", ACCOUNT_REQUEST_COLUMNS, "user_id", "id"],
+  ["sage_agent_settings", "agent_profiles", "status,paused_until,autonomy,allow_auto_reschedule,allow_notifications,allow_llm_tools,allow_weekly_summary,timezone,minutes_by_weekday,max_session_minutes,horizon_days,last_planned_on,created_at,updated_at", "user_id", "user_id"],
+  ["sage_goals", "agent_goals", "id,title,kind,role_id,skill_id,target_score,target_date,status,created_by,created_at,updated_at", "user_id", "id"],
+  ["sage_plans", "agent_plans", "id,version,status,start_date,horizon_days,summary,reason,created_by,created_at", "user_id", "id"],
+  ["sage_plan_tasks", "agent_plan_tasks", "id,plan_id,kind,skill_id,skill_name,resource_id,title,scheduled_date,minutes,reason,status,reschedule_count,completed_at,updated_at", "user_id", "id"],
+  ["sage_memory", "agent_memory", "id,kind,key,value,starts_on,ends_on,source,created_at,updated_at", "user_id", "id"],
+  ["sage_actions", "agent_actions", "id,tool,args,summary,status,initiated_by,channel,requires_approval,result,expires_at,decided_at,executed_at,undone_at,created_at", "user_id", "id"],
+  ["sage_notifications", "agent_notifications", "id,kind,title,body,link,read_at,created_at", "user_id", "id"],
+  ["sage_usage", "agent_usage_daily", "day,calls,input_tokens,output_tokens,reasoning_tokens,cost_micros,failures", "user_id", "day"],
 ] as const;
 
 const PROFILE_FIELDS = new Set(["id", "email", "full_name", "phone", "course", "onboarded", "target_role_id", "custom_target_role", "future_plans", "strengths", "weaknesses", "previous_academics", "created_at", "updated_at", "user_type", "company", "job_title", "years_experience", "resume_url", "linkedin_url", "current_skills_text", "education_level", "graduation_year", "career_level", "career_focus_skill_ids", "career_goal_context"]);
@@ -54,7 +62,7 @@ export async function collectAccountExport(client: SupabaseClient, user: User, n
       for (const field of order.split(",")) query = query.order(field, { ascending: true });
       query = query.range(start, start + 499).abortSignal(deadline);
       const result = await query;
-      if (start === 0 && table === "practical_run_results" && isMissingPracticalRunTable(result.error)) return [];
+      if (start === 0 && (table === "practical_run_results" || table.startsWith("agent_")) && isMissingPracticalRunTable(result.error)) return [];
       if (result.error || !Array.isArray(result.data)) throw new Error("Your complete export could not be prepared. Please try again later.");
       pageBytes += Buffer.byteLength(JSON.stringify(result.data), "utf8");
       if (pageBytes > 12 * 1024 * 1024) throw new Error("This account needs a larger assisted export. Contact support through the privacy notice.");

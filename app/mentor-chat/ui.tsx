@@ -26,6 +26,17 @@ interface Message {
   sender_role: string;
   content: string;
   created_at?: string;
+  actions?: ChatAction[];
+}
+
+// Sage tool results returned with an AI reply. Client-side only; never persisted.
+interface ChatAction {
+  status: "executed" | "pending_approval" | "rejected" | "failed";
+  tool?: string;
+  message?: string;
+  actionId?: string;
+  undoable?: boolean;
+  undone?: boolean;
 }
 
 interface Props {
@@ -69,6 +80,7 @@ export function MentorChatUI({
   const [humanConvId, setHumanConvId] = useState<string | null>(
     initialHumanConversationId,
   );
+  const [undoing, setUndoing] = useState<string | null>(null);
   const [clearPending, setClearPending] = useState(false);
   const [clearRequestedByMe, setClearRequestedByMe] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -250,6 +262,9 @@ export function MentorChatUI({
             sender_role: "ai",
             content: data.reply,
             created_at: new Date().toISOString(),
+            ...(Array.isArray(data.actions) && data.actions.length
+              ? { actions: data.actions as ChatAction[] }
+              : {}),
           },
         ]);
       } catch {
@@ -349,6 +364,40 @@ export function MentorChatUI({
       }
     } catch {
       toast("Error", "Failed");
+    }
+  }
+
+  async function undoChatAction(actionId: string) {
+    if (undoing) return;
+    setUndoing(actionId);
+    try {
+      const res = await fetch("/api/agent/actions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ op: "undo", action_id: actionId }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        setAiMessages((prev) =>
+          prev.map((m) =>
+            m.actions?.some((a) => a.actionId === actionId)
+              ? {
+                  ...m,
+                  actions: m.actions.map((a) =>
+                    a.actionId === actionId ? { ...a, undoable: false, undone: true } : a,
+                  ),
+                }
+              : m,
+          ),
+        );
+        toast("Sage", data.message || "Change undone.");
+      } else {
+        toast("Sage couldn't undo that", data.message || data.error || "Please try again.");
+      }
+    } catch {
+      toast("Error", "Network error");
+    } finally {
+      setUndoing(null);
     }
   }
 
@@ -543,6 +592,40 @@ export function MentorChatUI({
                         className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${isOwn ? "bg-emerald-500/10 border border-emerald-500/15 text-ink" : "bg-paper-soft border border-line text-muted"}`}
                       >
                         <div className="whitespace-pre-wrap">{m.content}</div>
+                        {isAI && m.actions && m.actions.length > 0 && (
+                          <ul className="mt-3 space-y-1.5" aria-label="Sage actions">
+                            {m.actions.map((a, ai) => (
+                              <li
+                                key={a.actionId || ai}
+                                className={`flex flex-wrap items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs ${a.status === "executed" && !a.undone ? "border-forest/20 bg-forest/5 text-ink" : a.status === "pending_approval" ? "border-amber-200 bg-amber-50 text-amber-900" : "border-line text-muted"}`}
+                              >
+                                {a.status === "pending_approval" ? (
+                                  <>
+                                    <span className="font-semibold">Needs approval</span>
+                                    {a.message && <span>{a.message}</span>}
+                                    <Link href="/agent" className="font-semibold underline underline-offset-2">
+                                      Review in Sage agent
+                                    </Link>
+                                  </>
+                                ) : (
+                                  <>
+                                    <span>{a.undone ? "Change undone." : a.message || (a.status === "executed" ? "Done." : "Not applied.")}</span>
+                                    {a.status === "executed" && a.undoable && a.actionId && (
+                                      <button
+                                        type="button"
+                                        disabled={undoing !== null}
+                                        onClick={() => void undoChatAction(a.actionId!)}
+                                        className="rounded-md border border-line bg-surface px-2 py-0.5 font-semibold text-ink hover:bg-paper-soft disabled:opacity-50"
+                                      >
+                                        Undo
+                                      </button>
+                                    )}
+                                  </>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     </motion.div>
                   );

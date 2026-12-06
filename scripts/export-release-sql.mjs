@@ -7,22 +7,29 @@ import { dirname, resolve } from "node:path";
 const manifest=JSON.parse(readFileSync("supabase/migration-manifest.json","utf8"));
 const args = process.argv.slice(2);
 const scopeUpgrade = args.length === 1 && args[0] === "--resource-progress";
-if (args.length && !scopeUpgrade) throw new Error("Usage: node scripts/export-release-sql.mjs [--resource-progress]");
+const sageUpgrade = args.length === 1 && args[0] === "--sage";
+if (args.length && !scopeUpgrade && !sageUpgrade) throw new Error("Usage: node scripts/export-release-sql.mjs [--resource-progress | --sage]");
 const scopeFiles = ["supabase/migrations/20261110130000_resource_progress_scope.sql",
   "supabase/migrations/20261110130100_ungraded_resource_seed.sql"];
 const scopeStart = manifest.release.indexOf(scopeFiles[0]);
 if (scopeUpgrade && (scopeStart < 1 || manifest.release[scopeStart + 1] !== scopeFiles[1])) {
   throw new Error("Resource progress migrations must follow the earlier release entries in order");
 }
-const output=resolve(scopeUpgrade ? "ml/runtime/resource-progress-release.sql" : "ml/runtime/applied-learning-release.sql");
+const sageFile = "supabase/migrations/20261205140000_sage_agent.sql";
+const sageStart = manifest.release.indexOf(sageFile);
+if (sageUpgrade && (sageStart < 1 || new Set(manifest.release).size !== manifest.release.length)) {
+  throw new Error("The Sage migration must follow the earlier release entries in order");
+}
+const output=resolve(scopeUpgrade ? "ml/runtime/resource-progress-release.sql" : sageUpgrade ? "ml/runtime/sage-release.sql" : "ml/runtime/applied-learning-release.sql");
 function record(file) {
   if(!/^supabase\/migrations\/\d{14}_[a-z0-9_]+\.sql$/.test(file)) throw new Error("Invalid release path");
   const sql=readFileSync(file,"utf8").replace(/^\uFEFF/,"").replace(/\r\n/g,"\n");
   return {file,sql,hash:createHash("sha256").update(sql).digest("hex")};
 }
-const records=(scopeUpgrade ? scopeFiles : manifest.release).map(record);
+const records=(scopeUpgrade ? scopeFiles : sageUpgrade ? [sageFile] : manifest.release).map(record);
 if(!records.length || new Set(records.map(row=>row.file)).size!==records.length) throw new Error("Invalid release manifest");
-const prerequisites = scopeUpgrade ? manifest.release.slice(0, scopeStart).map(record) : [];
+const prerequisiteCount = scopeUpgrade ? scopeStart : sageUpgrade ? sageStart : 0;
+const prerequisites = manifest.release.slice(0, prerequisiteCount).map(record);
 const prerequisiteCheck = prerequisites.length ? `
   if exists(
     select 1 from (values ${prerequisites.map(row=>`('${row.file}','${row.hash}')`).join(",")}) expected(path,sha256)
@@ -31,8 +38,8 @@ const prerequisiteCheck = prerequisites.length ? `
   ) then
     raise exception 'An earlier release is missing or has a different checksum';
   end if;` : "";
-const sql=`-- SkillStitch ${scopeUpgrade ? "resource progress" : "applied-learning"} release. One atomic transaction.
--- ${scopeUpgrade ? "Requires the recorded earlier releases. Existing learner rows are preserved." : "Apply during the documented initial learning cutover."}
+const sql=`-- SkillStitch ${scopeUpgrade ? "resource progress" : sageUpgrade ? "Sage" : "applied-learning"} release. One atomic transaction.
+-- ${scopeUpgrade || sageUpgrade ? "Requires the recorded earlier releases. Existing learner rows are preserved." : "Apply during the documented initial learning cutover."}
 begin;
 select pg_advisory_xact_lock(hashtextextended('vf-schema-release',0));
 do $$ begin
