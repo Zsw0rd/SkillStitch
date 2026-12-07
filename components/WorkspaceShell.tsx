@@ -5,10 +5,7 @@ import { usePathname } from "next/navigation";
 import { MotionConfig } from "framer-motion";
 import { activateModal, trapTabKey } from "@/lib/focusManagement";
 import {
-  ArrowUpRight,
   BookOpen,
-  Bot,
-  Brain,
   ChevronRight,
   ClipboardCheck,
   Dumbbell,
@@ -19,50 +16,72 @@ import {
   MessageCircle,
   Radar,
   Route,
-  ShieldCheck,
-  User,
   UserCheck,
   Users,
   X,
-  FileUp,
   Compass,
   Sparkles,
-  BarChart3,
-  ListTree,
-  MessagesSquare,
 } from "lucide-react";
 import { Brand } from "./Brand";
 
-const learnerGroups = [
+const learnerSections = [
+  { label: "Overview", icon: LayoutDashboard, pages: [{ href: "/dashboard", label: "Overview" }] },
   {
-    label: "Your workspace",
-    items: [
-      { href: "/dashboard", icon: LayoutDashboard, label: "Overview" },
-      { href: "/resume", icon: FileUp, label: "Resume studio" },
-      { href: "/careers", icon: Compass, label: "Career explorer" },
-      { href: "/careers/job-gap", icon: ClipboardCheck, label: "Job gap analysis" },
-      { href: "/skill-passport", icon: ShieldCheck, label: "Skill Passport" },
+    label: "Career",
+    icon: Compass,
+    pages: [
+      { href: "/careers", label: "Career explorer" },
+      { href: "/resume", label: "Resume studio" },
+      { href: "/careers/job-gap", label: "Job preparation" },
     ],
   },
   {
-    label: "Learn & grow",
-    items: [
-      { href: "/daily-test", icon: ClipboardCheck, label: "Daily assessment" },
-      { href: "/practice-test", icon: Dumbbell, label: "Practice lab" },
-      { href: "/roadmap", icon: Route, label: "Learning roadmap" },
-      { href: "/practical", icon: BookOpen, label: "Practical studio" },
+    label: "Roadmap",
+    icon: Route,
+    pages: [
+      { href: "/roadmap", label: "Learning roadmap" },
+      { href: "/roadmap/saved", label: "Saved roadmaps" },
     ],
   },
   {
-    label: "Reflect & connect",
-    items: [
-      { href: "/skill-graph", icon: Radar, label: "Skill analytics" },
-      { href: "/ai-insights", icon: Brain, label: "Learning insights" },
-      { href: "/mentor-chat", icon: MessageCircle, label: "Mentor space" },
-      { href: "/agent", icon: Bot, label: "Sage agent" },
+    label: "Practice",
+    icon: Dumbbell,
+    pages: [
+      { href: "/daily-test", label: "Daily assessment" },
+      { href: "/practice-test", label: "Practice lab" },
+      { href: "/practical", label: "Practical studio" },
+    ],
+  },
+  {
+    label: "Progress",
+    icon: Radar,
+    pages: [
+      { href: "/progress", label: "Learning progress" },
+      { href: "/skill-passport", label: "Skill Passport" },
+    ],
+  },
+  {
+    label: "Guidance",
+    icon: MessageCircle,
+    pages: [
+      { href: "/mentor-chat", label: "Mentor space" },
+      { href: "/agent", label: "Sage agent" },
     ],
   },
 ];
+
+const learnerPageTitles = new Map([
+  ["/account", "Account settings"],
+  ["/onboarding", "Getting started"],
+  ["/practical/spreadsheet", "Spreadsheet practical"],
+  ["/practical/sql", "SQL practical"],
+]);
+
+const learnerNavigation = [{
+  label: "",
+  items: learnerSections.map(({ label, icon, pages }) => ({ label, icon, href: pages[0].href })),
+}];
+
 function staffGroups(role: string) {
   const groups = [
     {
@@ -117,28 +136,23 @@ export function WorkspaceShell({
   const trigger = useRef<HTMLButtonElement>(null);
   const previousPathname = useRef(pathname);
   const pendingArrivalFocus = useRef(true);
-  const groups = role ? staffGroups(role) : learnerGroups;
-  const navigationGroups = role && learnerAccess ? [...groups, {label: "Your own growth", items: [{href: "/dashboard", icon: BookOpen, label: "My learning workspace"}]}] : groups;
-  const workspaceGroups = !role ? [...navigationGroups, { label: "Pro tools", items: [
-    { href: "/roadmap/saved", icon: ListTree, label: "Saved roadmaps" },
-    { href: "/interview-prep", icon: MessagesSquare, label: "Interview prep" },
-    { href: "/performance", icon: BarChart3, label: "Detailed analytics" },
-  ] }] : navigationGroups;
+  const groups = role ? staffGroups(role) : learnerNavigation;
+  const navigationGroups = role && learnerAccess
+    ? [...groups, { label: "Learning", items: [{ href: "/dashboard", icon: BookOpen, label: "My learning workspace" }] }]
+    : groups;
   const profileHref = role ? "/admin/profile" : "/profile";
   const home = role
     ? role === "mentor"
       ? "/admin/mentor"
       : "/admin/dashboard"
     : "/dashboard";
-  const links = [
-    ...workspaceGroups.flatMap((g) => g.items),
-    { href: "/pricing", icon: Sparkles, label: "Plans & billing" },
-    { href: profileHref, icon: User, label: "My profile" },
-  ];
-  const current = links
-    .filter((i) => pathname === i.href || pathname.startsWith(i.href + "/"))
+  const pages = role ? navigationGroups.flatMap((group) => group.items) : learnerSections.flatMap((section) => section.pages);
+  const current = [...pages, { href: profileHref, label: "My profile" }]
+    .filter((page) => pathname === page.href || pathname.startsWith(page.href + "/"))
     .sort((a, b) => b.href.length - a.href.length)[0];
-  const pageTitle = current?.label || (pathname === "/onboarding" ? "Getting started" : "Workspace");
+  const section = role ? undefined : learnerSections.find(({ pages }) => pages.some(({ href }) => current?.href === href));
+  const activeNavigationHref = section?.pages[0].href ?? current?.href;
+  const pageTitle = (!role && learnerPageTitles.get(pathname)) || current?.label || "Workspace";
   const initials = displayName
     .split(/\s+/)
     .slice(0, 2)
@@ -235,93 +249,61 @@ export function WorkspaceShell({
         >
           <X size={18} />
         </button>
-        <div className="mt-2 pl-12 text-[9px] uppercase tracking-[.18em] text-muted">
-          {role
-            ? role === "mentor"
-              ? "The mentor desk"
-              : "The staff desk"
-            : "Make room for growth"}
-        </div>
-        <nav aria-label="Main navigation" className="pb-6">
-          {workspaceGroups.map((group) => (
+        <nav aria-label="Main navigation" className={role ? "pb-6" : "pt-7 pb-6"}>
+          {navigationGroups.map((group) => (
             <div key={group.label}>
-              <div className="nav-group-label">{group.label}</div>
+              {group.label && <div className="nav-group-label">{group.label}</div>}
               {group.items.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   className="workspace-nav-link"
-                  data-active={current?.href === item.href}
+                  data-active={activeNavigationHref === item.href}
                   aria-current={
-                    current?.href === item.href ? "page" : undefined
+                    activeNavigationHref === item.href
+                      ? pathname === item.href ? "page" : "location"
+                      : undefined
                   }
                   onClick={() => setMenuOpen(false)}
                 >
                   <item.icon size={17} strokeWidth={1.65} />
                   <span>{item.label}</span>
-                  {current?.href === item.href && (
-                    <span className="nav-active-dot" />
-                  )}
                 </Link>
               ))}
             </div>
           ))}
         </nav>
-        <div className="workspace-prompt">
-          {role ? (
-            <ShieldCheck size={18} className="text-forest mb-3" />
-          ) : (
-            <BookOpen size={18} className="text-forest mb-3" />
+        <div className="mt-auto shrink-0">
+          {!role && (
+            <Link href="/pricing" className="workspace-nav-link" onClick={() => setMenuOpen(false)}>
+              <Sparkles size={17} strokeWidth={1.65} />
+              Plans &amp; billing
+            </Link>
           )}
-          <p className="text-xs font-semibold leading-5">
-            {role
-              ? "Small guidance. Lasting impact."
-              : "Your next chapter starts with one small step."}
-          </p>
-          <Link
-            href={
-              role
-                ? role === "mentor"
-                  ? "/admin/mentor/chat"
-                  : "/admin/flagged"
-                : "/daily-test"
-            }
-            className="mt-3 flex items-center gap-2 text-[10px] font-bold text-forest"
-          >
-            {role
-              ? role === "mentor"
-                ? "Open conversations"
-                : "Review moderation"
-              : "Take today’s assessment"}
-            <ArrowUpRight size={13} />
-          </Link>
-        </div>
-        <div className="workspace-user">
-          <Link
-            href={profileHref}
-            className="flex min-w-0 flex-1 items-center gap-2.5"
-            aria-label="Open my profile"
-          >
-            <span className="avatar">{initials}</span>
-            <span className="min-w-0">
-              <span className="block truncate text-[11px] font-bold">
-                {displayName}
-              </span>
-              <span className="text-[9px] text-muted">
-                {role ? role.replace("_", " ") : "Personal workspace"}
-              </span>
-            </span>
-          </Link>
-          <form action="/auth/logout" method="post">
-            <button
-              type="submit"
-              className="p-2 text-muted hover:text-rust"
-              aria-label="Sign out"
-              title="Sign out"
+          <div className="workspace-user">
+            <Link
+              href={profileHref}
+              className="flex min-w-0 flex-1 items-center gap-2.5"
+              aria-label="Open my profile"
+              onClick={() => setMenuOpen(false)}
             >
-              <LogOut size={15} />
-            </button>
-          </form>
+              <span className="avatar">{initials}</span>
+              <span className="min-w-0">
+                <span className="block truncate text-[11px] font-bold">{displayName}</span>
+                {role && <span className="text-[9px] text-muted">{role.replace("_", " ")}</span>}
+              </span>
+            </Link>
+            <form action="/auth/logout" method="post">
+              <button
+                type="submit"
+                className="p-2 text-muted hover:text-rust"
+                aria-label="Sign out"
+                title="Sign out"
+              >
+                <LogOut size={15} />
+              </button>
+            </form>
+          </div>
         </div>
       </aside>
       <div className="workspace-body" ref={workspaceContent}>
@@ -344,22 +326,24 @@ export function WorkspaceShell({
               size={13}
               className="hidden sm:inline text-muted/60"
             />
-            <span className="truncate text-[11px] font-semibold">
-              {current?.label ||
-                (pathname === "/onboarding" ? "Getting started" : "Workspace")}
-            </span>
+            <span className="truncate text-[11px] font-semibold">{pageTitle}</span>
           </div>
-          <div className="flex items-center gap-5">
-            <span className="hidden lg:flex items-center gap-2 text-[10px] text-muted">
-              <span className="h-1.5 w-1.5 rounded-full bg-forest" />A little
-              progress, every day.
-            </span>
-            <Link href={profileHref} className="avatar" aria-label="My profile">
-              {initials}
-            </Link>
-          </div>
+          <Link href={profileHref} className="avatar" aria-label="My profile">
+            {initials}
+          </Link>
         </header>
         <main id="main-content" className="workspace-main" tabIndex={-1}>
+          {section && section.pages.length > 1 && (
+            <nav aria-label={`${section.label} tools`} className="workspace-section-nav">
+              {section.pages.map(({ href, label }) => (
+                <Link key={href} href={href} aria-current={current?.href === href
+                  ? pathname === href ? "page" : "location"
+                  : undefined}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          )}
           {children}
         </main>
       </div>

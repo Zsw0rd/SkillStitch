@@ -3,10 +3,8 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
-  Check,
   GraduationCap,
   ShieldCheck,
-  Sprout,
 } from "lucide-react";
 import { demoCareerProfiles, careerCatalogue } from "@/lib/careerCatalog";
 import { Brand } from "@/components/Brand";

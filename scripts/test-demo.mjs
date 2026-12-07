@@ -29,12 +29,23 @@ try {
   const personalProfile = (await call(a, "/api/demo/db", { table: "profiles", filters: [{ column: "id", op: "eq", value: userA.id }], single: "required" })).data;
   assert.equal(personalProfile.custom_target_role, "Accessible learning tools builder");
   assert.equal(personalProfile.target_role_id, originalProfile.target_role_id);
-  for (const page of ["careers", "resume", "dashboard", "daily-test", "practice-test", "roadmap", "skill-graph", "ai-insights", "mentor-chat", "profile"]) {
+  for (const page of ["careers", "resume", "dashboard", "daily-test", "practice-test", "roadmap", "progress", "careers/job-gap", "mentor-chat", "profile"]) {
     const response = await fetch(base + "/" + page, { headers: { Cookie: a.cookie }, redirect: "manual" });
     assert.equal(response.status, 200, `${page}: ${response.status}`);
     assert.ok(!(await response.text()).includes("Application error"));
     await call(a, "/api/demo/lease", { tab: "http-test" });
     await call(b, "/api/demo/lease", { tab: "http-test" });
+  }
+  const legacyPages = {
+    "/skill-graph": "/progress#skill-targets",
+    "/ai-insights": "/progress?show=insights#learning-insights",
+    "/performance": "/progress#assessment-comparison",
+    "/interview-prep": "/careers/job-gap?section=interview#interview",
+  };
+  for (const [path, target] of Object.entries(legacyPages)) {
+    const response = await fetch(base + path, { headers: { Cookie: a.cookie }, redirect: "manual" });
+    assert.equal(response.status, 307, `Legacy page ${path} should redirect`);
+    assert.equal(new URL(response.headers.get("location"), base).href, new URL(target, base).href);
   }
   const resumeFixture = join(root, "ml/runtime/test-resume.pdf");
   if (existsSync(resumeFixture)) {
@@ -131,7 +142,7 @@ try {
   // No service requests are made during this wait: expiry must run by itself.
   await new Promise(resolve => setTimeout(resolve, 15000));
   assert.equal((await fetch(base + "/api/demo/user", { method: "POST", headers: { Cookie: b.cookie } })).status, 401);
-  console.log("Demo integration passed: 10 learner pages, personal goal with learning track, PDF ingestion, profile apply, recommendations, resource-linked course completion, honest missing resource bank without a token or course mutation, insights, daily/practice grading, all four context-bound assessment restores, replay, isolation, deletion and lease expiry.");
+  console.log("Demo integration passed: 10 learner pages, legacy redirects, personal goal with learning track, PDF ingestion, profile apply, recommendations, resource-linked course completion, honest missing resource bank without a token or course mutation, insights, daily/practice grading, all four context-bound assessment restores, replay, isolation, deletion and lease expiry.");
 } finally {
   for (const jar of [a, b]) await fetch(base + "/api/demo/end", { method: "POST", headers: { Cookie: jar.cookie } }).catch(() => {});
 }

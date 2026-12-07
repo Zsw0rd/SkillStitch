@@ -49,7 +49,7 @@ export function AuthFrame({
                   "Small assessments. Visible progress.",
                   "Guidance whenever you need it",
                 ]
-            ).map((s, i) => (
+            ).map((s) => (
               <div key={s} className="flex items-center gap-3 text-xs">
                 <span className="flex h-6 w-6 items-center justify-center rounded-full border border-forest/20 text-forest">
                   <Check size={12} />

@@ -240,7 +240,7 @@ export function PricingClient() {
         </button>
         <h3>Everything in Free, plus</h3>
         <ul className="plan-list">{proFeatures.map(([id, text]) => <li id={id} key={id}><Check size={14} />{text}</li>)}</ul>
-        <div className="pro-details" id="pro-tools"><h3>Pro tools</h3><ul className="plan-list"><li><Check size={14} /><Link href="/roadmap/saved" className="underline underline-offset-2">Saved roadmaps</Link></li><li><Check size={14} /><Link href="/interview-prep" className="underline underline-offset-2">Interview prep</Link></li><li><Check size={14} /><Link href="/performance" className="underline underline-offset-2">Detailed analytics</Link></li></ul></div>
+        <div className="pro-details" id="pro-tools"><h3>Pro tools</h3><ul className="plan-list"><li><Check size={14} /><Link href="/roadmap/saved" className="underline underline-offset-2">Saved roadmaps</Link></li><li><Check size={14} /><Link href="/careers/job-gap?section=interview#interview" className="underline underline-offset-2">Job preparation</Link></li><li><Check size={14} /><Link href="/progress#assessment-comparison" className="underline underline-offset-2">30-day accuracy comparison</Link></li></ul></div>
       </article>
     </div>
     {error && <p className="pricing-feedback error" role="alert">{error}</p>}

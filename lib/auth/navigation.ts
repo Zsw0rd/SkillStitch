@@ -12,6 +12,7 @@ export const LEARNER_PATHS = new Set([
   "/practical",
   "/practical/sql",
   "/practical/spreadsheet",
+  "/progress",
   "/skill-graph",
   "/ai-insights",
   "/mentor-chat",

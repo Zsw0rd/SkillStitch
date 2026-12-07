@@ -7,6 +7,7 @@ import { analyzeJobPosting, JOB_POSTING_LIMIT, JOB_PREPARATION_TARGET, type JobS
 import { readJobPostingDraft, storeJobPostingDraft } from "@/lib/jobPostingDraft";
 import { bindAssessmentDraftOwner, browserDraftStorage } from "@/lib/assessmentDrafts";
 import { focusedPracticeHref } from "@/lib/focusedPractice";
+import { interviewQuestions, type InterviewPractice } from "./interview";
 
 type Match = ReturnType<typeof analyzeJobPosting>["items"][number];
 
@@ -18,10 +19,12 @@ function scoreLabel(skill: JobSkill) {
   return skill.score === null ? "No saved knowledge score" : `${skill.score}% rolling knowledge score`;
 }
 
-export function JobGap({ ownerId, skills, resources }: {
+export function JobGap({ ownerId, skills, resources, interview, openInterview }: {
   ownerId: string;
   skills: JobSkill[];
   resources: Record<string, { title: string; url: string }>;
+  interview: InterviewPractice | null;
+  openInterview: boolean;
 }) {
   const [posting, setPosting] = useState("");
   const [analyzed, setAnalyzed] = useState(false);
@@ -29,9 +32,16 @@ export function JobGap({ ownerId, skills, resources }: {
   const [storageUnavailable, setStorageUnavailable] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const field = useRef<HTMLTextAreaElement>(null);
+  const interviewDetails = useRef<HTMLDetailsElement>(null);
+  const interviewSummary = useRef<HTMLElement>(null);
   const result = useMemo(() => analyzed ? analyzeJobPosting(posting, skills) : null, [analyzed, posting, skills]);
   const next = result?.items.find(({ skill, priority, alternative }) =>
     priority === "Required" && !alternative && (skill.score === null || skill.score < JOB_PREPARATION_TARGET));
+  const rehearsal = interview && interviewQuestions(interview, result?.items ?? []);
+
+  useEffect(() => {
+    if (openInterview && interviewDetails.current) interviewDetails.current.open = true;
+  }, [openInterview]);
 
   useEffect(() => {
     const storage = browserDraftStorage();
@@ -65,6 +75,11 @@ export function JobGap({ ownerId, skills, resources }: {
     requestAnimationFrame(() => heading.current?.focus());
   }
 
+  function showInterview() {
+    if (interviewDetails.current) interviewDetails.current.open = true;
+    requestAnimationFrame(() => interviewSummary.current?.focus({ preventScroll: true }));
+  }
+
   function preparationStep({ skill, alternative }: Match) {
     if (alternative) return "Confirm which alternative the employer accepts before spending time on this skill.";
     if (skill.score === null) return "Use a short knowledge check to find what to study first.";
@@ -74,9 +89,8 @@ export function JobGap({ ownerId, skills, resources }: {
 
   return <div className="mx-auto max-w-4xl space-y-6">
     <header>
-      <Link href="/careers" className="section-link mb-3">Career explorer</Link>
-      <h1 className="page-title">Job-specific gap analysis</h1>
-      <p className="page-description">Find what to learn, what to practice, and which requirements need a closer look.</p>
+      <h1 className="page-title">Job preparation</h1>
+      <p className="page-description">Compare a job posting with your skills, then use the matches to prepare for an interview.</p>
     </header>
     <form className="panel p-5 sm:p-6" onSubmit={event => { event.preventDefault(); showPlan(); }}>
       <label htmlFor="job-posting" className="font-semibold text-sm">Job description</label>
@@ -107,6 +121,7 @@ export function JobGap({ ownerId, skills, resources }: {
       <div>
         <h2 id="job-plan" ref={heading} tabIndex={-1} className="text-xl font-semibold">Targeted preparation plan</h2>
         <p className="mt-2 text-sm text-muted">{result.items.length} matched {result.items.length === 1 ? "skill" : "skills"} · {result.manual.length} {result.manual.length === 1 ? "line needs" : "lines need"} a direct check</p>
+        {rehearsal?.postingSkill && <a href="#interview" className="section-link mt-3" onClick={showInterview}>Rehearse an answer about {rehearsal.postingSkill}</a>}
       </div>
       {next && <section className="rounded-2xl border border-line bg-paper-soft p-5">
         <h3 className="font-semibold">Start with {next.skill.name}</h3>
@@ -150,5 +165,37 @@ export function JobGap({ ownerId, skills, resources }: {
       </section>}
       <Link href="/skill-passport" className="section-link">Review your Skill Passport evidence</Link>
     </section>}
+    <details id="interview" ref={interviewDetails} open={openInterview} className="panel scroll-mt-28 p-5 sm:p-6">
+      <summary ref={interviewSummary} className="cursor-pointer font-semibold">Interview practice</summary>
+      {interview && rehearsal ? (
+        <div className="mt-4 space-y-4">
+          <p className="text-sm text-muted">
+            {rehearsal.postingSkill
+              ? `Your evidence question now uses ${rehearsal.postingSkill} from the posting.`
+              : `${interview.roleName} · Rehearse an answer, then open the rubric to review it.`}
+          </p>
+          {!interview.hasCareer && !rehearsal.postingSkill && (
+            <Link href="/careers" className="section-link">Choose a career for tailored scenarios</Link>
+          )}
+          {rehearsal.questions.map(question => (
+            <section key={question.title} className="rounded-xl border border-line p-4">
+              <h2 className="font-semibold">{question.title}</h2>
+              <p className="mt-2 text-sm leading-6 text-muted">{question.prompt}</p>
+              <details className="mt-3">
+                <summary className="cursor-pointer text-sm font-semibold">Show answer rubric</summary>
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted">
+                  {question.checks.map(check => <li key={check}>{check}</li>)}
+                </ul>
+              </details>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <div className="mt-4 space-y-3">
+          <p className="text-sm text-muted">Rehearse interview scenarios and review your answers with SkillStitch Pro.</p>
+          <Link href="/pricing" className="section-link">Explore Pro plans</Link>
+        </div>
+      )}
+    </details>
   </div>;
 }

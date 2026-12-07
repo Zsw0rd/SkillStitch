@@ -13,7 +13,6 @@ import {
   Target,
   BookOpen,
   TrendingUp,
-  Lightbulb,
   Clock,
 } from "lucide-react";
 
@@ -47,10 +46,21 @@ type Analysis = {
   strengthAreas: string[];
   criticalGaps: CriticalGap[];
   learningPath: LearningPhase[];
-  motivationalTip: string;
 };
 
-export function AIInsightsClient({ hasRole }: { hasRole: boolean }) {
+export function AIInsightsClient({ hasRole, initiallyOpen }: { hasRole: boolean; initiallyOpen: boolean }) {
+  const [loaded, setLoaded] = useState(initiallyOpen);
+
+  return (
+    <details id="learning-insights" className="panel scroll-mt-28 p-5 sm:p-6" open={initiallyOpen}
+      onToggle={event => { if (event.currentTarget.open) setLoaded(true); }}>
+      <summary className="cursor-pointer text-lg font-semibold">Learning recommendations</summary>
+      {loaded && <LearningInsights hasRole={hasRole} />}
+    </details>
+  );
+}
+
+function LearningInsights({ hasRole }: { hasRole: boolean }) {
   const [loading, setLoading] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
@@ -59,24 +69,30 @@ export function AIInsightsClient({ hasRole }: { hasRole: boolean }) {
 
   // Load cached insights on mount
   useEffect(() => {
+    if (!hasRole) {
+      setInitialLoading(false);
+      return;
+    }
+    const controller = new AbortController();
     async function loadCached() {
       try {
-        const res = await fetch("/api/ai/insights");
+        const res = await fetch("/api/ai/insights", { signal: controller.signal });
         if (res.ok) {
           const data = await res.json();
-          if (data.cached) {
+          if (data.cached && !controller.signal.aborted) {
             setAnalysis(data.analysis);
             setMeta(data.meta);
             setLastUpdated(data.updatedAt);
           }
         }
       } catch {
-        /* ignore */
+        // The learner can still request a fresh analysis if the cache is unavailable.
+      } finally {
+        if (!controller.signal.aborted) setInitialLoading(false);
       }
-      setInitialLoading(false);
     }
-    if (hasRole) loadCached();
-    else setInitialLoading(false);
+    void loadCached();
+    return () => controller.abort();
   }, [hasRole]);
 
   async function analyze() {
@@ -117,21 +133,14 @@ export function AIInsightsClient({ hasRole }: { hasRole: boolean }) {
   }
 
   return (
-    <motion.div
+    <motion.div className="mt-4"
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
     >
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-3">
-            <h1 className="page-title">A little clarity for what’s next.</h1>
-            <Badge tone="good">Learning insights</Badge>
-          </div>
-          <p className="mt-2 text-sm text-muted">
-            Connect the dots between your current skills, your target role, and
-            your next learning steps.
-          </p>
+          <p className="text-sm text-muted">Get suggested resources and next steps based on your target role and assessed skills.</p>
           {lastUpdated && (
             <div className="mt-1 flex items-center gap-1.5 text-xs text-muted">
               <Clock className="w-3 h-3" />
@@ -140,7 +149,7 @@ export function AIInsightsClient({ hasRole }: { hasRole: boolean }) {
           )}
         </div>
         {hasRole && (
-          <Button disabled={loading} onClick={analyze}>
+          <Button disabled={loading || initialLoading} onClick={analyze}>
             <Brain className="w-4 h-4" />
             {loading
               ? "Analyzing..."
@@ -161,20 +170,7 @@ export function AIInsightsClient({ hasRole }: { hasRole: boolean }) {
         </div>
       )}
 
-      {(loading || initialLoading) && (
-        <div className="mt-8 space-y-4">
-          {[...Array(4)].map((_, i) => (
-            <div
-              key={i}
-              className="rounded-3xl border border-line bg-paper-soft p-6 animate-pulse"
-            >
-              <div className="h-5 w-40 rounded-lg bg-paper-soft" />
-              <div className="mt-3 h-4 w-full rounded-lg bg-paper-soft" />
-              <div className="mt-2 h-4 w-3/4 rounded-lg bg-paper-soft" />
-            </div>
-          ))}
-        </div>
-      )}
+      {(loading || initialLoading) && <p className="mt-4 text-sm text-muted" role="status">Loading recommendations…</p>}
 
       {analysis && !loading && !initialLoading && (
         <div className="mt-8 space-y-6">
@@ -183,7 +179,7 @@ export function AIInsightsClient({ hasRole }: { hasRole: boolean }) {
             <CardHeader className="p-6 pb-0">
               <div className="flex items-center gap-2">
                 <Sparkles className="w-5 h-5 text-forest" />
-                <h2 className="text-xl font-semibold">Your current chapter</h2>
+                <h2 className="text-xl font-semibold">Assessment summary</h2>
               </div>
             </CardHeader>
             <CardContent className="p-6">
@@ -363,45 +359,6 @@ export function AIInsightsClient({ hasRole }: { hasRole: boolean }) {
             </Card>
           )}
 
-          {/* A thought to take with you */}
-          {analysis.motivationalTip && (
-            <Card className="border-amber-500/20 bg-gradient-to-br from-amber-500/5 to-paper">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-3">
-                  <Lightbulb className="w-5 h-5 text-amber-800 shrink-0 mt-0.5" />
-                  <div>
-                    <div className="font-semibold text-amber-800">
-                      A thought to take with you
-                    </div>
-                    <p className="mt-1 text-sm text-muted leading-relaxed">
-                      {analysis.motivationalTip}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-        </div>
-      )}
-
-      {!analysis && !loading && !initialLoading && hasRole && (
-        <div className="mt-8">
-          <Card>
-            <CardContent className="p-8 text-center">
-              <Brain className="w-12 h-12 text-muted mx-auto" />
-              <h3 className="mt-4 text-lg font-semibold">
-                Turn your progress into perspective.
-              </h3>
-              <p className="mt-2 text-sm text-muted max-w-md mx-auto">
-                Review your assessed skills, see where you can grow, and
-                discover resources that fit your direction.
-              </p>
-              <Button onClick={analyze} className="mt-6">
-                <Brain className="w-4 h-4" />
-                Find my focus
-              </Button>
-            </CardContent>
-          </Card>
         </div>
       )}
     </motion.div>

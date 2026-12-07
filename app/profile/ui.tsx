@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { LogOut, User, Pencil, Copy } from "lucide-react";
+import { LogOut, Pencil, Copy } from "lucide-react";
 
 
 import { CareerPicker, type AvailableSkill, type CareerChoice } from "@/components/careers/CareerPicker";

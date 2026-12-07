@@ -12,16 +12,13 @@ import { rankLearningSkills, weeklyLearningRoute } from "@/lib/learningPlan";
 import { WeeklyRoute } from "@/components/WeeklyRoute";
 import { roadmapProgress } from "@/lib/roadmapProgress";
 import {
-  ArrowRight,
   ArrowUpRight,
-  Check,
   ClipboardCheck,
   Flame,
   Route,
   Sprout,
   Target,
   Zap,
-  MessageCircle,
 } from "lucide-react";
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -106,14 +103,7 @@ export default async function DashboardPage() {
     <AppShell displayName={profile.full_name || user.email || "Learner"}>
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p className="eyebrow mb-3">Your growth, at a glance</p>
-            <h1 className="page-title">Keep growing, {firstName}.</h1>
-            <p className="page-description">
-              A little clarity. A little practice. Another step toward your next
-              chapter.
-            </p>
-          </div>
+          <h1 className="page-title">Keep growing, {firstName}.</h1>
           <div className="flex items-center gap-2 pb-1">
             <Badge tone="good">{roleName}</Badge>
             <Badge>{isStudent ? "Student" : "Professional"}</Badge>
@@ -121,57 +111,7 @@ export default async function DashboardPage() {
         </div>
         {partialLoad && <p className="mt-5 rounded-xl border border-rust/30 bg-paper p-4 text-sm" role="alert">Some progress could not be loaded. <Link href="/dashboard" className="underline">Reload your overview</Link> before relying on these suggestions.</p>}
         {!partialLoad && <WeeklyRoute actions={weeklyLearningRoute(planSkills, todayDone)} />}
-        <div className="mt-7 grid lg:grid-cols-[1.7fr_1fr] gap-5">
-          <section className="rounded-2xl border border-forest/15 bg-[#e8eddc] p-6 md:p-8 relative overflow-hidden">
-            <div className="flex items-center justify-between">
-              <p className="eyebrow !text-forest flex items-center gap-2">
-                <span className="h-1.5 w-1.5 rounded-full bg-forest" />
-                Your next small win
-              </p>
-              <span className="text-[10px] text-forest">
-                {todayDone
-                  ? "Daily check-in complete"
-                  : "Made for your current level"}
-              </span>
-            </div>
-            <div className="mt-7 flex gap-5 items-start">
-              <span className="hidden sm:flex rounded-2xl bg-lime border border-forest/10 p-4 text-forest">
-                {todayDone ? (
-                  <Check size={28} strokeWidth={1.4} />
-                ) : (
-                  <ClipboardCheck size={28} strokeWidth={1.4} />
-                )}
-              </span>
-              <div>
-                <h2 className="!text-2xl md:!text-[27px] font-semibold">
-                  {todayDone
-                    ? "Great work showing up today."
-                    : skills.length
-                      ? "Make a little progress today."
-                      : "Let’s find your starting point."}
-                </h2>
-                <p className="mt-3 max-w-md text-xs text-forest/90 leading-6">
-                  {todayDone
-                    ? "Your daily assessment is done. Explore a resource or keep the momentum going with a practice session."
-                    : "A focused assessment helps you see where you stand and what deserves your attention next."}
-                </p>
-              </div>
-            </div>
-            <div className="mt-7 flex flex-wrap items-center gap-5">
-              <Link
-                href={todayDone ? "/practice-test" : "/daily-test"}
-                className="primary-link !text-xs"
-              >
-                {todayDone
-                  ? "Head to the practice lab"
-                  : "Start daily assessment"}
-                <ArrowRight size={15} />
-              </Link>
-              <Link href="/roadmap" className="section-link !text-forest">
-                Explore your roadmap <ArrowUpRight size={13} />
-              </Link>
-            </div>
-          </section>
+        <div className="mt-7 grid lg:grid-cols-[1fr_1.6fr] gap-5">
           <section className="panel p-6 flex flex-col">
             <div className="flex items-center justify-between">
               <p className="eyebrow">Your momentum</p>
@@ -179,7 +119,7 @@ export default async function DashboardPage() {
             </div>
             <div className="mt-6 flex items-end gap-3">
               <span className="text-5xl font-semibold tracking-[-.06em]">
-                {level.toString().padStart(2, "0")}
+                {level}
               </span>
               <div className="pb-1">
                 <span className="block text-xs font-semibold">
@@ -221,173 +161,112 @@ export default async function DashboardPage() {
               </div>
             </div>
           </section>
-        </div>
-        <div className="mt-7 grid lg:grid-cols-[1.1fr_1fr] gap-5">
           <section className="panel p-6">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="font-semibold flex items-center gap-2">
-                <Target size={17} className="text-rust" />A little extra
-                attention
-              </h2>
-              <Link href="/skill-graph" className="section-link">
-                All skills <ArrowUpRight size={13} />
-              </Link>
+            <div className="flex items-center justify-between">
+              <h2 className="font-semibold">Recent daily assessments</h2>
             </div>
-            <p className="mt-2 text-[11px] text-muted">
-              Start with the skills that have the most room to grow.
-            </p>
-            <div className="mt-5 space-y-3">
-              {skills.length ? (
-                skills.map((s: any, i: number) => (
-                  <SkillRow
-                    key={i}
-                    name={s.skills?.name || "Skill"}
-                    score={Number(s.score ?? 0)}
-                    category={categoryFromScore(Number(s.score ?? 0))}
-                  />
-                ))
-              ) : (
-                <div className="rounded-xl border border-dashed border-line p-7 text-center">
-                  <Target
-                    className="mx-auto text-forest"
-                    size={25}
-                    strokeWidth={1.3}
-                  />
-                  <p className="mt-3 text-sm font-semibold">
-                    Every journey needs a starting point.
-                  </p>
-                  <p className="mt-2 text-xs text-muted leading-6">
-                    Your first assessment will bring your skill profile to life.
-                  </p>
-                  <Link href="/daily-test" className="section-link mt-4">
-                    Find my baseline <ArrowRight size={13} />
-                  </Link>
-                </div>
-              )}
-            </div>
-          </section>
-          <section className="panel p-6">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="font-semibold flex items-center gap-2">
-                <Route size={17} className="text-forest" />
-                The path ahead
-              </h2>
-              <Link href="/roadmap" className="section-link">
-                Open roadmap <ArrowUpRight size={13} />
-              </Link>
-            </div>
-            <p className="mt-2 text-[11px] text-muted">
-              Your highest priority skills, one step at a time.
-            </p>
-            <div className="mt-6">
-              {roadmapItems.length ? (
-                roadmapItems.map((item: any, i: number) => (
-                  <Link
-                    href={`/roadmap?skill=${encodeURIComponent(item.skill_id)}#learning-map`}
-                    key={item.skill_id}
-                    className="group flex items-start gap-4 py-4 border-b border-line last:border-0"
-                  >
-                    <span className="text-[10px] text-muted/60 mt-1">
-                      {String(i + 1).padStart(2, "0")}
+            {recentAttempts.length ? (
+              <div className="mt-4 divide-y divide-line">
+                {recentAttempts.map((a: any, i: number) => (
+                  <div key={i} className="flex items-center gap-3 py-3">
+                    <span className="h-8 w-8 rounded-lg bg-forest/10 text-forest grid place-items-center">
+                      <ClipboardCheck size={14} />
                     </span>
                     <div className="flex-1">
-                      <div className="flex justify-between text-xs font-semibold">
-                        <span className="group-hover:text-forest">
-                          {item.skills?.name || "Skill"}
-                        </span>
-                        <span className="text-muted font-normal">
-                          {item.progress || 0}%
-                        </span>
-                      </div>
-                      <div className="mt-3">
-                        <Progress value={item.progress || 0} />
-                      </div>
+                      <p className="text-xs font-semibold">Daily assessment</p>
+                      <p className="text-[10px] text-muted mt-1">
+                        {a.attempt_date} · {a.correct_count}/{a.total_count}{" "}
+                        correct
+                      </p>
                     </div>
-                    <ArrowUpRight size={13} className="text-muted" />
-                  </Link>
-                ))
-              ) : (
-                <div className="rounded-xl bg-paper p-7">
-                  <Sprout size={26} className="text-forest" strokeWidth={1.3} />
-                  <h3 className="mt-4 text-sm font-semibold">
-                    A path that grows with you.
-                  </h3>
-                  <p className="mt-2 text-xs leading-6 text-muted">
-                    Turn your target role into a focused plan, with resources
-                    and milestones along the way.
-                  </p>
-                  <Link href="/roadmap" className="section-link mt-5">
-                    Build my roadmap <ArrowRight size={13} />
-                  </Link>
-                </div>
-              )}
-            </div>
-            <Link
-              href="/ai-insights"
-              className="mt-5 flex items-center justify-between rounded-xl bg-paper px-4 py-3 text-[11px] font-semibold"
-            >
-              See the bigger picture with learning insights{" "}
-              <ArrowUpRight size={14} />
-            </Link>
+                    <Badge
+                      tone={
+                        a.total_count && a.correct_count / a.total_count >= 0.7
+                          ? "good"
+                          : "neutral"
+                      }
+                    >
+                      {a.total_count
+                        ? Math.round((a.correct_count / a.total_count) * 100)
+                        : 0}
+                      %
+                    </Badge>
+                    <span className="text-[11px] font-semibold text-forest w-16 text-right">
+                      +{a.xp_earned} XP
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="mt-5 text-xs text-muted leading-6">
+                Your activity will appear here after your first assessment.
+              </p>
+            )}
           </section>
         </div>
-        <section className="mt-7 panel p-6">
-          <div className="flex items-center justify-between">
-            <h2 className="font-semibold">Proof you’re moving forward.</h2>
-            <span className="eyebrow">Recent daily assessments</span>
-          </div>
-          {recentAttempts.length ? (
-            <div className="mt-4 divide-y divide-line">
-              {recentAttempts.map((a: any, i: number) => (
-                <div key={i} className="flex items-center gap-3 py-3">
-                  <span className="h-8 w-8 rounded-lg bg-forest/10 text-forest grid place-items-center">
-                    <ClipboardCheck size={14} />
-                  </span>
-                  <div className="flex-1">
-                    <p className="text-xs font-semibold">Daily assessment</p>
-                    <p className="text-[10px] text-muted mt-1">
-                      {a.attempt_date} · {a.correct_count}/{a.total_count}{" "}
-                      correct
-                    </p>
-                  </div>
-                  <Badge
-                    tone={
-                      a.total_count && a.correct_count / a.total_count >= 0.7
-                        ? "good"
-                        : "neutral"
-                    }
-                  >
-                    {a.total_count
-                      ? Math.round((a.correct_count / a.total_count) * 100)
-                      : 0}
-                    %
-                  </Badge>
-                  <span className="text-[11px] font-semibold text-forest w-16 text-right">
-                    +{a.xp_earned} XP
-                  </span>
+        {(skills.length > 0 || roadmapItems.length > 0) && (
+          <div className={`mt-7 grid gap-5 ${skills.length && roadmapItems.length ? "lg:grid-cols-2" : ""}`}>
+            {skills.length > 0 && (
+              <section className="panel p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <h2 className="font-semibold flex items-center gap-2">
+                    <Target size={17} className="text-rust" /> Skills to work on
+                  </h2>
+                  <Link href="/progress" className="section-link">
+                    All skills <ArrowUpRight size={13} />
+                  </Link>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <p className="mt-5 text-xs text-muted leading-6">
-              Your activity will appear here after your first assessment. Small
-              beginnings count.
-            </p>
-          )}
-        </section>
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-[11px] text-muted">
-          <span>Need a little direction?</span>
-          <Link
-            href="/mentor-chat"
-            className="flex items-center gap-2 font-semibold text-forest"
-          >
-            <MessageCircle size={13} />
-            Talk it through with your mentor <ArrowUpRight size={12} />
-          </Link>
-          <Link href="/resume" className="section-link">
-            Bring your resume <ArrowUpRight size={12} />
-          </Link>
-        </div>
+                <div className="mt-5 space-y-3">
+                  {skills.map((s: any) => (
+                    <SkillRow
+                      key={s.skill_id}
+                      name={s.skills?.name || "Skill"}
+                      score={Number(s.score ?? 0)}
+                      category={categoryFromScore(Number(s.score ?? 0))}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+            {roadmapItems.length > 0 && (
+              <section className="panel p-6">
+                <div className="flex items-center justify-between gap-3">
+                  <h2 className="font-semibold flex items-center gap-2">
+                    <Route size={17} className="text-forest" />
+                    Roadmap priorities
+                  </h2>
+                  <Link href="/roadmap" className="section-link">
+                    Open roadmap <ArrowUpRight size={13} />
+                  </Link>
+                </div>
+                <div className="mt-6">
+                  {roadmapItems.map((item: any) => (
+                    <Link
+                      href={`/roadmap?skill=${encodeURIComponent(item.skill_id)}#learning-map`}
+                      key={item.skill_id}
+                      className="group flex items-start gap-4 py-4 border-b border-line last:border-0"
+                    >
+                      <div className="flex-1">
+                        <div className="flex justify-between text-xs font-semibold">
+                          <span className="group-hover:text-forest">
+                            {item.skills?.name || "Skill"}
+                          </span>
+                          <span className="text-muted font-normal">
+                            {item.progress || 0}%
+                          </span>
+                        </div>
+                        <div className="mt-3">
+                          <Progress value={item.progress || 0} />
+                        </div>
+                      </div>
+                      <ArrowUpRight size={13} className="text-muted" />
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
+        )}
       </div>
     </AppShell>
   );

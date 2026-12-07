@@ -41,7 +41,7 @@ export function SqlPractice() {
     <header>
       <nav aria-label="Practice navigation" className="mb-3 flex flex-wrap gap-4">
         <Link className="section-link" href="/practical">Practical Studio</Link>
-        <Link className="section-link" href="/careers/job-gap" prefetch={false}>Job gap analysis</Link>
+        <Link className="section-link" href="/careers/job-gap" prefetch={false}>Job preparation</Link>
       </nav>
       <h1 className="page-title">SQL sandbox</h1>
       <p className="page-description">Run a query against synthetic order data and check the output.</p>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, ClipboardList, FileText, LockKeyhole, Send, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, FileText, LockKeyhole, Send, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { CareerLevel } from "@/lib/careerCatalog";
 import { PracticalCaseInputs, PracticalCaseReferences } from "@/components/practical-case-inputs";
@@ -107,7 +107,12 @@ export function PracticalStudio({initial, choices, initialRole, initialLevel, ad
 
   return <div className="practical-studio">
     <Link href="/roadmap" className="practical-back"><ArrowLeft size={15} /> Back to your atlas</Link>
-    <header className="practical-heading"><div><p className="practical-eyebrow">FIELDWORK / LEARN BY DOING</p><h1>Turn learning into something real.</h1><p>Build a small piece of work, explain your choices, and improve it with mentor feedback.</p></div><span className="practical-stamp"><ClipboardList size={23} /> YOUR WORK<br />YOUR PROGRESS</span></header>
+    <header className="practical-heading">
+      <div>
+        <h1>Turn learning into something real.</h1>
+        <p>Build a small piece of work, explain your choices, and improve it with mentor feedback.</p>
+      </div>
+    </header>
     <div className="mb-4 flex flex-wrap gap-3">
       <Link href="/practical/sql" className="secondary-link">Run a SQL challenge <ArrowUpRight size={15} /></Link>
       <Link href="/practical/spreadsheet" className="secondary-link">Try spreadsheet practice <ArrowUpRight size={15} /></Link>
