@@ -2,7 +2,7 @@
 
 ## Current production state
 
-The deterministic beta is live for the approved allow-list. The shared database migration, authenticated manual cron, and hosted learner checks passed. Vercel registered the daily worker at 04:00 UTC. Verification of the first scheduled dispatch is pending. Both Sage model switches remain off. [Hosted test results](TEST_RESULTS.md#hosted-deterministic-beta-verification)
+The deterministic beta is live for the approved allow-list. The shared database migration, authenticated manual cron, and hosted learner checks passed. The first scheduled Vercel request returned HTTP 200 on December 7 at 09:47:41 IST. Two daily checks and two weekly summaries completed, leaving ten completed jobs and no queued, running or dead jobs. Both Sage model switches remain off. [Hosted test results](TEST_RESULTS.md#december-7-scheduled-production-cron)
 
 ## Before a release
 
@@ -28,7 +28,7 @@ group by status;
 
 ## Model calls
 
-Confirm paid-tier billing, audience eligibility, and region coverage. Set limits in `agent_runtime_config`, review the live evaluation, and set `SKILLSTITCH_AI_MODEL` if the deployment pins a different model. Enable `SKILLSTITCH_AGENT_LLM_ENABLED` and `agent_runtime_config.llm_enabled` only after those decisions. Verify calls and cost in `agent_usage_daily` and confirm that model-proposed writes remain pending until learner approval. [Security and privacy](SECURITY.md) · [Model evaluation](MODEL_EVALUATION.md)
+Google AI Studio listed the SkillStitch project as Free tier on December 7. The masked key listed under that project matched the production Vercel key's suffix. Before any model-enabled expansion, verify paid-tier billing, age and use eligibility, and region coverage. Set limits in `agent_runtime_config`, review the live evaluation, and set `SKILLSTITCH_AI_MODEL` if the deployment pins a different model. Enable `SKILLSTITCH_AGENT_LLM_ENABLED` and `agent_runtime_config.llm_enabled` only after those decisions. Verify calls and cost in `agent_usage_daily` and confirm that model-proposed writes remain pending until learner approval. [Security and privacy](SECURITY.md) · [Model evaluation](MODEL_EVALUATION.md)
 
 ## Pause or remove access
 

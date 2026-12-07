@@ -7,7 +7,7 @@
 
 ## Operational
 
-- **Scheduled execution.** Production Vercel cron is registered for 04:00 UTC daily. Manual authenticated execution passed. Verification of the first scheduled invocation is pending. Supabase `pg_cron` handles database sweeps and pruning. [Test results](TEST_RESULTS.md)
+- **Scheduled execution.** Production Vercel cron is registered for 04:00 UTC daily. Manual authenticated execution and the first scheduled invocation both passed. Supabase `pg_cron` handles database sweeps and pruning. [Scheduled production cron](TEST_RESULTS.md#december-7-scheduled-production-cron)
 - **Inline worker scope.** A bounded inline `after()` worker can process another enrolled learner's ready job. It is limited to three jobs with a six-second budget.
 - **Proposal blocking.** A pending plan proposal suppresses automatic plan changes, including missed-task rescheduling, while it awaits a decision. The Control Centre explains the hold. The worker stops applying the hold at expiry, even before the scheduler updates the stored status.
 - **Approximate context dates.** `loadSageContext` uses the server's view of the learner's local date. A task list near midnight may lag by one plan refresh.

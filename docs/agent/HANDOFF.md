@@ -4,6 +4,12 @@ Resume from this file. Do not reconstruct context from the full chat. Source of 
 
 **Feature flags default OFF.** The hosted deterministic beta is live for the approved cohort. Both Sage model switches remain off.
 
+## December 7 hosted follow-up
+
+- The first scheduled Vercel cron returned HTTP 200 at 09:47:41 IST. Read-only Supabase checks found that two daily checks and two weekly summaries completed seconds later. The queue had ten completed jobs and no queued, running or dead jobs. [Scheduled production cron](TEST_RESULTS.md#december-7-scheduled-production-cron)
+- Google AI Studio showed the SkillStitch project on the Free tier. The masked key listed for that project matched the production Vercel key's suffix. Paid billing and cohort eligibility remain open before model-enabled expansion. [Model access check](TEST_RESULTS.md#december-7-model-access-check)
+- Rehearsed the chat privacy migration upgrade on disposable PostgreSQL 17. The release CLI applied only the pending chat migration and verified the checksum ledger. The matching application and migration are still local. [Local chat privacy checks](TEST_RESULTS.md#local-chat-privacy-follow-up)
+
 ## December 6 continuation
 
 - Fixed the two regressions below and activated their tests. Also removed duplicate screen-reader announcements from the Control Centre by reusing the shared toast live region.
@@ -125,8 +131,8 @@ Originally recorded as `todo` tests in `tests/agent-core.test.ts`. Both now run 
 
 ### Remaining checks
 
-- Inspect production logs for the first scheduled `GET /api/agent/cron` during the December 7, 2026 window of 04:00–04:59 UTC (09:30–10:29 IST). Confirm a successful invocation and inspect queue status after it runs. The authenticated manual invocation already passed. [Controlled beta rollout](BETA_ROLLOUT.md)
-- Before any model-enabled expansion, verify paid-tier Gemini billing and cohort eligibility. [Security and privacy](SECURITY.md)
+- Review and release the matching chat route and immutability migration together. The hosted Sage migration checksum matches and the chat migration is still pending. Require green CI, a verified backup, a checksum-aware database upgrade and a hosted chat smoke test. [Database releases](../DATABASE_RELEASES.md)
+- Before any model-enabled expansion, verify paid-tier billing and cohort age and use eligibility under Gemini's terms. [Security and privacy](SECURITY.md)
 - Collect learner feedback and outcome evidence before changing planner weights or autonomy defaults. [Known issues](KNOWN_ISSUES.md)
 
 ### Should-do / polish

@@ -61,8 +61,18 @@ During candidate preflight, production read-only checks matched all nine predece
 - `Pause Sage` produced an undoable action. The other learner received HTTP 409 for the undo request. The owner undid the pause, restoring the original profile status, pause date and plan.
 - A non-owner's notification read request left the notification unread. The owner marked it read. A subsequent read-only database check confirmed the update, six completed Sage jobs and zero rows in the Sage model-call ledger.
 
+### December 7 scheduled production cron
+
+- Vercel CDN request logs returned one `GET /api/agent/cron` request in the 04:00–05:00 UTC window. The request came from `vercel-cron/1.0` at 04:17:41.138 UTC (09:47:41.138 IST), returned HTTP 200, and matched `dpl_3QknKiWkcaT9DSnHRQVSu12PY76A`. Runtime stdout retention was one hour. The request record came from `vercel logs requests`. [Production deployment](https://vercel.com/zsw0rds-projects/skillstitch/3QknKiWkcaT9DSnHRQVSu12PY76A)
+- Read-only production Supabase checks found two `daily_check` jobs and two `weekly_summary` jobs completed at 04:17:44–45 UTC. The queue had ten `done` jobs and zero queued, running or dead jobs. The deterministic runtime was enabled, the database LLM switch was off, and the Sage model-call ledger still had zero rows.
+
+### December 7 model access check
+
+Google AI Studio listed the SkillStitch project as Free tier and offered **Set up billing**. The masked key listed under that project matched the suffix of the Vercel production key in a read-only comparison. Paid-tier billing and age and use eligibility remain open if model-enabled expansion is requested. [Controlled beta rollout](BETA_ROLLOUT.md#model-calls)
+
 ## Local chat privacy follow-up
 
 - `node scripts/test-sage-chat.mjs` exercises the normal Next.js routes against isolated Supabase Auth and PostgreSQL. The owned human thread regression failed before the fix and passed with the new migration active. Sage returned HTTP 403 without writing messages to that thread, returned a deterministic plan reply in an owned AI thread, and the human mentor endpoint still accepted a message in the human thread.
 - The disposable PostgreSQL 17 harness applied the full manifest, replayed the release migrations, and verified that authenticated users can create both conversation types and cannot change the type afterward. Normal mentor attachment and chat clearing passed.
 - All 319 unit tests passed. TypeScript and ESLint passed.
+- On December 7, the release CLI ran against disposable PostgreSQL 17 with all ten preceding checksums recorded. Verification rejected the missing chat ledger entry, and upgrade rejected a mismatched predecessor. With the valid ledger restored, upgrade applied only the chat migration. Verification and a subsequent upgrade passed and preserved all ledger timestamps.

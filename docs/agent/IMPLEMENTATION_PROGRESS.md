@@ -8,6 +8,6 @@ Local beta verification exercised the enabled route through Supabase Auth, synth
 
 ## Operations
 
-The shared Supabase migration is applied and deterministic Sage is live for the approved allow-list. Production checks covered two synthetic learner flows, an authenticated exclusion control, access through the owner's signed-in account, and manual cron execution. The daily Vercel cron is active. Verification of its first scheduled run is pending. [Hosted test results](TEST_RESULTS.md#hosted-deterministic-beta-verification)
+The shared Supabase migration is applied and deterministic Sage is live for the approved allow-list. Production checks covered two synthetic learner flows, an authenticated exclusion control, access through the owner's signed-in account, and manual cron execution. The first scheduled Vercel run returned HTTP 200 on December 7. Two daily checks and two weekly summaries completed, bringing the total to ten. [Hosted test results](TEST_RESULTS.md#december-7-scheduled-production-cron)
 
-Both Sage model switches remain off. Before enabling Gemini, verify the production project's paid-tier billing and the cohort's eligibility under the provider terms. [Controlled beta rollout](BETA_ROLLOUT.md) · [Security and privacy](SECURITY.md)
+Both Sage model switches remain off. The production key's suffix matched the masked key in the SkillStitch Free tier project. Before any model-enabled expansion, verify paid billing and the cohort's age and use eligibility under the provider terms. [Controlled beta rollout](BETA_ROLLOUT.md) · [Security and privacy](SECURITY.md)
