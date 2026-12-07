@@ -33,16 +33,15 @@ export function rankLearningSkills(skills: PlanSkill[], dependencies: PlanDepend
     .map(({ priority: _priority, ...skill }) => skill);
 }
 
-export type WeeklyAction = { key: string; kind: string; title: string; description: string; href: string; action: string };
+export type WeeklyAction = { key: string; title: string; description: string; href: string; action: string };
 
 export function weeklyLearningRoute(skills: RankedPlanSkill[], dailyDone: boolean): WeeklyAction[] {
   const next = skills[0];
-  if (!next) return [{ key: "direction", kind: "Direction", title: "Choose a learning direction", description: "Pick a career profile or build a personal goal from supported focus skills.", href: "/careers", action: "Explore careers" }];
+  if (!next) return [{ key: "direction", title: "Choose a learning direction", description: "Pick a career profile or build a personal goal from supported focus skills.", href: "/careers", action: "Explore careers" }];
   const branch = `/roadmap?skill=${encodeURIComponent(next.id)}#learning-map`;
   return [
-    { key: "baseline", kind: "Knowledge", title: dailyDone ? "Review and practice" : skills.some(skill => skill.score !== null) ? "Check what you remember" : "Find your starting point", description: dailyDone ? "Your daily check is complete. Practice the areas that need attention." : `Start a short knowledge check. ${next.name} is a useful area to examine.`, href: dailyDone ? "/practice-test" : "/daily-test", action: dailyDone ? "Open practice lab" : "Take daily check" },
-    { key: "learn", kind: "Learning", title: `Build ${next.name}`, description: next.reason, href: branch, action: "Open this branch" },
-    { key: "build", kind: "Practical work", title: "Turn learning into evidence", description: "Work through your career activity. Save a draft, then choose whether to share it with your assigned mentor.", href: "/practical", action: "Open practical studio" },
-    { key: "review", kind: "Feedback", title: "Reflect, revise, reassess", description: "Use your activity rubric and any mentor feedback to improve your work, then revisit the knowledge check.", href: "/practical", action: "Review your work" },
+    { key: "baseline", title: dailyDone ? "Review and practice" : skills.some(skill => skill.score !== null) ? "Check what you remember" : "Find your starting point", description: dailyDone ? "Your daily check is complete. Practice the areas that need attention." : `Start a short knowledge check. ${next.name} is a useful area to examine.`, href: dailyDone ? "/practice-test" : "/daily-test", action: dailyDone ? "Open practice lab" : "Take daily check" },
+    { key: "learn", title: `Build ${next.name}`, description: next.reason, href: branch, action: "Open this branch" },
+    { key: "build", title: "Complete a practical activity", description: "Save a draft, check your work against the rubric, and choose whether to share it for mentor feedback.", href: "/practical", action: "Open practical studio" },
   ];
 }

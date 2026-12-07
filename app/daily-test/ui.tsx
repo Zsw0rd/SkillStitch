@@ -18,7 +18,6 @@ import {
   ChevronRight,
   CheckCircle,
   XCircle,
-  Sparkles,
 } from "lucide-react";
 
 import { QuestionOptions } from "@/components/QuestionOptions";
@@ -447,10 +446,10 @@ export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage
                   View updated roadmap
                 </Link>
                 <Link
-                  href="/skill-graph"
+                  href="/progress"
                   className="rounded-2xl bg-paper-soft hover:bg-paper-soft border border-line px-5 py-3 font-medium text-center flex-1"
                 >
-                  See skill graph
+                  See learning progress
                 </Link>
                 <Link
                   href="/dashboard"

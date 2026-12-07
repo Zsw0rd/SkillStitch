@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/toast/bus";
 import { motion } from "framer-motion";
-import { User, Copy, LogOut, Save } from "lucide-react";
+import { Copy, LogOut, Save } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 interface Props {

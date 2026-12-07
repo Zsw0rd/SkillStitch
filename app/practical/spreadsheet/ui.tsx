@@ -100,7 +100,7 @@ export function SpreadsheetPractice() {
     <header>
       <nav aria-label="Practice navigation" className="mb-3 flex flex-wrap gap-4">
         <Link href="/practical" className="section-link">Practical Studio</Link>
-        <Link href="/careers/job-gap" className="section-link" prefetch={false}>Job gap analysis</Link>
+        <Link href="/careers/job-gap" className="section-link" prefetch={false}>Job preparation</Link>
       </nav>
       <h1 className="page-title">Spreadsheet practice</h1>
       <p className="page-description">Build a supplier invoice report from a fictional finance ledger.</p>

@@ -23,6 +23,7 @@ test("completed daily check changes the next action without claiming practical c
   assert.equal(actions[0].href, "/practice-test");
   assert.equal(actions[1].href, "/roadmap?skill=skill%20with%20spaces#learning-map");
   assert.equal(actions[2].href, "/practical");
-  assert.equal(actions.length, 4);
+  assert.equal(actions.length, 3);
+  assert.equal(new Set(actions.map(action => action.href)).size, actions.length);
   assert.equal(weeklyLearningRoute([], false)[0].href, "/careers");
 });

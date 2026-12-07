@@ -285,7 +285,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
                 <Sparkles className="w-4 h-4" />
                 {focus ? "Start focused practice" : "Start a practice session"}
               </Button>
-              {focus && <div><Link href="/careers/job-gap" prefetch={false} className="section-link mt-4">Back to job gap analysis</Link></div>}
+              {focus && <div><Link href="/careers/job-gap" prefetch={false} className="section-link mt-4">Back to job preparation</Link></div>}
             </CardContent>
           </Card>
         </div>
@@ -416,7 +416,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
               <Dumbbell className="w-4 h-4" />
               Retry practice
             </Button>
-            {focus && <Link href="/careers/job-gap" prefetch={false} className="secondary-link">Return to job gap analysis</Link>}
+            {focus && <Link href="/careers/job-gap" prefetch={false} className="secondary-link">Return to job preparation</Link>}
             {focus?.name === "SQL Fundamentals" && <Link href="/practical/sql" className="secondary-link">Apply it in the SQL sandbox</Link>}
             {focus?.name === "Spreadsheet Analysis" && <Link href="/practical/spreadsheet" className="secondary-link">Apply it in spreadsheet practice</Link>}
             <Link

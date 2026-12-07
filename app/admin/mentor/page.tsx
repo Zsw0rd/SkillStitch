@@ -133,16 +133,6 @@ export default async function MentorPage() {
 
         <div className="mt-6 space-y-4">
           {students.map((s: any) => {
-            const avgScore =
-              s.scores.length > 0
-                ? Math.round(
-                    s.scores.reduce(
-                      (sum: number, sc: any) => sum + sc.score,
-                      0,
-                    ) / s.scores.length,
-                  )
-                : 0;
-
             return (
               <Card key={s.id} className="bg-surface">
                 <CardContent className="p-5">

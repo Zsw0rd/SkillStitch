@@ -12,7 +12,6 @@ import {
   BarChart,
   Bar,
   Cell,
-  Legend,
 } from "recharts";
 
 const BAR_COLORS = ["#32634b", "#3f617e", "#c084fc", "#bd482c", "#f472b6"];

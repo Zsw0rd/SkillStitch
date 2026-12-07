@@ -13,9 +13,57 @@ test("overview exposes a useful learning sequence and practical navigation",asyn
   await page.goto("/dashboard");
   await expect(page.getByRole("heading",{name:"This week’s route"})).toBeVisible();
   await expect(page.getByRole("link",{name:"Open practical studio",exact:true})).toBeVisible();
-  await expect(page.getByRole("navigation",{name:"Main navigation"}).getByRole("link",{name:"Practical studio"})).toBeVisible();
+  const mainNavigation=page.getByRole("navigation",{name:"Main navigation"});
+  await expect(mainNavigation.getByRole("link")).toHaveText(["Overview","Career","Roadmap","Practice","Progress","Guidance"]);
   await expect(page.getByText("XP tracks participation, not job readiness.")).toBeVisible();
   await page.screenshot({path:info.outputPath("overview-desktop.png"),fullPage:true});
+  await mainNavigation.getByRole("link",{name:"Practice",exact:true}).click();
+  const practiceTools=page.getByRole("navigation",{name:"Practice tools"});
+  await expect(practiceTools.getByRole("link",{name:"Daily assessment"})).toHaveAttribute("aria-current","page");
+  await practiceTools.getByRole("link",{name:"Practical studio"}).click();
+  await expect(page).toHaveURL(/\/practical$/);
+  await expect(practiceTools.getByRole("link",{name:"Practical studio"})).toHaveAttribute("aria-current","page");
+  await expect(mainNavigation.getByRole("link",{name:"Practice",exact:true})).toHaveAttribute("aria-current","location");
+});
+
+test("Progress combines skill targets, history and recommendations, including previous links",async({page})=>{
+  let insightReads=0;
+  await page.route("**/api/ai/insights",route=>{
+    insightReads++;
+    return route.fulfill({json:{cached:true,analysis:{overallAssessment:"Review your SQL fundamentals."}}});
+  });
+
+  await page.goto("/skill-graph");
+  await expect(page).toHaveURL(/\/progress#skill-targets$/);
+  await expect(page.getByRole("heading",{name:"Learning progress",exact:true})).toBeVisible();
+  await expect(page.getByRole("table").getByRole("rowheader",{name:"SQL Fundamentals"})).toBeVisible();
+  await page.getByRole("combobox",{name:"Assessment history view"}).selectOption("practice");
+  await expect(page.getByRole("link",{name:"Open the practice lab",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"30-day accuracy comparison"})).toBeVisible();
+  expect(insightReads).toBe(0);
+  await page.getByText("Learning recommendations",{exact:true}).click();
+  await expect(page.getByText("Review your SQL fundamentals.",{exact:true})).toBeVisible();
+  expect(insightReads).toBeGreaterThan(0);
+
+  await page.goto("/ai-insights");
+  await expect(page).toHaveURL(/\/progress\?show=insights#learning-insights$/);
+  await expect(page.getByText("Review your SQL fundamentals.",{exact:true})).toBeVisible();
+  await page.goto("/performance");
+  await expect(page).toHaveURL(/\/progress#assessment-comparison$/);
+  await expect(page.getByRole("heading",{name:"30-day accuracy comparison"})).toBeVisible();
+});
+
+test("Job preparation keeps the posting workflow together with the interview entry point",async({page})=>{
+  await page.goto("/interview-prep");
+  await expect(page).toHaveURL(/\/careers\/job-gap\?section=interview#interview$/);
+  await expect(page.getByRole("heading",{name:"Job preparation",exact:true})).toBeVisible();
+  await expect(page.locator("#interview").getByRole("link",{name:"Explore Pro plans"})).toBeVisible();
+  await page.getByRole("textbox",{name:"Job description"}).fill("Required qualifications\nUse SQL to analyze customer data.");
+  await page.getByRole("button",{name:"Analyze job description"}).click();
+  const plan=page.getByRole("region",{name:"Targeted preparation plan"});
+  await expect(plan.getByRole("heading",{name:/^Start with SQL/})).toBeVisible();
+  await expect(plan.getByRole("link",{name:"Try the SQL sandbox"})).toBeVisible();
+  await expect(page.getByRole("navigation",{name:"Career tools"}).getByRole("link",{name:"Job preparation"})).toHaveAttribute("aria-current","page");
 });
 
 test("atlas supports skill discovery, honest empty filters and the list alternative",async({page},info)=>{
@@ -71,7 +119,13 @@ test("private practical drafts save without XP and expose an explicit sharing bo
 
 test("phone layouts stay within the viewport with readable controls",async({page},info)=>{
   await page.setViewportSize({width:355,height:820});
-  for(const route of ["/dashboard","/roadmap","/careers","/practical"]){
+  await page.goto("/dashboard");
+  await page.getByRole("button",{name:"Open navigation"}).click();
+  const drawer=page.getByRole("dialog",{name:"Workspace navigation"});
+  await drawer.getByRole("link",{name:"Roadmap",exact:true}).click();
+  await expect(drawer).toHaveCount(0);
+  await expect(page.getByRole("navigation",{name:"Roadmap tools"}).getByRole("link",{name:"Saved roadmaps"})).toBeVisible();
+  for(const route of ["/dashboard","/roadmap","/careers","/practical","/progress","/careers/job-gap"]){
     await page.goto(route);
     await expect(page.locator("h1")).toBeVisible();
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),route).toBe(true);

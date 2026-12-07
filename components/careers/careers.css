@@ -1,6 +1,6 @@
 .career-picker { min-width:0; color:#29362c; }
-.career-picker label, .career-field-label { display:block; margin-bottom:7px; font-size:12px; font-weight:600; color:#495442; }
-.career-picker label > span, .career-field-label > span { font-weight:400; color:#7a7d6b; }
+.career-picker label { display:block; margin-bottom:7px; font-size:12px; font-weight:600; color:#495442; }
+.career-picker label > span { font-weight:400; color:#7a7d6b; }
 .career-picker input:not([type=checkbox]), .career-picker select, .career-picker textarea { display:block; width:100%; min-width:0; min-height:44px; padding:11px 13px; border:1px solid #d8d9c9; border-radius:10px; background:#fcfbf5; color:#2d382d; font-size:12px; line-height:1.5; }
 .career-picker input::placeholder, .career-picker textarea::placeholder { color:#898b7a; }
 .career-picker input:focus, .career-picker select:focus, .career-picker textarea:focus { outline:2px solid #7d96746b; outline-offset:2px; border-color:#769168; }
@@ -85,7 +85,7 @@
 .career-result-count, .career-family-name, .career-result-description, .career-result-bottom,
 .career-match-reason, .career-help, .career-focus-options small, .career-source,
 .career-source p, .career-catalogue-credit, .career-discovery-heading p, .career-empty p,
-.career-picker label > span, .career-field-label > span, .career-selection > p,
+.career-picker label > span, .career-selection > p,
 .career-explorer-save p, .career-focus summary > span, .career-activity p,
 .career-compare summary > span { color:#5d6754; }
 .career-result-count { font-size:12px; line-height:1.7; }
