@@ -11,6 +11,11 @@ Resume from this file. Do not reconstruct context from the full chat. Source of 
 - Rehearsed the chat privacy migration upgrade on disposable PostgreSQL 17. The release CLI applied only the pending chat migration and verified the checksum ledger. [Local chat privacy checks](TEST_RESULTS.md#local-chat-privacy-follow-up)
 - After release approval, applied and verified the production chat privacy migration. PR #22 merged as `fa58d50` with a tree identical to the tested head `aa49418`. Vercel deployed it to the primary domain, and hosted Sage and mentor chat smoke checks passed. [Chat privacy release checks](TEST_RESULTS.md#december-7-chat-privacy-release)
 
+## Local chat and planner hardening
+
+- The application and append-only migration on `codex/sage-chat-hardening` keep Sage history with the learner while preserving administrator moderation and normal assigned mentor access to human chats. New assistant replies for signed-in learners are saved through the service-role writer, and the legacy Gemini calls use header credentials. The demo database endpoint leaves message creation and edits to server APIs. [Security and privacy](SECURITY.md)
+- Sage resolves the learner's local day after loading the plan. The daily worker leaves a fresh one-day plan in place until the next local day. Existing proposal holds and planner defaults remain in force. [Hardening checks](TEST_RESULTS.md#local-chat-and-planner-hardening)
+
 ## December 6 continuation
 
 - Fixed the two regressions below and activated their tests. Also removed duplicate screen-reader announcements from the Control Centre by reusing the shared toast live region.
@@ -132,6 +137,7 @@ Originally recorded as `todo` tests in `tests/agent-core.test.ts`. Both now run 
 
 ### Remaining checks
 
+- The chat and planner hardening changes are local. Coordinate the matching application and database release. The migration requires the server-side reply writer, and the current chat route saves replies with authenticated permissions. Use the existing learning maintenance switch to pause chat sends during cutover, verify the new migration ledger and deploy the matching app before resuming. [Database releases](../DATABASE_RELEASES.md)
 - Before any model-enabled expansion, verify paid-tier billing and cohort age and use eligibility under Gemini's terms. [Security and privacy](SECURITY.md)
 
 ### Should-do / polish

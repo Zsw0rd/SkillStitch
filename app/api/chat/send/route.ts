@@ -2,7 +2,7 @@ import { operationBudget, withApiTelemetry } from "@/lib/apiOperations";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { extractGeminiText, geminiUrl } from "@/lib/gemini";
+import { extractGeminiText, geminiHeaders, geminiUrl } from "@/lib/gemini";
 import { consumeSageBudget } from "@/lib/subscriptionEntitlements";
 import { getAiProvider } from "@/lib/ai";
 import { resolveModel } from "@/lib/ai/router";
@@ -107,9 +107,7 @@ async function handlePOST(req: Request) {
             console.error("Sage agent error:", err?.message);
             return NextResponse.json({ error: "Sage could not handle that request. Please try again." }, { status: 500 });
         }
-        const { error: aiInsertErr } = await supabase.from("chat_messages").insert({
-            conversation_id: convId, sender_id: null, sender_role: "ai", content: reply.reply.slice(0, 8000),
-        });
+        const { error: aiInsertErr } = await saveAiReply(supabase, convId, user.id, reply.reply.slice(0, 8000), agent.admin);
         if (aiInsertErr) return NextResponse.json({ error: "Failed to save AI response" }, { status: 500 });
         if (reply.route === "model" && provider) {
             moderateWithProvider(agent.admin, provider, user.id, supabase, userMessage.id, message.trim(), reply.reply).catch(() => undefined);
@@ -160,9 +158,9 @@ STUDENT CONTEXT:
     }));
 
     try {
-        const geminiRes = await fetch(geminiUrl(apiKey!), {
+        const geminiRes = await fetch(geminiUrl(), {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: geminiHeaders(apiKey!),
             body: JSON.stringify({
                 systemInstruction: { parts: [{ text: systemPrompt }] },
                 contents: chatMessages,
@@ -174,8 +172,7 @@ STUDENT CONTEXT:
         });
 
         if (!geminiRes.ok) {
-            const errText = await geminiRes.text();
-            console.error("Gemini chat error:", geminiRes.status, errText.slice(0, 200));
+            console.error("Gemini chat error:", geminiRes.status);
             return NextResponse.json({ error: "AI mentor is currently unavailable" }, { status: 502 });
         }
 
@@ -187,14 +184,7 @@ STUDENT CONTEXT:
         }
 
         // Save AI response
-        const { error: aiInsertErr } = await supabase
-            .from("chat_messages")
-            .insert({
-                conversation_id: convId,
-                sender_id: null,
-                sender_role: "ai",
-                content: aiResponse.trim(),
-            });
+        const { error: aiInsertErr } = await saveAiReply(supabase, convId, user.id, aiResponse.trim());
 
         if (aiInsertErr) {
             console.error("Failed to save AI response:", aiInsertErr.message);
@@ -214,6 +204,28 @@ STUDENT CONTEXT:
         console.error("Chat error:", err.message);
         return NextResponse.json({ error: "Failed to get AI response" }, { status: 500 });
     }
+}
+
+async function saveAiReply(
+    supabase: Awaited<ReturnType<typeof createClient>>,
+    conversationId: string,
+    userId: string,
+    content: string,
+    admin?: ReturnType<typeof createAdminClient>,
+) {
+    if (isDemoClient(supabase)) {
+        return supabase.from("chat_messages").insert({
+            conversation_id: conversationId,
+            sender_id: null,
+            sender_role: "ai",
+            content,
+        });
+    }
+    return (admin ?? createAdminClient()).rpc("vf_save_ai_chat_message", {
+        p_conversation_id: conversationId,
+        p_user_id: userId,
+        p_content: content,
+    });
 }
 
 /** Agent path only when every switch allows it; otherwise Sage behaves exactly as before. */
@@ -261,9 +273,9 @@ If flagged:
 {"flagged": true, "reason": "brief explanation"}`;
 
     try {
-        const res = await fetch(geminiUrl(apiKey), {
+        const res = await fetch(geminiUrl(), {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: geminiHeaders(apiKey),
             body: JSON.stringify({
                 contents: [{ parts: [{ text: modPrompt }] }],
                 generationConfig: { temperature: 0.1, maxOutputTokens: 256, responseMimeType: "application/json" },

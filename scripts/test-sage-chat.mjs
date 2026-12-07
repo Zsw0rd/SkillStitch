@@ -24,17 +24,14 @@ function dataOf(result) {
   return result.data;
 }
 
-const email = `sage-chat-test-${randomUUID()}@example.com`;
-const password = randomBytes(24).toString("base64url");
-const { user } = dataOf(await admin.auth.admin.createUser({ email, password, email_confirm: true }));
-assert.ok(user?.id);
+const accounts = [];
 
-try {
-  dataOf(await admin.from("agent_profiles").insert({ user_id: user.id, status: "active" }));
-  const [human, sage] = dataOf(await admin.from("chat_conversations").insert([
-    { user_id: user.id, is_ai: false, title: "Synthetic human thread" },
-    { user_id: user.id, is_ai: true, title: "Synthetic Sage thread" },
-  ]).select("id,is_ai")).sort((a, b) => Number(a.is_ai) - Number(b.is_ai));
+async function createAccount() {
+  const email = "sage-chat-test-" + randomUUID() + "@example.com";
+  const password = randomBytes(24).toString("base64url");
+  const { user } = dataOf(await admin.auth.admin.createUser({ email, password, email_confirm: true }));
+  assert.ok(user?.id);
+  accounts.push(user.id);
 
   const cookies = new Map();
   const session = createServerClient(supabaseOrigin, anonKey, { cookies: {
@@ -42,38 +39,82 @@ try {
     setAll: entries => { for (const { name, value } of entries) cookies.set(name, value); },
   } });
   dataOf(await session.auth.signInWithPassword({ email, password }));
-  const cookie = [...cookies].map(([name, value]) => `${name}=${encodeURIComponent(value)}`).join("; ");
-  const state = await fetch(`${appOrigin}/api/agent/state`, { headers: { cookie }, redirect: "error" });
+  const cookie = [...cookies].map(([name, value]) => name + "=" + encodeURIComponent(value)).join("; ");
+  return { id: user.id, cookie, session };
+}
+
+function request(path, account, body) {
+  return fetch(appOrigin + path, {
+    method: body === undefined ? "GET" : "POST",
+    redirect: "error",
+    headers: body === undefined ? { cookie: account.cookie } : {
+      cookie: account.cookie, origin: appOrigin, "content-type": "application/json",
+    },
+    body: body === undefined ? undefined : JSON.stringify(body),
+    signal: AbortSignal.timeout(30_000),
+  });
+}
+
+async function readMessages(conversationId, account, expectedStatus) {
+  const response = await request("/api/chat/messages?conversationId=" + conversationId, account);
+  assert.equal(response.status, expectedStatus);
+  return response.json();
+}
+
+try {
+  const learner = await createAccount();
+  const mentor = await createAccount();
+  dataOf(await admin.from("agent_profiles").insert({ user_id: learner.id, status: "active" }));
+  dataOf(await admin.from("admin_users").insert({
+    id: mentor.id, admin_role: "mentor", display_name: "Synthetic test mentor",
+  }));
+  dataOf(await admin.from("mentor_assignments").insert({ user_id: learner.id, mentor_id: mentor.id }));
+  const [human, sage] = dataOf(await admin.from("chat_conversations").insert([
+    { user_id: learner.id, is_ai: false, title: "Synthetic human thread" },
+    { user_id: learner.id, is_ai: true, title: "Synthetic Sage thread" },
+  ]).select("id,is_ai")).sort((a, b) => Number(a.is_ai) - Number(b.is_ai));
+
+  const state = await request("/api/agent/state", learner);
   assert.equal(state.status, 200, "Enable local deterministic Sage and include synthetic accounts in its cohort");
   const active = await state.json();
   assert.equal(active.profile?.status, "active");
   assert.equal(active.llmEnabled, false);
 
-  const send = (path, conversationId) => fetch(`${appOrigin}/api/chat/${path}`, {
-    method: "POST", redirect: "error",
-    headers: { cookie, origin: appOrigin, "content-type": "application/json" },
-    body: JSON.stringify({ conversationId, message: "What should I do today?" }),
-  });
-  const readMessages = async id => dataOf(await admin.from("chat_messages").select("sender_role").eq("conversation_id", id));
-
-  const denied = await send("send", human.id);
+  const message = "What should I do today?";
+  const denied = await request("/api/chat/send", learner, { conversationId: human.id, message });
   assert.equal(denied.status, 403, "Sage must reject an owned human conversation");
   assert.deepEqual(await denied.json(), { error: "Invalid conversation" });
-  assert.deepEqual(await readMessages(human.id), []);
+  assert.deepEqual((await readMessages(human.id, learner, 200)).messages, []);
 
-  const allowed = await send("send", sage.id);
+  const allowed = await request("/api/chat/send", learner, { conversationId: sage.id, message });
   assert.equal(allowed.status, 200, "Sage must still accept an owned AI conversation");
   const reply = await allowed.json();
   assert.equal(reply.conversationId, sage.id);
   assert.equal(reply.actions?.[0]?.tool, "get_today_plan");
   assert.equal(reply.actions?.[0]?.status, "executed");
-  assert.deepEqual((await readMessages(sage.id)).map(row => row.sender_role).sort(), ["ai", "user"]);
+  const learnerMessages = (await readMessages(sage.id, learner, 200)).messages;
+  assert.deepEqual(learnerMessages.map(row => row.sender_role).sort(), ["ai", "user"]);
+  assert.equal(learnerMessages.find(row => row.sender_role === "ai").content, reply.reply);
+  assert.deepEqual(await readMessages(sage.id, mentor, 404), { error: "Not found" });
+  assert.deepEqual(dataOf(await mentor.session.from("chat_conversations").select("id").eq("id", sage.id)), []);
+  assert.deepEqual(dataOf(await mentor.session.from("chat_messages").select("id").eq("conversation_id", sage.id)), []);
 
-  const mentor = await send("mentor-send", human.id);
-  assert.equal(mentor.status, 200, "The human mentor endpoint must still accept its owned thread");
-  assert.deepEqual(await mentor.json(), { conversationId: human.id, sent: true });
-  assert.deepEqual(await readMessages(human.id), [{ sender_role: "user" }]);
-  console.log("Sage rejected the human thread without saving messages, answered in its AI thread, and preserved human chat through the mentor endpoint.");
+  const learnerSend = await request("/api/chat/mentor-send", learner, { conversationId: human.id, message });
+  assert.equal(learnerSend.status, 200);
+  assert.deepEqual(await learnerSend.json(), { conversationId: human.id, sent: true });
+
+  const mentorSend = await request("/api/chat/mentor-send", mentor, {
+    conversationId: human.id, targetUserId: learner.id, message: "Synthetic mentor reply.",
+  });
+  assert.equal(mentorSend.status, 200);
+  assert.deepEqual(await mentorSend.json(), { conversationId: human.id, sent: true });
+  for (const account of [learner, mentor]) {
+    const messages = (await readMessages(human.id, account, 200)).messages;
+    assert.deepEqual(messages.map(row => row.sender_role), ["user", "mentor"]);
+  }
+  console.log("Sage kept its private thread from the assigned mentor, saved its deterministic reply, and preserved two-way human chat.");
 } finally {
-  dataOf(await admin.auth.admin.deleteUser(user.id));
+  for (const id of accounts.reverse()) {
+    dataOf(await admin.auth.admin.deleteUser(id));
+  }
 }

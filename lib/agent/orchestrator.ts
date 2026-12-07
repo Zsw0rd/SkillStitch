@@ -198,11 +198,11 @@ export async function handleSageMessage(input: HandleSageInput): Promise<SageAge
 }
 
 export async function loadSageContext(admin: SupabaseClient, userId: string, profile: AgentProfile, learning: { role: string; level: string; skills: { name: string; score: number | null; target: number }[] }): Promise<SageContext> {
-  const today = localDate(profile.timezone);
   const [{ tasks }, goals] = await Promise.all([
     loadActivePlan(admin, userId),
     admin.from("agent_goals").select("id,title,target_date,status").eq("user_id", userId).in("status", ["active", "paused"]).order("created_at").limit(5).abortSignal(AbortSignal.timeout(5000)),
   ]);
+  const today = localDate(profile.timezone);
   const horizonEnd = addDays(today, 6);
   return {
     today, timezone: profile.timezone, role: learning.role, level: learning.level, skills: learning.skills,

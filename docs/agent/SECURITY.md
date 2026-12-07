@@ -9,7 +9,8 @@
   3. It applies `toolPolicy`. Every model-proposed write waits for the learner's approval, including routine changes to their plan and settings. Read tools and explicit deterministic commands follow their existing policy.
   4. It confirms ownership through `user_id` predicates or RPCs that check ownership.
 - **Untrusted input:** bounded track, skill, goal and task labels are cleaned of control characters and angle brackets inside `<LEARNER_CONTEXT>`. The system prompt treats that block as data. The current message and bounded conversation history remain untrusted even when they contain markup or ask Sage to bypass policy.
-- **Chat history is not authority.** A learner can insert `ai` rows into their own AI conversation under the existing `chat_msg_insert` policy. No permission decision reads chat history.
+- **Chat access.** Learners can read their Sage conversations. Assigned mentors can read and participate in human mentor conversations. Administrator moderation keeps its database access to both types.
+- **Message authorship.** Signed-in learners and mentors write their own messages through authenticated permissions. The chat server validates conversation ownership and type before using the service-role function to save a Sage reply. The demo server keeps replies in its isolated guest store. Chat history remains untrusted input for permission decisions.
 
 ## Integrity guarantees
 

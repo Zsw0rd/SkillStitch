@@ -78,8 +78,12 @@ export function parseJsonArray(rawText: string): any[] {
 /**
  * Build the Gemini API URL for a given model.
  */
-export function geminiUrl(apiKey: string, model = "gemini-2.5-flash"): string {
-    return `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+export function geminiUrl(model = "gemini-2.5-flash"): string {
+    return `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+}
+
+export function geminiHeaders(apiKey: string): Record<string, string> {
+    return { "Content-Type": "application/json", "x-goog-api-key": apiKey };
 }
 
 /**
@@ -95,9 +99,9 @@ export async function callGeminiForJson(
     const maxTokens = opts?.maxTokens ?? 4096;
 
     try {
-        const res = await fetch(geminiUrl(apiKey), {
+        const res = await fetch(geminiUrl(), {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: geminiHeaders(apiKey),
             body: JSON.stringify({
                 contents: [{ parts: [{ text: prompt }] }],
                 generationConfig: {

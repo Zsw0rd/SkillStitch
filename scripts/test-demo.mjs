@@ -23,6 +23,21 @@ try {
   const userB = (await call(b, "/api/demo/user")).data.user;
   assert.notEqual(userA.id, userB.id);
   for (const jar of [a, b]) await call(jar, "/api/demo/lease", { tab: "http-test" });
+  const { data: demoChat } = await call(a, "/api/demo/db", {
+    table: "chat_conversations", operation: "insert", values: { is_ai: true, title: "Synthetic Sage chat" }, single: "required",
+  });
+  const forgedDemoReply = await fetch(base + "/api/demo/db", {
+    method: "POST", headers: { Cookie: a.cookie, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      table: "chat_messages", operation: "insert",
+      values: { conversation_id: demoChat.id, sender_role: "ai", content: "Synthetic browser write." },
+    }),
+  });
+  assert.equal(forgedDemoReply.status, 403);
+  const demoMessages = await call(a, "/api/demo/db", {
+    table: "chat_messages", filters: [{ column: "conversation_id", op: "eq", value: demoChat.id }],
+  });
+  assert.deepEqual(demoMessages.data, []);
   // Personal goals retain a supported track so lessons remain available.
   const originalProfile = (await call(a, "/api/demo/db", { table: "profiles", filters: [{ column: "id", op: "eq", value: userA.id }], single: "required" })).data;
   await call(a, "/api/demo/db", { table: "profiles", operation: "update", filters: [{ column: "id", op: "eq", value: userA.id }], values: { custom_target_role: "Accessible learning tools builder", target_role_id: originalProfile.target_role_id } });

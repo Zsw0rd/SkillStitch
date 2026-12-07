@@ -45,9 +45,9 @@ const getTodayPlan = define({
   schema: z.object({}).strict(),
   summarize: () => "Read today's plan",
   async execute(ctx) {
-    const today = localDate(ctx.profile.timezone, ctx.now);
     const { plan, tasks } = await loadActivePlan(ctx.admin, ctx.userId);
     if (!plan) return { ok: true, message: "You don't have a plan yet.", data: { tasks: [] } };
+    const today = localDate(ctx.profile.timezone, ctx.now);
     const todays = tasks.filter(task => task.scheduled_date === today && task.status !== "cancelled");
     return { ok: true, message: todays.length ? `${todays.length} activit${todays.length === 1 ? "y" : "ies"} planned today.` : "Nothing is planned for today.", data: { today, tasks: todays.map(task => ({ id: task.id, title: task.title, minutes: task.minutes, status: task.status, kind: task.kind, reason: task.reason })) } };
   },

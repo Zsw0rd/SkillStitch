@@ -13,14 +13,15 @@ export async function GET(req: Request) {
     // Verify access
     const { data: conv } = await supabase
         .from("chat_conversations")
-        .select("user_id")
+        .select("user_id, is_ai")
         .eq("id", conversationId)
         .maybeSingle();
 
     if (!conv) return NextResponse.json({ error: "Not found" }, { status: 404 });
 
-    // Allow access if: user owns the conversation, or is a mentor assigned to that student
     if (conv.user_id !== user.id) {
+        if (conv.is_ai) return NextResponse.json({ error: "Not found" }, { status: 404 });
+
         const { data: assignment } = await supabase
             .from("mentor_assignments")
             .select("id")

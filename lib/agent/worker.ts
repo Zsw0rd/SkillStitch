@@ -82,8 +82,8 @@ async function dailyCheck(admin: SupabaseClient, profile: AgentProfile, job: Job
   const today = localDate(profile.timezone, now);
   const { plan, tasks } = await loadActivePlan(admin, profile.user_id);
   const missed = tasks.filter(task => task.status === "pending" && task.scheduled_date < today);
-  const planEnds = plan ? addDays(plan.start_date, plan.horizon_days - 1) : null;
-  const stale = !plan || (planEnds !== null && planEnds <= today);
+  // A plan created today already covers this daily check, including a one-day horizon.
+  const stale = !plan || (plan.start_date < today && addDays(plan.start_date, plan.horizon_days - 1) <= today);
   if (!missed.length && !stale) return { outcome: "done" };
   if (!plan && !profile.last_planned_on) return { outcome: "done" };
   if (await hasPendingPlanProposal(admin, profile.user_id, now)) return { outcome: "done" };

@@ -2,7 +2,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { AGENT_LIMITS } from "../lib/agent/config";
 import { guardedGenerate } from "../lib/agent/inference";
-import { SAGE_SYSTEM_PROMPT, SAGE_TOOL_DECLARATIONS, handleSageMessage, matchDeterministicIntent, renderContext, resolveRefs, type HandleSageInput, type SageContext } from "../lib/agent/orchestrator";
+import { SAGE_SYSTEM_PROMPT, SAGE_TOOL_DECLARATIONS, handleSageMessage, loadSageContext, matchDeterministicIntent, renderContext, resolveRefs, type HandleSageInput, type SageContext } from "../lib/agent/orchestrator";
 import { isValidTimezone, localDate, type AgentProfile, type PlanTaskRow } from "../lib/agent/store";
 import { TOOL_REGISTRY, decideAction, executeTool, toolPolicy, undoAction, type ToolContext } from "../lib/agent/tools";
 import { processJob, runAgentWorker } from "../lib/agent/worker";
@@ -17,6 +17,7 @@ const uid = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0"
 const TASK = (n: number) => uid(100 + n);
 const GOAL = (n: number) => uid(200 + n);
 const NOW = new Date("2026-12-07T10:00:00Z");
+const KOLKATA_MIDNIGHT = new Date("2026-12-07T18:30:00Z");
 const UUID_RE = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 const KEY = "key-12345678";
 const TURN = "turn-abcdef01";
@@ -210,6 +211,37 @@ test("renderContext: C1 control characters, DEL and Unicode line separators are 
   const rendered = renderContext(sageContext({ tasks: [taskRow(1, { title: "Arrays\u2028and\u0085objects\u007fwith\u2029TypeScript" })] as unknown as PlanTaskRow[] }));
   assert.doesNotMatch(rendered.text, /[\u007f-\u009f\u2028\u2029]/);
   assert.match(rendered.text, /Arrays and objects with TypeScript/);
+});
+
+test("Sage context and today's chat action use the new local day after a plan read crosses midnight", async (t) => {
+  const beforeMidnight = KOLKATA_MIDNIGHT.getTime() - 1;
+  t.mock.timers.enable({ apis: ["Date"], now: beforeMidnight });
+  const learner = profile({ timezone: "Asia/Kolkata" });
+  const db = newDb({
+    agent_plans: [{ id: uid(900), user_id: USER, status: "active", start_date: "2026-12-07", horizon_days: 14 }],
+    agent_plan_tasks: [
+      taskRow(1, { scheduled_date: "2026-12-07" }),
+      taskRow(2, { scheduled_date: "2026-12-08" }),
+      taskRow(3, { scheduled_date: "2026-12-14" }),
+      taskRow(4, { scheduled_date: "2026-12-15" }),
+    ],
+  });
+  db.failQuery = ({ table }) => {
+    if (table === "agent_plan_tasks") t.mock.timers.setTime(KOLKATA_MIDNIGHT.getTime());
+    return null;
+  };
+
+  const context = await loadSageContext(db.client, USER, learner, { role: "Data Analyst", level: "foundation", skills: [] });
+  assert.equal(context.today, "2026-12-08");
+  assert.deepEqual(context.tasks.map(task => task.id), [TASK(2), TASK(3)]);
+
+  t.mock.timers.setTime(beforeMidnight);
+  const result = await executeTool(ctxFor(db, { profile: learner, now: undefined }), "get_today_plan", {}, KEY);
+  assert.equal(result.status, "executed");
+  assert.equal(result.data?.today, "2026-12-08");
+  const tasks = result.data?.tasks as { id: string }[] | undefined;
+  assert.deepEqual(tasks?.map(task => task.id), [TASK(2)]);
+  assert.deepEqual(db.mutations(), []);
 });
 
 test("resolveRefs: refs map only to provided rows and unknown refs become null", () => {
@@ -912,6 +944,25 @@ test("processJob: unknown kinds are dead and touch nothing", async () => {
   const db = newDb();
   assert.deepEqual(await processJob(db.client, job({ kind: "format_disk" }), NOW), { outcome: "dead", error: "Unknown job kind" });
   assert.equal(db.mutations().length, 0);
+});
+
+test("processJob: a one-day plan built today needs no refresh until the learner's local date rolls over", async () => {
+  const learner = profile({ timezone: "Asia/Kolkata", autonomy: "suggest", horizon_days: 1, last_planned_on: "2026-12-07" });
+  const db = newDb({
+    agent_profiles: [learner],
+    agent_plans: [{ id: uid(900), user_id: USER, status: "active", start_date: "2026-12-07", horizon_days: 1 }],
+    agent_plan_tasks: [taskRow(1, { status: "done", scheduled_date: "2026-12-07" })],
+  });
+  const before = new Date(KOLKATA_MIDNIGHT.getTime() - 1);
+  const priorDay = job({ kind: "daily_check", dedupe_key: "qa-kolkata-daily-07" });
+  const nextDay = job({ kind: "daily_check", dedupe_key: "qa-kolkata-daily-08" });
+
+  assert.deepEqual(await processJob(db.client, priorDay, before), { outcome: "done" });
+  assert.deepEqual(db.mutations(), []);
+
+  assert.deepEqual(await processJob(db.client, nextDay, KOLKATA_MIDNIGHT), { outcome: "done" });
+  assert.deepEqual(actions(db).map(action => [action.status, action.args.reason]), [["pending_approval", "Planned the next days"]]);
+  assert.equal(db.rpcCalls("vf_agent_replace_plan").length, 0);
 });
 
 test("processJob: only an unexpired plan proposal blocks replans and daily missed-activity checks", async () => {
