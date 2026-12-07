@@ -14,16 +14,54 @@ test("overview exposes a useful learning sequence and practical navigation",asyn
   await expect(page.getByRole("heading",{name:"This week’s route"})).toBeVisible();
   await expect(page.getByRole("link",{name:"Open practical studio",exact:true})).toBeVisible();
   const mainNavigation=page.getByRole("navigation",{name:"Main navigation"});
-  await expect(mainNavigation.getByRole("link")).toHaveText(["Overview","Career","Roadmap","Practice","Progress","Guidance"]);
+  const categories=[
+    ["Career",["Career explorer","Resume studio","Job preparation"]],
+    ["Roadmap",["Learning roadmap","Saved roadmaps"]],
+    ["Practice",["Daily assessment","Practice lab","Practical studio"]],
+    ["Progress",["Learning progress","Skill Passport"]],
+    ["Guidance",["Mentor space","Sage agent"]],
+  ];
+  await expect(mainNavigation.getByRole("link")).toHaveText(["Overview"]);
+  await expect(mainNavigation.getByRole("link",{name:"Overview"})).toHaveAttribute("aria-current","page");
+  await expect(mainNavigation.getByRole("button")).toHaveText(categories.map(([name])=>name));
+  for(const [name] of categories){
+    await expect(mainNavigation.getByRole("button",{name,exact:true})).toHaveAttribute("aria-expanded","false");
+  }
   await expect(page.getByText("XP tracks participation, not job readiness.")).toBeVisible();
   await page.screenshot({path:info.outputPath("overview-desktop.png"),fullPage:true});
-  await mainNavigation.getByRole("link",{name:"Practice",exact:true}).click();
+
+  const career=mainNavigation.getByRole("button",{name:"Career",exact:true});
+  await career.press("Enter");
+  await expect(career).toHaveAttribute("aria-expanded","true");
+  await expect(mainNavigation.getByRole("link",{name:"Job preparation"})).toBeVisible();
+  await career.press("Space");
+  await expect(career).toHaveAttribute("aria-expanded","false");
+  await expect(mainNavigation.getByRole("link",{name:"Job preparation"})).toHaveCount(0);
+
+  let previous;
+  for(const [name, destinations] of categories){
+    const category=mainNavigation.getByRole("button",{name,exact:true});
+    await category.click();
+    await expect(category).toHaveAttribute("aria-expanded","true");
+    if(previous) await expect(previous).toHaveAttribute("aria-expanded","false");
+    const panelId=await category.getAttribute("aria-controls");
+    expect(panelId).toBeTruthy();
+    const panel=mainNavigation.locator("[id="+JSON.stringify(panelId)+"]");
+    await expect(panel.getByRole("link")).toHaveText(destinations);
+    previous=category;
+  }
+
+  const practice=mainNavigation.getByRole("button",{name:"Practice",exact:true});
+  await practice.click();
+  await mainNavigation.getByRole("link",{name:"Daily assessment",exact:true}).click();
   const practiceTools=page.getByRole("navigation",{name:"Practice tools"});
+  await expect(practice).toHaveAttribute("aria-expanded","true");
+  await expect(mainNavigation.getByRole("link",{name:"Daily assessment",exact:true})).toHaveAttribute("aria-current","page");
   await expect(practiceTools.getByRole("link",{name:"Daily assessment"})).toHaveAttribute("aria-current","page");
   await practiceTools.getByRole("link",{name:"Practical studio"}).click();
   await expect(page).toHaveURL(/\/practical$/);
   await expect(practiceTools.getByRole("link",{name:"Practical studio"})).toHaveAttribute("aria-current","page");
-  await expect(mainNavigation.getByRole("link",{name:"Practice",exact:true})).toHaveAttribute("aria-current","location");
+  await expect(mainNavigation.getByRole("link",{name:"Practical studio",exact:true})).toHaveAttribute("aria-current","page");
 });
 
 test("Progress combines skill targets, history and recommendations, including previous links",async({page})=>{
@@ -122,9 +160,18 @@ test("phone layouts stay within the viewport with readable controls",async({page
   await page.goto("/dashboard");
   await page.getByRole("button",{name:"Open navigation"}).click();
   const drawer=page.getByRole("dialog",{name:"Workspace navigation"});
-  await drawer.getByRole("link",{name:"Roadmap",exact:true}).click();
+  const roadmap=drawer.getByRole("button",{name:"Roadmap",exact:true});
+  await roadmap.click();
+  await expect(roadmap).toHaveAttribute("aria-expanded","true");
+  await expect(drawer.getByRole("link",{name:"Saved roadmaps",exact:true})).toBeVisible();
+  await drawer.getByRole("link",{name:"Learning roadmap",exact:true}).click();
   await expect(drawer).toHaveCount(0);
   await expect(page.getByRole("navigation",{name:"Roadmap tools"}).getByRole("link",{name:"Saved roadmaps"})).toBeVisible();
+  await page.getByRole("button",{name:"Open navigation"}).click();
+  await expect(roadmap).toHaveAttribute("aria-expanded","true");
+  await expect(drawer.getByRole("link",{name:"Learning roadmap",exact:true})).toHaveAttribute("aria-current","page");
+  await page.keyboard.press("Escape");
+  await expect(drawer).toHaveCount(0);
   for(const route of ["/dashboard","/roadmap","/careers","/practical","/progress","/careers/job-gap"]){
     await page.goto(route);
     await expect(page.locator("h1")).toBeVisible();
