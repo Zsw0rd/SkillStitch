@@ -1,17 +1,14 @@
 # Sage agent — known issues and limitations
 
-## Not yet validated
+## Validation limits
 
-- **Educational validity.** Planner weights (`DEFAULT_PLANNER_WEIGHTS`) and the autonomy defaults are initial heuristics. They have **not** been validated with real learners.
-- **Hosted rollout pending.** Verification covers the disposable PostgreSQL 17 harness and an isolated local Supabase instance with synthetic learners. [Test results](TEST_RESULTS.md)
-- **Small evaluation.** Model results in `MODEL_EVALUATION.md` come from a 40-case synthetic dataset. They indicate relative behaviour, not production accuracy.
+- **Educational validity.** Planner weights (`DEFAULT_PLANNER_WEIGHTS`) and autonomy defaults are initial heuristics. Measuring learner outcomes remains future work.
+- **Small evaluation.** The 40-case synthetic model benchmark measures relative tool-calling performance. Live Gemini use in the beta requires verification of paid-tier billing and learner eligibility. [Model evaluation](MODEL_EVALUATION.md)
 
 ## Operational
 
-- **No automatic scheduler on Vercel.** `vercel.json` has no cron entry, so production must configure one of these:
-  - an external or Vercel cron calling `GET /api/agent/cron` with `CRON_SECRET`;
-  - pg_cron, which only enqueues jobs: workers still run through the cron route or after agent mutations.
-- **Inline worker scope.** The inline `after()` worker processes any learner's ready jobs, up to 3 jobs in 6 s, so one request may do another learner's routine work.
+- **Scheduled execution.** Production Vercel cron is registered for 04:00 UTC daily. Manual authenticated execution and the first scheduled invocation both passed. Supabase `pg_cron` handles database sweeps and pruning. [Scheduled production cron](TEST_RESULTS.md#december-7-scheduled-production-cron)
+- **Inline worker scope.** A bounded inline `after()` worker can process another enrolled learner's ready job. It is limited to three jobs with a six-second budget.
 - **Proposal blocking.** A pending plan proposal suppresses automatic plan changes, including missed-task rescheduling, while it awaits a decision. The Control Centre explains the hold. The worker stops applying the hold at expiry, even before the scheduler updates the stored status.
 - **Approximate context dates.** `loadSageContext` uses the server's view of the learner's local date. A task list near midnight may lag by one plan refresh.
 - **Budget day boundary.** Budgets reset at UTC midnight. The existing Sage subscription message limit still applies on top of them.

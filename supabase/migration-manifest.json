@@ -17,6 +17,7 @@
     "supabase/migrations/20261110130100_ungraded_resource_seed.sql",
     "supabase/migrations/20261205120000_practical_run_results.sql",
     "supabase/migrations/20261205130000_subscriptions.sql",
-    "supabase/migrations/20261205140000_sage_agent.sql"
+    "supabase/migrations/20261205140000_sage_agent.sql",
+    "supabase/migrations/20261206120000_chat_conversation_type.sql"
   ]
 }

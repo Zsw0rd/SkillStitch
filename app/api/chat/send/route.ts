@@ -35,11 +35,13 @@ async function handlePOST(req: Request) {
     if (convId) {
         const { data: conv } = await supabase
             .from("chat_conversations")
-            .select("user_id")
+            .select("id")
             .eq("id", convId)
+            .eq("user_id", user.id)
+            .eq("is_ai", true)
             .maybeSingle();
 
-        if (!conv || conv.user_id !== user.id) {
+        if (!conv) {
             return NextResponse.json({ error: "Invalid conversation" }, { status: 403 });
         }
     }
