@@ -6,6 +6,7 @@ import { MotionConfig } from "framer-motion";
 import { activateModal, trapTabKey } from "@/lib/focusManagement";
 import {
   BookOpen,
+  ChevronDown,
   ChevronRight,
   ClipboardCheck,
   Dumbbell,
@@ -77,11 +78,6 @@ const learnerPageTitles = new Map([
   ["/practical/sql", "SQL practical"],
 ]);
 
-const learnerNavigation = [{
-  label: "",
-  items: learnerSections.map(({ label, icon, pages }) => ({ label, icon, href: pages[0].href })),
-}];
-
 function staffGroups(role: string) {
   const groups = [
     {
@@ -136,7 +132,7 @@ export function WorkspaceShell({
   const trigger = useRef<HTMLButtonElement>(null);
   const previousPathname = useRef(pathname);
   const pendingArrivalFocus = useRef(true);
-  const groups = role ? staffGroups(role) : learnerNavigation;
+  const groups = role ? staffGroups(role) : [];
   const navigationGroups = role && learnerAccess
     ? [...groups, { label: "Learning", items: [{ href: "/dashboard", icon: BookOpen, label: "My learning workspace" }] }]
     : groups;
@@ -151,7 +147,7 @@ export function WorkspaceShell({
     .filter((page) => pathname === page.href || pathname.startsWith(page.href + "/"))
     .sort((a, b) => b.href.length - a.href.length)[0];
   const section = role ? undefined : learnerSections.find(({ pages }) => pages.some(({ href }) => current?.href === href));
-  const activeNavigationHref = section?.pages[0].href ?? current?.href;
+  const [openCategory, setOpenCategory] = useState<string | null>(section?.label ?? null);
   const pageTitle = (!role && learnerPageTitles.get(pathname)) || current?.label || "Workspace";
   const initials = displayName
     .split(/\s+/)
@@ -161,7 +157,8 @@ export function WorkspaceShell({
     .toUpperCase();
   useEffect(() => {
     setMenuOpen(false);
-  }, [pathname]);
+    setOpenCategory(section?.label ?? null);
+  }, [pathname, section]);
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 901px)");
     const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
@@ -250,7 +247,7 @@ export function WorkspaceShell({
           <X size={18} />
         </button>
         <nav aria-label="Main navigation" className={role ? "pb-6" : "pt-7 pb-6"}>
-          {navigationGroups.map((group) => (
+          {role ? navigationGroups.map((group) => (
             <div key={group.label}>
               {group.label && <div className="nav-group-label">{group.label}</div>}
               {group.items.map((item) => (
@@ -258,9 +255,9 @@ export function WorkspaceShell({
                   key={item.href}
                   href={item.href}
                   className="workspace-nav-link"
-                  data-active={activeNavigationHref === item.href}
+                  data-active={current?.href === item.href}
                   aria-current={
-                    activeNavigationHref === item.href
+                    current?.href === item.href
                       ? pathname === item.href ? "page" : "location"
                       : undefined
                   }
@@ -271,7 +268,55 @@ export function WorkspaceShell({
                 </Link>
               ))}
             </div>
-          ))}
+          )) : learnerSections.map(({ label, icon: Icon, pages }) => {
+            const firstPage = pages[0];
+            const expanded = openCategory === label;
+            const active = section?.label === label;
+            const listId = `workspace-category-${firstPage.href.slice(1)}`;
+
+            if (pages.length === 1) {
+              return (
+                <Link key={label} href={firstPage.href} className="workspace-nav-link" data-active={active}
+                  aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}>
+                  <Icon size={17} strokeWidth={1.65} />
+                  <span>{label}</span>
+                </Link>
+              );
+            }
+
+            return (
+              <div key={label}>
+                <button
+                  type="button"
+                  className="workspace-nav-link w-full text-left"
+                  data-active={active}
+                  aria-expanded={expanded}
+                  aria-controls={listId}
+                  onClick={() => setOpenCategory(expanded ? null : label)}
+                >
+                  <Icon size={17} strokeWidth={1.65} />
+                  <span>{label}</span>
+                  <ChevronDown size={15} aria-hidden="true" className={`ml-auto ${expanded ? "rotate-180" : ""}`} />
+                </button>
+                <ul id={listId} hidden={!expanded} className="ml-5 border-l border-line pl-2">
+                  {pages.map(({ href, label: pageLabel }) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        prefetch={false}
+                        className="workspace-nav-link"
+                        data-active={current?.href === href}
+                        aria-current={current?.href === href ? pathname === href ? "page" : "location" : undefined}
+                        onClick={() => setMenuOpen(false)}
+                      >
+                        {pageLabel}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </nav>
         <div className="mt-auto shrink-0">
           {!role && (
