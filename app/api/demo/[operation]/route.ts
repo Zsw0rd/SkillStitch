@@ -29,6 +29,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ ope
       return NextResponse.json({ ok: true });
     }
     if (!token) return NextResponse.json({ error: "Demo session ended" }, { status: 401 });
+    if (operation === "db" && body?.table === "chat_messages" && ["insert", "upsert", "update"].includes(body.operation)) {
+      return NextResponse.json({ error: "Use the chat API to write messages" }, { status: 403 });
+    }
     const data = await demoService(operation === "db" ? "query" : operation, body, token);
     return NextResponse.json(data, { headers: { "Cache-Control": "no-store" } });
   } catch (error: any) {

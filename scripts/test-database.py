@@ -53,10 +53,34 @@ def main():
         db.execute((ROOT / "supabase/tests/sage_agent.sql").read_text(encoding="utf8"))
         db.execute((ROOT / "supabase/tests/chat_conversation_type.sql").read_text(encoding="utf8"))
         print("PASS chat conversation classification and existing mentor and clear flows")
+        db.execute((ROOT / "supabase/tests/sage_chat_privacy.sql").read_text(encoding="utf8"))
+        print("PASS Sage chat privacy, provenance, moderation and human mentor messaging")
         skill = str(db.execute("select id from public.skills order by name limit 1").fetchone()[0])
         learners = [str(uuid4()), str(uuid4())]
         for learner in learners:
             db.execute("insert into auth.users(id) values(%s)", (learner,))
+    # A reply holds the ownership check until its own transaction finishes.
+    with psycopg.connect(uri, autocommit=True) as db:
+        ai_chat = db.execute(
+            "insert into public.chat_conversations(user_id,is_ai) values(%s,true) returning id",
+            (learners[0],),
+        ).fetchone()[0]
+        try:
+            with psycopg.connect(uri) as writer:
+                writer.execute("set local role service_role")
+                writer.execute("select public.vf_save_ai_chat_message(%s,%s,'Synthetic locked reply')", (ai_chat, learners[0]))
+                try:
+                    with db.transaction():
+                        db.execute("set local lock_timeout = '500ms'")
+                        db.execute("update public.chat_conversations set user_id=%s where id=%s", (learners[1], ai_chat))
+                except psycopg.errors.LockNotAvailable:
+                    pass
+                else:
+                    raise AssertionError("Conversation ownership changed before the AI reply committed")
+        finally:
+            db.execute("delete from public.chat_conversations where id=%s", (ai_chat,))
+        print("PASS concurrent Sage reply holds conversation ownership until commit")
+
     shared_id = str(uuid4())
 
     def submit(user, submission):

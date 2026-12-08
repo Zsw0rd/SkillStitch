@@ -8,7 +8,13 @@ Resume from this file. Do not reconstruct context from the full chat. Source of 
 
 - The first scheduled Vercel cron returned HTTP 200 at 09:47:41 IST. Read-only Supabase checks found that two daily checks and two weekly summaries completed seconds later. The queue had ten completed jobs and no queued, running or dead jobs. [Scheduled production cron](TEST_RESULTS.md#december-7-scheduled-production-cron)
 - Google AI Studio showed the SkillStitch project on the Free tier. The masked key listed for that project matched the production Vercel key's suffix. Paid billing and cohort eligibility remain open before model-enabled expansion. [Model access check](TEST_RESULTS.md#december-7-model-access-check)
-- Rehearsed the chat privacy migration upgrade on disposable PostgreSQL 17. The release CLI applied only the pending chat migration and verified the checksum ledger. The matching application and migration are still local. [Local chat privacy checks](TEST_RESULTS.md#local-chat-privacy-follow-up)
+- Rehearsed the chat privacy migration upgrade on disposable PostgreSQL 17. The release CLI applied only the pending chat migration and verified the checksum ledger. [Local chat privacy checks](TEST_RESULTS.md#local-chat-privacy-follow-up)
+- After release approval, applied and verified the production chat privacy migration. PR #22 merged as `fa58d50` with a tree identical to the tested head `aa49418`. Vercel deployed it to the primary domain, and hosted Sage and mentor chat smoke checks passed. [Chat privacy release checks](TEST_RESULTS.md#december-7-chat-privacy-release)
+
+## Local chat and planner hardening
+
+- The application and append-only migration on `codex/sage-chat-hardening` keep Sage history with the learner while preserving administrator moderation and normal assigned mentor access to human chats. New assistant replies for signed-in learners are saved through the service-role writer, and the legacy Gemini calls use header credentials. The demo database endpoint leaves message creation and edits to server APIs. [Security and privacy](SECURITY.md)
+- Sage resolves the learner's local day after loading the plan. The daily worker leaves a fresh one-day plan in place until the next local day. Existing proposal holds and planner defaults remain in force. [Hardening checks](TEST_RESULTS.md#local-chat-and-planner-hardening)
 
 ## December 6 continuation
 
@@ -18,9 +24,9 @@ Resume from this file. Do not reconstruct context from the full chat. Source of 
 - Recorded [Implementation plan](IMPLEMENTATION_PLAN.md), [Implementation progress](IMPLEMENTATION_PROGRESS.md) and [Model evaluation](MODEL_EVALUATION.md). Selected `gemini-3.1-flash-lite` as the default after it passed 35 of 40 live cases. Gemini 2.5 Flash-Lite returned HTTP 404 on the evaluation project.
 - Added the approval-hold notice, aligned worker expiry with the approval API, and made the database pause stop new worker claims. [Controlled beta rollout](BETA_ROLLOUT.md)
 - Verified the enabled deterministic flow against local Supabase in Chromium, including cohort access, evidence-driven approval behind newer activity, export, and global pause. [Test results](TEST_RESULTS.md)
-- The controlled deterministic beta is live for two synthetic learners and the owner's confirmed account. PR #21 merged as `828e4d1`. The verified TLS connection and encrypted PostgreSQL backup preceded the hosted migration. Vercel deploy `dpl_3QknKiWkcaT9DSnHRQVSu12PY76A` serves the primary domain. Both model switch layers are off. An additional synthetic account verified the exclusion gate. [Released PR](https://github.com/Zsw0rd/SkillStitch/pull/21) · [Test results](TEST_RESULTS.md)
+- The controlled deterministic beta is live for two synthetic learners and the owner's confirmed account. PR #21 merged as `828e4d1`. The verified TLS connection and encrypted PostgreSQL backup preceded the hosted migration. Vercel deploy `dpl_3QknKiWkcaT9DSnHRQVSu12PY76A` served the initial beta at the primary domain. Both model switch layers are off. An additional synthetic account verified the exclusion gate. [Released PR](https://github.com/Zsw0rd/SkillStitch/pull/21) · [Test results](TEST_RESULTS.md)
 - The hosted follow-up covered deterministic chat, pause and undo, and notification ownership with the two enrolled synthetic learners. The queue had six completed jobs and the Sage model-call ledger remained empty. [Hosted test results](TEST_RESULTS.md#hosted-deterministic-beta-verification)
-- The local follow-up on `codex/sage-beta-followup` keeps human mentor threads out of Sage chat. The AI reply endpoint checks conversation ownership and type, and an append-only database migration keeps a conversation's type fixed after creation. Review the paired application and database changes before releasing them. [Database releases](../DATABASE_RELEASES.md)
+- The local follow-up added Sage chat checks for conversation owner and type to keep human mentor threads out of Sage. An append-only migration made conversation type immutable after creation. [Local chat privacy checks](TEST_RESULTS.md#local-chat-privacy-follow-up)
 
 ---
 
@@ -131,11 +137,12 @@ Originally recorded as `todo` tests in `tests/agent-core.test.ts`. Both now run 
 
 ### Remaining checks
 
-- Review and release the matching chat route and immutability migration together. The hosted Sage migration checksum matches and the chat migration is still pending. Require green CI, a verified backup, a checksum-aware database upgrade and a hosted chat smoke test. [Database releases](../DATABASE_RELEASES.md)
+- The chat and planner hardening changes are local. Coordinate the matching application and database release. The migration requires the server-side reply writer, and the current chat route saves replies with authenticated permissions. Use the existing learning maintenance switch to pause chat sends during cutover, verify the new migration ledger and deploy the matching app before resuming. [Database releases](../DATABASE_RELEASES.md)
 - Before any model-enabled expansion, verify paid-tier billing and cohort age and use eligibility under Gemini's terms. [Security and privacy](SECURITY.md)
-- Collect learner feedback and outcome evidence before changing planner weights or autonomy defaults. [Known issues](KNOWN_ISSUES.md)
 
 ### Should-do / polish
+
+- Collect learner feedback and outcome evidence before changing planner weights or autonomy defaults. [Known issues](KNOWN_ISSUES.md)
 - Planner: carried assess drop / review lane caps documented as intentional deviations in the planner worker report — leave unless product disagrees.
 
 ### Out of MVP (do not expand unless required)
