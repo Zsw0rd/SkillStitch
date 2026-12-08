@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { interviewQuestions, type InterviewPractice } from "../app/careers/job-gap/interview";
+import { interviewQuestions, type InterviewPractice } from "../app/(learner)/careers/job-gap/interview";
 import { analyzeJobPosting, type JobSkill } from "../lib/jobGap";
 
 const practice: InterviewPractice = {

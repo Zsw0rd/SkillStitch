@@ -19,7 +19,9 @@ function database({ profile = null as Record<string, unknown> | null, role = nul
         then(resolve: (result: any) => unknown, reject: (error: unknown) => unknown) {
           let result: any = { data: null, error: null };
           if (fail === table) result.error = { message: "Database unavailable" };
-          else if (operation === "select") result.data = table === "admin_users" ? (state.role ? { admin_role: state.role } : null) : state.profile ? { ...state.profile } : null;
+          else if (operation === "select") result.data = table === "admin_users"
+            ? (state.role ? { admin_role: state.role } : null)
+            : state.profile ? { ...state.profile, user_stats: state.stats && { user_id: state.stats.user_id } } : null;
           else {
             state.writes.push({ table, operation, values, options });
             if (table === "profiles") {
@@ -66,15 +68,16 @@ test("first Google signup completes the trigger-created profile instead of inser
   assert.equal(state.profile?.email, user.email);
   assert.equal(state.writes.some(write => write.table === "profiles" && write.operation === "insert"), false);
   assert.equal(state.stats?.level, 1);
+  assert.equal(state.writes.find(write => write.table === "user_stats")?.options.ignoreDuplicates, true);
 });
 
-test("returning Google users retain their edited profile, onboarding and earned XP", async () => {
+test("returning Google users retain their edited profile, onboarding and earned XP without a write", async () => {
   const { client, state } = database({ profile: { id: user.id, full_name: "Edited Name", email: user.email, phone: "new phone", course: "new course", onboarded: true }, stats: { user_id: user.id, xp: 870, level: 2, streak: 5 } });
   assert.equal(await completeSignIn(client, user, { next: "/roadmap" }), "/roadmap");
   assert.equal(state.profile?.full_name, "Edited Name");
   assert.equal(state.profile?.course, "new course");
   assert.equal(state.stats?.xp, 870);
-  assert.equal(state.writes.find(write => write.table === "user_stats")?.options.ignoreDuplicates, true);
+  assert.deepEqual(state.writes, []);
 });
 
 test("profile bootstrap also works when a deployment has no automatic profile trigger", async () => {

@@ -362,6 +362,53 @@ function subscriptionConflict(message: string): never {
   throw new BillingError(message, 409);
 }
 
+type ExistingCheckout = Awaited<ReturnType<typeof refreshSubscription>>;
+
+export async function prepareSubscriptionCheckout(
+  { row, subscription }: ExistingCheckout,
+  selection: { interval: BillingInterval; planId: string },
+  operations: {
+    verifyPlan: () => Promise<void>;
+    cancel: (id: string, atPeriodEnd: false) => Promise<unknown>;
+    refresh: (row: BillingSubscriptionRow) => Promise<ExistingCheckout>;
+  },
+  now = Date.now(),
+) {
+  if (row?.paid_through && Date.parse(row.paid_through) > now) {
+    subscriptionConflict("Your existing StitchUp access is still active.");
+  }
+  if (row && row.paid_count > 0 && (!row.current_period_end || Date.parse(row.current_period_end) > now)) {
+    subscriptionConflict("Your previous payment is still being verified. Refresh your billing status before opening another checkout.");
+  }
+
+  const unpaid = row?.status === "created" && row.paid_count === 0
+    && subscription?.status === "created" && subscription.paid_count === 0;
+  if (unpaid && row.billing_interval === selection.interval && subscription.plan_id === selection.planId
+    && subscription.expire_by && subscription.expire_by * 1000 > now) {
+    return subscription.id;
+  }
+  if (!unpaid && ((row && !terminalStatuses.has(row.status))
+    || (subscription && !terminalStatuses.has(subscription.status)))) {
+    subscriptionConflict("Your existing subscription is still open. Review its status before starting another.");
+  }
+
+  await operations.verifyPlan();
+  if (unpaid) {
+    try {
+      await operations.cancel(subscription.id, false);
+    } catch {
+      // A concurrent switch may already have closed this attempt. Confirm with Razorpay before replacing it.
+    }
+    const latest = await operations.refresh(row);
+    if (!latest.row || !latest.subscription
+      || !terminalStatuses.has(latest.row.status) || !terminalStatuses.has(latest.subscription.status)
+      || latest.row.paid_count !== 0 || latest.subscription.paid_count !== 0) {
+      subscriptionConflict("Could not close the previous unpaid checkout. Refresh your billing status and try again.");
+    }
+  }
+  return null;
+}
+
 export async function subscribeResponse(request: Request) {
   try {
     requireSameOrigin(request);
@@ -376,27 +423,19 @@ export async function subscribeResponse(request: Request) {
     const expectedPlan = configuration.plans[interval];
     const db = createAdminClient();
     const stored = await findSubscription(db, provider.mode, "user_id", userId);
-    if (stored?.provider_subscription_id) {
-      const { row, subscription } = await refreshSubscription(db, provider, stored);
-      if (row && billingStatus(row, configuration).tier === "pro") {
-        subscriptionConflict("Your existing Pro access is still active.");
-      }
-      if (row?.status === "created" && subscription?.status === "created" && subscription.paid_count === 0) {
-        if (row.billing_interval !== interval || row.provider_plan_id !== expectedPlan) {
-          subscriptionConflict("A checkout for your previous selection is still open. Try the same billing interval or wait for it to expire.");
-        }
-        if (!subscription.expire_by || subscription.expire_by * 1000 <= Date.now()) {
-          subscriptionConflict("Your previous checkout is expiring. Try again in a moment.");
-        }
-        return checkoutJson({ subscriptionId: subscription.id, keyId: provider.keyId });
-      }
-      if (row && !terminalStatuses.has(row.status)) {
-        subscriptionConflict("Your existing subscription is still open. Review its status before starting another.");
-      }
-    }
+    const existing = stored?.provider_subscription_id
+      ? await refreshSubscription(db, provider, stored)
+      : { row: null, subscription: null };
+    const availableId = await prepareSubscriptionCheckout(existing, { interval, planId: expectedPlan }, {
+      verifyPlan: async () => {
+        const plan = await provider.client.plans.fetch(expectedPlan);
+        if (!matchesSubscriptionPlan(plan, expectedPlan, interval)) throw new Error("Razorpay plan configuration is invalid.");
+      },
+      cancel: (id, atPeriodEnd) => provider.client.subscriptions.cancel(id, atPeriodEnd),
+      refresh: row => refreshSubscription(db, provider, row),
+    });
+    if (availableId) return checkoutJson({ subscriptionId: availableId, keyId: provider.keyId });
 
-    const plan = await provider.client.plans.fetch(expectedPlan);
-    if (!matchesSubscriptionPlan(plan, expectedPlan, interval)) throw new Error("Razorpay plan configuration is invalid.");
     const claimId = randomUUID();
     const { data: reserved, error } = await db.rpc("vf_reserve_billing_checkout", {
       p_user_id: userId, p_mode: provider.mode, p_interval: interval, p_claim_id: claimId,

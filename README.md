@@ -115,9 +115,9 @@ test credentials in the Dashboard before running checkout.
 [local ML setup and architecture](docs/LOCAL_ML.md) for evaluation results, limitations,
 production configuration, and troubleshooting.
 
-### Free and Pro subscriptions
+### Free and StitchUp subscriptions
 
-Compare plans at `/pricing`. SkillStitch Pro costs ₹199 monthly or ₹1,499 yearly.
+Compare plans at `/pricing`. StitchUp costs ₹199 monthly or ₹1,499 yearly.
 Follow the [subscription setup](docs/SUBSCRIPTIONS.md) to apply the billing migration,
 configure recurring Razorpay plans, and run the Test Mode checkout before enabling billing.
 

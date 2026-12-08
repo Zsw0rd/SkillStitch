@@ -40,7 +40,7 @@ export async function POST(request: Request) {
       p_id: "id" in input.data ? input.data.id : null,
       p_label: "label" in input.data ? input.data.label : null,
     });
-    if (error?.code === "42501") return respond({ error: "SkillStitch Pro is required to manage saved roadmaps." }, 403);
+    if (error?.code === "42501") return respond({ error: "StitchUp is required to manage saved roadmaps." }, 403);
     if (error) throw error;
     if (!data) return respond({ error: input.data.action === "save" ? "Choose a career direction first." : "This saved roadmap is unavailable." }, 404);
     return respond({ success: true });

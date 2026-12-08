@@ -67,7 +67,7 @@ export async function requireProAccess(client: SupabaseClient, user: Subscriptio
   const access = await getProFeatureAccess(client, user);
   if (access === "available") return null;
   if (access === "unavailable") return subscriptionUnavailableResponse();
-  return Response.json({ error: "This feature is available with SkillStitch Pro.", code: "pro_required", upgrade_url: "/pricing" }, {
+  return Response.json({ error: "This feature is available with StitchUp.", code: "pro_required", upgrade_url: "/pricing" }, {
     status: 403, headers: privateHeaders,
   });
 }
