@@ -202,9 +202,10 @@ export function PricingClient() {
     {loading && <p className="subscription-status" role="status">Checking your plan…</p>}
     {!loading && signedIn && status && <div className="subscription-status" role="status">
       <strong>{currentPro ? "StitchUp" : "SkillStitch Free"}</strong>
-      {status.status && <> · {status.status.replaceAll("_", " ")}</>}
+      {hasOpenMandate && status.status && <> · {status.status.replaceAll("_", " ")}</>}
       {status.mode === "test" && <> · test mode</>}
       {currentPro && periodDate && <><br />{periodLabel}: <strong>{periodDate}</strong></>}
+      {!currentPro && status.status === "expired" && periodDate && <><br />StitchUp access expired.</>}
       {canCancelMandate && <button type="button" onClick={() => setCancelConfirm((value) => !value)}>Cancel subscription</button>}
       {hasOpenMandate && !currentPro && !retryPayment && <button type="button" disabled={busy} onClick={() => void refreshBillingStatus()}>Refresh status</button>}
       {status.cancelAtPeriodEnd && <><br />Cancellation is scheduled; no further renewal is planned.</>}

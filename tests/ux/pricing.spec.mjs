@@ -1,5 +1,34 @@
 import { expect, test } from "@playwright/test";
 
+test.describe("expired Razorpay mandate", () => {
+  test.use({ timezoneId: "Asia/Kolkata" });
+
+  for (const { tier, currentPeriodEnd, plan, expected, unexpected } of [
+    {
+      tier: "pro", currentPeriodEnd: "2027-12-07T12:00:00Z", plan: "StitchUp",
+      expected: "StitchUp access ends: 7 December 2027", unexpected: "expired",
+    },
+    {
+      tier: "free", currentPeriodEnd: "2026-12-07T12:00:00Z", plan: "SkillStitch Free",
+      expected: "StitchUp access expired.", unexpected: "StitchUp access ends",
+    },
+  ]) {
+    test(`pricing shows the correct access status for ${plan}`, async ({ page }) => {
+      await page.clock.setFixedTime(new Date("2026-12-08T12:00:00Z"));
+      await page.route("**/api/billing/status", route => route.fulfill({ json: {
+        tier, status: "expired", interval: "yearly", currentPeriodEnd,
+        cancelAtPeriodEnd: false, checkoutEnabled: true, mode: "live",
+      } }));
+
+      await page.goto("/pricing");
+      const summary = page.getByRole("status").filter({ hasText: plan });
+      await expect(summary.getByText(plan, { exact: true })).toBeVisible();
+      await expect(summary).toContainText(expected);
+      await expect(summary).not.toContainText(unexpected);
+    });
+  }
+});
+
 test("StitchUp checkout can switch both ways after dismissal", async ({ page }) => {
   const attempted = [];
   let pending = null;
