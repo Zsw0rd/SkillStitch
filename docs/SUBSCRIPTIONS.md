@@ -1,6 +1,6 @@
 # SkillStitch subscriptions
 
-SkillStitch accounts start on Free. Pro costs ₹199 per month or ₹1,499 per year. Each interval renews through Razorpay until the learner cancels or the authorization reaches its supported term. Learners manage billing under **Plans & billing** or at `/pricing`.
+SkillStitch accounts start on Free. StitchUp costs ₹199 per month or ₹1,499 per year. Each interval renews through Razorpay until the learner cancels or the authorization reaches its supported term. Learners manage billing under **Plans & billing** or at `/pricing`.
 
 ## Configure an environment
 
@@ -14,10 +14,10 @@ If checkout runs behind preview protection, point Razorpay at a public installat
 
 ## Test checkout and access
 
-- With a dedicated account, open `/pricing`, choose monthly, and complete authorization in Razorpay’s test checkout. Refresh billing status if payment confirmation is pending. Pro unlocks after Razorpay reports paid coverage for the active billing period. Repeat for yearly with a separate test account.
+- With a dedicated account, open `/pricing`, choose monthly, and complete authorization in Razorpay’s test checkout. Refresh billing status if payment confirmation is pending. StitchUp unlocks after Razorpay reports paid coverage for the active billing period. Repeat for yearly with a separate test account.
 - Confirm that Free can take ordinary assessments, maintain a single active roadmap and view evidence. Verify that a paid learner can save and switch roadmaps, use advanced practical checks, download a Skill Passport, use job-gap analysis, and open interview preparation and performance analytics.
-- Use the Razorpay test dashboard to simulate a renewal, then confirm the paid-through date advances. Schedule cancellation from the site and confirm access continues through the paid period. Test successful and failed checkout, dismissal, and a duplicate webhook delivery.
-- Sage limits are 10 messages per UTC day on Free and 100 on Pro. The existing short-term usage protection still applies.
+- Use the Razorpay test dashboard to simulate a renewal, then confirm the paid-through date advances. Schedule cancellation from the site and confirm access continues through the paid period. Test successful and failed checkout and duplicate webhook delivery. After dismissing unpaid checkout, verify that both a same-interval retry and a switch to the other interval work.
+- Sage limits are 10 messages per UTC day on Free and 100 on StitchUp. The existing short-term usage protection still applies.
 
 ## Enable Live Mode checkout
 

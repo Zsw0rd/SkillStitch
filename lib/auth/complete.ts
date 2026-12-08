@@ -30,11 +30,16 @@ export async function completeSignIn(
   user: User,
   options: { next?: unknown; staffOnly?: boolean } = {},
 ) {
-  const staff = await supabase
-    .from("admin_users")
-    .select("admin_role")
+  // The stats row references the profile by primary key, so a single read can check both.
+  const readProfile = () => supabase
+    .from("profiles")
+    .select("id,email,full_name,phone,course,onboarded,user_stats(user_id)")
     .eq("id", user.id)
     .maybeSingle();
+  const [staff, existingProfile] = await Promise.all([
+    supabase.from("admin_users").select("admin_role").eq("id", user.id).maybeSingle(),
+    options.staffOnly ? null : readProfile(),
+  ]);
   if (staff.error) throw new SignInError("profile_unavailable");
   const role = staff.data?.admin_role;
   if (options.staffOnly && !["mentor", "admin", "super_admin"].includes(role))
@@ -43,23 +48,15 @@ export async function completeSignIn(
     return signInDestination({ role, onboarded: true, next: options.next });
 
   const fields = initialProfileFields(user);
-  let profile = await supabase
-    .from("profiles")
-    .select("id,email,full_name,phone,course,onboarded")
-    .eq("id", user.id)
-    .maybeSingle();
-  if (profile.error) throw new SignInError("profile_unavailable");
+  let profile = existingProfile;
+  if (!profile || profile.error) throw new SignInError("profile_unavailable");
   if (!profile.data) {
     const inserted = await supabase
       .from("profiles")
       .insert({ ...fields, role: "student", onboarded: false });
     if (inserted.error && inserted.error.code !== "23505")
       throw new SignInError("profile_unavailable");
-    profile = await supabase
-      .from("profiles")
-      .select("id,email,full_name,phone,course,onboarded")
-      .eq("id", user.id)
-      .maybeSingle();
+    profile = await readProfile();
     if (profile.error || !profile.data)
       throw new SignInError("profile_unavailable");
   }
@@ -74,13 +71,13 @@ export async function completeSignIn(
       .eq("id", user.id);
     if (updated.error) throw new SignInError("profile_unavailable");
   }
-  const stats = await supabase
-    .from("user_stats")
-    .upsert(
+  if (!profile.data.user_stats) {
+    const stats = await supabase.from("user_stats").upsert(
       { user_id: user.id },
       { onConflict: "user_id", ignoreDuplicates: true },
     );
-  if (stats.error) throw new SignInError("profile_unavailable");
+    if (stats.error) throw new SignInError("profile_unavailable");
+  }
   return signInDestination({
     onboarded: !!profile.data.onboarded,
     next: options.next,

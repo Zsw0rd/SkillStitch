@@ -64,6 +64,119 @@ test("overview exposes a useful learning sequence and practical navigation",asyn
   await expect(mainNavigation.getByRole("link",{name:"Practical studio",exact:true})).toHaveAttribute("aria-current","page");
 });
 
+test("workspace links preserve the document and navigation while switching features", async ({page}) => {
+  await page.goto("/skill-passport");
+  await expect(page.getByRole("heading", {name: "Skill Passport", exact: true})).toBeVisible();
+  const sidebar = page.getByRole("navigation", {name: "Main navigation"});
+  const main = page.getByRole("main");
+
+  const documentRequests = [];
+  page.on("request", request => {
+    if (request.resourceType() === "document") documentRequests.push(request.url());
+  });
+  await sidebar.evaluate(navigation => {
+    const mainContent = document.querySelector("main");
+    const probe = {navigation, mainContent, detached: false};
+    window.workspaceProbe = probe;
+    new MutationObserver(records => {
+      probe.detached ||= records.some(({removedNodes}) =>
+        Array.from(removedNodes).some(node => node.contains(navigation) || node.contains(mainContent))
+      );
+    }).observe(document.body, {childList: true, subtree: true});
+  });
+
+  const progress = page.getByRole("navigation", {name: "Progress tools"});
+  const practice = page.getByRole("navigation", {name: "Practice tools"});
+  const practical = page.getByRole("navigation", {name: "Practice navigation"});
+  for (const [navigation, label, path, heading, category] of [
+    [progress, "Learning progress", "/progress", "Learning progress"],
+    [sidebar, "Skill Passport", "/skill-passport", "Skill Passport", "Progress"],
+    [sidebar, "Daily assessment", "/daily-test", /A little practice goes a long way/, "Practice"],
+    [practice, "Practice lab", "/practice-test", "The practice lab."],
+    [practice, "Practical studio", "/practical", "Turn learning into something real."],
+    [main, "Run a SQL challenge", "/practical/sql", "SQL sandbox"],
+    [practical, "Practical Studio", "/practical", "Turn learning into something real."],
+    [main, "Try spreadsheet practice", "/practical/spreadsheet", "Spreadsheet practice"],
+    [sidebar, "Learning roadmap", "/roadmap", "A map of what comes next.", "Roadmap"],
+    [sidebar, "Saved roadmaps", "/roadmap/saved", "Saved career roadmaps", "Roadmap"],
+    [sidebar, "Career explorer", "/careers", "A career worth exploring.", "Career"],
+    [sidebar, "Resume studio", "/resume", "There’s a story in your resume.", "Career"],
+    [sidebar, "Job preparation", "/careers/job-gap", "Job preparation", "Career"],
+    [sidebar, "Mentor space", "/mentor-chat", "Your mentor space.", "Guidance"],
+    [sidebar, "Sage agent", "/agent", "Sage agent", "Guidance"],
+    [page, "Open my profile", "/profile", "Your learning profile."],
+    [sidebar, "Overview", "/dashboard", /^Keep growing,/],
+  ]) {
+    if (category) {
+      const toggle = sidebar.getByRole("button", {name: category, exact: true});
+      if (await toggle.getAttribute("aria-expanded") === "false") await toggle.click();
+    }
+    const link = navigation.getByRole("link", {name: label, exact: true});
+    await link.click();
+    await expect(page).toHaveURL(path);
+    await expect(main.getByRole("heading", {name: heading, level: 1, exact: true})).toBeVisible();
+    if ([progress, practice, sidebar].includes(navigation)) await expect(link).toHaveAttribute("aria-current", "page");
+    expect(await sidebar.evaluate(navigation => navigation === window.workspaceProbe?.navigation), path).toBe(true);
+    expect(await main.evaluate(mainContent => mainContent === window.workspaceProbe?.mainContent), path).toBe(true);
+  }
+  await page.goBack();
+  await expect(page).toHaveURL("/profile");
+  await expect(main.getByRole("heading", {name: "Your learning profile.", exact: true})).toBeVisible();
+  expect(await sidebar.evaluate(navigation => navigation === window.workspaceProbe?.navigation)).toBe(true);
+  expect(await main.evaluate(mainContent => mainContent === window.workspaceProbe?.mainContent)).toBe(true);
+  expect(await page.evaluate(() => window.workspaceProbe?.detached)).toBe(false);
+
+  await main.getByRole("link", {name: "Account & privacy ↗", exact: true}).click();
+  await expect(page).toHaveURL("/account");
+  await expect(main.getByRole("heading", {name: "Account & privacy.", exact: true})).toBeVisible();
+  expect(documentRequests).toEqual([]);
+});
+
+test("the workspace stays available while a feature and its data load", async ({page}) => {
+  let releasePage, releaseData;
+  const pendingPage = new Promise(resolve => { releasePage = resolve; });
+  const pendingData = new Promise(resolve => { releaseData = resolve; });
+  let sagePageRequests = 0;
+  let sageDataRequests = 0;
+  await page.route(url => url.pathname === "/agent", async route => {
+    if (route.request().headers().rsc !== "1") return route.fallback();
+    sagePageRequests++;
+    await pendingPage;
+    await route.continue();
+  });
+  await page.route("**/api/agent/state", async route => {
+    sageDataRequests++;
+    await pendingData;
+    await route.fulfill({status: 404, json: {code: "agent_unavailable"}});
+  });
+
+  try {
+    await page.goto("/skill-passport");
+    const sidebar = page.getByRole("navigation", {name: "Main navigation"});
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", {name: "Skill Passport", exact: true})).toBeVisible();
+    await sidebar.evaluate(navigation => { window.initialWorkspaceNavigation = navigation; });
+    await sidebar.getByRole("button", {name: "Guidance", exact: true}).click();
+    await sidebar.getByRole("link", {name: "Sage agent", exact: true}).click();
+
+    await expect.poll(() => sagePageRequests).toBeGreaterThan(0);
+    await expect(sidebar.getByRole("link", {name: "Overview", exact: true})).toBeVisible();
+    expect(await sidebar.evaluate(navigation => navigation === window.initialWorkspaceNavigation)).toBe(true);
+    releasePage();
+
+    await expect.poll(() => sageDataRequests).toBeGreaterThan(0);
+    await expect(main.getByRole("heading", {name: "Sage agent", exact: true})).toBeVisible();
+    await expect(main.getByRole("status").filter({hasText: "Loading Sage"})).toBeVisible();
+    expect(await sidebar.evaluate(navigation => navigation === window.initialWorkspaceNavigation)).toBe(true);
+    releaseData();
+
+    await expect(main.getByRole("heading", {name: "Sage isn’t available yet", exact: true})).toBeVisible();
+  } finally {
+    releasePage();
+    releaseData();
+  }
+});
+
 test("Progress combines skill targets, history and recommendations, including previous links",async({page})=>{
   let insightReads=0;
   await page.route("**/api/ai/insights",route=>{
@@ -95,7 +208,7 @@ test("Job preparation keeps the posting workflow together with the interview ent
   await page.goto("/interview-prep");
   await expect(page).toHaveURL(/\/careers\/job-gap\?section=interview#interview$/);
   await expect(page.getByRole("heading",{name:"Job preparation",exact:true})).toBeVisible();
-  await expect(page.locator("#interview").getByRole("link",{name:"Explore Pro plans"})).toBeVisible();
+  await expect(page.locator("#interview").getByRole("link",{name:"Explore StitchUp"})).toBeVisible();
   await page.getByRole("textbox",{name:"Job description"}).fill("Required qualifications\nUse SQL to analyze customer data.");
   await page.getByRole("button",{name:"Analyze job description"}).click();
   const plan=page.getByRole("region",{name:"Targeted preparation plan"});
@@ -158,6 +271,8 @@ test("private practical drafts save without XP and expose an explicit sharing bo
 test("phone layouts stay within the viewport with readable controls",async({page},info)=>{
   await page.setViewportSize({width:355,height:820});
   await page.goto("/dashboard");
+  const sidebar = page.locator("#workspace-navigation");
+  await sidebar.evaluate(node => { window.phoneWorkspaceNavigation = node; });
   await page.getByRole("button",{name:"Open navigation"}).click();
   const drawer=page.getByRole("dialog",{name:"Workspace navigation"});
   const roadmap=drawer.getByRole("button",{name:"Roadmap",exact:true});
@@ -167,6 +282,7 @@ test("phone layouts stay within the viewport with readable controls",async({page
   await drawer.getByRole("link",{name:"Learning roadmap",exact:true}).click();
   await expect(drawer).toHaveCount(0);
   await expect(page.getByRole("navigation",{name:"Roadmap tools"}).getByRole("link",{name:"Saved roadmaps"})).toBeVisible();
+  expect(await sidebar.evaluate(node => node === window.phoneWorkspaceNavigation)).toBe(true);
   await page.getByRole("button",{name:"Open navigation"}).click();
   await expect(roadmap).toHaveAttribute("aria-expanded","true");
   await expect(drawer.getByRole("link",{name:"Learning roadmap",exact:true})).toHaveAttribute("aria-current","page");

@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { canMentor } from "@/lib/auth/staff";
 import { loadPracticalWorkspace } from "@/lib/practicalServer";
 import { PracticalReviewQueue } from "./ui";
-import "@/app/practical/practical.css";
+import "@/app/(learner)/practical/practical.css";
 
 export const dynamic = "force-dynamic";
 export default async function PracticalReviewsPage() {

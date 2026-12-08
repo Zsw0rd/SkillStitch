@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { MotionConfig } from "framer-motion";
 import { activateModal, trapTabKey } from "@/lib/focusManagement";
@@ -12,6 +12,7 @@ import {
   Dumbbell,
   Flag,
   LayoutDashboard,
+  LoaderCircle,
   LogOut,
   Menu,
   MessageCircle,
@@ -72,11 +73,22 @@ const learnerSections = [
 ];
 
 const learnerPageTitles = new Map([
+  ...learnerSections.flatMap(({ pages }) => pages.map(({ href, label }) => [href, label] as const)),
   ["/account", "Account settings"],
   ["/onboarding", "Getting started"],
+  ["/profile", "My profile"],
   ["/practical/spreadsheet", "Spreadsheet practical"],
   ["/practical/sql", "SQL practical"],
 ]);
+
+export function learnerPageTitle(pathname: string) {
+  return learnerPageTitles.get(pathname) ?? "Workspace";
+}
+
+function LinkPendingIndicator() {
+  const { pending } = useLinkStatus();
+  return pending ? <LoaderCircle size={14} className="workspace-route-status ml-auto motion-safe:animate-spin" aria-hidden="true" /> : null;
+}
 
 function staffGroups(role: string) {
   const groups = [
@@ -148,7 +160,7 @@ export function WorkspaceShell({
     .sort((a, b) => b.href.length - a.href.length)[0];
   const section = role ? undefined : learnerSections.find(({ pages }) => pages.some(({ href }) => current?.href === href));
   const [openCategory, setOpenCategory] = useState<string | null>(section?.label ?? null);
-  const pageTitle = (!role && learnerPageTitles.get(pathname)) || current?.label || "Workspace";
+  const pageTitle = role ? current?.label ?? "Workspace" : learnerPageTitle(pathname);
   const initials = displayName
     .split(/\s+/)
     .slice(0, 2)
@@ -280,6 +292,7 @@ export function WorkspaceShell({
                   aria-current={active ? "page" : undefined} onClick={() => setMenuOpen(false)}>
                   <Icon size={17} strokeWidth={1.65} />
                   <span>{label}</span>
+                  <LinkPendingIndicator />
                 </Link>
               );
             }
@@ -303,13 +316,13 @@ export function WorkspaceShell({
                     <li key={href}>
                       <Link
                         href={href}
-                        prefetch={false}
                         className="workspace-nav-link"
                         data-active={current?.href === href}
                         aria-current={current?.href === href ? pathname === href ? "page" : "location" : undefined}
                         onClick={() => setMenuOpen(false)}
                       >
                         {pageLabel}
+                        <LinkPendingIndicator />
                       </Link>
                     </li>
                   ))}
@@ -381,10 +394,11 @@ export function WorkspaceShell({
           {section && section.pages.length > 1 && (
             <nav aria-label={`${section.label} tools`} className="workspace-section-nav">
               {section.pages.map(({ href, label }) => (
-                <Link key={href} href={href} aria-current={current?.href === href
+                <Link key={href} href={href} className="inline-flex items-center gap-1.5" aria-current={current?.href === href
                   ? pathname === href ? "page" : "location"
                   : undefined}>
                   {label}
+                  <LinkPendingIndicator />
                 </Link>
               ))}
             </nav>

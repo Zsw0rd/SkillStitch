@@ -6,7 +6,7 @@ import "./pricing.css";
 
 export const metadata: Metadata = {
   title: "Plans & pricing · SkillStitch",
-  description: "Choose the SkillStitch plan that fits your learning journey.",
+  description: "Compare SkillStitch Free and StitchUp.",
 };
 
 export default function PricingPage() {

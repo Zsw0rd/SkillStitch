@@ -1,6 +1,7 @@
 "use client";
 
 import { UserPlus, Users, ArrowRight } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/browser";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ export function MentorActions({
   canManageStaff?: boolean;
 }) {
   const supabase = createClient();
+  const router = useRouter();
   const [addUid, setAddUid] = useState("");
   const [addRole, setAddRole] = useState<"admin" | "mentor">("mentor");
   const [addName, setAddName] = useState("");
@@ -44,7 +46,7 @@ export function MentorActions({
     toast("Done", `${addRole} added`);
     setAddUid("");
     setAddName("");
-    window.location.reload();
+    router.refresh();
   }
 
   async function assignStudent() {
@@ -60,7 +62,7 @@ export function MentorActions({
     toast("Done", "Student assigned to mentor");
     setMentorId("");
     setStudentId("");
-    window.location.reload();
+    router.refresh();
   }
 
   const learners = allUsers.filter(

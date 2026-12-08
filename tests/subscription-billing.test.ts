@@ -9,6 +9,7 @@ import {
   billingStatus,
   matchesSubscriptionPlan,
   paidSubscriptionPeriod,
+  prepareSubscriptionCheckout,
   reconcileSubscription,
   verifiedSubscription,
   verifiedWebhookSubscription,
@@ -99,6 +100,59 @@ test("Razorpay plans must match the advertised price, currency, cadence, and ID"
   assert.equal(matchesSubscriptionPlan({ ...monthly, interval: 2 }, "plan_month", "monthly"), false);
   assert.equal(matchesSubscriptionPlan({ ...monthly, item: { amount: 199, currency: "INR" } }, "plan_month", "monthly"), false);
   assert.equal(matchesSubscriptionPlan({ ...monthly, item: { amount: 19_900, currency: "USD" } }, "plan_month", "monthly"), false);
+});
+
+test("an unpaid checkout can resume or switch from either interval after Razorpay closes it", async () => {
+  for (const [initial, next] of [["monthly", "yearly"], ["yearly", "monthly"]] as const) {
+    const planId = initial === "monthly" ? "plan_month" : "plan_year";
+    const requestedPlan = next === "monthly" ? "plan_month" : "plan_year";
+    const existingRow = { ...row, billing_interval: initial, provider_plan_id: planId };
+    const pending = verifiedSubscription({ ...subscription, plan_id: planId, status: "created", paid_count: 0,
+      expire_by: now / 1000 + 60 }, subscription.id, planId);
+    const calls: unknown[] = [];
+    const operations = {
+      verifyPlan: async () => { calls.push("verify new plan"); },
+      cancel: async (id: string, atPeriodEnd: false) => { calls.push([id, atPeriodEnd]); },
+      refresh: async (previous: BillingSubscriptionRow) => {
+        calls.push("verify old checkout is closed");
+        assert.equal(previous, existingRow);
+        return { row: { ...existingRow, status: "cancelled" as const }, subscription: { ...pending, status: "cancelled" as const } };
+      },
+    };
+
+    assert.equal(await prepareSubscriptionCheckout({ row: existingRow, subscription: pending },
+      { interval: initial, planId }, operations, now), pending.id);
+    assert.deepEqual(calls, []);
+    assert.equal(await prepareSubscriptionCheckout({ row: existingRow, subscription: pending },
+      { interval: next, planId: requestedPlan }, operations, now), null);
+    assert.deepEqual(calls, ["verify new plan", [pending.id, false], "verify old checkout is closed"]);
+  }
+});
+
+test("switching blocks an open authorization or a payment that settles while checkout closes", async () => {
+  const selection = { interval: "yearly", planId: "plan_year" } as const;
+  const pending = providerSnapshot({ status: "created", paid_count: 0, expire_by: now / 1000 + 60 });
+  const authorized = providerSnapshot({ status: "authenticated", paid_count: 0 });
+  const cancelledWithPayment = providerSnapshot({ status: "cancelled", paid_count: 1 });
+  const blockedStates = [
+    { ...row, status: "authenticated" as const },
+    { ...row, ...reconcileSubscription(row, cancelledWithPayment, null) },
+  ];
+  const operations = {
+    verifyPlan: async () => {},
+    cancel: async () => { throw new Error("Cancellation unconfirmed"); },
+    refresh: async () => ({ row: blockedStates[0], subscription: authorized }),
+  };
+  await assert.rejects(prepareSubscriptionCheckout({ row, subscription: pending }, selection, operations, now),
+    /Could not close the previous unpaid checkout/);
+  await assert.rejects(prepareSubscriptionCheckout({ row, subscription: pending }, selection, {
+    ...operations,
+    refresh: async () => ({ row: blockedStates[1], subscription: cancelledWithPayment }),
+  }, now), /Could not close the previous unpaid checkout/);
+  await assert.rejects(prepareSubscriptionCheckout({ row: blockedStates[0], subscription: authorized }, selection, operations, now),
+    /existing subscription is still open/);
+  await assert.rejects(prepareSubscriptionCheckout({ row: blockedStates[1], subscription: cancelledWithPayment }, selection, operations, now),
+    /previous payment is still being verified/);
 });
 
 test("confirmation requires the authenticated account's stored subscription and Razorpay's payment-first HMAC", () => {
