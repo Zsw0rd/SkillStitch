@@ -75,7 +75,7 @@ try {
   assert.equal((await call(mentor, "/api/practical?mode=mentor")).reviews.length, 1);
   const mentorPage = await fetch(base + "/admin/mentor/reviews", {headers: {Cookie: mentor.cookie}, redirect: "manual"});
   assert.equal(mentorPage.status, 200);
-  assert.ok((await mentorPage.text()).includes("Help good work get better."));
+  assert.ok((await mentorPage.text()).includes("Practical reviews"));
   console.log("Practical HTTP acceptance passed: owner-scoped executable results, idempotent saves, private drafts, strict inputs, origin checks, no XP changes, mentor isolation, criterion feedback, immutable review and both workspaces.");
 } finally {
   for (const jar of jars) if (jar.cookie) await call(jar, "/api/demo/end", {}).catch(() => {});
