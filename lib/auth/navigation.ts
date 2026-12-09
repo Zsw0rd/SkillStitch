@@ -98,3 +98,10 @@ export const AUTH_ERRORS: Record<string, string> = {
   staff_required:
     "This account is not registered as staff. Use learner sign-in or contact your administrator.",
 };
+
+/** The home workspace for a signed-in account, by staff role. */
+export function workspaceHome(role?: string | null) {
+  if (role === "mentor") return "/admin/mentor";
+  if (role === "admin" || role === "super_admin") return "/admin/dashboard";
+  return "/dashboard";
+}

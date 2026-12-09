@@ -7,7 +7,7 @@ export default function RefundsPage() {
   return (
     <LegalPage
       policy={LEGAL.refunds}
-      intro={<p>This policy explains how to stop a SkillStitch subscription renewal and get help with billing or access. A checkout marked Test Mode simulates payment and collects no real money. Live-payment and refund provisions apply only to actual commercial payments.</p>}
+      intro={<p>This policy explains how to stop a SkillStitch subscription renewal and get help with billing or access.</p>}
       sections={[
         {
           id: "cancel",

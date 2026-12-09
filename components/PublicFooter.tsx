@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { LEGAL, LEGAL_PAGES } from "@/lib/legal";
 import { Brand } from "./Brand";
+import { PublicFooterAccount } from "./PublicFooterAccount";
 
 const columns = [
   { title: "Product", links: [
@@ -9,13 +10,19 @@ const columns = [
     { href: "/#sage", label: "Sage" },
     { href: "/pricing", label: "Pricing" },
   ] },
-  { title: "Account", links: [
-    { href: "/auth/signup", label: "Create an account" },
-    { href: "/auth/login", label: "Log in" },
-    { href: "/auth/admin-login", label: "Staff sign-in" },
-  ] },
   { title: "Legal", links: LEGAL_PAGES.map(({ href, label }) => ({ href, label })) },
 ];
+
+function FooterColumn({ title, links }: (typeof columns)[number]) {
+  return (
+    <nav aria-label={title}>
+      <h2>{title}</h2>
+      <ul>
+        {links.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
+      </ul>
+    </nav>
+  );
+}
 
 export function PublicFooter() {
   return (
@@ -26,14 +33,9 @@ export function PublicFooter() {
           <p>Skills assessment, practice and personalised learning plans for the role you want next.</p>
           <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
         </div>
-        {columns.map((column) => (
-          <nav key={column.title} aria-label={column.title}>
-            <h2>{column.title}</h2>
-            <ul>
-              {column.links.map((link) => <li key={link.href}><Link href={link.href}>{link.label}</Link></li>)}
-            </ul>
-          </nav>
-        ))}
+        <FooterColumn {...columns[0]} />
+        <PublicFooterAccount />
+        <FooterColumn {...columns[1]} />
       </div>
       <div className="public-footer-base">
         <span>© {new Date().getFullYear()} {LEGAL.name}. {LEGAL.location}.</span>

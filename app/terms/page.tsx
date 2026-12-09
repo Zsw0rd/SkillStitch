@@ -49,9 +49,9 @@ export default function TermsPage() {
           id: "pricing-and-billing",
           title: "Free and paid plans, billing and authorization",
           content: <>
-            <p>SkillStitch offers Free access and can offer StitchUp when subscription checkout is enabled. The displayed StitchUp prices are {formatPlanPrice("monthly")} per month or {formatPlanPrice("yearly")} per year in Indian rupees. Review current access, the total payable amount and the billing interval on <LegalLink href="/pricing">Plans &amp; billing</LegalLink> and at checkout before authorizing payment.</p>
-            <p>A live subscription uses Razorpay for recurring authorization. If you proceed in a live checkout, you authorize charges through Razorpay for the amount and interval shown until you cancel or the authorization ends. The payment method and mandate are subject to your payment provider’s requirements. A checkout marked Test Mode simulates the flow. It does not collect real money or provide live paid access.</p>
-            <p>Use <LegalLink href="/pricing">Plans &amp; billing</LegalLink> to manage renewal, where available. Ordinary cancellation stops future renewal and generally keeps verified access until the current paid period ends. For incorrect charges, duplicate payments, unauthorized transactions or missing access, see the <LegalLink href={LEGAL.refunds.href}>Cancellation and Refund Policy</LegalLink>.</p>
+            <p>SkillStitch is available on two plans. The Free plan has no charge. StitchUp is a paid subscription priced at {formatPlanPrice("monthly")} per month or {formatPlanPrice("yearly")} per year, in Indian rupees. The features included in each plan are listed on <LegalLink href="/pricing">Plans &amp; billing</LegalLink>. Before you pay, checkout shows the plan, the billing interval and the total payable.</p>
+            <p>StitchUp payments are processed by Razorpay, our payment partner. When you subscribe, you authorize Razorpay to charge the amount shown at the start of each billing interval until you cancel or the authorization ends. Your payment method and any recurring mandate are also subject to the terms of your bank or payment provider. SkillStitch does not receive or store your full card number or UPI PIN.</p>
+            <p>You can cancel renewal at any time from <LegalLink href="/pricing">Plans &amp; billing</LegalLink>. Cancellation stops future charges, and your StitchUp access continues until the end of the period you have already paid for. For incorrect or duplicate charges, unauthorized transactions or paid access that has not been applied, see the <LegalLink href={LEGAL.refunds.href}>Cancellation and Refund Policy</LegalLink>.</p>
           </>,
         },
         {
@@ -59,7 +59,7 @@ export default function TermsPage() {
           title: "Digital delivery and availability",
           content: <>
             <p>SkillStitch delivers access online through the account used for checkout. StitchUp becomes available after SkillStitch verifies payment coverage for the current period with Razorpay. Completing checkout can leave access pending while verification finishes. Check your billing status or contact <LegalEmail /> if a verified payment has not unlocked access. The service is digital and involves no physical shipment.</p>
-            <p>Testing, limited pilots, maintenance and issues with networks or providers can affect availability. Experimental or restricted features may change or be withdrawn. If a change materially affects a paid service, the remedies in the <LegalLink href={LEGAL.refunds.href}>Cancellation and Refund Policy</LegalLink> and applicable consumer law remain available.</p>
+            <p>Scheduled maintenance and issues with networks or third-party providers can occasionally affect availability. We improve SkillStitch over time, so individual features may change or be replaced. If a change materially affects a paid service, the remedies in the <LegalLink href={LEGAL.refunds.href}>Cancellation and Refund Policy</LegalLink> and applicable consumer law remain available.</p>
           </>,
         },
         {

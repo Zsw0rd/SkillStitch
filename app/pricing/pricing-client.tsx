@@ -9,6 +9,7 @@ import { BillingPolicyLinks } from "@/components/BillingPolicyLinks";
 import { loadRazorpayCheckout } from "@/lib/razorpayCheckout";
 import { formatPlanPrice, subscriptionPlans } from "@/lib/subscriptionPlans";
 import { LEGAL } from "@/lib/legal";
+import { useWorkspaceLink } from "@/components/useWorkspaceLink";
 
 type BillingStatus = {
   tier: "free" | "pro";
@@ -56,6 +57,7 @@ export function PricingClient({ publicCheckoutMode }: { publicCheckoutMode: Bill
   const [interval, setInterval] = useState<"monthly" | "yearly">("yearly");
   const [status, setStatus] = useState<BillingStatus | null>(null);
   const [signedIn, setSignedIn] = useState(false);
+  const workspace = useWorkspaceLink();
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [cancelConfirm, setCancelConfirm] = useState(false);
@@ -227,7 +229,7 @@ export function PricingClient({ publicCheckoutMode }: { publicCheckoutMode: Bill
         <p className="plan-note">A thoughtful foundation for your next move.</p>
         <div className="plan-price"><strong>₹0</strong></div>
         <p className="plan-billing-note">No card required</p>
-        <Link className="plan-action flex items-center justify-center" href={signedIn ? "/dashboard" : "/auth/signup"}>{hasStitchUp ? "Included with StitchUp" : signedIn ? "Your current plan" : "Get started free"}</Link>
+        <Link className="plan-action flex items-center justify-center" href={signedIn ? (workspace.state === "in" ? workspace.href : "/dashboard") : "/auth/signup"}>{hasStitchUp ? "Included with StitchUp" : signedIn ? "Your current plan" : "Get started free"}</Link>
         <h3>Everything you need to begin</h3>
         <ul className="plan-list">{freeFeatures.map(([id, text]) => <li id={id} key={id}><Check size={16} aria-hidden="true" />{text}</li>)}</ul>
       </article>
