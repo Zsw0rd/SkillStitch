@@ -1,5 +1,6 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import { signInDestination } from "./navigation";
+import { safeNextPath, signInDestination } from "./navigation";
+import { learnerTermsAccepted, termsAcceptancePath } from "@/lib/legalAccount";
 
 export class SignInError extends Error {
   constructor(public code: "profile_unavailable" | "staff_required") {
@@ -30,22 +31,27 @@ export async function completeSignIn(
   user: User,
   options: { next?: unknown; staffOnly?: boolean } = {},
 ) {
-  // The stats row references the profile by primary key, so a single read can check both.
+  const next = safeNextPath(options.next);
+  // user_stats shares the profile ID as its primary key, so an existing row
+  // can be detected in the same read and needs no bootstrap write.
   const readProfile = () => supabase
     .from("profiles")
     .select("id,email,full_name,phone,course,onboarded,user_stats(user_id)")
     .eq("id", user.id)
     .maybeSingle();
-  const [staff, existingProfile] = await Promise.all([
+  const [staff, existingProfile, accepted] = await Promise.all([
     supabase.from("admin_users").select("admin_role").eq("id", user.id).maybeSingle(),
     options.staffOnly ? null : readProfile(),
+    options.staffOnly || next.split("?")[0] === "/account"
+      ? true
+      : learnerTermsAccepted(supabase, user.id).catch(() => null),
   ]);
   if (staff.error) throw new SignInError("profile_unavailable");
   const role = staff.data?.admin_role;
   if (options.staffOnly && !["mentor", "admin", "super_admin"].includes(role))
     throw new SignInError("staff_required");
   if (["mentor", "admin", "super_admin"].includes(role))
-    return signInDestination({ role, onboarded: true, next: options.next });
+    return signInDestination({ role, onboarded: true, next });
 
   const fields = initialProfileFields(user);
   let profile = existingProfile;
@@ -78,8 +84,11 @@ export async function completeSignIn(
     );
     if (stats.error) throw new SignInError("profile_unavailable");
   }
-  return signInDestination({
+  const destination = signInDestination({
     onboarded: !!profile.data.onboarded,
-    next: options.next,
+    next,
   });
+  if (destination.split("?")[0] === "/account") return destination;
+  if (accepted === null) throw new SignInError("profile_unavailable");
+  return accepted ? destination : termsAcceptancePath(destination);
 }

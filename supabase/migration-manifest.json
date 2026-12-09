@@ -19,6 +19,7 @@
     "supabase/migrations/20261205130000_subscriptions.sql",
     "supabase/migrations/20261205140000_sage_agent.sql",
     "supabase/migrations/20261206120000_chat_conversation_type.sql",
-    "supabase/migrations/20261207120000_sage_chat_privacy.sql"
+    "supabase/migrations/20261207120000_sage_chat_privacy.sql",
+    "supabase/migrations/20261208120000_legal_preferences.sql"
   ]
 }

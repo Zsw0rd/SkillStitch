@@ -1,20 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "@/components/toast/bus";
 import Link from "next/link";
-import {
-  Brain,
-  Sparkles,
-  Target,
-  BookOpen,
-  TrendingUp,
-  Clock,
-} from "lucide-react";
+import { Brain, BookOpen, Clock } from "lucide-react";
 
 type CriticalGap = {
   skill: string;
@@ -54,7 +45,7 @@ export function AIInsightsClient({ hasRole, initiallyOpen }: { hasRole: boolean;
   return (
     <details id="learning-insights" className="panel scroll-mt-28 p-5 sm:p-6" open={initiallyOpen}
       onToggle={event => { if (event.currentTarget.open) setLoaded(true); }}>
-      <summary className="cursor-pointer text-lg font-semibold">Learning recommendations</summary>
+      <summary className="section-title flex min-h-11 cursor-pointer items-center">Learning recommendations</summary>
       {loaded && <LearningInsights hasRole={hasRole} />}
     </details>
   );
@@ -133,24 +124,20 @@ function LearningInsights({ hasRole }: { hasRole: boolean }) {
   }
 
   return (
-    <motion.div className="mt-4"
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
-    >
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+    <div className="mt-3">
+      <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-sm text-muted">Get suggested resources and next steps based on your target role and assessed skills.</p>
+          <p className="max-w-prose text-sm leading-6 text-muted">Get suggested resources and next steps based on your target role and assessed skills.</p>
           {lastUpdated && (
-            <div className="mt-1 flex items-center gap-1.5 text-xs text-muted">
-              <Clock className="w-3 h-3" />
+            <p className="mt-1 flex items-center gap-1.5 text-[13px] text-muted">
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
               Last analyzed: {formatDate(lastUpdated)}
-            </div>
+            </p>
           )}
         </div>
         {hasRole && (
           <Button disabled={loading || initialLoading} onClick={analyze}>
-            <Brain className="w-4 h-4" />
+            <Brain className="h-4 w-4" aria-hidden="true" />
             {loading
               ? "Analyzing..."
               : analysis
@@ -161,79 +148,47 @@ function LearningInsights({ hasRole }: { hasRole: boolean }) {
       </div>
 
       {!hasRole && (
-        <div className="mt-6 rounded-2xl border border-line bg-paper-soft p-6 text-muted">
-          Go to{" "}
-          <Link href="/onboarding" className="text-forest hover:underline">
-            onboarding
-          </Link>{" "}
-          and pick a target role to unlock AI analysis.
+        <div className="callout mt-6" data-tone="info">
+          <p>
+            Go to{" "}
+            <Link href="/onboarding" className="font-semibold underline underline-offset-2">
+              onboarding
+            </Link>{" "}
+            and pick a target role to unlock AI analysis.
+          </p>
         </div>
       )}
 
       {(loading || initialLoading) && <p className="mt-4 text-sm text-muted" role="status">Loading recommendations…</p>}
 
       {analysis && !loading && !initialLoading && (
-        <div className="mt-8 space-y-6">
-          {/* Your current chapter */}
-          <Card className="border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 to-paper">
-            <CardHeader className="p-6 pb-0">
-              <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-forest" />
-                <h2 className="text-xl font-semibold">Assessment summary</h2>
-              </div>
-            </CardHeader>
-            <CardContent className="p-6">
-              <p className="text-ink leading-relaxed">
-                {analysis.overallAssessment}
+        <div className="mt-8 divide-y divide-line">
+          <section className="pb-8" aria-labelledby="insight-summary">
+            <h2 id="insight-summary" className="font-display font-bold text-3xl text-ink">Assessment summary</h2>
+            <p className="mt-3 max-w-prose text-[15px] leading-7 text-ink">{analysis.overallAssessment}</p>
+            {meta && (
+              <p className="mt-3 text-[13px] text-muted">
+                {meta.skillCount} skills analyzed · {meta.gapCount} gaps identified
               </p>
-              {meta && (
-                <div className="mt-4 flex gap-4 text-xs text-muted">
-                  <span>{meta.skillCount} skills analyzed</span>
-                  <span>•</span>
-                  <span>{meta.gapCount} gaps identified</span>
-                </div>
-              )}
-            </CardContent>
-          </Card>
+            )}
+          </section>
 
-          {/* Strengths */}
           {analysis.strengthAreas?.length > 0 && (
-            <Card>
-              <CardHeader className="p-6 pb-0">
-                <div className="flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-forest" />
-                  <h2 className="text-xl font-semibold">
-                    What’s working for you
-                  </h2>
-                </div>
-              </CardHeader>
-              <CardContent className="p-6">
-                <div className="flex flex-wrap gap-2">
-                  {analysis.strengthAreas.map((s, i) => (
-                    <Badge key={i} tone="good">
-                      {s}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+            <section className="py-8" aria-labelledby="insight-strengths">
+              <h2 id="insight-strengths" className="font-display font-bold text-3xl text-ink">What’s working for you</h2>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {analysis.strengthAreas.map((s, i) => (
+                  <Badge key={i} tone="good">{s}</Badge>
+                ))}
+              </div>
+            </section>
           )}
 
-          {/* Priority gaps */}
           {analysis.criticalGaps?.length > 0 && (
-            <Card>
-              <CardHeader className="p-6 pb-0">
-                <div className="flex items-center gap-2">
-                  <Target className="w-5 h-5 text-rust" />
-                  <h2 className="text-xl font-semibold">
-                    Skill Gaps &amp; Recommendations
-                  </h2>
-                </div>
-                <p className="mt-1 text-sm text-muted">
-                  Prioritized by severity and impact on your target role.
-                </p>
-              </CardHeader>
-              <CardContent className="p-6 grid md:grid-cols-2 gap-4">
+            <section className="py-8" aria-labelledby="insight-gaps">
+              <h2 id="insight-gaps" className="font-display font-bold text-3xl text-ink">Skill Gaps &amp; Recommendations</h2>
+              <p className="mt-1 text-sm text-muted">Prioritized by severity and impact on your target role.</p>
+              <ol className="divided mt-5">
                 {analysis.criticalGaps.map((g, i) => {
                   const tone =
                     g.severity === "unassessed"
@@ -244,123 +199,84 @@ function LearningInsights({ hasRole }: { hasRole: boolean }) {
                           ? "warn"
                           : "good";
                   return (
-                    <div
-                      key={i}
-                      className="rounded-2xl border border-line bg-paper-soft p-5"
-                    >
-                      <div className="flex items-start justify-between gap-3">
+                    <li key={i} className="py-5 first:pt-0 last:pb-0">
+                      <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <div className="text-lg font-semibold">{g.skill}</div>
-                          <div className="mt-1 text-sm text-muted">
+                          <h3 className="text-[17px] font-semibold text-ink">{g.skill}</h3>
+                          <p className="mt-1 text-sm text-muted">
                             {g.assessed === false
                               ? "Baseline assessment needed"
                               : `Score: ${g.currentScore}% → Target: ${g.targetScore}% | Gap: ${g.gap} pts`}
-                          </div>
+                          </p>
                         </div>
                         <Badge tone={tone as any}>{g.severity}</Badge>
                       </div>
-                      <p className="mt-3 text-sm text-muted leading-relaxed">
-                        {g.recommendation}
-                      </p>
+                      <p className="mt-3 max-w-prose text-[15px] leading-7 text-ink">{g.recommendation}</p>
 
                       {g.resources?.length > 0 && (
-                        <div className="mt-4 space-y-2">
-                          <div className="text-xs text-muted uppercase tracking-wide">
-                            Suggested Resources
-                          </div>
-                          {g.resources.map((r, ri) => (
-                            <div
-                              key={ri}
-                              className="flex items-start gap-3 rounded-xl bg-paper-soft p-3"
-                            >
-                              <BookOpen className="w-4 h-4 mt-0.5 text-muted shrink-0" />
-                              <div>
-                                <div className="text-sm font-medium">
-                                  {r.url ? (
-                                    <a
-                                      href={r.url}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="text-forest hover:underline"
-                                    >
-                                      {r.title}
-                                    </a>
-                                  ) : (
-                                    r.title
-                                  )}
+                        <div className="mt-4">
+                          <h4 className="text-[13px] font-semibold text-muted">Suggested resources</h4>
+                          <ul className="mt-2 space-y-2">
+                            {g.resources.map((r, ri) => (
+                              <li key={ri} className="flex items-start gap-3 text-sm">
+                                <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
+                                <div>
+                                  <div className="font-medium">
+                                    {r.url ? (
+                                      <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-moss underline underline-offset-2">
+                                        {r.title}
+                                      </a>
+                                    ) : (
+                                      r.title
+                                    )}
+                                  </div>
+                                  <div className="text-[13px] text-muted">
+                                    {r.provider} • {r.type}
+                                    {r.estimatedHours ? ` • ~${r.estimatedHours}h` : ""}
+                                  </div>
                                 </div>
-                                <div className="text-xs text-muted">
-                                  {r.provider} • {r.type}
-                                  {r.estimatedHours
-                                    ? ` • ~${r.estimatedHours}h`
-                                    : ""}
-                                </div>
-                              </div>
-                            </div>
-                          ))}
+                              </li>
+                            ))}
+                          </ul>
                         </div>
                       )}
-                    </div>
+                    </li>
                   );
                 })}
-              </CardContent>
-            </Card>
+              </ol>
+            </section>
           )}
 
-          {/* Learning Path */}
           {analysis.learningPath?.length > 0 && (
-            <Card>
-              <CardHeader className="p-6 pb-0">
-                <div className="flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-sky" />
-                  <h2 className="text-xl font-semibold">
-                    Personalized Learning Path
-                  </h2>
-                </div>
-              </CardHeader>
-              <CardContent className="p-6">
-                <div className="relative">
-                  <div className="absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-emerald-500/50 via-blue-500/50 to-purple-500/50" />
-                  <div className="space-y-6">
-                    {analysis.learningPath.map((phase, i) => (
-                      <div key={i} className="relative pl-10">
-                        <div className="absolute left-2 top-1 w-5 h-5 rounded-full bg-paper-soft border-2 border-emerald-400/60 flex items-center justify-center">
-                          <span className="text-[10px] font-bold text-forest">
-                            {phase.phase}
-                          </span>
-                        </div>
-                        <div className="rounded-2xl border border-line bg-paper-soft p-4">
-                          <div className="flex items-center justify-between gap-2">
-                            <div className="font-semibold">{phase.title}</div>
-                            <Badge tone="neutral">{phase.duration}</Badge>
-                          </div>
-                          <p className="mt-2 text-sm text-muted">
-                            {phase.focus}
-                          </p>
-                          {phase.milestones?.length > 0 && (
-                            <div className="mt-3 space-y-1">
-                              {phase.milestones.map((m, mi) => (
-                                <div
-                                  key={mi}
-                                  className="flex items-center gap-2 text-sm text-muted"
-                                >
-                                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-400/60 shrink-0" />
-                                  {m}
-                                </div>
-                              ))}
-                            </div>
-                          )}
-                        </div>
+            <section className="pt-8" aria-labelledby="insight-path">
+              <h2 id="insight-path" className="font-display font-bold text-3xl text-ink">Personalized Learning Path</h2>
+              <ol className="mt-5 space-y-6">
+                {analysis.learningPath.map((phase, i) => (
+                  <li key={i} className="grid grid-cols-[2rem_1fr] gap-4">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-line-strong bg-surface text-sm font-semibold text-forest">
+                      <span className="sr-only">Phase </span>{phase.phase}
+                    </span>
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-[17px] font-semibold text-ink">{phase.title}</h3>
+                        <Badge tone="neutral">{phase.duration}</Badge>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+                      <p className="mt-2 max-w-prose text-[15px] leading-7 text-muted">{phase.focus}</p>
+                      {phase.milestones?.length > 0 && (
+                        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted marker:text-sage">
+                          {phase.milestones.map((m, mi) => (
+                            <li key={mi}>{m}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
           )}
-
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }

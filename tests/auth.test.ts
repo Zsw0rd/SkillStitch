@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { safeNextPath, signInDestination } from "../lib/auth/navigation";
 import { completeSignIn, initialProfileFields, SignInError } from "../lib/auth/complete";
+import { LEGAL } from "../lib/legal";
 
 const user: User = { id: "learner-id", email: "learner@example.test", app_metadata: {}, aud: "authenticated", created_at: "2026-01-01T00:00:00Z", user_metadata: { full_name: "Google Learner", course: "Computer Science", phone: "123", role: "super_admin" } };
 
-function database({ profile = null as Record<string, unknown> | null, role = null as string | null, stats = null as Record<string, unknown> | null, fail = "", racingInsert = false } = {}) {
+function database({ profile = null as Record<string, unknown> | null, role = null as string | null, stats = null as Record<string, unknown> | null, fail = "", racingInsert = false, acceptsTerms = true } = {}) {
   const state = { profile, role, stats, writes: [] as { table: string; operation: string; values: any; options: any }[] };
   const client = {
     from(table: string) {
@@ -19,6 +20,7 @@ function database({ profile = null as Record<string, unknown> | null, role = nul
         then(resolve: (result: any) => unknown, reject: (error: unknown) => unknown) {
           let result: any = { data: null, error: null };
           if (fail === table) result.error = { message: "Database unavailable" };
+          else if (table === "legal_terms_acceptances") result.data = acceptsTerms ? { version: LEGAL.terms.version } : null;
           else if (operation === "select") result.data = table === "admin_users"
             ? (state.role ? { admin_role: state.role } : null)
             : state.profile ? { ...state.profile, user_stats: state.stats && { user_id: state.stats.user_id } } : null;
@@ -80,6 +82,14 @@ test("returning Google users retain their edited profile, onboarding and earned 
   assert.deepEqual(state.writes, []);
 });
 
+test("Google and returning email users without current acceptance land on the eligibility gate", async () => {
+  const firstLogin = database({ acceptsTerms: false });
+  assert.equal(await completeSignIn(firstLogin.client, user), "/auth/accept-terms?next=%2Fonboarding");
+  const returning = database({ profile: { id: user.id, onboarded: true }, acceptsTerms: false });
+  assert.equal(await completeSignIn(returning.client, user, { next: "/roadmap?view=list" }), "/auth/accept-terms?next=%2Froadmap%3Fview%3Dlist");
+  assert.equal(await completeSignIn(returning.client, user, { next: "/account" }), "/account");
+});
+
 test("profile bootstrap also works when a deployment has no automatic profile trigger", async () => {
   const { client, state } = database();
   assert.equal(await completeSignIn(client, user), "/onboarding");
@@ -103,7 +113,7 @@ test("Google staff login requires an actual staff row and does not grant metadat
 });
 
 test("profile or role lookup failures do not silently admit an incomplete account", async () => {
-  for (const table of ["admin_users", "profiles", "user_stats"]) {
+  for (const table of ["admin_users", "profiles", "user_stats", "legal_terms_acceptances"]) {
     const { client } = database({ fail: table });
     await assert.rejects(() => completeSignIn(client, user), SignInError);
   }

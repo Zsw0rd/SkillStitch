@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { createGeminiProvider, toGeminiSchema } from "../lib/ai/gemini";
 import { getAiProvider } from "../lib/ai/index";
+import { minimizeAiText } from "../lib/ai/privacy";
 import { createMockProvider } from "../lib/ai/mock";
 import {
   DEFAULT_PRICING,
@@ -597,10 +598,17 @@ test("estimateRequestTokens counts text, tool payloads and declarations", () => 
 test("getAiProvider wires gemini and mock from env", () => {
   assert.equal(getAiProvider({}), null);
   assert.equal(getAiProvider({ GEMINI_API_KEY: "" }), null);
-  assert.equal(getAiProvider({ GEMINI_API_KEY: KEY })?.id, "gemini");
-  assert.equal(getAiProvider({ SKILLSTITCH_AI_PROVIDER: "gemini", GEMINI_API_KEY: KEY })?.id, "gemini");
+  assert.equal(getAiProvider({ GEMINI_API_KEY: KEY }), null);
+  assert.equal(getAiProvider({ SKILLSTITCH_AI_PROVIDER: "gemini", GEMINI_API_KEY: KEY, SKILLSTITCH_GEMINI_PAID_PROJECT_CONFIRMED: "true" })?.id, "gemini");
   assert.equal(getAiProvider({ SKILLSTITCH_AI_PROVIDER: "mock", NODE_ENV: "test" })?.id, "mock");
   assert.equal(getAiProvider({ SKILLSTITCH_AI_PROVIDER: "mock" })?.id, "mock");
   assert.equal(getAiProvider({ SKILLSTITCH_AI_PROVIDER: "mock", NODE_ENV: "production" }), null);
   assert.equal(getAiProvider({ SKILLSTITCH_AI_PROVIDER: "other", GEMINI_API_KEY: KEY }), null);
+});
+
+test("minimizes common contact details without removing learning dates and scores", () => {
+  assert.equal(
+    minimizeAiText("student@example.test / +91 98765 43210 / https://example.test/secret?code=123 / 2026-12-06 / 50/100"),
+    "[email removed] / [phone removed] / [link removed] / 2026-12-06 / 50/100",
+  );
 });

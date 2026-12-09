@@ -1,5 +1,4 @@
 "use client";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
   ResponsiveContainer,
   RadarChart,
@@ -15,24 +14,16 @@ import {
   CartesianGrid,
   Legend,
 } from "recharts";
-const LINE_COLORS = [
-  "#32634b",
-  "#3f617e",
-  "#bd482c",
-  "#a855f7",
-  "#ec4899",
-  "#a4832e",
-  "#14b8a6",
-];
+// Design-system tokens (forest, sky, moss, sage, ink, muted) as literal values for SVG.
+const LINE_COLORS = ["#234D43", "#2F5A73", "#397065", "#A8C0B5", "#202723", "#5F6863"];
+const TOOLTIP_STYLE = { background: "#FDFBF8", border: "1px solid #E3DED6", borderRadius: 10, fontSize: 13, padding: "8px 12px" };
 export function ProfileCharts({radarData,trendData}: {radarData:{skill:string;you:number|null;benchmark:number}[];trendData:{rows:Record<string,any>[];skillNames:string[]}|null}) {
   return (
-        <div className="grid lg:grid-cols-2 gap-4">
-          <Card>
-            <CardHeader className="p-5 pb-0">
-              <h2 className="text-lg font-semibold">Skill Radar</h2>
-            </CardHeader>
-            <CardContent className="p-4 pt-0">
-              <div style={{ height: 220 }}>
+        <div className="grid gap-x-12 gap-y-8 lg:grid-cols-2">
+          <section aria-labelledby="skill-radar-title">
+            <h2 id="skill-radar-title" className="section-title">Skill radar</h2>
+            <div className="mt-3">
+              <div style={{ height: 260 }}>
                 <ResponsiveContainer width="100%" height="100%">
                   <RadarChart
                     data={radarData}
@@ -40,84 +31,70 @@ export function ProfileCharts({radarData,trendData}: {radarData:{skill:string;yo
                     cy="50%"
                     outerRadius="65%"
                   >
-                    <PolarGrid stroke="#dddfd5" />
+                    <PolarGrid stroke="#E3DED6" />
                     <PolarAngleAxis
                       dataKey="skill"
-                      tick={{ fill: "#697168", fontSize: 9 }}
+                      tick={{ fill: "#5F6863", fontSize: 12 }}
                     />
                     <PolarRadiusAxis
                       domain={[0, 100]}
-                      tick={{ fill: "#697168", fontSize: 8 }}
+                      tick={{ fill: "#5F6863", fontSize: 11 }}
                       axisLine={false}
                     />
                     <Radar
                       name="You"
                       dataKey="you"
-                      stroke="#32634b"
+                      stroke="#234D43"
                       strokeWidth={2}
-                      fill="#32634b"
+                      fill="#234D43"
                       fillOpacity={0.15}
-                      dot={{ r: 3, fill: "#32634b" }}
+                      dot={{ r: 3, fill: "#234D43" }}
                     />
                     <Radar
                       name="Learning target"
                       dataKey="benchmark"
-                      stroke="#3f617e"
+                      stroke="#2F5A73"
                       strokeWidth={1.5}
-                      fill="#3f617e"
+                      fill="#2F5A73"
                       fillOpacity={0.06}
                       dot={false}
                     />
                     <Tooltip
-                      contentStyle={{
-                        background: "#ffffff",
-                        border: "1px solid #dddfd5",
-                        borderRadius: 10,
-                        fontSize: 11,
-                        padding: "8px 12px",
-                      }}
+                      contentStyle={TOOLTIP_STYLE}
                     />
                   </RadarChart>
                 </ResponsiveContainer>
               </div>
-            </CardContent>
-          </Card>
+            </div>
+          </section>
 
           {trendData && trendData.rows.length > 0 ? (
-            <Card>
-              <CardHeader className="p-5 pb-0">
-                <h2 className="text-lg font-semibold">Score Trends</h2>
-              </CardHeader>
-              <CardContent className="p-4 pt-0">
-                <div style={{ height: 220 }}>
+            <section aria-labelledby="score-trends-title">
+              <h2 id="score-trends-title" className="section-title">Score trends</h2>
+              <div className="mt-3">
+                <div style={{ height: 260 }}>
                   <ResponsiveContainer width="100%" height="100%">
                     <LineChart
                       data={trendData.rows}
                       margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e7e9e0" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E3DED6" />
                       <XAxis
                         dataKey="date"
-                        tick={{ fill: "#697168", fontSize: 9 }}
+                        tick={{ fill: "#5F6863", fontSize: 12 }}
                         axisLine={false}
                         tickLine={false}
                       />
                       <YAxis
                         domain={[0, 100]}
-                        tick={{ fill: "#697168", fontSize: 9 }}
+                        tick={{ fill: "#5F6863", fontSize: 12 }}
                         axisLine={false}
                         tickLine={false}
                       />
                       <Tooltip
-                        contentStyle={{
-                          background: "#ffffff",
-                          border: "1px solid #dddfd5",
-                          borderRadius: 10,
-                          fontSize: 11,
-                          padding: "8px 12px",
-                        }}
+                        contentStyle={TOOLTIP_STYLE}
                       />
-                      <Legend iconSize={8} wrapperStyle={{ fontSize: 10 }} />
+                      <Legend iconSize={8} wrapperStyle={{ fontSize: 12 }} />
                       {trendData.skillNames.map((name: string, i: number) => (
                         <Line
                           key={name}
@@ -132,17 +109,15 @@ export function ProfileCharts({radarData,trendData}: {radarData:{skill:string;yo
                     </LineChart>
                   </ResponsiveContainer>
                 </div>
-              </CardContent>
-            </Card>
+              </div>
+            </section>
           ) : (
-            <Card>
-              <CardContent
-                className="p-5 flex items-center justify-center text-sm text-muted"
-                style={{ height: 220 }}
-              >
+            <section aria-labelledby="score-trends-title">
+              <h2 id="score-trends-title" className="section-title">Score trends</h2>
+              <p className="mt-3 flex items-center justify-center rounded-xl bg-paper-soft text-sm text-muted" style={{ height: 260 }}>
                 Take daily tests to see score trends
-              </CardContent>
-            </Card>
+              </p>
+            </section>
           )}
         </div>
   );

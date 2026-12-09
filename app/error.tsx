@@ -10,15 +10,16 @@ export default function Error({
   reset: () => void;
 }) {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-6 py-12 text-center">
+    <main className="flex min-h-screen flex-col items-center justify-center px-6 py-12 text-center">
       <Brand />
-      <p className="eyebrow mt-12 mb-4">A small interruption</p>
+      <p className="eyebrow mt-14 mb-3">Something went wrong</p>
       <h1 className="page-title">Let’s give that another try.</h1>
-      <p className="page-description max-w-md">
+      <p className="page-description mx-auto max-w-md">
         We couldn’t load this part of your workspace. Try again, or head back to
         your overview.
       </p>
-      <div className="mt-7 flex flex-wrap justify-center gap-3">
+      <div role="alert" className="sr-only">This page could not be loaded.</div>
+      <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Button onClick={reset}>
           <RotateCcw size={15} />
           Try again

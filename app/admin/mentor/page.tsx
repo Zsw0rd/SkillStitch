@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { AdminShell } from "@/components/AdminShell";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { MentorDashboardCharts } from "./charts";
@@ -115,96 +114,104 @@ export default async function MentorPage() {
       role={adminUser.admin_role}
       displayName={adminUser.display_name || user.email || "Admin"}
     >
-      <div className="max-w-5xl mx-auto">
-        <h1 className="page-title">Good guidance starts here.</h1>
-        <p className="mt-2 text-sm text-muted">
-          {students.length > 0
-            ? `${students.length} assigned students · your mentoring circle`
-            : "No students assigned yet"}
-        </p>
+      <div className="mx-auto max-w-6xl">
+        <header className="page-header">
+          <div>
+            <h1 className="page-title">My learners</h1>
+            <p className="page-description">
+              {students.length > 0
+                ? `${students.length} assigned students · your mentoring circle`
+                : "No students assigned yet"}
+            </p>
+          </div>
+          <Link href="/admin/mentor/reviews" className="secondary-link">
+            Review shared practical work →
+          </Link>
+        </header>
 
-        <Link href="/admin/mentor/reviews" className="secondary-link mt-5">Review shared practical work →</Link>
-
-        {/* Charts */}
         <MentorDashboardCharts
           avgSkillData={avgSkillData}
           studentProgressData={studentProgressData}
         />
 
-        <div className="mt-6 space-y-4">
-          {students.map((s: any) => {
-            return (
-              <Card key={s.id} className="bg-surface">
-                <CardContent className="p-5">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-sm font-bold text-forest shrink-0">
+        <section aria-labelledby="learner-list" className="mt-8">
+          <h2 id="learner-list" className="section-title mb-3">
+            Learner progress
+          </h2>
+          {students.length > 0 ? (
+            <div className="panel divided">
+              {students.map((s: any) => (
+                <article key={s.id} className="p-5">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <span className="avatar" aria-hidden="true">
                       {(s.full_name || "?")[0].toUpperCase()}
-                    </div>
-                    <div className="flex-1">
-                      <div className="font-medium">{s.full_name}</div>
-                      <div className="text-xs text-muted">
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-sm font-semibold text-ink">
+                        {s.full_name}
+                      </h3>
+                      <p className="text-[13px] text-muted">
                         {s.custom_target_role || s.roles?.name || "No role"} ·{" "}
                         {s.course || s.education_level || "N/A"}
-                      </div>
+                      </p>
                     </div>
-                    <div className="flex items-center gap-3 text-sm">
-                      <div className="text-center">
-                        <div className="font-bold text-forest">
+                    <dl className="flex items-center gap-5 text-sm">
+                      <div>
+                        <dt className="text-xs text-muted">Level</dt>
+                        <dd className="font-semibold text-ink">
                           {s.stats?.level || 1}
-                        </div>
-                        <div className="text-[10px] text-muted">Level</div>
+                        </dd>
                       </div>
-                      <div className="text-center">
-                        <div className="font-bold text-rust">
+                      <div>
+                        <dt className="text-xs text-muted">Streak</dt>
+                        <dd className="font-semibold text-ink">
                           {s.stats?.streak || 0} days
-                        </div>
-                        <div className="text-[10px] text-muted">Streak</div>
+                        </dd>
                       </div>
-                    </div>
+                    </dl>
                   </div>
 
-                  <div className="space-y-2">
-                    {s.scores.map((sc: any) => (
-                      <div
-                        key={sc.skill_id}
-                        className="flex items-center gap-3"
-                      >
-                        <div className="text-xs text-muted w-32 truncate">
-                          {sc.skills?.name}
+                  {s.scores.length > 0 && (
+                    <div className="mt-4 grid gap-x-8 gap-y-2 md:grid-cols-2">
+                      {s.scores.map((sc: any) => (
+                        <div
+                          key={sc.skill_id}
+                          className="flex items-center gap-3"
+                        >
+                          <div className="w-32 truncate text-[13px] text-muted">
+                            {sc.skills?.name}
+                          </div>
+                          <Progress value={sc.score} className="h-2 flex-1" />
+                          <div className="w-10 text-right text-[13px] font-medium">
+                            {sc.score}%
+                          </div>
                         </div>
-                        <Progress value={sc.score} className="flex-1 h-2" />
-                        <div className="text-xs font-medium w-10 text-right">
-                          {sc.score}%
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
 
                   {s.recentAttempts.length > 0 && (
-                    <div className="mt-3 flex gap-2">
-                      <span className="text-[10px] text-muted">Recent:</span>
+                    <div className="mt-3 flex flex-wrap items-center gap-2">
+                      <span className="text-xs text-muted">Recent:</span>
                       {s.recentAttempts.map((a: any, i: number) => (
-                        <Badge
-                          key={i}
-                          tone={a.score >= 60 ? "good" : "warn"}
-                          className="text-[10px]"
-                        >
+                        <Badge key={i} tone={a.score >= 60 ? "good" : "warn"}>
                           {a.score}%
                         </Badge>
                       ))}
                     </div>
                   )}
-                </CardContent>
-              </Card>
-            );
-          })}
-
-          {students.length === 0 && (
-            <div className="rounded-2xl border border-line bg-surface p-8 text-center text-sm text-muted">
-              No students assigned. Ask your admin to assign students to you.
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="panel">
+              <div className="empty-state">
+                <h3>No students assigned</h3>
+                <p>No students assigned. Ask your admin to assign students to you.</p>
+              </div>
             </div>
           )}
-        </div>
+        </section>
       </div>
     </AdminShell>
   );

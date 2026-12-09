@@ -1,6 +1,6 @@
 # SkillStitch subscriptions
 
-SkillStitch accounts start on Free. StitchUp costs ₹199 per month or ₹1,499 per year. Each interval renews through Razorpay until the learner cancels or the authorization reaches its supported term. Learners manage billing under **Plans & billing** or at `/pricing`.
+SkillStitch accounts start on Free. The configured StitchUp prices are ₹199 per month or ₹1,499 per year. Each authorized interval renews through Razorpay until the learner cancels, payment stops, or the mandate reaches its configured cycle limit. Learners manage billing under **Plans & billing** or at `/pricing`. The feature flag and server configuration control whether new subscriptions are available. Test Mode simulates subscriptions without charging real money. The standalone ₹1 test order at `/checkout` exercises a separate flow and does not grant StitchUp access.
 
 ## Configure an environment
 
@@ -15,8 +15,9 @@ If checkout runs behind preview protection, point Razorpay at a public installat
 ## Test checkout and access
 
 - With a dedicated account, open `/pricing`, choose monthly, and complete authorization in Razorpay’s test checkout. Refresh billing status if payment confirmation is pending. StitchUp unlocks after Razorpay reports paid coverage for the active billing period. Repeat for yearly with a separate test account.
+- Dismiss an unpaid monthly checkout and select yearly, then switch back after dismissing the yearly checkout. Confirm Razorpay closes each previous attempt before opening checkout at the selected price.
 - Confirm that Free can take ordinary assessments, maintain a single active roadmap and view evidence. Verify that a paid learner can save and switch roadmaps, use advanced practical checks, download a Skill Passport, use job-gap analysis, and open interview preparation and performance analytics.
-- Use the Razorpay test dashboard to simulate a renewal, then confirm the paid-through date advances. Schedule cancellation from the site and confirm access continues through the paid period. Test successful and failed checkout and duplicate webhook delivery. After dismissing unpaid checkout, verify that both a same-interval retry and a switch to the other interval work.
+- Use the Razorpay test dashboard to simulate a renewal, then confirm the paid-through date advances. Schedule cancellation from the site and confirm access continues through the paid period. Test successful and failed checkout, dismissal, and a duplicate webhook delivery.
 - Sage limits are 10 messages per UTC day on Free and 100 on StitchUp. The existing short-term usage protection still applies.
 
 ## Enable Live Mode checkout
@@ -26,6 +27,16 @@ If checkout runs behind preview protection, point Razorpay at a public installat
 3. Configure a Razorpay Live Mode webhook at `https://<production-host>/api/billing/webhook/live` with the subscription events listed above. Set its unique signing secret in `RAZORPAY_LIVE_SUBSCRIPTIONS_WEBHOOK_SECRET`. Leave the Test Mode webhook at `/api/billing/webhook`. On a host with both webhooks, set `RAZORPAY_SUBSCRIPTIONS_WEBHOOK_MODE=test` so Test Mode delivery continues after changing the checkout mode.
 4. Deploy the webhook configuration with sales off and confirm the Live Mode endpoint accepts correctly signed requests and rejects invalid signatures. Once the plans, production database migrations and webhook are verified, set `RAZORPAY_SUBSCRIPTIONS_MODE=live` and `SKILLSTITCH_SUBSCRIPTIONS_ENABLED=true` in Production and redeploy. The checkout API verifies the selected provider plan before creating a mandate. Only Live Mode payments grant live access.
 
-Before deleting a live subscriber’s account, ensure the mandate is terminal in Razorpay and the local billing row has been synchronized. The database protects against deleting an account while its live mandate is ongoing.
+## Billing support and refunds
+
+Handle billing and refund requests through `hq@skillstitch.in`. Compare the purchase date, amount, payment reference and learner account with the Razorpay dashboard and local paid-through record. A cancellation for a verified paid period preserves access through that period and prevents further renewal once confirmed. With no verified active paid period the app requests an immediate stop. Check any payment already in progress before confirming the outcome to the learner. For a duplicate, incorrect, unauthorized or undelivered purchase, review available evidence and applicable consumer rights. If a refund is due, use the provider’s refund workflow and record the reference and decision. Ask for a transaction reference and avoid requesting payment credentials. [Razorpay refunds](https://razorpay.com/docs/payments/refunds) · [Cancellation API](https://razorpay.com/docs/api/payments/subscriptions/cancel-subscription)
+
+Before deleting a live subscriber’s account, ensure the mandate is terminal in Razorpay and the local billing row has synchronized. The database protects against deleting an account while a known live mandate is ongoing. Preserve necessary merchant records under applicable obligations even if learning data is deleted. Verify how the hosted provider keeps and makes those records available.
+
+## Before commercial activation
+
+- Complete Razorpay merchant KYC for the actual operator and verify the SkillStitch website before generating Live Mode keys. Review dashboard branding and public support details separately from the verified merchant identity and bank account. Confirm which public identity, business address, contact disclosures, policy URLs and digital delivery disclosures Razorpay requires for this account. [Razorpay API keys](https://razorpay.com/docs/payments/dashboard/account-settings/api-keys) · [Razorpay merchant terms](https://razorpay.com/terms/)
+- Confirm final customer totals and taxes, explicit recurring mandate authorization, retrieval of evidence of authorization, provider and issuer notices, cancellation and dispute handling for the payment methods activated. Dashboard configuration and the way authorization evidence is made available require operator verification. Confirm how refunds or chargebacks affect the provider record and reconcile access manually where needed. The app currently verifies paid invoices and preserves locally verified access through its paid-through date. [Razorpay merchant terms](https://razorpay.com/terms/) · [Razorpay subscription notifications](https://razorpay.com/docs/payments/subscriptions/notifications)
+- After commercial approval, use separate live plans, webhook credentials and matching mode-specific keys. Before any switch, verify both billing intervals and the signed webhook, recurring payment confirmation, cancellation and downgrade in an isolated sandbox environment. Preserve existing live subscription management when disabling new sales by keeping the mode, credentials and signed webhook available. [Razorpay Test and Live Modes](https://razorpay.com/docs/payments/dashboard/test-live-modes)
 
 [Razorpay Subscriptions integration](https://razorpay.com/docs/payments/subscriptions/integration-guide/) · [Subscription webhook events](https://razorpay.com/docs/webhooks/subscriptions/)

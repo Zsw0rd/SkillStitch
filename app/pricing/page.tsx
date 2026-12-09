@@ -1,26 +1,27 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Brand } from "@/components/Brand";
+import { PublicNav } from "@/components/PublicNav";
+import { PublicFooter } from "@/components/PublicFooter";
+import { billingConfiguration } from "@/lib/subscriptionBillingServer";
 import { PricingClient } from "./pricing-client";
 import "./pricing.css";
 
 export const metadata: Metadata = {
   title: "Plans & pricing · SkillStitch",
-  description: "Compare SkillStitch Free and StitchUp.",
+  description: "Choose the SkillStitch plan that fits your learning journey.",
+  alternates: { canonical: "/pricing" },
 };
 
+export const dynamic = "force-dynamic";
+
 export default function PricingPage() {
+  const { checkoutEnabled, mode } = billingConfiguration();
   return (
-    <main className="pricing-page">
-      <nav className="pricing-nav" aria-label="Public navigation">
-        <Brand href="/" />
-        <div className="flex items-center gap-5 text-xs">
-          <Link href="/">Home</Link>
-          <Link href="/auth/login?next=%2Fpricing" className="font-semibold">Log in</Link>
-        </div>
-      </nav>
-      <PricingClient />
-      <footer className="pricing-footer"><span>© {new Date().getFullYear()} SkillStitch</span><Link href="/privacy">Privacy</Link></footer>
-    </main>
+    <div className="public-shell">
+      <PublicNav loginNext="/pricing" />
+      <main id="main-content" className="public-wrap">
+        <PricingClient publicCheckoutMode={checkoutEnabled ? mode : null} />
+      </main>
+      <PublicFooter />
+    </div>
   );
 }

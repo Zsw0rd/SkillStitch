@@ -1,0 +1,69 @@
+.stitch-art {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  width: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.stitch-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.stitch-art__layer {
+  transform: translate(calc(var(--px) * var(--depth) * 1px), calc(var(--py) * var(--depth) * 0.6px));
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.stitch-art__glint {
+  stroke-dasharray: 70 1070;
+  stroke-dashoffset: 70;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stitch-art__float {
+    animation: stitch-float 11s ease-in-out infinite;
+  }
+  .stitch-art__goal {
+    transform-box: fill-box;
+  }
+  .stitch-art__glint {
+    opacity: 1;
+    animation: stitch-glint 7.5s cubic-bezier(0.45, 0, 0.3, 1) infinite 1.2s;
+  }
+  .stitch-art__shadows {
+    animation: stitch-shadow 11s ease-in-out infinite;
+    transform-origin: 50% 90%;
+  }
+  .stitch-art[data-inview="false"] :is(.stitch-art__float, .stitch-art__glint, .stitch-art__shadows) {
+    animation-play-state: paused;
+  }
+}
+@keyframes stitch-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+@keyframes stitch-shadow {
+  0%,
+  100% {
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.11;
+  }
+}
+@keyframes stitch-glint {
+  0% {
+    stroke-dashoffset: 70;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: -1000;
+  }
+}

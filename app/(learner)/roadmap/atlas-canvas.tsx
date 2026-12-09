@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import Link from "next/link";
 import { createPortal } from "react-dom";
-import { BarChart3, Briefcase, Calculator, Cloud, Compass, Handshake, LifeBuoy, Megaphone, MessagesSquare, Network, Palette, ShieldCheck, Table2, Users, Wrench, BookOpen, Check, ChevronRight, Circle, ClipboardCheck, Code2, ExternalLink, GitBranch, Globe2, Layers3, LocateFixed, Maximize2, Minimize2, Minus, Plus, RotateCcw, X } from "lucide-react";
+import { BarChart3, Briefcase, Calculator, Cloud, Compass, Handshake, LifeBuoy, Megaphone, MessagesSquare, Network, Palette, ShieldCheck, Table2, Users, Wrench, BookOpen, Check, ChevronRight, Circle, ClipboardCheck, Code2, ExternalLink, GitBranch, Globe2, Layers3, LocateFixed, Lock, Gauge, Sparkles, Maximize2, Minimize2, Minus, Plus, RotateCcw, X } from "lucide-react";
 import { FocusDialog } from "@/components/FocusDialog";
 import { RoadmapResourceNotices } from "./resource-notices";
 import { isUngradedResource } from "@/lib/resourceLearningScope";
@@ -26,6 +26,7 @@ type Props = {
   onGenerateResources: () => void;
   generatingResources: boolean;
   focusSkillRequest?: number;
+  recommendedSkillId?: string | null;
 };
 
 function skillIcon(name: string) {
@@ -40,11 +41,24 @@ function skillIcon(name: string) {
   return ({Data: BarChart3, Finance: Calculator, People: Users, Sales: Handshake, Service: LifeBuoy, Marketing: Megaphone, Shared: MessagesSquare, Creative: Palette, Design: Palette, Engineering: Wrench, Business: Briefcase, Operations: Briefcase, Product: Compass, Tools: Wrench} as Record<string, typeof Code2>)[category || ""] || Code2;
 }
 
+function LessonPips({ done, total }: { done: number; total: number }) {
+  if (!total) return null;
+  const shown = Math.min(total, 10);
+  const filled = Math.round(done / total * shown);
+  return <span className="atlas-lesson-pips" aria-hidden="true">{Array.from({ length: shown }, (_, index) => <i key={index} className={index < filled ? "is-done" : undefined} />)}</span>;
+}
+
+/** Point on the connector just outside a node, so the arrival end of each line stays visible. */
+function edgePoint(x: number, y: number, dx: number, dy: number, inset: number) {
+  const length = Math.hypot(dx, dy) || 1;
+  return { x: x - dx / length * inset, y: y - dy / length * inset };
+}
+
 function safeResourceUrl(url: string | null) {
   return url && /^https?:\/\//i.test(url) ? url : null;
 }
 
-export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessmentByCourse, onSelectSkill, onOpenSkillAssessment, onOpenCourseAssessment, onGenerateResources, generatingResources, focusSkillRequest = 0 }: Props) {
+export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessmentByCourse, onSelectSkill, onOpenSkillAssessment, onOpenCourseAssessment, onGenerateResources, generatingResources, focusSkillRequest = 0, recommendedSkillId = null }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(true);
@@ -203,14 +217,17 @@ export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessm
   const bounds = layout.bounds;
   const mapWidth = bounds.right - bounds.left, mapHeight = bounds.bottom - bounds.top;
   const compact = camera.scale < .45;
+  const DockIcon = skillIcon(skill.name);
 
   const content = (
     <section className={cn("learning-atlas", fullscreen && "atlas-fullscreen")} ref={sectionRef} role={fullscreen ? "dialog" : undefined} aria-modal={fullscreen || undefined} tabIndex={fullscreen ? -1 : undefined} aria-label={fullscreen ? "Expanded learning atlas" : "Your learning atlas"}>
       <div className="atlas-map-wrap">
         <div className="atlas-legend" aria-label="Map legend">
+          <span><Gauge size={13} className="atlas-legend-ring" /> Ring: knowledge score</span>
           <span><Check size={13} className="atlas-legend-check" /> Completed resource</span>
           <span><Circle size={13} className="atlas-legend-current" /> Recommended next</span>
-          <span><Circle size={13} /> Not assessed</span>
+          <span><Circle size={13} className="atlas-legend-muted" strokeDasharray="3 3" /> Not assessed</span>
+          {skills.some(item => item.assessable === false) && <span className="atlas-legend-extra"><Lock size={13} className="atlas-legend-muted" /> Knowledge check pending</span>}
         </div>
         <div className="atlas-mobile-branches">
           <label htmlFor="atlas-branch">Explore a skill</label>
@@ -224,8 +241,24 @@ export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessm
             <svg className="atlas-connections" style={{ left: bounds.left, top: bounds.top }} width={mapWidth} height={mapHeight} viewBox={`${bounds.left} ${bounds.top} ${mapWidth} ${mapHeight}`} aria-hidden="true">
               <ellipse cx="0" cy="0" rx={layout.radius} ry={layout.radius * .78} className="atlas-orbit" />
               <ellipse cx="0" cy="0" rx={layout.radius + 34} ry={layout.radius * .78 + 34} className="atlas-orbit atlas-orbit-outer" />
-              {layout.nodes.map(node => <path key={node.id} d={`M 0 0 C ${node.x * .3} ${node.y * .1}, ${node.x * .75} ${node.y * .86}, ${node.x} ${node.y}`} className={cn("atlas-connection", node.id === skill.skill_id && "is-selected")} />)}
-              {layout.selected && layout.resources.map(node => <path key={node.id} d={`M ${layout.selected.x} ${layout.selected.y} C ${(layout.selected.x + node.x) / 2} ${layout.selected.y}, ${(layout.selected.x + node.x) / 2} ${node.y}, ${node.x} ${node.y}`} className="atlas-resource-connection" />)}
+              {layout.nodes.map(node => {
+                const item = skills.find(entry => entry.skill_id === node.id);
+                const state = cn(node.id === skill.skill_id && "is-selected", item?.assessable === false && "is-practical");
+                const end = edgePoint(node.x, node.y, node.x * .25, node.y * .14, ATLAS_NODE_SIZE / 2 + 4);
+                return <g key={node.id}>
+                  <path d={`M 0 0 C ${node.x * .3} ${node.y * .1}, ${node.x * .75} ${node.y * .86}, ${node.x} ${node.y}`} className={cn("atlas-connection", state)} />
+                  <circle cx={end.x} cy={end.y} r={4} className={cn("atlas-connection-end", state)} />
+                </g>;
+              })}
+              {layout.selected && layout.resources.map(node => {
+                const resource = skill.courses.find(item => item.id === node.id);
+                const done = !!resource?.completed && !isUngradedResource(resource.url);
+                const side = node.x >= layout.selected!.x ? -1 : 1;
+                return <g key={node.id}>
+                  <path d={`M ${layout.selected!.x} ${layout.selected!.y} C ${(layout.selected!.x + node.x) / 2} ${layout.selected!.y}, ${(layout.selected!.x + node.x) / 2} ${node.y}, ${node.x} ${node.y}`} className={cn("atlas-resource-connection", done && "is-completed")} />
+                  <circle cx={node.x + side * (ATLAS_RESOURCE_WIDTH / 2 + 3)} cy={node.y} r={3.5} className={cn("atlas-connection-end", done && "is-selected")} />
+                </g>;
+              })}
             </svg>
 
             <div className="atlas-goal" style={{ left: -85, top: -83 }}>
@@ -239,21 +272,25 @@ export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessm
               const Icon = skillIcon(item.name);
               const active = item.skill_id === skill.skill_id;
               const ring = 2 * Math.PI * 99;
+              const practical = item.assessable === false;
+              const recommended = !practical && item.skill_id === recommendedSkillId;
               return (
-                <div className={cn("atlas-skill", active && "is-selected")} key={node.id} style={{ left: node.x - ATLAS_NODE_SIZE / 2, top: node.y - ATLAS_NODE_SIZE / 2 }}>
+                <div className={cn("atlas-skill", active && "is-selected", !item.assessed && "is-unassessed", practical && "is-practical")} key={node.id} style={{ left: node.x - ATLAS_NODE_SIZE / 2, top: node.y - ATLAS_NODE_SIZE / 2 }}>
                   <button className="atlas-skill-disc" aria-label={`${item.name}. ${item.assessed ? `Skill score ${item.score}%` : "Not assessed"}. ${item.completedCourses} of ${item.totalCourses} lessons completed.`} aria-pressed={active} onClick={() => chooseSkill(item.skill_id)} onFocus={() => seePoint(node.x, node.y)}>
                     <svg className="atlas-score-ring" viewBox="0 0 216 216" aria-hidden="true">
                       <circle cx="108" cy="108" r="104" className="atlas-ring-outline" />
                       <circle cx="108" cy="108" r="99" className="atlas-ring-track" />
                       {item.assessed && <circle cx="108" cy="108" r="99" className="atlas-ring-score" strokeDasharray={`${ring * item.skillProgress / 100} ${ring}`} transform="rotate(-90 108 108)" />}
                     </svg>
-                    <Icon className="atlas-skill-icon" size={25} strokeWidth={1.5} />
+                    {recommended && <span className="atlas-skill-flag" aria-hidden="true"><Sparkles size={12} />Recommended</span>}
+                    {practical && <span className="atlas-skill-flag is-practical" aria-hidden="true"><Lock size={12} />Check pending</span>}
+                    <Icon className="atlas-skill-icon" size={24} strokeWidth={1.5} />
                     <span className="atlas-skill-name">{item.name}</span>
-                    <span className="atlas-score-label">{item.assessed ? `Score: ${item.skillProgress}%` : "Not assessed"}</span>
-                    <span className="atlas-resource-count"><Layers3 size={17} /><span>Lessons<strong>{item.completedCourses}/{item.totalCourses} complete</strong></span></span>
+                    <span className={cn("atlas-score-label", item.assessed && "is-scored")}>{item.assessed ? <><Gauge size={13} />Knowledge {item.skillProgress}%</> : practical ? "Practical review" : "Not assessed"}</span>
+                    <span className="atlas-resource-count"><LessonPips done={item.completedCourses} total={item.totalCourses} /><span>{item.totalCourses ? <>Lessons <strong>{item.completedCourses}/{item.totalCourses}</strong> complete</> : "No lessons yet"}</span></span>
                   </button>
                   <button className="atlas-expand" aria-expanded={active && expanded} onClick={() => { if (active) setExpanded(value => !value); else chooseSkill(item.skill_id); }}>
-                    {active && expanded ? "Collapse branch" : "Expand branch"}<ChevronRight size={15} className={active && expanded ? "rotate-90" : ""} />
+                    {active && expanded ? "Collapse branch" : "Expand branch"}<ChevronRight size={15} aria-hidden="true" className={active && expanded ? "rotate-90" : ""} />
                   </button>
                 </div>
               );
@@ -265,10 +302,10 @@ export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessm
               const recommended = suggestedCourse?.id === resource.id && !resource.completed && !guide;
               const current = course?.id === resource.id;
               return (
-                <button key={node.id} className={cn("atlas-resource", resource.completed && !guide && "is-completed", recommended && "is-next", current && "is-current")} style={{ left: node.x - ATLAS_RESOURCE_WIDTH / 2, top: node.y - ATLAS_RESOURCE_HEIGHT / 2 }} aria-pressed={current} onClick={() => setResourceId(resource.id)} onFocus={() => seePoint(node.x, node.y)} title={resource.title}>
-                  <span className="atlas-resource-icon">{resource.completed && !guide ? <Check size={20} /> : <BookOpen size={21} strokeWidth={1.6} />}</span>
-                  <span className="atlas-resource-text"><strong>{resource.title}</strong><span>{isUngradedResource(resource.url) ? "Ungraded guide" : resource.completed ? "Completed" : recommended ? "Recommended next" : latestAssessmentByCourse.has(resource.id) || visited.has(resource.id) ? "In progress" : "Available to explore"}</span></span>
-                  <ChevronRight size={16} />
+                <button key={node.id} className={cn("atlas-resource", resource.completed && !guide && "is-completed", recommended && "is-next", current && "is-current", guide && "is-guide")} style={{ left: node.x - ATLAS_RESOURCE_WIDTH / 2, top: node.y - ATLAS_RESOURCE_HEIGHT / 2 }} aria-pressed={current} onClick={() => setResourceId(resource.id)} onFocus={() => seePoint(node.x, node.y)} title={resource.title}>
+                  <span className="atlas-resource-icon">{resource.completed && !guide ? <Check size={18} strokeWidth={2.5} /> : <BookOpen size={18} strokeWidth={1.7} />}</span>
+                  <span className="atlas-resource-text"><strong>{resource.title}</strong><span>{guide ? "Ungraded guide" : resource.completed ? "Completed" : recommended ? "Recommended next" : latestAssessmentByCourse.has(resource.id) || visited.has(resource.id) ? "In progress" : "Available to explore"}</span></span>
+                  <ChevronRight size={16} aria-hidden="true" />
                 </button>
               );
             })}
@@ -278,10 +315,10 @@ export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessm
 
         <button className="atlas-minimap" onClick={fit} aria-label="Map overview: fit all skills" title="See the whole atlas">
           <svg viewBox={`${bounds.left - 40} ${bounds.top - 40} ${mapWidth + 80} ${mapHeight + 80}`} aria-hidden="true">
-            {layout.nodes.map(node => <line key={node.id} x1="0" y1="0" x2={node.x} y2={node.y} stroke={node.id === skill.skill_id ? "#bd482c" : "#8a9c80"} strokeWidth="7" />)}
-            {layout.nodes.map(node => <circle key={node.id} cx={node.x} cy={node.y} r="58" fill="#f6f5ed" stroke={node.id === skill.skill_id ? "#bd482c" : "#829376"} strokeWidth="8" />)}
-            <circle cx="0" cy="0" r="30" fill="#ede6ce" stroke="#b4a47b" strokeWidth="6" />
-            <rect x={-camera.x / camera.scale} y={-camera.y / camera.scale} width={size.width / camera.scale} height={size.height / camera.scale} rx="10" fill="none" stroke="#bd482c" strokeWidth="4" strokeDasharray="14 10" />
+            {layout.nodes.map(node => <line key={node.id} x1="0" y1="0" x2={node.x} y2={node.y} stroke={node.id === skill.skill_id ? "#234d43" : "#a8c0b5"} strokeWidth="7" strokeLinecap="round" />)}
+            {layout.nodes.map(node => <circle key={node.id} cx={node.x} cy={node.y} r="58" fill={node.id === skill.skill_id ? "#e3ece7" : "#fdfbf8"} stroke={node.id === skill.skill_id ? "#234d43" : "#a8c0b5"} strokeWidth="8" />)}
+            <circle cx="0" cy="0" r="30" fill="#234d43" />
+            <rect x={-camera.x / camera.scale} y={-camera.y / camera.scale} width={size.width / camera.scale} height={size.height / camera.scale} rx="10" fill="none" stroke="#397065" strokeWidth="5" strokeDasharray="14 10" />
           </svg>
         </button>
         <div className="atlas-map-tools" aria-label="Map controls">
@@ -298,11 +335,11 @@ export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessm
 
       <div className="atlas-context-dock" aria-live="polite" aria-atomic="false">
         {skill.assessable === false && <Link href="/careers" className="atlas-secondary-action">Open practical career activity ↗</Link>}
-        <div className="atlas-dock-skill"><Globe2 size={25} strokeWidth={1.4} /><div><strong>{skill.name}</strong><span>{skill.assessable === false ? "Specialist practice · review needed" : skill.assessed ? `Knowledge score ${skill.skillProgress}%` : "Knowledge not assessed"}</span></div></div>
+        <div className="atlas-dock-skill"><DockIcon aria-hidden="true" strokeWidth={1.6} /><div><strong>{skill.name}</strong><span>{skill.assessable === false ? "Specialist practice · review needed" : skill.assessed ? `Knowledge score ${skill.skillProgress}%` : "Knowledge not assessed"}</span></div></div>
         <div className="atlas-dock-resource">
-          {course ? <><span className={cn("atlas-status-tag", course.completed && !isUngradedResource(course.url) && "is-completed")}>{isUngradedResource(course.url) ? "Ungraded guide" : course.completed ? "Completed resource" : suggestedCourse?.id === course.id ? "Recommended next" : "Selected resource"}</span><strong title={course.title}>{course.title}</strong><span>{course.provider || "Learning resource"}{course.estimated_hours ? ` · ~${course.estimated_hours} h` : ""}</span></> : <><strong>A new branch, ready to grow.</strong><span>{skill.assessable === false ? "Dedicated resources and knowledge checks are pending. Start with the practical career activity." : "Find learning resources for this skill, or start with a knowledge assessment."}</span></>}
+          {course ? <><span className={cn("atlas-status-tag", course.completed && !isUngradedResource(course.url) && "is-completed", !course.completed && !isUngradedResource(course.url) && suggestedCourse?.id === course.id && "is-next")}>{isUngradedResource(course.url) ? "Ungraded guide" : course.completed ? <><Check size={12} strokeWidth={3} aria-hidden="true" />Completed resource</> : suggestedCourse?.id === course.id ? "Recommended next" : "Selected resource"}</span><strong title={course.title}>{course.title}</strong><span>{course.provider || "Learning resource"}{course.estimated_hours ? ` · ~${course.estimated_hours} h` : ""}</span></> : <><strong>A new branch, ready to grow.</strong><span>{skill.assessable === false ? "Dedicated resources and knowledge checks are pending. Start with the practical career activity." : "Find learning resources for this skill, or start with a knowledge assessment."}</span></>}
         </div>
-        <button className="atlas-dock-progress" onClick={() => setShowResources(true)} aria-label={`View all ${skill.courses.length} resources for ${skill.name}`}><Layers3 size={18} /><span><strong>{skill.completedCourses} of {skill.totalCourses}</strong> lessons completed</span><ChevronRight size={16} /></button>
+        <button className="atlas-dock-progress" onClick={() => setShowResources(true)} aria-label={`View all ${skill.courses.length} resources for ${skill.name}`}><Layers3 size={18} aria-hidden="true" /><span><strong>{skill.completedCourses} of {skill.totalCourses} lessons completed</strong>View all resources</span><ChevronRight size={16} aria-hidden="true" /></button>
         <div className="atlas-dock-actions">
           <button className="atlas-secondary-action" disabled={skill.assessable === false} onClick={() => void launchAssessment()}><ClipboardCheck size={17} /><span>{skill.assessable === false ? "Knowledge check pending" : "Take knowledge assessment"}</span></button>
           {courseUrl ? <a className="atlas-primary-action" href={courseUrl} target="_blank" rel="noopener noreferrer" onClick={() => setVisited(ids => new Set(ids).add(course!.id))}>Open resource<ExternalLink size={16} /></a> : <button className="atlas-primary-action" disabled={generatingResources || !!course || skill.assessable === false} onClick={onGenerateResources}>{generatingResources ? "Finding resources…" : course ? "No resource link" : skill.assessable === false ? "Resources pending" : "Find resources"}<ChevronRight size={16} /></button>}
@@ -312,20 +349,23 @@ export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessm
       {showResources && <div className="atlas-resource-overlay" onClick={event => { if (event.target === event.currentTarget) setShowResources(false); }}>
         <div className="atlas-resource-sheet">
           <FocusDialog label={`Resources for ${skill.name}`} onClose={() => setShowResources(false)}>
-            <div className="atlas-sheet-heading"><div><p className="eyebrow">Your selected branch</p><h2>{skill.name}</h2></div><button onClick={() => setShowResources(false)} aria-label="Close resources"><X size={21} /></button></div>
-            <p className="atlas-sheet-intro">{skill.completedCourses} of {skill.totalCourses} teaching lessons completed. Pass a lesson assessment at 65% to complete it. Ungraded guides provide context and are excluded from lesson completion.</p>
+            <div className="atlas-sheet-heading"><div><p className="eyebrow">Resources on this branch</p><h2>{skill.name}</h2></div><button onClick={() => setShowResources(false)} aria-label="Close resources"><X size={20} /></button></div>
+            <div className="atlas-sheet-summary"><strong>{skill.completedCourses} of {skill.totalCourses} teaching lessons completed</strong><LessonPips done={skill.completedCourses} total={skill.totalCourses} /><span className={cn("atlas-score-label", skill.assessed && "is-scored")} style={{ marginTop: 0 }}>{skill.assessed ? <><Gauge size={13} aria-hidden="true" />Knowledge score {skill.skillProgress}%</> : "Knowledge not assessed"}</span></div>
+            <p className="atlas-sheet-intro">Pass a lesson assessment at 65% to complete it. Opening a resource does not mark it complete. Ungraded guides provide context and are excluded from lesson completion.</p>
             {!skill.courses.length && <div className="atlas-sheet-empty"><BookOpen size={30} /><p>{skill.assessable === false ? "Dedicated resources for this specialist area are pending. Use the practical activity in Career explorer." : "No resources on this branch yet."}</p>{skill.assessable === false && <Link href="/careers" className="atlas-secondary-action">Open practical activity ↗</Link>}<button className="atlas-primary-action" onClick={onGenerateResources} disabled={generatingResources || skill.assessable === false}>{generatingResources ? "Finding resources…" : "Find learning resources"}</button></div>}
             {skill.courses.map(resource => {
               const url = safeResourceUrl(resource.url);
               const previous = latestAssessmentByCourse.get(resource.id);
               const guide = isUngradedResource(resource.url);
-              return <article key={resource.id} className="atlas-sheet-resource">
-                <div className="atlas-sheet-resource-title">{resource.completed && !guide ? <Check size={19} /> : <BookOpen size={19} />}<h3>{resource.title}</h3>{guide ? <span className="atlas-status-tag">Ungraded guide</span> : resource.completed && <span className="atlas-status-tag is-completed">Completed</span>}</div>
-                <p className="atlas-sheet-provider">{resource.provider || "Learning resource"}{resource.estimated_hours ? ` · ~${resource.estimated_hours} hours` : ""}{resource.difficulty ? ` · ${resource.difficulty}` : ""}</p>
-                {resource.description && <p>{resource.description}</p>}
-                <RoadmapResourceNotices url={resource.url} />
-                {previous && <p className="atlas-sheet-previous">{guide ? "Earlier assessment" : "Last assessment"}: {Math.round(previous.score)}%{previous.passed ? " · passed" : " · keep practicing"}</p>}
-                <div className="atlas-sheet-resource-actions">{url && <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => setVisited(ids => new Set(ids).add(resource.id))}>Open resource<ExternalLink size={15} /></a>}{!guide && <button onClick={() => void launchAssessment(resource)}>{previous ? <RotateCcw size={16} /> : <ClipboardCheck size={16} />}{previous ? "Retake assessment" : "Check understanding"}</button>}</div>
+              const done = resource.completed && !guide;
+              return <article key={resource.id} className={cn("atlas-sheet-resource", done && "is-completed")}>
+                <div className="atlas-sheet-resource-title">{done ? <Check aria-hidden="true" strokeWidth={2.5} /> : <BookOpen aria-hidden="true" />}<div><h3>{resource.title}</h3><p className="atlas-sheet-provider">{resource.provider || "Learning resource"}{resource.estimated_hours ? ` · ~${resource.estimated_hours} hours` : ""}{resource.difficulty ? <> · <span>{resource.difficulty}</span></> : ""}</p></div>{guide ? <span className="atlas-status-tag">Ungraded guide</span> : done ? <span className="atlas-status-tag is-completed"><Check size={12} strokeWidth={3} aria-hidden="true" />Completed</span> : suggestedCourse?.id === resource.id && <span className="atlas-status-tag is-next">Recommended next</span>}</div>
+                <div className="atlas-sheet-body">
+                  {resource.description && <p>{resource.description}</p>}
+                  <RoadmapResourceNotices url={resource.url} />
+                  {previous && <p className={cn("atlas-sheet-previous", previous.passed && "is-passed")}>{previous.passed && <Check size={14} strokeWidth={2.5} aria-hidden="true" />}{guide ? "Earlier assessment" : "Last assessment"}: {Math.round(previous.score)}%{previous.passed ? " · passed" : " · keep practicing"}</p>}
+                  <div className="atlas-sheet-resource-actions">{url && <a href={url} target="_blank" rel="noopener noreferrer" onClick={() => setVisited(ids => new Set(ids).add(resource.id))}>Open resource<ExternalLink size={15} aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a>}{!guide && <button className={cn(!done && !previous?.passed && "is-primary")} onClick={() => void launchAssessment(resource)}>{previous ? <RotateCcw size={16} aria-hidden="true" /> : <ClipboardCheck size={16} aria-hidden="true" />}{previous ? "Retake assessment" : "Check understanding"}</button>}</div>
+                </div>
               </article>;
             })}
           </FocusDialog>

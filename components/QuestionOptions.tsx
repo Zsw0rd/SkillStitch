@@ -22,7 +22,7 @@ export function QuestionOptions({
       {options.map((option, index) => (
         <label
           key={index}
-          className={`assessment-option relative flex cursor-pointer items-center gap-4 rounded-xl border p-4 text-left transition has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-rust ${value === index ? "border-forest bg-forest/[.07]" : "border-line bg-surface hover:bg-paper"} ${disabled ? "pointer-events-none opacity-60" : ""}`}
+          className={`assessment-option relative flex cursor-pointer items-start gap-4 rounded-xl border px-4 py-3.5 text-left transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-forest ${value === index ? "border-forest bg-sage-soft shadow-[inset_0_0_0_1px_theme(colors.forest)]" : "border-line-strong bg-surface hover:border-forest/50 hover:bg-paper"} ${disabled ? "pointer-events-none opacity-60" : ""}`}
         >
           <input
             type="radio"
@@ -34,7 +34,7 @@ export function QuestionOptions({
           />
           <span
             aria-hidden="true"
-            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border text-xs font-semibold ${value === index ? "border-forest bg-forest text-white" : "border-line bg-paper text-muted"}`}
+            className={`mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[13px] font-semibold ${value === index ? "border-forest bg-forest text-white" : "border-line-strong bg-paper text-muted"}`}
           >
             {value === index ? (
               <Check size={15} />
@@ -42,7 +42,7 @@ export function QuestionOptions({
               String.fromCharCode(65 + index)
             )}
           </span>
-          <span className="text-sm leading-6">{option}</span>
+          <span className="flex-1 pt-0.5 text-[16px] leading-7 text-ink">{option}</span>
         </label>
       ))}
     </fieldset>

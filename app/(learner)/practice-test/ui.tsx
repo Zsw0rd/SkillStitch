@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/toast/bus";
-import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import {
   ArrowLeft,
@@ -209,211 +206,205 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
       : null;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
-    >
-      <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+    <div>
+      <header className="page-header">
         <div>
-          <div className="flex items-center gap-3">
-            <h1 ref={startHeading} tabIndex={-1} className="page-title">{focus ? `Practice ${focus.name}` : "The practice lab."}</h1>
-            <Badge tone="neutral">Practice</Badge>
-          </div>
-          <p className="mt-2 text-sm text-muted">
+          <p className="eyebrow">Practice lab</p>
+          <h1 ref={startHeading} tabIndex={-1} className="page-title">{focus ? `Practice ${focus.name}` : "The practice lab."}</h1>
+          <p className="page-description">
             {focus ? "A short knowledge check on one skill." : "Practice across your roadmap skills and use the feedback to choose what to study next."}
           </p>
         </div>
-        {stage === "start" && !focus && (
-          <div className="flex items-center gap-3">
-            <div className="text-sm text-muted">Difficulty:</div>
-            <Badge tone={diffTone as any}>{DIFF_LABELS[difficulty]}</Badge>
-          </div>
-        )}
-      </div>
+      </header>
 
       {(stage === "start" || stage === "quiz") && <AssessmentDraftNotice message={draft.message} storageAvailable={draft.storageAvailable} retry={draft.retry} expired={draft.expired} onRetry={draft.retryRestore} onDiscard={discardSession} />}
 
-      {/* Start Screen */}
+      {/* Start screen: a calm configuration panel */}
       {stage === "start" && !loading && (
-        <div className="mt-8 space-y-4">
-          {!focus && <div className="grid sm:grid-cols-3 gap-3">
-            <Card className="bg-paper-soft">
-              <CardContent className="p-5 text-center">
-                <div className="text-2xl font-bold text-forest">
-                  {recentAttempts.length}
-                </div>
-                <div className="text-xs text-muted mt-1">Recent sessions</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-paper-soft">
-              <CardContent className="p-5 text-center">
-                <div className="text-2xl font-bold text-sky">
-                  {avgScore != null ? `${avgScore}%` : "—"}
-                </div>
-                <div className="text-xs text-muted mt-1">Recent average</div>
-              </CardContent>
-            </Card>
-            <Card className="bg-paper-soft">
-              <CardContent className="p-5 text-center">
-                <div className="text-2xl font-bold text-amber-800">
-                  {DIFF_LABELS[difficulty]}
-                </div>
-                <div className="text-xs text-muted mt-1">
-                  Adaptive difficulty
-                </div>
-              </CardContent>
-            </Card>
-          </div>}
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+          <section className="panel p-6 sm:p-8" aria-labelledby="practice-config">
+            <h2 id="practice-config" className="text-lg font-semibold">
+              {focus ? "Six questions and a review" : "Practice your roadmap skills"}
+            </h2>
+            <p className="mt-2 max-w-prose text-[15px] leading-7 text-muted">
+              {focus ? "Difficulty uses your saved score for this skill. Review your answers after submitting, then try again or practice the task." : "Each session adapts to your recent results and updates your skill profile."}
+            </p>
 
-          <Card>
-            <CardContent className="p-8 text-center !bg-[#e8eddc] rounded-2xl">
-              <Dumbbell className="w-12 h-12 text-muted mx-auto" />
-              <h3 className="mt-4 text-lg font-semibold">
-                {focus ? "Six questions and a review" : "Practice your roadmap skills"}
-              </h3>
-              <p className="mt-2 text-sm text-muted max-w-md mx-auto">
-                {focus ? "Difficulty uses your saved score for this skill. Review your answers after submitting, then try again or practice the task." : "Each session adapts to your recent results and updates your skill profile."}
-                {!focus && skillNames.length > 0 && (
-                  <span className="block mt-2 text-xs text-muted">
-                    Skills: {skillNames.join(", ")}
-                  </span>
-                )}
-              </p>
+            <dl className="divided mt-6 border-y border-line text-sm">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 py-3">
+                <dt className="text-muted">{focus ? "Skill" : "Skills covered"}</dt>
+                <dd className="max-w-[28rem] text-right font-medium">{focus ? focus.name : skillNames.length > 0 ? skillNames.join(", ") : "None available yet"}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-2 py-3">
+                <dt className="text-muted">Difficulty</dt>
+                <dd className="flex items-center gap-2 font-medium">
+                  {!focus && <Badge tone="neutral">Adaptive</Badge>}
+                  <Badge tone={diffTone as any}>{DIFF_LABELS[difficulty]}</Badge>
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-2 py-3">
+                <dt className="text-muted">Feedback</dt>
+                <dd className="font-medium">Explanations after you finish</dd>
+              </div>
+            </dl>
 
-              <Button disabled={!skillNames.length || !draft.ready} onClick={startTest} className="mt-6">
-                <Sparkles className="w-4 h-4" />
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <Button size="lg" disabled={!skillNames.length || !draft.ready} onClick={startTest}>
+                <Sparkles className="h-4 w-4" />
                 {focus ? "Start focused practice" : "Start a practice session"}
               </Button>
-              {focus && <div><Link href="/careers/job-gap" prefetch={false} className="section-link mt-4">Back to job preparation</Link></div>}
-            </CardContent>
-          </Card>
+              {focus && <Link href="/careers/job-gap" prefetch={false} className="section-link min-h-[44px]">Back to job preparation</Link>}
+            </div>
+          </section>
+
+          {!focus && (
+            <section aria-labelledby="practice-recent">
+              <h2 id="practice-recent" className="text-lg font-semibold">Recent sessions</h2>
+              {recentAttempts.length === 0 ? (
+                <p className="mt-3 text-sm leading-6 text-muted">No sessions yet. Your first result will appear here.</p>
+              ) : (
+                <>
+                  <p className="mt-1 text-sm text-muted">
+                    {recentAttempts.length} recent {recentAttempts.length === 1 ? "session" : "sessions"} · average {avgScore}%
+                  </p>
+                  <div className="mt-3 overflow-x-auto rounded-xl border border-line bg-surface">
+                    <table className="data-table">
+                      <caption className="sr-only">Recent practice sessions</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Date</th>
+                          <th scope="col">Difficulty</th>
+                          <th scope="col" className="text-right">Score</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {recentAttempts.map((attempt, i) => (
+                          <tr key={i}>
+                            <td>{new Date(attempt.created_at).toLocaleDateString(undefined, { dateStyle: "medium" })}</td>
+                            <td>{DIFF_LABELS[attempt.difficulty_level] || "Easy"}</td>
+                            <td className="text-right font-semibold tabular-nums">{attempt.score}%</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
+            </section>
+          )}
         </div>
       )}
 
       {/* Loading */}
       {loading && stage === "start" && (
-        <div className="mt-8">
-          <Card>
-            <CardContent className="p-8 text-center">
-              <Loader2 className="w-8 h-8 animate-spin text-forest mx-auto" />
-              <div className="mt-4 text-sm text-muted">
-                Preparing questions...
-              </div>
-            </CardContent>
-          </Card>
+        <div className="panel p-8" role="status">
+          <Loader2 className="mx-auto h-6 w-6 text-forest motion-safe:animate-spin" aria-hidden="true" />
+          <p className="mt-4 text-center text-sm text-muted">Preparing questions...</p>
         </div>
       )}
 
       {/* Quiz */}
       {stage === "quiz" && q && (
-        <div className="mt-8 space-y-5">
-          <div className="flex items-center justify-between">
-            <div className="text-sm text-muted">
-              Question {index + 1} of {questions.length}
+        <div className="mx-auto max-w-3xl">
+          <div className="mb-8">
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <p className="font-semibold text-ink">Question {index + 1} of {questions.length}</p>
+              <Badge tone={diffTone as any}>{DIFF_LABELS[difficulty]}</Badge>
             </div>
-            <Badge tone={diffTone as any}>{DIFF_LABELS[difficulty]}</Badge>
+            <div
+              role="progressbar"
+              aria-label="Session progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progress)}
+              className="mt-3 h-1 w-full overflow-hidden rounded-full bg-line"
+            >
+              <div className="h-full rounded-full bg-forest" style={{ width: `${progress}%` }} />
+            </div>
           </div>
-          <Progress value={progress} />
 
-          <Card>
-            <CardContent className="p-6">
-              <div ref={questionHeading} role="heading" aria-level={2} tabIndex={-1} className="text-lg font-medium" aria-live="polite" aria-atomic="true">{q.prompt}</div>
-              <div className="mt-6">
-                <QuestionOptions
-                  question={q.prompt}
-                  options={q.options || []}
-                  value={answers[q.id]}
-                  onChange={(i) => setAnswers((a) => ({ ...a, [q.id]: i }))}
-                  disabled={loading || draft.expired}
-                />
-              </div>
+          <div ref={questionHeading} role="heading" aria-level={2} tabIndex={-1} className="mb-6 max-w-[65ch] text-[19px] font-semibold leading-8 text-ink outline-none sm:text-[20px]" aria-live="polite" aria-atomic="true">{q.prompt}</div>
+          <QuestionOptions
+            question={q.prompt}
+            options={q.options || []}
+            value={answers[q.id]}
+            onChange={(i) => setAnswers((a) => ({ ...a, [q.id]: i }))}
+            disabled={loading || draft.expired}
+          />
 
-              {submissionError && <div role="alert" className="mt-5 rounded-xl border border-rust/30 bg-peach p-4 text-sm text-ink"><p className="font-semibold">Your result has not been confirmed</p><p className="mt-2">{submissionError.message}</p>{submissionError.restart ? <Button variant="soft" className="mt-3" onClick={startTest} loading={loading}>Start a new session</Button> : <p className="mt-2">Your answers remain in this tab. Use Finish session to retry the same submission safely.</p>}</div>}
+          {submissionError && <div role="alert" className="callout mt-6 !block" data-tone="danger"><p className="font-semibold">Your result has not been confirmed</p><p className="mt-2">{submissionError.message}</p>{submissionError.restart ? <Button variant="soft" className="mt-3" onClick={startTest} loading={loading}>Start a new session</Button> : <p className="mt-2">Your answers remain in this tab. Use Finish session to retry the same submission safely.</p>}</div>}
 
-              <div className="flex flex-wrap items-center gap-2 mt-6">
-                <Button
-                  variant="ghost"
-                  disabled={index === 0 || loading}
-                  onClick={() => moveQuestion(Math.max(0, index - 1))}
-                >
-                  <ArrowLeft size={14} />
-                  Previous
-                </Button>
-                <span className="flex-1" />
-                <Button variant="ghost" disabled={loading} onClick={discardSession}>
-                  Discard session
-                </Button>
-                <Button
-                  disabled={loading || draft.expired || answers[q.id] === undefined}
-                  loading={loading}
-                  onClick={() => {
-                    if (answers[q.id] === undefined)
-                      return toast("Pick an answer");
-                    if (index + 1 < questions.length) moveQuestion(index + 1);
-                    else submitTest();
-                  }}
-                >
-                  {loading
-                    ? "Saving answers…"
-                    : index + 1 < questions.length
-                      ? "Next question"
-                      : "Finish session"}
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+            <div className="flex items-center gap-1">
+              <Button
+                variant="ghost"
+                disabled={index === 0 || loading}
+                onClick={() => moveQuestion(Math.max(0, index - 1))}
+              >
+                <ArrowLeft size={14} />
+                Previous
+              </Button>
+              <Button variant="ghost" disabled={loading} onClick={discardSession}>
+                Discard session
+              </Button>
+            </div>
+            <Button
+              size="lg"
+              disabled={loading || draft.expired || answers[q.id] === undefined}
+              loading={loading}
+              onClick={() => {
+                if (answers[q.id] === undefined)
+                  return toast("Pick an answer");
+                if (index + 1 < questions.length) moveQuestion(index + 1);
+                else submitTest();
+              }}
+            >
+              {loading
+                ? "Saving answers…"
+                : index + 1 < questions.length
+                  ? "Next question"
+                  : "Finish session"}
+              <ArrowRight className="h-4 w-4" />
+            </Button>
+          </div>
         </div>
       )}
 
       {/* Results */}
       {stage === "done" && result && (
-        <div className="mt-8 space-y-5">
-          <Card className="border-emerald-500/20 bg-gradient-to-br from-emerald-500/5 to-paper">
-            <CardContent className="p-8 text-center">
-              <h2 ref={resultHeading} tabIndex={-1} className="text-lg font-semibold mb-3">Practice results</h2>
-              <div
-                className={`text-6xl font-bold ${result.score >= 60 ? "text-forest" : "text-rust"}`}
-              >
-                {result.score}%
-              </div>
-              <div className="text-lg font-medium mt-2">
-                {result.correct_count}/{result.total_count} correct
-              </div>
-              <div className="mt-2 flex items-center justify-center gap-3 text-sm text-muted">
-                <span>+{result.xp_earned} XP</span>
-                <span>•</span>
-                <span>Level {result.level}</span>
-              </div>
-              {result.newSkillsAdded?.length > 0 && (
-                <div className="mt-3 flex items-center justify-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-forest" />
-                  <span className="text-sm text-forest">
-                    New skills unlocked: {result.newSkillsAdded.join(", ")}
-                  </span>
-                </div>
-              )}
-              <Badge
-                tone={
-                  result.score >= 80
-                    ? "good"
-                    : result.score >= 60
-                      ? "warn"
-                      : "bad"
-                }
-                className="mt-3"
-              >
-                {result.correct_count === result.total_count ? "All answers correct" : "Review your missed answers"}
-              </Badge>
-            </CardContent>
-          </Card>
+        <div className="mx-auto max-w-3xl space-y-8">
+          <section className="border-b border-line pb-8" aria-labelledby="practice-results">
+            <h2 id="practice-results" ref={resultHeading} tabIndex={-1} className="text-lg font-semibold outline-none">Practice results</h2>
+            <p className="mt-3 font-display font-bold text-[72px] leading-none text-ink">{result.score}%</p>
+            <p className="mt-3 text-[17px] font-medium">
+              {result.correct_count}/{result.total_count} correct
+            </p>
+            <p className="mt-1 text-sm text-muted">+{result.xp_earned} XP • Level {result.level}</p>
+            {result.newSkillsAdded?.length > 0 && (
+              <p className="mt-3 flex items-center gap-2 text-sm font-medium text-forest">
+                <TrendingUp className="h-4 w-4" aria-hidden="true" />
+                New skills unlocked: {result.newSkillsAdded.join(", ")}
+              </p>
+            )}
+            <Badge
+              tone={
+                result.score >= 80
+                  ? "good"
+                  : result.score >= 60
+                    ? "warn"
+                    : "bad"
+              }
+              className="mt-4"
+            >
+              {result.correct_count === result.total_count ? "All answers correct" : "Review your missed answers"}
+            </Badge>
+          </section>
 
           <PracticeFeedback questions={questions} answers={answers} focused={Boolean(focus)} />
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Button onClick={startTest}>
-              <Dumbbell className="w-4 h-4" />
+              <Dumbbell className="h-4 w-4" />
               Retry practice
             </Button>
             {focus && <Link href="/careers/job-gap" prefetch={false} className="secondary-link">Return to job preparation</Link>}
@@ -424,13 +415,13 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
               prefetch={false}
               className="secondary-link"
             >
-              <TrendingUp className="w-4 h-4" />
+              <TrendingUp className="h-4 w-4" />
               Open Skill Passport
             </Link>
           </div>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 }
 

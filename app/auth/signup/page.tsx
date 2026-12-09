@@ -9,6 +9,8 @@ import {
 import { completeSignIn, SignInError } from "@/lib/auth/complete";
 import { AUTH_ERRORS } from "@/lib/auth/navigation";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
+import { TermsFields } from "@/components/TermsFields";
+import { LEGAL } from "@/lib/legal";
 import { toast } from "@/components/toast/bus";
 import { AuthFrame } from "@/components/AuthFrame";
 import { Button } from "@/components/ui/button";
@@ -30,6 +32,10 @@ export default function SignupPage() {
   async function onSignup(e: React.FormEvent) {
     e.preventDefault();
     if (submitting.current) return;
+    const choices = new FormData(e.currentTarget as HTMLFormElement);
+    if (choices.get("age_18_confirmed") !== "yes" || choices.get("terms_accepted") !== "yes") {
+      return toast("Confirm eligibility and terms", "Review the current terms and confirm your age to create an account.");
+    }
     submitting.current = true;
     setBusy(true);
 
@@ -42,6 +48,8 @@ export default function SignupPage() {
             full_name: fullName.trim(),
             phone: phone.trim(),
             course: course.trim(),
+            terms_version: LEGAL.terms.version,
+            age_18_confirmed: true,
           },
           emailRedirectTo: new URL(
             "/auth/callback?next=/onboarding",
@@ -79,13 +87,17 @@ export default function SignupPage() {
         <section role="status">
           <p className="eyebrow mb-4">One more step</p>
           <h1>Check your inbox.</h1>
-          <p className="mt-4 text-sm leading-7 text-muted">
-            We’ve sent a confirmation link to{" "}
-            <strong className="text-ink">{email}</strong>. Open it in this
-            browser to finish creating your account, then set up your learning
-            profile.
-          </p>
-          <p className="mt-4 text-xs leading-6 text-muted">
+          <div className="callout mt-6" data-tone="success">
+            <div>
+              <p className="text-[15px] leading-7">
+                We’ve sent a confirmation link to{" "}
+                <strong className="font-semibold">{email}</strong>. Open it in this
+                browser to finish creating your account, then set up your learning
+                profile.
+              </p>
+            </div>
+          </div>
+          <p className="mt-4 text-sm leading-6 text-muted">
             If the address already has an account, sign in instead. Check your
             spam folder if the message hasn’t arrived.
           </p>
@@ -102,11 +114,11 @@ export default function SignupPage() {
       <section>
         <p className="eyebrow mb-4">A fresh starting point</p>
         <h1>Make room for your future.</h1>
-        <p className="mt-3 text-sm text-muted leading-7">
+        <p className="mt-3 text-[15px] leading-7 text-muted">
           Create your account. We’ll help you find your next step.
         </p>
-        <GoogleSignInButton next="/onboarding" disabled={busy} />
-        <form onSubmit={onSignup} className="mt-6 space-y-4" aria-busy={busy}>
+        <GoogleSignInButton next="/onboarding" disabled={busy} signup />
+        <form onSubmit={onSignup} className="mt-7 space-y-5" aria-busy={busy}>
           <div className="space-y-2">
             <Label htmlFor="full-name">Full name</Label>
             <Input
@@ -130,14 +142,13 @@ export default function SignupPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="phone">Phone number</Label>
+            <Label htmlFor="phone">Phone number (optional)</Label>
               <Input
                 id="phone"
                 type="tel"
                 autoComplete="tel"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                required
                 placeholder="Your phone number"
               />
             </div>
@@ -172,12 +183,13 @@ export default function SignupPage() {
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute right-2 top-2 p-2 text-muted"
+                className="absolute right-1 top-1 inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
               >
                 {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
               </button>
             </div>
           </div>
+          <TermsFields />
           <Button loading={busy} className="w-full !min-h-12" type="submit">
             {busy ? (
               "Creating your account…"
@@ -189,10 +201,10 @@ export default function SignupPage() {
             )}
           </Button>
         </form>
-        <p className="mt-6 text-xs text-muted">
+        <p className="mt-7 border-t border-line pt-6 text-sm text-muted">
           Already have an account?{" "}
           <Link
-            className="font-semibold text-ink hover:underline"
+            className="font-semibold text-forest underline underline-offset-4 hover:text-moss"
             href="/auth/login"
           >
             Sign in

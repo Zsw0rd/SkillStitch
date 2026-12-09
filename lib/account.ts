@@ -37,6 +37,8 @@ const EXPORT_TABLES = [
   ["executable_practical_results", "practical_run_results", "id,challenge_version,checks,checked_at,saved_at", "user_id", "id"],
   ["insights", "ai_insights", "analysis,meta,created_at,updated_at", "user_id", "id"],
   ["account_requests", "account_deletion_requests", ACCOUNT_REQUEST_COLUMNS, "user_id", "id"],
+  ["terms_acceptances", "legal_terms_acceptances", "version,accepted_at", "user_id", "version"],
+  ["external_ai_choices", "legal_ai_consents", "version,granted_at,withdrawn_at", "user_id", "version"],
   ["sage_agent_settings", "agent_profiles", "status,paused_until,autonomy,allow_auto_reschedule,allow_notifications,allow_llm_tools,allow_weekly_summary,timezone,minutes_by_weekday,max_session_minutes,horizon_days,last_planned_on,created_at,updated_at", "user_id", "user_id"],
   ["sage_goals", "agent_goals", "id,title,kind,role_id,skill_id,target_score,target_date,status,created_by,created_at,updated_at", "user_id", "id"],
   ["sage_plans", "agent_plans", "id,version,status,start_date,horizon_days,summary,reason,created_by,created_at", "user_id", "id"],

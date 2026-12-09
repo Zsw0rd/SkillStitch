@@ -36,7 +36,7 @@ try {
   }
   if (!closing) {
     const production = process.argv.includes("--production");
-    const web = launch(process.execPath, [join(root, "node_modules/next/dist/bin/next"), production ? "start" : "dev", ...process.argv.slice(2).filter((x) => x !== "--production")]);
+    const web = launch(process.execPath, [join(root, "node_modules/next/dist/bin/next"), ...(production ? ["start"] : ["dev", "--turbopack"]), ...process.argv.slice(2).filter((x) => x !== "--production")]);
     children.push(web);
     web.once("error", (error) => { console.error(error.message); close(1); });
     web.once("exit", (code) => close(code || 0));

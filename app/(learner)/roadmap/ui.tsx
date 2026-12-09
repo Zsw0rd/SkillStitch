@@ -5,7 +5,6 @@ import "./route-tools.css";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/browser";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -76,12 +75,6 @@ function categoryTone(category: Category): "good" | "warn" | "bad" {
   if (category === "Strong") return "good";
   if (category === "Moderate") return "warn";
   return "bad";
-}
-
-function difficultyBadge(difficulty: RoadmapCourse["difficulty"]) {
-  if (difficulty === "beginner") return "bg-emerald-500/10 text-forest";
-  if (difficulty === "advanced") return "bg-rose-500/10 text-rust";
-  return "bg-amber-500/10 text-amber-800";
 }
 
 const COURSE_PASS_THRESHOLD = 65;
@@ -630,22 +623,25 @@ export function RoadmapClient({
             <button aria-pressed={viewMode === "list"} onClick={() => void persistViewMode("list")}><LayoutList size={18} />List</button>
           </div>
           <div className="atlas-page-utilities">
-            <button onClick={generateCourses} disabled={generatingCourses || loading || !computed.some(skill => skill.assessable !== false)}><Sparkles size={15} />{generatingCourses ? "Finding resources…" : computed.length > 0 && !computed.some(skill => skill.assessable !== false) ? "Resources pending" : "Find resources"}</button>
-            <button onClick={generate} disabled={loading} aria-label="Refresh learning priorities" title="Refresh priorities"><RefreshCw size={15} className={loading ? "animate-spin" : ""} /></button>
+            <button onClick={generateCourses} disabled={generatingCourses || loading || !computed.some(skill => skill.assessable !== false)}><Sparkles size={16} />{generatingCourses ? "Finding resources…" : computed.length > 0 && !computed.some(skill => skill.assessable !== false) ? "Resources pending" : "Find resources"}</button>
+            <button onClick={generate} disabled={loading} aria-label="Refresh learning priorities" title="Refresh priorities"><RefreshCw size={16} className={loading ? "animate-spin motion-reduce:animate-none" : ""} /></button>
           </div>
           {savingViewMode && <span className="text-xs text-muted" role="status">Saving view…</span>}
         </div>}
       </header>
       {!assessTarget && <>
         <AssessmentDraftNotice message={draft.message} storageAvailable={draft.storageAvailable} retry={draft.retry} expired={draft.expired} onRetry={draft.retryRestore} onDiscard={discardPausedAssessment} />
-        {pausedAssessment && !draft.expired && <div className="flex flex-wrap items-center gap-4 rounded-xl border border-forest/20 bg-paper-soft p-4 text-sm"><p>Your unfinished assessment is saved in this tab.</p><button ref={resumeAssessmentTrigger} className="font-semibold underline text-forest" onClick={draft.retryRestore}>Resume saved assessment</button><button className="font-semibold underline text-rust" onClick={discardPausedAssessment}>Discard saved draft</button></div>}
+        {pausedAssessment && !draft.expired && <div className="callout flex-wrap items-center" data-tone="info"><p className="mr-auto">Your unfinished assessment is saved in this tab.</p><button ref={resumeAssessmentTrigger} className="inline-flex min-h-9 items-center rounded-lg bg-forest px-3 text-[13px] font-semibold text-white hover:bg-[#1b3d35]" onClick={draft.retryRestore}>Resume saved assessment</button><button className="min-h-9 px-2 text-[13px] font-semibold text-rust underline-offset-4 hover:underline" onClick={discardPausedAssessment}>Discard saved draft</button></div>}
       </>}
       {loadError && <div className="atlas-load-error" role="alert"><div><strong>Your map couldn’t load completely.</strong><p>{loadError}</p></div><button onClick={() => void load()} disabled={loading}>Try again</button></div>}
-      {loading && computed.length === 0 && <div className="atlas-loading" role="status"><Loader2 className="animate-spin" size={25} /><span>Finding your place on the map…</span></div>}
+      {loading && computed.length === 0 && <div className="atlas-loading" role="status"><Loader2 className="animate-spin motion-reduce:animate-none" size={22} /><span>Finding your place on the map…</span></div>}
 
       {!role && (
-        <div className="rounded-2xl border border-line bg-paper-soft p-6 text-muted">
-          Go to onboarding and pick a target role to unlock the roadmap.
+        <div className="panel empty-state max-w-none">
+          <span className="icon-tile"><Compass size={20} /></span>
+          <h2>Choose a direction first</h2>
+          <p>Go to onboarding and pick a target role to unlock the roadmap.</p>
+          <Link href="/onboarding" className="primary-link mt-5">Go to onboarding</Link>
         </div>
       )}
 
@@ -657,6 +653,7 @@ export function RoadmapClient({
         <LearningAtlas
           roleName={role?.name || "Target Role"}
           focusSkillRequest={focusSkillRequest}
+          recommendedSkillId={nextSkill?.skill_id}
           onGenerateResources={generateCourses}
           generatingResources={generatingCourses}
           skills={visibleSkills}
@@ -682,13 +679,16 @@ export function RoadmapClient({
         />
       )}
 
-      {computed.length > 0 && visibleSkills.length === 0 && <div className="atlas-filter-empty" role="status"><Search size={24} /><h2>No skills match this view.</h2><p>Try a different search or learning progress filter.</p><button onClick={() => {setSkillQuery(""); setSkillFilter("all");}}>Show all learning areas</button></div>}
+      {computed.length > 0 && visibleSkills.length === 0 && <div className="atlas-filter-empty" role="status"><div className="empty-state"><span className="icon-tile"><Search size={20} /></span><h2>No skills match this view.</h2><p>Try a different search or learning progress filter.</p><button onClick={() => {setSkillQuery(""); setSkillFilter("all");}}>Show all learning areas</button></div></div>}
 
       {career && <CareerJourney career={career} level={preferences.career_level === "intermediate" ? "intermediate" : "foundation"} branchLinks practicalRoleId={role?.id} branchSkillIds={Object.fromEntries(computed.map(skill => [skill.name,skill.skill_id]))} />}
 
       {role && computed.length === 0 && !loading && !loadError && (
-        <div className="rounded-2xl border border-line bg-paper-soft p-6 text-muted">
-          This track does not have any skills yet. Choose a supported learning track in your profile to start your map.
+        <div className="panel empty-state max-w-none">
+          <span className="icon-tile"><MapIcon size={20} /></span>
+          <h2>This map has no skills yet</h2>
+          <p>This track does not have any skills yet. Choose a supported learning track in your profile to start your map.</p>
+          <Link href="/careers" className="secondary-link mt-5">Explore career directions</Link>
         </div>
       )}
 
@@ -698,7 +698,7 @@ export function RoadmapClient({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-ink/50 p-4 backdrop-blur-sm"
             onClick={(event) => {
               if (event.target === event.currentTarget) closeAssessment();
             }}
@@ -707,18 +707,18 @@ export function RoadmapClient({
               initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.96, opacity: 0 }}
-              className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line bg-surface p-6 md:p-8"
+              className="max-h-[85vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-line bg-surface p-6 shadow-lift md:p-8"
             >
               <FocusDialog label={assessTitle} onClose={() => closeAssessment()} returnFocus={() => resumeAssessmentTrigger.current || roadmapHeading.current}>
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <p className="eyebrow mb-3">Check your understanding</p>
-                    <h3 className="text-xl font-semibold">{assessTitle}</h3>
+                    <p className="eyebrow mb-2">Check your understanding</p>
+                    <h3 className="text-xl font-semibold leading-snug">{assessTitle}</h3>
                   </div>
                   <button
                     onClick={() => closeAssessment()}
                     aria-label="Close assessment"
-                    className="p-2 text-muted rounded-lg hover:bg-paper"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-lg text-muted hover:bg-paper-soft hover:text-ink"
                   >
                     <XCircle size={20} />
                   </button>
@@ -727,8 +727,8 @@ export function RoadmapClient({
                 {!assessResult && !assessGenerationError && <AssessmentDraftNotice message={draft.message} storageAvailable={draft.storageAvailable} expired={draft.expired} onDiscard={() => closeAssessment(true)} />}
 
                 {assessLoading && (
-                  <div className="mt-6 flex items-center justify-center gap-2 text-muted">
-                    <Loader2 className="h-5 w-5 animate-spin" />
+                  <div className="mt-6 flex items-center justify-center gap-2 text-sm text-muted" role="status">
+                    <Loader2 className="h-5 w-5 animate-spin text-forest motion-reduce:animate-none" />
                     Generating assessment...
                   </div>
                 )}
@@ -823,8 +823,8 @@ export function RoadmapClient({
                   <div className="mt-6 space-y-5 text-center">
                     <div
                       className={cn(
-                        "text-6xl font-bold",
-                        assessResult.passed ? "text-forest" : "text-rust",
+                        "display-number text-7xl",
+                        assessResult.passed ? "text-forest" : "text-ink",
                       )}
                     >
                       {assessResult.score}%
@@ -850,8 +850,8 @@ export function RoadmapClient({
                             className={cn(
                               "rounded-xl border p-3 text-sm",
                               isCorrect
-                                ? "border-emerald-500/20 bg-emerald-500/5"
-                                : "border-rose-500/20 bg-rose-500/5",
+                                ? "border-forest/20 bg-sage-soft/60"
+                                : "border-rust/20 bg-peach/60",
                             )}
                           >
                             <div className="flex items-start gap-2">
@@ -865,13 +865,13 @@ export function RoadmapClient({
                                   {question.prompt}
                                 </div>
                                 {!isCorrect && (
-                                  <div className="mt-1 text-xs text-muted">
+                                  <div className="mt-1 text-[13px] text-muted">
                                     Correct answer:{" "}
                                     {question.options[question.correct_index]}
                                   </div>
                                 )}
                                 {question.explanation && (
-                                  <div className="mt-1 text-xs text-muted">
+                                  <div className="mt-1 text-[13px] text-muted">
                                     {question.explanation}
                                   </div>
                                 )}
@@ -916,69 +916,77 @@ function RoadmapClassicView(_: {
   } = _;
 
   return (
-    <div className="space-y-3">
+    <div className="panel divided overflow-hidden">
       {skills.map((skill) => {
         const isExpanded = expanded === skill.skill_id;
 
         return (
-          <Card key={skill.skill_id} className="overflow-hidden bg-paper-soft">
+          <section key={skill.skill_id} className={cn("transition-colors", isExpanded && "bg-paper/60")}>
             <button
               onClick={() => onToggle(skill.skill_id)}
-              className="w-full p-5 text-left"
+              aria-expanded={isExpanded}
+              className="group w-full px-5 py-5 text-left transition-colors hover:bg-paper/70 sm:px-6"
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3">
-                    <div className="text-lg font-semibold">{skill.name}</div>
+              <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="text-[17px] font-semibold text-ink">{skill.name}</div>
                     <Badge tone={skill.assessed ? categoryTone(skill.category) : "neutral"}>
                       {skill.assessed ? skill.category : "Not assessed"}
                     </Badge>
                   </div>
-                  <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-muted">
-                    <span>{skill.assessed ? `Skill score: ${skill.score}%` : "Skill not assessed"}</span>
-                    <span>Priority: {skill.priority}</span>
-                    <span>
-                      Lessons: {skill.completedCourses}/{skill.totalCourses || 0}
-                    </span>
-                  </div>
-                  <div className="mt-3">
-                    <Progress value={skill.branchProgress} />
-                    <div className="mt-1 text-xs text-muted">
-                      Branch {skill.branchProgress}% - Skill{" "}
-                      {skill.skillProgress}% - Lessons {skill.courseProgress}%
+                  <div className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-[auto_auto_1fr] sm:items-end">
+                    <div className="stat">
+                      <span className="stat-label">Knowledge score</span>
+                      <span className="text-[15px] font-semibold text-ink">{skill.assessed ? `${skill.score}%` : "Not assessed"}</span>
+                    </div>
+                    <div className="stat">
+                      <span className="stat-label">Lessons completed</span>
+                      <span className="text-[15px] font-semibold text-ink">{skill.completedCourses}/{skill.totalCourses || 0}</span>
+                    </div>
+                    <div className="min-w-0">
+                      <div className="mb-1.5 flex items-center justify-between gap-3 text-[13px] text-muted">
+                        <span>Branch progress</span>
+                        <span className="font-semibold text-ink tabular-nums">{skill.branchProgress}%</span>
+                      </div>
+                      <Progress value={skill.branchProgress} />
                     </div>
                   </div>
+                  <div className="mt-2 text-[13px] text-muted">
+                    Priority {skill.priority} · Lesson completion {skill.courseProgress}%
+                  </div>
                 </div>
-                {isExpanded ? (
-                  <ChevronUp className="h-5 w-5 text-muted" />
-                ) : (
-                  <ChevronDown className="h-5 w-5 text-muted" />
-                )}
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-muted transition-colors group-hover:bg-paper-soft group-hover:text-ink">
+                  {isExpanded ? (
+                    <ChevronUp className="h-5 w-5" aria-hidden="true" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5" aria-hidden="true" />
+                  )}
+                </span>
               </div>
             </button>
 
-            <AnimatePresence>
+            <AnimatePresence initial={false}>
               {isExpanded && (
                 <motion.div
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.25 }}
+                  transition={{ duration: 0.22 }}
+                  className="overflow-hidden"
                 >
-                  <CardContent className="border-t border-line px-5 pb-5 pt-0">
-                    <div className="pt-5">
-                      <SkillDetailPanel
-                        skill={skill}
-                        latestAssessmentByCourse={latestAssessmentByCourse}
-                        onOpenSkillAssessment={onOpenSkillAssessment}
-                        onOpenCourseAssessment={onOpenCourseAssessment}
-                      />
-                    </div>
-                  </CardContent>
+                  <div className="px-5 pb-6 sm:px-6">
+                    <SkillDetailPanel
+                      skill={skill}
+                      latestAssessmentByCourse={latestAssessmentByCourse}
+                      onOpenSkillAssessment={onOpenSkillAssessment}
+                      onOpenCourseAssessment={onOpenCourseAssessment}
+                    />
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
-          </Card>
+          </section>
         );
       })}
     </div>
@@ -1003,65 +1011,32 @@ function SkillDetailPanel(_: {
   } = _;
 
   return (
-    <div className="space-y-4">
-      <div className="grid gap-3 lg:grid-cols-[0.95fr,1.05fr]">
-        <div className="rounded-3xl border border-line bg-paper-soft p-4">
-          <div className="text-xs uppercase tracking-[0.18em] text-muted">
-            Branch health
-          </div>
-          <div className="mt-3 grid grid-cols-3 gap-3">
-            <div className="rounded-2xl border border-line bg-surface p-3">
-              <div className="text-lg font-semibold text-ink">
-                {skill.assessed ? `${skill.skillProgress}%` : "Not assessed"}
-              </div>
-              <div className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted">
-                Skill score
-              </div>
-            </div>
-            <div className="rounded-2xl border border-line bg-surface p-3">
-              <div className="text-lg font-semibold text-ink">
-                {skill.completedCourses}
-              </div>
-              <div className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted">
-                Lessons done
-              </div>
-            </div>
-            <div className="rounded-2xl border border-line bg-surface p-3">
-              <div className="text-lg font-semibold text-ink">
-                {skill.priority}
-              </div>
-              <div className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted">
-                Priority
-              </div>
-            </div>
-          </div>
-          <div className="mt-4">
-            <Progress value={skill.branchProgress} />
-          </div>
-          <div className="mt-2 text-sm text-muted">
+    <div className="space-y-5">
+      <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <p className="text-[15px] font-semibold text-ink">{skill.assessable === false ? "Practical review · knowledge check pending" : "Knowledge assessment"}</p>
+          <p className="mt-1 text-sm leading-6 text-muted">
+            {skill.assessable === false ? "Use the practical activity in Career explorer; this area has no dedicated knowledge bank yet." : `Check your understanding of ${skill.name}. Passing is ${SKILL_PASS_THRESHOLD}%.`}
+          </p>
+          <p className="mt-1 text-[13px] text-muted">
             Branch progress combines your knowledge score and completed teaching
             lessons. Ungraded guides are excluded from lesson completion.
-          </div>
+          </p>
         </div>
-
-        <button
-          disabled={skill.assessable === false}
-          onClick={() => onOpenSkillAssessment(skill.name, skill.skill_id)}
-          className="flex w-full items-center justify-center gap-3 rounded-3xl border border-indigo-500/20 bg-indigo-500/5 p-4 text-sky transition hover:bg-indigo-500/10"
-        >
-          <ClipboardCheck className="h-5 w-5" />
-          <div className="text-left">
-            <div className="font-medium">{skill.assessable === false ? "Practical review · knowledge check pending" : "Take knowledge assessment"}</div>
-            <div className="text-sm text-sky">
-              {skill.assessable === false ? "Use the practical activity in Career explorer; this area has no dedicated knowledge bank yet." : `Check your understanding of ${skill.name}. Passing is ${SKILL_PASS_THRESHOLD}%.`}
-            </div>
-          </div>
-        </button>
-        {skill.assessable === false && <Link href="/careers" className="secondary-link mt-3">Open practical career activity ↗</Link>}
+        <div className="flex shrink-0 flex-wrap gap-2">
+          {skill.assessable === false && <Link href="/careers" className="secondary-link">Open practical career activity ↗</Link>}
+          <Button
+            disabled={skill.assessable === false}
+            onClick={() => onOpenSkillAssessment(skill.name, skill.skill_id)}
+          >
+            <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+            {skill.assessable === false ? "Knowledge check pending" : "Take knowledge assessment"}
+          </Button>
+        </div>
       </div>
 
       {skill.courses.length > 0 ? (
-        <div className="space-y-3">
+        <ul className="divided">
           {skill.courses.map((course) => {
             const Icon = typeIcons[course.type] || BookOpen;
             const lastAssessment = latestAssessmentByCourse.get(course.id);
@@ -1069,121 +1044,93 @@ function SkillDetailPanel(_: {
             const completed = course.completed && !guide;
 
             return (
-              <div
-                key={course.id}
-                className={cn(
-                  "rounded-2xl border p-4",
-                  completed
-                    ? "border-emerald-500/20 bg-emerald-500/5"
-                    : "border-line bg-paper-soft",
-                )}
-              >
-                <div className="flex items-start gap-3">
-                  <div
-                    className={cn(
-                      "rounded-2xl p-2",
-                      completed
-                        ? "bg-emerald-500/20 text-forest"
-                        : "bg-paper-soft text-muted",
-                    )}
-                  >
-                    <Icon className="h-5 w-5" />
+              <li key={course.id} className="flex items-start gap-3.5 py-4">
+                <span
+                  className={cn(
+                    "mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full border-[1.5px]",
+                    completed
+                      ? "border-forest bg-forest text-white"
+                      : "border-line-strong bg-paper-soft text-moss",
+                    guide && "border-dashed",
+                  )}
+                >
+                  {completed ? <CheckCircle className="h-4 w-4" aria-hidden="true" /> : <Icon className="h-4 w-4" aria-hidden="true" />}
+                </span>
+
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="min-w-0 text-[15px] font-semibold text-ink">{course.title}</div>
+                    {guide && <Badge tone="neutral">Ungraded guide</Badge>}
+                    {completed && <Badge tone="good">Completed</Badge>}
                   </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <div className="truncate font-medium">{course.title}</div>
-                      {guide && <Badge tone="neutral">Ungraded guide</Badge>}
-                      {completed && (
-                        <CheckCircle className="h-4 w-4 shrink-0 text-forest" />
-                      )}
-                    </div>
-                    <div className="mt-1 text-xs text-muted">
-                      {course.provider || "Unknown provider"}
-                      {course.estimated_hours
-                        ? ` - ~${course.estimated_hours}h`
-                        : ""}
-                    </div>
-                    {course.description && (
-                      <div className="mt-1 text-xs text-muted">
-                        {course.description}
-                      </div>
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted">
+                    <span>{course.provider || "Unknown provider"}{course.estimated_hours ? ` · ~${course.estimated_hours}h` : ""}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="capitalize">{course.difficulty || "intermediate"}</span>
+                    <span aria-hidden="true">·</span>
+                    <span className="capitalize">{course.type}</span>
+                    {lastAssessment && (
+                      <span className={cn("ml-1 inline-flex items-center gap-1 font-semibold", lastAssessment.passed ? "text-forest" : "text-ink")}>
+                        {lastAssessment.passed && <CheckCircle className="h-3.5 w-3.5" aria-hidden="true" />}
+                        {guide ? "Earlier assessment: " : "Last: "}{lastAssessment.score}%{" "}
+                        {lastAssessment.passed ? "Passed" : "Retry"}
+                      </span>
                     )}
+                  </div>
+                  {course.description && (
+                    <p className="mt-2 max-w-prose text-sm leading-6 text-muted">
+                      {course.description}
+                    </p>
+                  )}
 
-                    <div className="mt-3 flex flex-wrap items-center gap-2">
-                      <span
-                        className={cn(
-                          "rounded-full px-2 py-0.5 text-xs",
-                          difficultyBadge(course.difficulty),
-                        )}
+                  <RoadmapResourceNotices url={course.url} />
+
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {course.url && (
+                      <a
+                        href={course.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line-strong bg-surface px-3.5 text-[13px] font-semibold text-ink transition hover:border-ink/30 hover:bg-white"
+                        title="Open resource"
                       >
-                        {course.difficulty || "intermediate"}
-                      </span>
-                      <span className="rounded-full bg-paper-soft px-2 py-0.5 text-xs text-muted">
-                        {course.type}
-                      </span>
-                      {lastAssessment && (
-                        <span
-                          className={cn(
-                            "rounded-full px-2 py-0.5 text-xs",
-                            lastAssessment.passed
-                              ? "bg-emerald-500/10 text-forest"
-                              : "bg-rose-500/10 text-rust",
-                          )}
-                        >
-                          {guide ? "Earlier assessment: " : "Last: "}{lastAssessment.score}%{" "}
-                          {lastAssessment.passed ? "Passed" : "Retry"}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {course.url && (
-                        <a
-                          href={course.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-xl border border-line bg-paper-soft px-3 py-2 text-xs text-ink transition hover:bg-paper-soft"
-                          title="Open resource"
-                        >
-                          <ExternalLink className="h-3.5 w-3.5" />
-                          Open resource
-                        </a>
-                      )}
-                      {!completed && !guide && (
-                        <button
-                          onClick={() =>
-                            onOpenCourseAssessment(
-                              course,
-                              skill.name,
-                              skill.skill_id,
-                            )
-                          }
-                          className="inline-flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-3 py-2 text-xs text-forest transition hover:bg-emerald-500/20"
-                          title="Complete a lesson assessment"
-                        >
-                          <GraduationCap className="h-3.5 w-3.5" />
-                          Mark complete
-                        </button>
-                      )}
-                    </div>
-                    <RoadmapResourceNotices url={course.url} />
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        Open resource
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    )}
                     {!completed && !guide && (
-                      <div className="mt-2 text-xs text-muted">
-                        Mark complete runs an assessment on this course. The
-                        leaf is only completed after scoring{" "}
-                        {COURSE_PASS_THRESHOLD}% or higher.
-                      </div>
+                      <button
+                        onClick={() =>
+                          onOpenCourseAssessment(
+                            course,
+                            skill.name,
+                            skill.skill_id,
+                          )
+                        }
+                        className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-forest px-3.5 text-[13px] font-semibold text-white transition hover:bg-[#1b3d35]"
+                        title="Complete a lesson assessment"
+                      >
+                        <GraduationCap className="h-3.5 w-3.5" aria-hidden="true" />
+                        Mark complete
+                      </button>
                     )}
                   </div>
+                  {!completed && !guide && (
+                    <p className="mt-2 text-[13px] text-muted">
+                      Mark complete runs an assessment on this course. The
+                      leaf is only completed after scoring{" "}
+                      {COURSE_PASS_THRESHOLD}% or higher.
+                    </p>
+                  )}
                 </div>
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       ) : (
-        <div className="rounded-2xl border border-dashed border-line bg-paper-soft px-4 py-8 text-center text-sm text-muted">
-          No resources yet. Use <strong>Find learning resources</strong> above
+        <div className="rounded-xl border border-dashed border-line-strong px-4 py-8 text-center text-sm text-muted">
+          No resources yet. Use <strong className="text-ink">Find resources</strong> above
           to generate the leaves for this branch.
         </div>
       )}

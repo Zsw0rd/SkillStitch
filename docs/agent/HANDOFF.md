@@ -4,17 +4,18 @@ Resume from this file. Do not reconstruct context from the full chat. Source of 
 
 **Feature flags default OFF.** The hosted deterministic beta is live for the approved cohort. Both Sage model switches remain off.
 
+## December 8 chat and planner hardening release
+
+- PR #27 merged as `c428ce1`. The release paired the service-role Sage reply writer with an append-only migration that limits Sage history to the learner and administrators, and lets assigned mentors access shared human chats. Legacy Gemini uses header credentials. The demo database API leaves message creation and edits to server APIs. [Released PR](https://github.com/Zsw0rd/SkillStitch/pull/27) · [Security and privacy](SECURITY.md)
+- Sage resolves the learner's local day after loading the plan. The daily worker leaves a fresh one-day plan in place until the next local day. [Local hardening checks](TEST_RESULTS.md#local-chat-and-planner-hardening)
+- The production migration passed verification, and the staged deployment was promoted to the primary domain at 19:34:40 IST. The cutover took about six minutes. The merged Vercel deployment now serves the primary domain. Hosted checks confirmed that Sage stored a deterministic reply, the assigned mentor could access the shared human chat, and Sage history stayed private. [December 8 release checks](TEST_RESULTS.md#december-8-chat-and-planner-hardening-release)
+
 ## December 7 hosted follow-up
 
 - The first scheduled Vercel cron returned HTTP 200 at 09:47:41 IST. Read-only Supabase checks found that two daily checks and two weekly summaries completed seconds later. The queue had ten completed jobs and no queued, running or dead jobs. [Scheduled production cron](TEST_RESULTS.md#december-7-scheduled-production-cron)
 - Google AI Studio showed the SkillStitch project on the Free tier. The masked key listed for that project matched the production Vercel key's suffix. Paid billing and cohort eligibility remain open before model-enabled expansion. [Model access check](TEST_RESULTS.md#december-7-model-access-check)
 - Rehearsed the chat privacy migration upgrade on disposable PostgreSQL 17. The release CLI applied only the pending chat migration and verified the checksum ledger. [Local chat privacy checks](TEST_RESULTS.md#local-chat-privacy-follow-up)
 - After release approval, applied and verified the production chat privacy migration. PR #22 merged as `fa58d50` with a tree identical to the tested head `aa49418`. Vercel deployed it to the primary domain, and hosted Sage and mentor chat smoke checks passed. [Chat privacy release checks](TEST_RESULTS.md#december-7-chat-privacy-release)
-
-## Local chat and planner hardening
-
-- The application and append-only migration on `codex/sage-chat-hardening` keep Sage history with the learner while preserving administrator moderation and normal assigned mentor access to human chats. New assistant replies for signed-in learners are saved through the service-role writer, and the legacy Gemini calls use header credentials. The demo database endpoint leaves message creation and edits to server APIs. [Security and privacy](SECURITY.md)
-- Sage resolves the learner's local day after loading the plan. The daily worker leaves a fresh one-day plan in place until the next local day. Existing proposal holds and planner defaults remain in force. [Hardening checks](TEST_RESULTS.md#local-chat-and-planner-hardening)
 
 ## December 6 continuation
 
@@ -137,7 +138,6 @@ Originally recorded as `todo` tests in `tests/agent-core.test.ts`. Both now run 
 
 ### Remaining checks
 
-- The chat and planner hardening changes are local. Coordinate the matching application and database release. The migration requires the server-side reply writer, and the current chat route saves replies with authenticated permissions. Use the existing learning maintenance switch to pause chat sends during cutover, verify the new migration ledger and deploy the matching app before resuming. [Database releases](../DATABASE_RELEASES.md)
 - Before any model-enabled expansion, verify paid-tier billing and cohort age and use eligibility under Gemini's terms. [Security and privacy](SECURITY.md)
 
 ### Should-do / polish

@@ -25,12 +25,12 @@ export function ResetPasswordForm() {
     } catch { setError("Please check your connection and retry. If the password was updated, use it to sign in."); }
     finally { submitting.current = false; setBusy(false); }
   }
-  if (done) return <div className="mt-5 space-y-5"><p role="status" className="text-sm leading-7 text-muted">Your password is updated. Sign in with your new password to continue.</p><Link href="/auth/login" className="primary-link">Back to sign in →</Link></div>;
+  if (done) return <div className="mt-6 space-y-6"><p role="status" className="callout !text-[15px] !leading-7" data-tone="success">Your password is updated. Sign in with your new password to continue.</p><Link href="/auth/login" className="primary-link">Back to sign in →</Link></div>;
   return <form onSubmit={submit} className="mt-6 space-y-5" aria-busy={busy}>
-    <p className="text-sm leading-7 text-muted">Use at least 12 characters. A unique passphrase is easier to remember. Complete this within ten minutes of opening your reset link.</p>
-    <div className="space-y-2"><Label htmlFor="new-password">New password</Label><Input id="new-password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={password} onChange={event => setPassword(event.target.value)} aria-describedby="new-password-help" /><p id="new-password-help" className="text-xs text-muted">At least 12 characters; your password is never added to your profile or export.</p></div>
+    <p className="text-[15px] leading-7 text-muted">Use at least 12 characters. A unique passphrase is easier to remember. Complete this within ten minutes of opening your reset link.</p>
+    <div className="space-y-2"><Label htmlFor="new-password">New password</Label><Input id="new-password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={password} onChange={event => setPassword(event.target.value)} aria-describedby="new-password-help" /><p id="new-password-help" className="text-[13px] text-muted">At least 12 characters; your password is never added to your profile or export.</p></div>
     <div className="space-y-2"><Label htmlFor="confirm-password">Confirm new password</Label><Input id="confirm-password" type="password" autoComplete="new-password" required minLength={12} maxLength={128} value={confirmation} onChange={event => setConfirmation(event.target.value)} /></div>
-    {error && <p role="alert" className="rounded-xl border border-rust/20 bg-rust/5 p-4 text-sm leading-6 text-rust">{error}</p>}
+    {error && <p role="alert" className="callout" data-tone="danger">{error}</p>}
     <Button type="submit" loading={busy} className="w-full !min-h-12">Save new password</Button>
     <Link href="/auth/forgot-password" className="secondary-link">Request a fresh link</Link>
   </form>;

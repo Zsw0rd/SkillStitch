@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/toast/bus";
-import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import {
@@ -14,7 +11,6 @@ import {
   Target,
   Clock3,
   BookOpen,
-  Brain,
   ChevronRight,
   CheckCircle,
   XCircle,
@@ -88,38 +84,20 @@ export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage
   // Check if already completed
   if ((completedAttempt?.completed_at && stage === "start") || result?.alreadyCompleted) {
     return (
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.35 }}
-      >
-        <Card>
-          <CardContent className="p-8 text-center">
-            <CheckCircle className="w-12 h-12 text-forest mx-auto" />
-            <h1 className="mt-4 page-title">You showed up. That counts.</h1>
-            <p className="mt-2 text-sm text-muted">
-              Today’s saved assessment: {completedAttempt.correct_count}/
-              {completedAttempt.total_count} • XP earned:{" "}
-              {completedAttempt.xp_earned}
-            </p>
-            {result?.alreadyCompleted && <p className="mt-4 text-sm text-muted" role="status">Today’s assessment was already saved in another tab or session. This submission did not award additional XP or change your scores.</p>}
-            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href="/roadmap"
-                className="rounded-2xl bg-emerald-500/90 hover:bg-emerald-500 px-5 py-3 font-medium text-ink shadow-soft text-center"
-              >
-                View roadmap
-              </Link>
-              <Link
-                href="/dashboard"
-                className="rounded-2xl bg-paper-soft hover:bg-paper-soft border border-line px-5 py-3 font-medium text-center"
-              >
-                Dashboard
-              </Link>
-            </div>
-          </CardContent>
-        </Card>
-      </motion.div>
+      <div className="mx-auto max-w-2xl py-6">
+        <CheckCircle className="h-10 w-10 text-forest" aria-hidden="true" />
+        <h1 className="page-title mt-5">You showed up. That counts.</h1>
+        <p className="mt-4 text-[17px] leading-7 text-ink">
+          Today’s saved assessment: {completedAttempt.correct_count}/
+          {completedAttempt.total_count} • XP earned:{" "}
+          {completedAttempt.xp_earned}
+        </p>
+        {result?.alreadyCompleted && <p className="callout mt-5" data-tone="info" role="status">Today’s assessment was already saved in another tab or session. This submission did not award additional XP or change your scores.</p>}
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link href="/roadmap" className="primary-link">View roadmap</Link>
+          <Link href="/dashboard" className="secondary-link">Dashboard</Link>
+        </div>
+      </div>
     );
   }
 
@@ -213,259 +191,221 @@ export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage
     }
   }
 
+  const inQuiz = stage === "quiz";
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
-    >
-      <Card>
-        <CardHeader className="p-6 pb-0">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <p className="eyebrow mb-3">02 / A daily check-in</p>
-              <h1 ref={startHeading} tabIndex={-1} className="page-title">A little practice goes a long way.</h1>
-              <p className="mt-1 text-sm text-muted">
-                A focused assessment, shaped around your skills and your next
-                step.
-              </p>
+    <div className="mx-auto max-w-3xl">
+      <header className={inQuiz ? "mb-6 flex items-center justify-between gap-3" : "page-header"}>
+        <div>
+          <p className="eyebrow">Daily assessment</p>
+          <h1 ref={startHeading} tabIndex={-1} className={inQuiz ? "sr-only" : "page-title"}>A little practice goes a long way.</h1>
+          {!inQuiz && <p className="page-description">
+            A focused assessment, shaped around your skills and your next step.
+          </p>}
+        </div>
+        <div className="flex items-center gap-3">
+          {stage !== "start" && (
+            <Badge tone={diffBadgeTone as any}>
+              {difficultyLabel} (Lvl {difficulty})
+            </Badge>
+          )}
+          {!inQuiz && <Link href="/dashboard" className="section-link min-h-[44px]">
+            Back
+          </Link>}
+        </div>
+      </header>
+
+      {(stage === "start" || stage === "quiz") && <AssessmentDraftNotice message={draft.message} storageAvailable={draft.storageAvailable} retry={draft.retry} expired={draft.expired} onRetry={draft.retryRestore} onDiscard={discardAssessment} />}
+
+      {stage === "start" && (
+        <div className="assessment-start">
+          <h2 className="!font-display !text-[28px] !font-bold leading-tight">
+            A clearer picture of where you are.
+          </h2>
+          <p className="mt-3 max-w-prose text-[15px] leading-7 text-muted">
+            One assessment each day. Questions focus on your target role and
+            adapt to your recent performance, so every check-in has a
+            purpose.
+          </p>
+          <ul className="divided mt-6 border-y border-line">
+            {[
+              {
+                Icon: Target,
+                title: "Focused on you",
+                text: "Practice the skills that need attention.",
+              },
+              {
+                Icon: Clock3,
+                title: "At your own pace",
+                text: "No countdown. Open checks expire after two hours.",
+              },
+              {
+                Icon: BookOpen,
+                title: "Learn from each answer",
+                text: "Review explanations after you finish.",
+              },
+            ].map(({ Icon, title, text }) => (
+              <li key={title} className="flex items-start gap-4 py-4">
+                <Icon size={18} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
+                <div>
+                  <h3 className="text-[15px] font-semibold">{title}</h3>
+                  <p className="mt-0.5 text-sm leading-6 text-muted">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 max-w-prose text-sm leading-6 text-muted">Knowledge checks cover {coverage.covered} of your {coverage.total} learning areas. Specialist skills use <Link href="/careers" className="font-semibold text-moss underline underline-offset-4">practical career activities</Link>. Scores describe knowledge, not workplace competence.</p>
+          <Button size="lg" disabled={coverage.covered === 0 || !draft.ready} loading={loading} onClick={start} className="mt-7">
+            {loading ? (
+              "Preparing your questions…"
+            ) : (
+              <>
+                Begin today’s assessment
+                <ArrowRight size={15} />
+              </>
+            )}
+          </Button>
+          <p className="mt-3 text-[13px] text-muted">
+            Complete the assessment to update your skill scores and earn XP.
+          </p>
+        </div>
+      )}
+
+      {stage === "quiz" && q && (
+        <div>
+          <div className="mb-8">
+            <div className="flex items-center justify-between gap-3 text-sm">
+              <p className="font-semibold text-ink">Question {index + 1} of {questions.length}</p>
+              <Badge tone="neutral">{q.skill_name}</Badge>
             </div>
-            <div className="flex items-center gap-2">
-              {stage !== "start" && (
-                <Badge tone={diffBadgeTone as any}>
-                  {difficultyLabel} (Lvl {difficulty})
-                </Badge>
-              )}
-              <Link
-                href="/dashboard"
-                className="text-sm text-muted hover:text-ink"
-              >
-                Back
-              </Link>
+            <div
+              role="progressbar"
+              aria-label="Assessment progress"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progress)}
+              className="mt-3 h-1 w-full overflow-hidden rounded-full bg-line"
+            >
+              <div className="h-full rounded-full bg-forest" style={{ width: `${progress}%` }} />
             </div>
           </div>
-          {stage !== "start" && (
-            <div className="mt-5">
-              <Progress value={progress} />
-            </div>
-          )}
-        </CardHeader>
+          <div ref={questionHeading} role="heading" aria-level={2} tabIndex={-1} className="mb-6 max-w-[65ch] text-[19px] font-semibold leading-8 text-ink outline-none sm:text-[20px]" aria-live="polite" aria-atomic="true">
+            {q.prompt}
+          </div>
 
-        <CardContent className="p-6">
-          {(stage === "start" || stage === "quiz") && <AssessmentDraftNotice message={draft.message} storageAvailable={draft.storageAvailable} retry={draft.retry} expired={draft.expired} onRetry={draft.retryRestore} onDiscard={discardAssessment} />}
-          {stage === "start" && (
-            <div className="assessment-start">
-              <span className="icon-tile !bg-surface mb-5">
-                <ClipboardCheckIcon />
-              </span>
-              <h2 className="!text-2xl font-semibold">
-                A clearer picture of where you are.
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-7 text-muted">
-                One assessment each day. Questions focus on your target role and
-                adapt to your recent performance, so every check-in has a
-                purpose.
-              </p>
-              <div className="mt-7 grid sm:grid-cols-3 gap-5 border-y border-forest/15 py-5">
-                {[
-                  {
-                    Icon: Target,
-                    title: "Focused on you",
-                    text: "Practice the skills that need attention.",
-                  },
-                  {
-                    Icon: Clock3,
-                    title: "At your own pace",
-                    text: "No countdown. Open checks expire after two hours.",
-                  },
-                  {
-                    Icon: BookOpen,
-                    title: "Learn from each answer",
-                    text: "Review explanations after you finish.",
-                  },
-                ].map(({ Icon, title, text }) => (
-                  <div key={title}>
-                    <Icon size={17} className="text-forest mb-3" />
-                    <h3 className="text-xs font-semibold">{title}</h3>
-                    <p className="mt-2 text-[11px] leading-5 text-muted">
-                      {text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-4 text-xs leading-6 text-muted">Knowledge checks cover {coverage.covered} of your {coverage.total} learning areas. Specialist skills use <Link href="/careers" className="underline text-forest">practical career activities</Link>. Scores describe knowledge, not workplace competence.</p>
-              <Button disabled={coverage.covered === 0 || !draft.ready} loading={loading} onClick={start} className="mt-7">
-                {loading ? (
-                  "Preparing your questions…"
-                ) : (
-                  <>
-                    Begin today’s assessment
-                    <ArrowRight size={15} />
-                  </>
-                )}
+          <QuestionOptions
+            question={q.prompt}
+            options={q.options || []}
+            value={answers[q.id]}
+            onChange={pick}
+            disabled={loading || draft.expired}
+          />
+
+          {submissionError && <div role="alert" className="callout mt-6 !block" data-tone="danger">
+            <p className="font-semibold">Your result has not been confirmed</p>
+            <p className="mt-2">{submissionError.message}</p>
+            {submissionError.restart
+              ? <Button className="mt-3" variant="soft" onClick={start} loading={loading}>Start a new assessment</Button>
+              : <p className="mt-2">Your answers remain in this tab. Use Finish assessment to retry the same submission safely.</p>}
+          </div>}
+
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+            <div className="flex items-center gap-1">
+              <Button
+                variant="ghost"
+                disabled={index === 0 || loading}
+                onClick={() => moveQuestion(Math.max(0, index - 1))}
+              >
+                <ArrowLeft size={14} />
+                Previous
               </Button>
-              <p className="mt-3 text-[10px] text-muted">
-                Complete the assessment to update your skill scores and earn XP.
-              </p>
+              <Button variant="ghost" disabled={loading} onClick={discardAssessment}>Discard assessment</Button>
             </div>
-          )}
+            <Button
+              size="lg"
+              disabled={loading || draft.expired || answers[q.id] === undefined}
+              loading={loading}
+              onClick={next}
+            >
+              {index + 1 < questions.length ? (
+                <>
+                  Next <ChevronRight className="h-4 w-4" />
+                </>
+              ) : loading ? (
+                "Saving your answers…"
+              ) : (
+                "Finish assessment"
+              )}
+            </Button>
+          </div>
+        </div>
+      )}
 
-          {stage === "quiz" && q && (
-            <div className="space-y-5">
-              <div className="flex items-center justify-between">
-                <div className="text-sm text-muted">
-                  Question {index + 1} of {questions.length}
-                </div>
-                <Badge tone="neutral">{q.skill_name}</Badge>
-              </div>
-              <div ref={questionHeading} role="heading" aria-level={2} tabIndex={-1} className="text-xl font-semibold leading-snug" aria-live="polite" aria-atomic="true">
-                {q.prompt}
-              </div>
-
-              <QuestionOptions
-                question={q.prompt}
-                options={q.options || []}
-                value={answers[q.id]}
-                onChange={pick}
-                disabled={loading || draft.expired}
-              />
-
-              {submissionError && <div role="alert" className="rounded-xl border border-rust/30 bg-peach p-4 text-sm text-ink">
-                <p className="font-semibold">Your result has not been confirmed</p>
-                <p className="mt-2">{submissionError.message}</p>
-                {submissionError.restart
-                  ? <Button className="mt-3" variant="soft" onClick={start} loading={loading}>Start a new assessment</Button>
-                  : <p className="mt-2">Your answers remain in this tab. Use Finish assessment to retry the same submission safely.</p>}
-              </div>}
-
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <Button variant="ghost" disabled={loading} onClick={discardAssessment}>Discard assessment</Button>
-                <Button
-                  variant="ghost"
-                  disabled={index === 0 || loading}
-                  onClick={() => moveQuestion(Math.max(0, index - 1))}
-                >
-                  <ArrowLeft size={14} />
-                  Previous
-                </Button>
-                <Button
-                  disabled={loading || draft.expired || answers[q.id] === undefined}
-                  loading={loading}
-                  onClick={next}
-                >
-                  {index + 1 < questions.length ? (
-                    <>
-                      Next <ChevronRight className="w-4 h-4" />
-                    </>
-                  ) : loading ? (
-                    "Saving your answers…"
-                  ) : (
-                    "Finish assessment"
-                  )}
-                </Button>
-              </div>
+      {stage === "review" && (
+        <div>
+          <section className="border-b border-line pb-8" aria-label="Score summary">
+            <p className="font-display font-bold text-[72px] leading-none text-ink">
+              {result?.correct_count ?? 0}/{result?.total_count ?? 10}
+            </p>
+            <p className="mt-3 text-[17px] text-ink">
+              Correct answers • +{result?.xp_earned ?? 0} XP earned
+            </p>
+            <div className="mt-3">
+              <Badge tone={diffBadgeTone as any}>
+                Difficulty: {difficultyLabel}
+              </Badge>
             </div>
-          )}
+          </section>
 
-          {stage === "review" && (
-            <div className="space-y-6">
-              {/* Score Summary */}
-              <div className="rounded-2xl border border-line bg-gradient-to-br from-emerald-500/5 to-paper p-6 text-center">
-                <div className="text-4xl font-bold">
-                  {result?.correct_count ?? 0}/{result?.total_count ?? 10}
-                </div>
-                <div className="mt-1 text-sm text-muted">
-                  Correct answers • +{result?.xp_earned ?? 0} XP earned
-                </div>
-                <div className="mt-3">
-                  <Badge tone={diffBadgeTone as any}>
-                    Difficulty: {difficultyLabel}
-                  </Badge>
-                </div>
-              </div>
-
-              {/* Per-question review */}
-              <div className="space-y-3">
-                <h3 className="font-semibold text-lg">Question Review</h3>
-                {questions.map((question, qi) => {
-                  const userAnswer = answers[question.id];
-                  const isCorrect = userAnswer === question.correct_index;
-                  return (
-                    <div
-                      key={qi}
-                      className={`rounded-2xl border p-4 ${isCorrect ? "border-emerald-500/20 bg-emerald-500/5" : "border-rose-500/20 bg-rose-500/5"}`}
-                    >
-                      <div className="flex items-start gap-3">
-                        {isCorrect ? (
-                          <CheckCircle className="w-5 h-5 text-forest shrink-0 mt-0.5" />
-                        ) : (
-                          <XCircle className="w-5 h-5 text-rust shrink-0 mt-0.5" />
-                        )}
-                        <div className="flex-1">
-                          <div className="font-medium text-sm">
-                            {question.prompt}
-                          </div>
-                          <div className="mt-2 text-xs text-muted">
-                            Your answer:{" "}
-                            <span
-                              className={
-                                isCorrect ? "text-forest" : "text-rust"
-                              }
-                            >
-                              {question.options[userAnswer]}
-                            </span>
-                            {!isCorrect &&
-                              question.correct_index !== undefined && (
-                                <>
-                                  {" "}
-                                  • Correct:{" "}
-                                  <span className="text-forest">
-                                    {question.options[question.correct_index]}
-                                  </span>
-                                </>
-                              )}
-                          </div>
-                          {question.explanation && (
-                            <div className="mt-2 text-xs text-muted bg-paper-soft rounded-xl p-3">
-                              {question.explanation}
-                            </div>
-                          )}
-                        </div>
-                        <Badge tone="neutral">{question.skill_name}</Badge>
-                      </div>
+          <section className="mt-8" aria-labelledby="daily-review-heading">
+            <h2 id="daily-review-heading" className="text-lg font-semibold">Question Review</h2>
+            <ol className="divided mt-2">
+              {questions.map((question, qi) => {
+                const userAnswer = answers[question.id];
+                const isCorrect = userAnswer === question.correct_index;
+                return (
+                  <li key={qi} className="py-5">
+                    <div className="flex items-center justify-between gap-3">
+                      <p className={`inline-flex items-center gap-2 text-sm font-semibold ${isCorrect ? "text-forest" : "text-rust"}`}>
+                        {isCorrect ? <CheckCircle className="h-[18px] w-[18px]" aria-hidden="true" /> : <XCircle className="h-[18px] w-[18px]" aria-hidden="true" />}
+                        {isCorrect ? "Correct" : "Incorrect"}
+                      </p>
+                      <Badge tone="neutral">{question.skill_name}</Badge>
                     </div>
-                  );
-                })}
-              </div>
+                    <p className="mt-2 max-w-[65ch] text-[16px] font-medium leading-7">{question.prompt}</p>
+                    <p className="mt-2 text-sm leading-6 text-muted">
+                      Your answer:{" "}
+                      <span className="font-semibold text-ink">
+                        {question.options[userAnswer]}
+                      </span>
+                      {!isCorrect &&
+                        question.correct_index !== undefined && (
+                          <>
+                            {" "}
+                            • Correct:{" "}
+                            <span className="font-semibold text-forest">
+                              {question.options[question.correct_index]}
+                            </span>
+                          </>
+                        )}
+                    </p>
+                    {question.explanation && (
+                      <p className="mt-3 max-w-[65ch] rounded-xl bg-paper-soft p-4 text-sm leading-6">
+                        {question.explanation}
+                      </p>
+                    )}
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
 
-              <div className="flex flex-col sm:flex-row gap-3">
-                <Link
-                  href="/roadmap"
-                  className="rounded-2xl bg-emerald-500/90 hover:bg-emerald-500 px-5 py-3 font-medium text-ink shadow-soft text-center flex-1"
-                >
-                  View updated roadmap
-                </Link>
-                <Link
-                  href="/progress"
-                  className="rounded-2xl bg-paper-soft hover:bg-paper-soft border border-line px-5 py-3 font-medium text-center flex-1"
-                >
-                  See learning progress
-                </Link>
-                <Link
-                  href="/dashboard"
-                  className="rounded-2xl bg-paper-soft hover:bg-paper-soft border border-line px-5 py-3 font-medium text-center flex-1"
-                >
-                  Dashboard
-                </Link>
-              </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </motion.div>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/roadmap" className="primary-link">View updated roadmap</Link>
+            <Link href="/progress" className="secondary-link">See learning progress</Link>
+            <Link href="/dashboard" className="secondary-link">Dashboard</Link>
+          </div>
+        </div>
+      )}
+    </div>
   );
-}
-
-function ClipboardCheckIcon() {
-  return <Brain size={22} strokeWidth={1.5} />;
 }

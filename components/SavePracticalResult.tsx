@@ -31,7 +31,7 @@ export function SavePracticalResult({ receipt }: { receipt: string | null }) {
   }
 
   if (!receipt) return <p className="mt-4 text-sm text-muted">Result saving is unavailable.</p>;
-  return <div className="mt-4 rounded-xl border border-line bg-paper-soft p-3 text-sm">
+  return <div className="mt-5 rounded-xl bg-paper-soft p-4 text-sm leading-6">
     {state === "saved" ? <>
       <p role="status" className="font-semibold text-forest">Saved to your Skill Passport.</p>
       <Link href="/skill-passport#passport-executables" prefetch={false} className="section-link mt-2">View saved result</Link>

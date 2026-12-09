@@ -2,21 +2,18 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { createClient as createBrowserClient } from "@/lib/supabase/browser";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/toast/bus";
-import { motion, AnimatePresence } from "framer-motion";
+import { BrandMark } from "@/components/Brand";
 import Link from "next/link";
+import { LEGAL } from "@/lib/legal";
 import {
   ArrowUpRight,
-  BookOpen,
+  CircleAlert,
   Route,
   Send,
-  Bot,
-  User,
   Plus,
-  Sparkles,
   UserCheck,
   Trash2,
 } from "lucide-react";
@@ -45,9 +42,37 @@ interface Props {
   mentorInfo: { id: string; name: string } | null;
   initialHumanMessages: Message[];
   initialHumanConversationId: string | null;
+  externalAiAvailable: boolean;
+  aiConsent: boolean;
+  sageCommandsAvailable: boolean;
 }
 
 type ChatMode = "ai" | "human";
+
+function Formatted({ text }: { text: string }) {
+  const blocks = text.split(/\n{2,}/).map((block) => block.split("\n"));
+  const inline = (line: string) =>
+    line.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+      part.startsWith("**") && part.endsWith("**") && part.length > 4 ? <strong key={i}>{part.slice(2, -2)}</strong> : part,
+    );
+  return (
+    <div className="space-y-3">
+      {blocks.map((lines, bi) => {
+        const bullets = lines.every((l) => /^\s*[-*•]\s+/.test(l));
+        const numbered = lines.every((l) => /^\s*\d+[.)]\s+/.test(l));
+        if (bullets || numbered) {
+          const Tag = numbered ? "ol" : "ul";
+          return (
+            <Tag key={bi} className={`space-y-1 pl-5 ${numbered ? "list-decimal" : "list-disc"}`}>
+              {lines.map((l, li) => <li key={li}>{inline(l.replace(/^\s*([-*•]|\d+[.)])\s+/, ""))}</li>)}
+            </Tag>
+          );
+        }
+        return <p key={bi} className="whitespace-pre-wrap">{inline(lines.join("\n"))}</p>;
+      })}
+    </div>
+  );
+}
 
 function appendMessage(prev: Message[], next: Message) {
   if (next.id && prev.some((message) => message.id === next.id)) {
@@ -67,6 +92,9 @@ export function MentorChatUI({
   mentorInfo,
   initialHumanMessages,
   initialHumanConversationId,
+  externalAiAvailable,
+  aiConsent,
+  sageCommandsAvailable,
 }: Props) {
   const [mode, setMode] = useState<ChatMode>("ai");
   const [aiMessages, setAiMessages] = useState<Message[]>(initialAiMessages);
@@ -80,6 +108,7 @@ export function MentorChatUI({
   const [humanConvId, setHumanConvId] = useState<string | null>(
     initialHumanConversationId,
   );
+  const [sendError, setSendError] = useState<string | null>(null);
   const [undoing, setUndoing] = useState<string | null>(null);
   const [clearPending, setClearPending] = useState(false);
   const [clearRequestedByMe, setClearRequestedByMe] = useState(false);
@@ -88,6 +117,7 @@ export function MentorChatUI({
   const [supabase] = useState(() => createBrowserClient());
 
   const messages = mode === "ai" ? aiMessages : humanMessages;
+  const canSend = mode === "ai" ? aiConsent || sageCommandsAvailable : Boolean(mentorInfo);
 
   useEffect(() => {
     const viewport = bottomRef.current?.parentElement;
@@ -226,9 +256,10 @@ export function MentorChatUI({
   async function sendMessage(e?: React.FormEvent) {
     e?.preventDefault();
     const text = input.trim();
-    if (!text || sending) return;
+    if (!text || sending || !canSend) return;
 
     setInput("");
+    setSendError(null);
     setSending(true);
 
     if (mode === "ai") {
@@ -251,6 +282,9 @@ export function MentorChatUI({
 
         if (!res.ok) {
           toast("Error", data.error || "Failed");
+          setSendError(data.error || "Sage could not reply.");
+          setAiMessages((prev) => prev.slice(0, -1));
+          setInput(text);
           setSending(false);
           return;
         }
@@ -269,6 +303,9 @@ export function MentorChatUI({
         ]);
       } catch {
         toast("Error", "Network error");
+        setSendError("Network error. Check your connection and try again.");
+        setAiMessages((prev) => prev.slice(0, -1));
+        setInput(text);
       }
     } else {
       const optimisticMessage = {
@@ -293,6 +330,8 @@ export function MentorChatUI({
             prev.filter((m) => m.id !== optimisticMessage.id),
           );
           toast("Error", data.error || "Failed");
+          setSendError(data.error || "Your message was not sent.");
+          setInput(text);
           setSending(false);
           return;
         }
@@ -306,6 +345,8 @@ export function MentorChatUI({
           prev.filter((m) => m.id !== optimisticMessage.id),
         );
         toast("Error", "Network error");
+        setSendError("Network error. Check your connection and try again.");
+        setInput(text);
       }
     }
 
@@ -406,317 +447,206 @@ export function MentorChatUI({
     setAiConvId(null);
   }
 
-  return (
-    <div className="max-w-6xl mx-auto">
-      <div className="flex items-center justify-between mb-4">
-        <div>
-          <p className="eyebrow mb-3">A little guidance goes a long way</p>
-          <h1 className="page-title flex items-center gap-2">
-            <Sparkles className="w-6 h-6 text-sky" />
-            Your mentor space.
-          </h1>
-          <p className="text-sm text-muted mt-1">
-            Talk through a challenge, make a plan, or find your next step.
-          </p>
-        </div>
+  const identity = mode === "ai" ? "Sage" : mentorInfo?.name || "Mentor";
+  const modeBtn = (active: boolean) =>
+    `inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition ${active ? "bg-surface text-forest shadow-soft" : "text-muted hover:text-ink"}`;
 
+  return (
+    <div className="mx-auto max-w-3xl">
+      <header className="page-header">
+        <div>
+          <p className="eyebrow">A little guidance goes a long way</p>
+          <h1 className="page-title">Your mentor space.</h1>
+          <p className="page-description">Talk through a challenge, make a plan, or find your next step.</p>
+        </div>
         <div className="flex gap-2">
           {mode === "ai" && (
-            <Button onClick={startNewAiChat} className="text-xs gap-1">
-              <Plus className="w-3 h-3" />
+            <Button variant="secondary" onClick={startNewAiChat} className="gap-1.5">
+              <Plus className="h-4 w-4" aria-hidden="true" />
               New Chat
             </Button>
           )}
-
-          {mode === "human" &&
-            humanConvId &&
-            humanMessages.length > 0 &&
-            !clearPending && (
-              <Button
-                variant="soft"
-                onClick={requestClearChat}
-                className="text-xs gap-1 text-rust"
-              >
-                <Trash2 className="w-3 h-3" />
-                Clear Chat
-              </Button>
-            )}
+          {mode === "human" && humanConvId && humanMessages.length > 0 && !clearPending && (
+            <Button variant="secondary" onClick={requestClearChat} className="gap-1.5 text-rust">
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              Clear Chat
+            </Button>
+          )}
         </div>
-      </div>
+      </header>
 
       {mode === "human" && clearPending && !clearRequestedByMe && (
-        <div className="mb-4 rounded-xl border border-amber-500/20 bg-amber-500/10 p-4">
-          <p className="text-sm text-amber-800">
-            Your mentor has requested to clear this chat.
-          </p>
-          <div className="mt-2 flex gap-2">
-            <Button
-              onClick={() => respondClearChat(true)}
-              className="text-xs bg-rose-500/20 text-rust hover:bg-rose-500/30"
-            >
-              Accept & Clear
-            </Button>
-            <Button
-              variant="soft"
-              onClick={() => respondClearChat(false)}
-              className="text-xs"
-            >
-              Reject
-            </Button>
+        <div className="callout mb-4 flex-wrap items-center" data-tone="warning" role="status">
+          <p className="flex-1">Your mentor has requested to clear this chat.</p>
+          <div className="flex gap-2">
+            <Button variant="danger" size="sm" onClick={() => respondClearChat(true)}>Accept & Clear</Button>
+            <Button variant="secondary" size="sm" onClick={() => respondClearChat(false)}>Reject</Button>
           </div>
         </div>
       )}
 
       {mode === "human" && clearPending && clearRequestedByMe && (
-        <div className="mb-4 rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-sm text-amber-800">
+        <div className="callout mb-4" data-tone="warning" role="status">
           Waiting for mentor to accept your clear chat request...
         </div>
       )}
 
-      <div
-        className="flex flex-wrap gap-2 mb-5"
-        role="group"
-        aria-label="Choose your mentor"
-      >
-        <button
-          aria-pressed={mode === "ai"}
-          aria-controls="mentor-panel"
-          onClick={() => setMode("ai")}
-          className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm transition ${mode === "ai" ? "bg-indigo-500/10 border border-indigo-500/20 text-ink" : "bg-paper-soft border border-line text-muted hover:bg-paper-soft"}`}
-        >
-          <Bot className="w-4 h-4" />
+      <div className="mb-4 inline-flex flex-wrap gap-1 rounded-xl border border-line bg-paper-soft p-1" role="group" aria-label="Choose your mentor">
+        <button aria-pressed={mode === "ai"} aria-controls="mentor-panel" onClick={() => setMode("ai")} className={modeBtn(mode === "ai")}>
+          <BrandMark size={18} />
           Sage · AI companion
         </button>
-
         {mentorInfo ? (
-          <button
-            aria-pressed={mode === "human"}
-            aria-controls="mentor-panel"
-            onClick={() => setMode("human")}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm transition ${mode === "human" ? "bg-emerald-500/10 border border-emerald-500/20 text-ink" : "bg-paper-soft border border-line text-muted hover:bg-paper-soft"}`}
-          >
-            <UserCheck className="w-4 h-4" />
+          <button aria-pressed={mode === "human"} aria-controls="mentor-panel" onClick={() => setMode("human")} className={modeBtn(mode === "human")}>
+            <UserCheck className="h-4 w-4" aria-hidden="true" />
             {mentorInfo.name}
           </button>
         ) : (
-          <div className="flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm bg-paper-soft border border-line text-muted cursor-not-allowed">
-            <UserCheck className="w-4 h-4" />
+          <span className="inline-flex min-h-11 cursor-not-allowed items-center gap-2 rounded-lg px-4 text-sm text-muted">
+            <UserCheck className="h-4 w-4" aria-hidden="true" />
             No mentor assigned
-          </div>
+          </span>
         )}
       </div>
 
-      <div className="grid lg:grid-cols-[1fr_240px] gap-5">
-        <Card
-          id="mentor-panel"
-          role="region"
-          aria-label={
-            mode === "ai" ? "Sage AI companion" : "Assigned mentor conversation"
-          }
-          className="bg-surface overflow-hidden"
-        >
-          <CardContent className="p-0">
-            <div
-              className="h-[min(54vh,600px)] min-h-[340px] overflow-y-auto p-5 md:p-7 space-y-5"
-              role="log"
-              aria-label="Conversation messages"
-              aria-live="polite"
-            >
-              {messages.length === 0 && (
-                <div className="flex flex-col items-center justify-center h-full text-center">
-                  <div
-                    className={`w-16 h-16 rounded-2xl flex items-center justify-center mb-4 ${mode === "ai" ? "bg-indigo-500/10 border border-indigo-500/20" : "bg-emerald-500/10 border border-emerald-500/20"}`}
-                  >
-                    {mode === "ai" ? (
-                      <Bot className="w-8 h-8 text-sky" />
-                    ) : (
-                      <UserCheck className="w-8 h-8 text-forest" />
-                    )}
-                  </div>
-                  <h3 className="text-lg font-semibold text-ink">
-                    {mode === "ai"
-                      ? "Hi! I'm Sage"
-                      : `Chat with ${mentorInfo?.name}`}
-                  </h3>
-                  <p className="text-sm text-muted mt-2 max-w-sm">
-                    {mode === "ai"
-                      ? "Ask me about learning strategies, career advice, or study techniques."
-                      : "Send a message to your mentor for personalized guidance."}
-                  </p>
-                  {mode === "ai" && (
-                    <div className="mt-6 flex flex-wrap justify-center gap-2 max-w-md">
-                      {[
-                        "Help me plan a study session",
-                        "How can I improve my weakest skills?",
-                        "How should I prepare for my target role?",
-                      ].map((prompt) => (
-                        <button
-                          key={prompt}
-                          onClick={() => setInput(prompt)}
-                          className="rounded-lg border border-line bg-paper px-3 py-2 text-[10px] text-forest hover:bg-lime/40"
-                        >
-                          {prompt}
-                          <ArrowUpRight className="inline ml-2" size={11} />
-                        </button>
-                      ))}
-                    </div>
-                  )}
+      <section id="mentor-panel" role="region" aria-label={mode === "ai" ? "Sage AI companion" : "Assigned mentor conversation"} className="panel overflow-hidden">
+        <div className="h-[min(56vh,620px)] min-h-[340px] space-y-7 overflow-y-auto px-4 py-6 sm:px-8" role="log" aria-label="Conversation messages" aria-live="polite">
+          {messages.length === 0 && (
+            <div className="flex h-full flex-col items-center justify-center text-center">
+              <span className="icon-tile mb-4 !h-12 !w-12 bg-sage-soft text-forest">
+                {mode === "ai" ? <BrandMark size={26} /> : <UserCheck className="h-6 w-6" aria-hidden="true" />}
+              </span>
+              <h2 className="font-display font-bold text-3xl text-ink">{mode === "ai" ? "Hi! I'm Sage" : `Chat with ${mentorInfo?.name}`}</h2>
+              <p className="mt-2 max-w-sm text-sm leading-6 text-muted">
+                {mode === "ai"
+                  ? "Ask me about learning strategies, career advice, or study techniques."
+                  : "Send a message to your mentor for personalized guidance."}
+              </p>
+              {mode === "ai" && (
+                <div className="mt-6 flex max-w-lg flex-wrap justify-center gap-2">
+                  {["Help me plan a study session", "How can I improve my weakest skills?", "How should I prepare for my target role?"].map((prompt) => (
+                    <button key={prompt} type="button" onClick={() => setInput(prompt)} className="chip">
+                      {prompt}
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </button>
+                  ))}
                 </div>
               )}
-
-              <AnimatePresence initial={false}>
-                {messages.map((m, i) => {
-                  const isOwn = m.sender_role === "user";
-                  const isAI = m.sender_role === "ai";
-
-                  return (
-                    <motion.div
-                      key={m.id || `${i}-${m.created_at}`}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className={`flex gap-3 ${isOwn ? "flex-row-reverse" : ""}`}
-                    >
-                      <div
-                        className={`shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${isOwn ? "bg-emerald-500/10 border border-emerald-500/20" : isAI ? "bg-indigo-500/10 border border-indigo-500/20" : "bg-amber-500/10 border border-amber-500/20"}`}
-                      >
-                        {isOwn ? (
-                          <User className="w-4 h-4 text-forest" />
-                        ) : isAI ? (
-                          <Bot className="w-4 h-4 text-sky" />
-                        ) : (
-                          <UserCheck className="w-4 h-4 text-amber-800" />
-                        )}
-                      </div>
-                      <div
-                        className={`max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${isOwn ? "bg-emerald-500/10 border border-emerald-500/15 text-ink" : "bg-paper-soft border border-line text-muted"}`}
-                      >
-                        <div className="whitespace-pre-wrap">{m.content}</div>
-                        {isAI && m.actions && m.actions.length > 0 && (
-                          <ul className="mt-3 space-y-1.5" aria-label="Sage actions">
-                            {m.actions.map((a, ai) => (
-                              <li
-                                key={a.actionId || ai}
-                                className={`flex flex-wrap items-center gap-2 rounded-lg border px-2.5 py-1.5 text-xs ${a.status === "executed" && !a.undone ? "border-forest/20 bg-forest/5 text-ink" : a.status === "pending_approval" ? "border-amber-200 bg-amber-50 text-amber-900" : "border-line text-muted"}`}
-                              >
-                                {a.status === "pending_approval" ? (
-                                  <>
-                                    <span className="font-semibold">Needs approval</span>
-                                    {a.message && <span>{a.message}</span>}
-                                    <Link href="/agent#inbox" className="font-semibold underline underline-offset-2">
-                                      Review in Sage agent
-                                    </Link>
-                                  </>
-                                ) : (
-                                  <>
-                                    <span>{a.undone ? "Change undone." : a.message || (a.status === "executed" ? "Done." : "Not applied.")}</span>
-                                    {a.status === "executed" && a.undoable && a.actionId && (
-                                      <button
-                                        type="button"
-                                        disabled={undoing !== null}
-                                        onClick={() => void undoChatAction(a.actionId!)}
-                                        className="rounded-md border border-line bg-surface px-2 py-0.5 font-semibold text-ink hover:bg-paper-soft disabled:opacity-50"
-                                      >
-                                        Undo
-                                      </button>
-                                    )}
-                                  </>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </AnimatePresence>
-
-              {sending && mode === "ai" && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="flex gap-3"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-                    <Bot className="w-4 h-4 text-sky" />
-                  </div>
-                  <div className="bg-paper-soft border border-line rounded-2xl px-4 py-3">
-                    <div className="flex gap-1">
-                      <span
-                        className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce"
-                        style={{ animationDelay: "0ms" }}
-                      />
-                      <span
-                        className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce"
-                        style={{ animationDelay: "150ms" }}
-                      />
-                      <span
-                        className="w-2 h-2 rounded-full bg-indigo-400 animate-bounce"
-                        style={{ animationDelay: "300ms" }}
-                      />
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-
-              <div ref={bottomRef} />
             </div>
+          )}
 
-            <div className="border-t border-line p-4">
-              <form onSubmit={sendMessage} className="flex gap-2">
-                <Input
-                  aria-label={
-                    mode === "ai" ? "Message Sage" : "Message your mentor"
-                  }
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder={
-                    mode === "ai"
-                      ? "Ask Sage about learning, career, study tips..."
-                      : `Message ${mentorInfo?.name || "mentor"}...`
-                  }
-                  disabled={sending || (mode === "human" && !mentorInfo)}
-                  className="flex-1"
-                  maxLength={2000}
-                />
-                <Button
-                  type="submit"
-                  aria-label="Send message"
-                  disabled={sending || !input.trim()}
-                  className="px-4"
-                >
-                  <Send className="w-4 h-4" />
-                </Button>
-              </form>
+          {messages.map((m, i) => {
+            const isOwn = m.sender_role === "user";
+            const isAI = m.sender_role === "ai";
+            const who = isAI ? "Sage" : mentorInfo?.name || "Mentor";
+            return (
+              <div key={m.id || `${i}-${m.created_at}`} className={isOwn ? "flex justify-end" : "flex gap-3"}>
+                {!isOwn && (
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage-soft text-forest" aria-hidden="true">
+                    {isAI ? <BrandMark size={18} /> : <UserCheck className="h-4 w-4" />}
+                  </span>
+                )}
+                <div className={isOwn ? "max-w-[85%] rounded-2xl rounded-br-md bg-paper-soft px-4 py-3 text-[15px] leading-7 text-ink" : "min-w-0 max-w-[90%] text-[15px] leading-7 text-ink"}>
+                  {isOwn ? <span className="sr-only">You: </span> : <p className="mb-0.5 text-[13px] font-semibold text-muted">{who}</p>}
+                  <Formatted text={m.content} />
+                  {isAI && m.actions && m.actions.length > 0 && (
+                    <ul className="mt-3 space-y-1.5" aria-label="Sage actions">
+                      {m.actions.map((a, ai) => (
+                        <li
+                          key={a.actionId || ai}
+                          className={`flex flex-wrap items-center gap-2 rounded-lg border px-3 py-2 text-[13px] ${a.status === "executed" && !a.undone ? "border-forest/20 bg-sage-soft text-ink" : a.status === "pending_approval" ? "border-amber-200 bg-amber-50 text-amber-900" : "border-line text-muted"}`}
+                        >
+                          {a.status === "pending_approval" ? (
+                            <>
+                              <span className="font-semibold">Needs approval</span>
+                              {a.message && <span>{a.message}</span>}
+                              <Link href="/agent#inbox" className="font-semibold underline underline-offset-2">
+                                Review in Sage agent
+                              </Link>
+                            </>
+                          ) : (
+                            <>
+                              <span>{a.undone ? "Change undone." : a.message || (a.status === "executed" ? "Done." : "Not applied.")}</span>
+                              {a.status === "executed" && a.undoable && a.actionId && (
+                                <button
+                                  type="button"
+                                  disabled={undoing !== null}
+                                  onClick={() => void undoChatAction(a.actionId!)}
+                                  className="min-h-8 rounded-md border border-line bg-surface px-2.5 font-semibold text-ink hover:bg-paper-soft disabled:opacity-50"
+                                >
+                                  Undo
+                                </button>
+                              )}
+                            </>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+
+          {sending && mode === "ai" && (
+            <div className="flex gap-3" role="status">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage-soft" aria-hidden="true"><BrandMark size={18} /></span>
+              <div className="flex items-center gap-1.5 py-3" aria-hidden="true">
+                <span className="h-2 w-2 rounded-full bg-sage motion-safe:animate-pulse" />
+                <span className="h-2 w-2 rounded-full bg-sage motion-safe:animate-pulse [animation-delay:200ms]" />
+                <span className="h-2 w-2 rounded-full bg-sage motion-safe:animate-pulse [animation-delay:400ms]" />
+              </div>
+              <span className="sr-only">Sage is replying</span>
             </div>
-          </CardContent>
-        </Card>
-        <aside className="space-y-4">
-          <section className="panel p-5">
-            <span className="icon-tile !h-9 !w-9">
-              <BookOpen size={17} />
-            </span>
-            <h2 className="font-semibold mt-4">A space to think out loud.</h2>
-            <p className="mt-3 text-[11px] leading-6 text-muted">
-              Bring the question you’re stuck on, the goal you’re working
-              toward, or the topic you want to understand better.
-            </p>
-            <div className="mt-5 pt-4 border-t border-line text-[10px] leading-5 text-muted">
-              {mode === "ai"
-                ? "Sage is an AI companion. Responses may need checking. Your messages are processed by Gemini."
-                : "Your assigned mentor can see and reply to this conversation. Replies may take some time."}
+          )}
+
+          <div ref={bottomRef} />
+        </div>
+
+        <div className="border-t border-line bg-surface p-3 sm:p-4">
+          {sendError && (
+            <div className="callout mb-3 flex-wrap items-center" data-tone="danger" role="alert">
+              <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+              <p className="min-w-0 flex-1">{sendError} Your message is back in the box.</p>
+              <Button type="button" variant="secondary" size="sm" disabled={sending || !input.trim()} onClick={() => void sendMessage()}>Try again</Button>
             </div>
-          </section>
-          <Link
-            href="/roadmap"
-            className="flex items-center gap-3 panel p-4 text-xs font-semibold hover:bg-paper-soft"
-          >
-            <Route size={17} className="text-forest" />
-            Back to your roadmap
-            <ArrowUpRight size={13} className="ml-auto text-muted" />
-          </Link>
-        </aside>
+          )}
+          <form onSubmit={sendMessage} className="flex gap-2">
+            <Input
+              aria-label={mode === "ai" ? "Message Sage" : "Message your mentor"}
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder={mode === "ai" ? "Ask Sage about learning, career, study tips..." : `Message ${mentorInfo?.name || "mentor"}...`}
+              disabled={sending || !canSend}
+              className="flex-1"
+              maxLength={2000}
+            />
+            <Button type="submit" aria-label="Send message" disabled={sending || !canSend || !input.trim()} className="px-4">
+              <Send className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </form>
+          <p className="mt-2 flex justify-between gap-3 text-xs text-muted">
+            <span>Chatting with {identity}</span>
+            <span aria-label={`${input.length} of 2000 characters`}>{input.length} / 2000</span>
+          </p>
+        </div>
+      </section>
+
+      <div className="mt-6 space-y-3 text-[13px] leading-6 text-muted">
+        {mode === "ai" ? (
+          <>
+            <p>{aiConsent ? "For open-ended replies, Google Gemini processes your message, recent chat history and selected learning context. Parts of the exchange may be sent for moderation. Keep personal or confidential details out of chat and verify important answers." : externalAiAvailable ? "Open-ended replies require optional Google Gemini processing. Review or change your choice before using external AI." : "Open-ended Sage chat is currently unavailable."}</p>
+            {!aiConsent && sageCommandsAvailable && <p>If you’ve enabled the Sage agent, try “What should I do today?” or “Make a plan.”</p>}
+            <p><Link className="font-semibold text-moss underline underline-offset-2" href="/account#external-ai">Manage external AI permission</Link> · <Link className="font-semibold text-moss underline underline-offset-2" href={`${LEGAL.privacy.href}#ai-processing`}>AI privacy details</Link></p>
+          </>
+        ) : (
+          <p>Your assigned mentor can see and reply to this conversation. Replies may take some time.</p>
+        )}
+        <Link href="/roadmap" className="secondary-link">
+          <Route size={16} aria-hidden="true" />
+          Back to your roadmap
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </Link>
       </div>
     </div>
   );

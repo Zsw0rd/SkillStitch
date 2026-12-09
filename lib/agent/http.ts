@@ -18,7 +18,7 @@ export async function agentRequest(request: Request, options: { mutation: boolea
   const session = await createClient();
   const { data: { user } } = await session.auth.getUser();
   if (!user) return agentJson({ error: "unauthorized" }, 401);
-  if (isDemoClient(session)) return agentJson({ error: "Sage agent is not available in demo sessions.", code: "agent_unavailable" }, 403);
+  if (isDemoClient(session) || user.is_anonymous) return agentJson({ error: "Sage agent requires a registered learner account.", code: "agent_unavailable" }, 403);
   if (!agentAllowedForUser(user.id)) return agentJson({ error: "Sage agent is not available for this account yet.", code: "agent_unavailable" }, 404);
   if (options.mutation) {
     const limited = await operationBudget(session, user.id, "agent");

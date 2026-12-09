@@ -55,12 +55,12 @@ export function DemoSession() {
   if (entryPage || !active) return null;
   return (
     <div className="demo-banner">
-      <span>
-        Temporary workspace · your demo data is cleared when this session ends.
+      <span className="text-[13px]">
+        <strong className="font-semibold">Demo workspace</strong> · temporary; your demo data is cleared when this session ends.
       </span>
       <button
         disabled={ending}
-        className="shrink-0 font-semibold underline underline-offset-2 disabled:opacity-50"
+        className="inline-flex min-h-8 shrink-0 items-center text-[13px] font-semibold underline underline-offset-2 disabled:opacity-50"
         onClick={async () => {
           setEnding(true);
           try {

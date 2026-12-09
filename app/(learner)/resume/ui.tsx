@@ -131,29 +131,31 @@ export function ResumeUI({
     }
   }
   return (
-    <div className="max-w-5xl mx-auto space-y-7">
-      <header>
-        <p className="eyebrow mb-3">01 / Your starting point</p>
-        <h1 className="page-title">There’s a story in your resume.</h1>
-        <p className="page-description">
-          Bring what you’ve already done. Turn your experience into a starting
-          point for what comes next.
-        </p>
+    <div className="mx-auto max-w-5xl space-y-8">
+      <header className="page-header !mb-0">
+        <div>
+          <p className="eyebrow mb-2">Your starting point</p>
+          <h1 className="page-title">There’s a story in your resume.</h1>
+          <p className="page-description">
+            Bring what you’ve already done. Turn your experience into a starting
+            point for what comes next.
+          </p>
+        </div>
       </header>
-      <div className="flex flex-wrap items-center gap-3 text-[10px] text-muted">
-        <span className={result ? "text-forest" : "font-semibold text-ink"}>
-          01 &nbsp; Upload your resume
-        </span>
-        <ArrowRight size={12} />
-        <span className={result && !saved ? "font-semibold text-ink" : ""}>
-          02 &nbsp; Review what we found
-        </span>
-        <ArrowRight size={12} />
-        <span className={saved ? "font-semibold text-forest" : ""}>
-          03 &nbsp; Make it yours
-        </span>
-      </div>
-      <div className="grid lg:grid-cols-[1.6fr_1fr] gap-5">
+      <ol className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted" aria-label="Resume steps">
+        <li aria-current={!result ? "step" : undefined} className={result ? "text-forest" : "font-semibold text-ink"}>
+          1. Upload your resume
+        </li>
+        <ArrowRight size={12} aria-hidden="true" />
+        <li aria-current={result && !saved ? "step" : undefined} className={result && !saved ? "font-semibold text-ink" : saved ? "text-forest" : ""}>
+          2. Review what we found
+        </li>
+        <ArrowRight size={12} aria-hidden="true" />
+        <li aria-current={saved ? "step" : undefined} className={saved ? "font-semibold text-forest" : ""}>
+          3. Make it yours
+        </li>
+      </ol>
+      <div className="grid items-start gap-10 lg:grid-cols-[1.6fr_1fr]">
         <label
           className={`upload-zone flex flex-col items-center justify-center ${busy ? "opacity-60 cursor-wait" : ""}`}
           data-dragging={dragging}
@@ -168,9 +170,9 @@ export function ResumeUI({
             if (!busy && !saving) void upload(e.dataTransfer.files[0]);
           }}
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-surface border border-forest/15 text-forest">
+          <span className="flex h-14 w-14 items-center justify-center rounded-xl border border-line bg-paper text-forest">
             {busy ? (
-              <Loader2 className="animate-spin" size={25} />
+              <Loader2 className="motion-safe:animate-spin" size={25} aria-hidden="true" />
             ) : (
               <FileUp size={25} strokeWidth={1.5} />
             )}
@@ -180,7 +182,7 @@ export function ResumeUI({
               ? "Finding the story in your resume…"
               : "Drop your resume here"}
           </span>
-          <span className="mt-2 text-xs text-muted">
+          <span className="mt-2 text-sm text-muted">
             {busy ? (
               "Hang tight. This may take a moment for scanned pages."
             ) : (
@@ -192,7 +194,7 @@ export function ResumeUI({
               </>
             )}
           </span>
-          <span className="block mt-6 text-[10px] text-muted">
+          <span className="mt-6 block text-[13px] text-muted">
             PDF or DOCX · up to 4 MB · up to 12 PDF pages
           </span>
           <input
@@ -208,9 +210,9 @@ export function ResumeUI({
             }}
           />
         </label>
-        <aside className="panel p-6">
+        <aside aria-label="How resume import works">
           <p className="eyebrow">From document to direction</p>
-          <div className="mt-6 space-y-5">
+          <div className="divided mt-3">
             {[
               {
                 Icon: ScanText,
@@ -228,15 +230,16 @@ export function ResumeUI({
                 text: "Your original file is not retained. Only the profile fields you apply are saved.",
               },
             ].map(({ Icon, title, text }) => (
-              <div key={title} className="flex gap-3">
+              <div key={title} className="flex gap-3 py-4">
                 <Icon
-                  size={17}
-                  className="text-forest mt-0.5"
+                  size={18}
+                  className="mt-0.5 text-moss"
                   strokeWidth={1.5}
+                  aria-hidden="true"
                 />
                 <div>
-                  <h2 className="!text-xs font-semibold">{title}</h2>
-                  <p className="mt-1.5 text-[11px] leading-5 text-muted">
+                  <h2 className="text-sm font-semibold">{title}</h2>
+                  <p className="mt-1 text-[13px] leading-6 text-muted">
                     {text}
                   </p>
                 </div>
@@ -245,7 +248,7 @@ export function ResumeUI({
           </div>
         </aside>
       </div>
-      <p className="text-[11px] leading-6 text-muted">
+      <p className="max-w-prose text-[13px] leading-6 text-muted">
         A resume shows what you’ve worked with. Assessments help measure what
         you know. Imported skills won’t change your scores or XP.
       </p>
@@ -259,33 +262,34 @@ export function ResumeUI({
           ref={errorNotice}
           tabIndex={-1}
           role="alert"
-          className="rounded-xl border border-rust/20 p-4 bg-rust/5 text-sm text-rust"
+          className="callout"
+          data-tone="danger"
         >
           {error}
         </p>
       )}
       {result && (
         <>
-          <section className="panel p-6 md:p-8 space-y-6" aria-busy={busy || saving || undefined}>
+          <section className="space-y-6 border-t border-line-strong pt-8" aria-busy={busy || saving || undefined}>
             <div className="flex flex-wrap gap-3 items-center justify-between">
               <div className="flex gap-3 items-center">
                 <span className="icon-tile">
-                  <FileText size={19} />
+                  <FileText size={19} aria-hidden="true" />
                 </span>
                 <div>
-                  <p className="eyebrow mb-1">02 / Review & refine</p>
-                  <h2 ref={reviewHeading} tabIndex={-1} className="font-semibold">Here’s what we found.</h2>
+                  <p className="eyebrow mb-1">Review & refine</p>
+                  <h2 ref={reviewHeading} tabIndex={-1} className="font-display text-[28px] font-bold leading-tight">Here’s what we found.</h2>
                 </div>
               </div>
               <Badge tone="good">{selected.length} skills selected</Badge>
             </div>
-            <p className="text-[11px] text-muted">
+            <p className="text-[13px] text-muted">
               {result.filename} · {result.pages === null || result.page_count_known === false
                 ? "DOCX document · page count unavailable"
                 : `${result.pages} ${result.pages === 1 ? "page" : "pages"}`}
             </p>
             <div className="grid md:grid-cols-2 gap-5">
-              <label className="block text-xs font-semibold">
+              <label className="field-label block">
                 Your name
                 <Input
                   className="mt-2"
@@ -295,10 +299,10 @@ export function ResumeUI({
                   onChange={(e) => {setName(e.target.value); setSaved(false);}}
                 />
               </label>
-              <label className="block text-xs font-semibold">
+              <label className="field-label block">
                 Target role
                 <select
-                  className="block mt-2 w-full min-h-12 p-3 rounded-xl bg-surface border border-line text-sm font-normal"
+                  className="mt-2 block min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-sm font-normal"
                   value={role}
                   disabled={busy || saving}
                   onChange={(e) => {setRole(e.target.value); setSaved(false);}}
@@ -313,10 +317,10 @@ export function ResumeUI({
               </label>
             </div>
             <div className="border-y border-line py-5">
-              <h3 className="text-sm font-semibold">
+              <h3 className="section-title">
                 Skills to bring into your profile
               </h3>
-              <p className="mt-2 text-[11px] text-muted">
+              <p className="field-hint mt-1">
                 Select the skills you want to keep. Expand “Take a closer look
                 at the extraction” below to review where each skill was mentioned.
               </p>
@@ -325,7 +329,7 @@ export function ResumeUI({
                   <label
                     key={skill.name}
                     title={skill.evidence}
-                    className={`rounded-lg border px-3 py-2.5 text-xs cursor-pointer transition ${selected.includes(skill.name) ? "border-forest/30 bg-forest/5 text-forest" : "border-line text-muted"}`}
+                    className={`chip cursor-pointer !min-h-11 ${selected.includes(skill.name) ? "!border-forest !bg-sage-soft !text-forest" : ""}`}
                   >
                     <input
                       className="mr-2 accent-forest"
@@ -353,7 +357,7 @@ export function ResumeUI({
                   your profile.
                 </p>
               )}
-              <label className="flex min-h-11 items-center mt-5 text-xs text-muted">
+              <label className="mt-5 flex min-h-11 items-center text-sm text-muted">
                 <input
                   className="mr-2 accent-forest"
                   type="checkbox"
@@ -364,7 +368,7 @@ export function ResumeUI({
                 Keep skills already in my profile
               </label>
             </div>
-            <div className="text-[11px] text-muted leading-6 space-y-2">
+            <div className="divided border-b border-line text-sm leading-6 text-muted [&>p]:py-3">
               <p>
                 Contact detected:{" "}
                 {[result.email, result.phone].filter(Boolean).join(" · ") ||
@@ -374,7 +378,7 @@ export function ResumeUI({
               {result.role_suggestions[0] && (
                 <p>
                   Closest career context:{" "}
-                  <span className="font-semibold">
+                  <span className="font-semibold text-ink">
                     {result.role_suggestions[0].name}
                   </span>
                   . This is a suggestion, not a skill assessment.
@@ -393,7 +397,7 @@ export function ResumeUI({
               ) : (
                 <>
                   Apply to my profile
-                  <ArrowRight size={15} />
+                  <ArrowRight size={15} aria-hidden="true" />
                 </>
               )}
             </Button>
@@ -402,25 +406,26 @@ export function ResumeUI({
                 ref={savedNotice}
                 tabIndex={-1}
                 role="status"
-                className="rounded-xl border border-forest/20 bg-forest/5 p-4 text-forest flex flex-wrap items-center gap-3 text-xs"
+                className="callout flex-wrap items-center gap-x-3"
+                data-tone="success"
               >
-                <Check size={17} />
+                <Check size={17} aria-hidden="true" />
                 <span className="font-semibold">
                   Your profile has a new starting point.
                 </span>
                 <Link
                   href="/daily-test"
-                  className="underline underline-offset-4"
+                  className="font-semibold underline underline-offset-4"
                 >
                   Take a baseline assessment
                 </Link>
-                <Link href="/roadmap" className="underline underline-offset-4">
+                <Link href="/roadmap" className="font-semibold underline underline-offset-4">
                   Explore roadmap
                 </Link>
               </div>
             )}
           </section>
-          <div className="grid md:grid-cols-2 gap-5">
+          <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
             {Object.entries(result.sections)
               .filter(([key]) =>
                 [
@@ -431,29 +436,29 @@ export function ResumeUI({
                 ].includes(key),
               )
               .map(([key, lines]) => (
-                <section key={key} className="panel p-6">
-                  <h2 className="capitalize font-semibold">{key}</h2>
-                  <p className="mt-4 whitespace-pre-wrap text-xs leading-7 text-muted">
+                <section key={key}>
+                  <h2 className="section-title border-b border-line pb-3 capitalize">{key}</h2>
+                  <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-muted">
                     {lines.join("\n")}
                   </p>
                 </section>
               ))}
           </div>
-          <details className="panel p-6">
-            <summary className="cursor-pointer text-sm font-semibold">
+          <details className="rounded-xl border border-line bg-surface px-5 py-2">
+            <summary className="min-h-11 cursor-pointer py-2.5 text-sm font-semibold">
               Take a closer look at the extraction
             </summary>
-            <pre className="mt-4 text-xs leading-7 font-sans whitespace-pre-wrap break-words text-muted">
+            <pre className="mt-4 text-[13px] leading-7 font-sans whitespace-pre-wrap break-words text-muted">
               {result.text}
             </pre>
-            <ul className="mt-4 text-xs leading-6 space-y-2">
+            <ul className="mt-4 space-y-2 text-[13px] leading-6">
               {result.skills.map((s) => (
                 <li key={s.name}>
                   <strong>{s.name}:</strong> {s.evidence}
                 </li>
               ))}
             </ul>
-            <div className="mt-6 border-t border-line pt-4 text-[11px] text-muted space-y-2">
+            <div className="mt-6 space-y-2 border-t border-line pt-4 pb-3 text-[13px] text-muted">
               {result.warnings.map((w) => (
                 <p key={w}>{w}</p>
               ))}
@@ -465,7 +470,7 @@ export function ResumeUI({
           </details>
           <button
             disabled={busy || saving}
-            className="text-xs underline underline-offset-4 text-muted"
+            className="min-h-11 text-sm text-muted underline underline-offset-4"
             onClick={() => {
               setResult(null);
               setSelected([]);

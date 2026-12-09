@@ -29,17 +29,17 @@ export default async function ProfilePage() {
   ]);
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+    <div className="mx-auto max-w-4xl">
+      <header className="page-header">
         <div>
-          <p className="eyebrow mb-3">Your story, so far</p>
+          <p className="eyebrow mb-2">Your story, so far</p>
           <h1 className="page-title">Your learning profile.</h1>
         </div>
-        <div className="flex flex-wrap items-center gap-4"><Link href="/account" className="secondary-link !text-xs">Account & privacy ↗</Link><Link href="/resume" className="secondary-link !text-xs">
+        <div className="flex flex-wrap items-center gap-3"><Link href="/account" className="secondary-link">Account & privacy ↗</Link><Link href="/resume" className="secondary-link">
           Update from your resume ↗
         </Link></div>
-      </div>
-      {canMentor(staff?.admin_role) && <div className="panel p-5 mb-6 flex flex-wrap items-center gap-4"><p className="text-xs text-muted">Your staff workspaces</p>{isAdministrator(staff?.admin_role) && <Link href="/admin/dashboard" className="secondary-link">Administration ↗</Link>}<Link href="/admin/mentor" className="secondary-link">Mentoring ↗</Link></div>}
+      </header>
+      {canMentor(staff?.admin_role) && <div className="callout mb-8 flex-wrap items-center gap-x-4 gap-y-2"><p className="text-sm text-muted">Your staff workspaces</p>{isAdministrator(staff?.admin_role) && <Link href="/admin/dashboard" className="section-link min-h-11">Administration ↗</Link>}<Link href="/admin/mentor" className="section-link min-h-11">Mentoring ↗</Link></div>}
       <ProfileEditor
         initial={profile}
         roles={roles || []}

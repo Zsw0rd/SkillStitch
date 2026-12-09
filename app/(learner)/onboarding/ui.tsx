@@ -4,13 +4,13 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { createClient } from "@/lib/supabase/browser";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/toast/bus";
 import { Input } from "@/components/ui/input";
 import {
+  Check,
   GraduationCap,
   Briefcase,
   ChevronRight,
@@ -56,19 +56,25 @@ export function OnboardingForm({ roles, skills }: { roles: Role[]; skills: Avail
   const [currentSkillsText, setCurrentSkillsText] = useState("");
 
   const [busy, setBusy] = useState(false);
+  const [stepError, setStepError] = useState("");
   const saving = useRef(false);
+
+  function fail(title: string, message: string) {
+    setStepError(`${title}. ${message}`);
+    toast(title, message);
+  }
 
   function validateStep2(): boolean {
     if (yearsExperience && (!Number.isFinite(Number(yearsExperience)) || Number(yearsExperience) < 0 || Number(yearsExperience) > 80)) {
-      toast("Check your experience", "Enter a number from 0 to 80, or leave it blank.");
+      fail("Check your experience", "Enter a number from 0 to 80, or leave it blank.");
       return false;
     }
     if (graduationYear && (!Number.isInteger(Number(graduationYear)) || Number(graduationYear) < 1900 || Number(graduationYear) > 2200)) {
-      toast("Check your graduation year", "Enter a four-digit year, or leave it blank.");
+      fail("Check your graduation year", "Enter a four-digit year, or leave it blank.");
       return false;
     }
     if (cgpa && (!Number.isFinite(Number(cgpa)) || Number(cgpa) < 0)) {
-      toast("Check your academic result", "Enter a positive number, or leave it blank.");
+      fail("Check your academic result", "Enter a positive number, or leave it blank.");
       return false;
     }
     return true;
@@ -76,26 +82,29 @@ export function OnboardingForm({ roles, skills }: { roles: Role[]; skills: Avail
 
   function validateStep3(): boolean {
     if (!roles.some(role => role.id === career.roleId)) {
-      toast("Choose a career", "Choose a career profile or build a personal goal from focus skills.");
+      fail("Choose a career", "Choose a career profile or build a personal goal from focus skills.");
       return false;
     }
     if (roles.find(role => role.id === career.roleId)?.name === PERSONAL_GOAL_NAME && (!career.goal.trim() || !career.focusIds.length)) {
-      toast("Complete your personal goal", "Give it a name and choose at least one focus skill.");
+      fail("Complete your personal goal", "Give it a name and choose at least one focus skill.");
       return false;
     }
     return true;
   }
 
   function nextStep() {
+    setStepError("");
     if (step === 2 && !validateStep2()) return;
     if (step < totalSteps) setStep(step + 1);
   }
 
   function prevStep() {
+    setStepError("");
     if (step > 1) setStep(step - 1);
   }
 
   async function save() {
+    setStepError("");
     if (saving.current || !validateStep3()) return;
     saving.current = true;
     setBusy(true);
@@ -161,74 +170,57 @@ export function OnboardingForm({ roles, skills }: { roles: Role[]; skills: Avail
   }
 
   const slideVariants = {
-    enter: { opacity: 0, x: 30 },
-    center: { opacity: 1, x: 0 },
-    exit: { opacity: 0, x: -30 },
+    enter: { opacity: 0 },
+    center: { opacity: 1 },
+    exit: { opacity: 0 },
   };
 
+  const stepLabels = ["Your starting point", "Your background", "Your direction"];
+  const stepHeading = step === 1
+    ? "Where are you starting from?"
+    : step === 2
+      ? "A little about your background."
+      : "What would you like to grow toward?";
+
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
-    >
-      <p className="eyebrow mb-3">Before we begin</p>
-      <h1 className="page-title">Make this space yours.</h1>
-      <p className="page-description mb-7">
-        A few details help us point you in the right direction.
-      </p>
-      <Card>
-        <CardHeader className="p-6 pb-0">
-          <div className="flex items-center justify-between">
-            <div>
-              <h2 className="font-semibold">
-                {step === 1
-                  ? "Where are you starting from?"
-                  : step === 2
-                    ? "A little about your background."
-                    : "What would you like to grow toward?"}
-              </h2>
-              <p className="mt-1 text-sm text-muted">
-                Step {step} of {totalSteps} —{" "}
-                {step === 1
-                  ? "Tell us about you"
-                  : step === 2
-                    ? "Your background"
-                    : "Goals & skills"}
-              </p>
-            </div>
-            <div className="flex items-center gap-1.5">
-              {[...Array(totalSteps)].map((_, i) => (
-                <div
-                  key={i}
-                  className={`h-2 rounded-full transition-all ${i < step ? "w-8 bg-emerald-400" : "w-2 bg-paper-soft"}`}
-                />
-              ))}
-            </div>
-          </div>
-        </CardHeader>
-        <CardContent className="p-6">
-          <ol
-            className="mb-7 grid grid-cols-3 gap-2 border-b border-line pb-5"
-            aria-label="Setup progress"
-          >
-            {["Your starting point", "Your background", "Your direction"].map(
-              (label, i) => (
+    <div>
+      <header className="mb-8">
+        <p className="eyebrow mb-2">Before we begin</p>
+        <h1 className="page-title">Make this space yours.</h1>
+        <p className="page-description">
+          A few details help us point you in the right direction.
+        </p>
+      </header>
+      <section className="panel" aria-labelledby="onboarding-step-title">
+        <div className="border-b border-line px-6 py-5 sm:px-8">
+          <ol className="grid grid-cols-3 gap-3" aria-label="Setup progress">
+            {stepLabels.map((label, i) => {
+              const done = step > i + 1;
+              const current = step === i + 1;
+              return (
                 <li
                   key={label}
-                  aria-current={step === i + 1 ? "step" : undefined}
-                  className={`flex gap-2 items-center text-[10px] ${step >= i + 1 ? "font-semibold text-forest" : "text-muted"}`}
+                  aria-current={current ? "step" : undefined}
+                  className="min-w-0"
                 >
-                  <span
-                    className={`h-6 w-6 rounded-full flex items-center justify-center border ${step >= i + 1 ? "bg-forest text-white border-forest" : "border-line"}`}
-                  >
-                    {i + 1}
+                  <span className={`block h-1 rounded-full ${done || current ? "bg-forest" : "bg-line"}`} aria-hidden="true" />
+                  <span className={`mt-2 flex items-center gap-2 text-[13px] ${current ? "font-semibold text-ink" : done ? "font-medium text-forest" : "text-muted"}`}>
+                    <span className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border text-[11px] ${done ? "border-forest bg-forest text-white" : current ? "border-forest text-forest" : "border-line-strong"}`}>
+                      {done ? <Check size={12} aria-hidden="true" /> : i + 1}
+                    </span>
+                    <span className="truncate">{label}</span>
+                    {done && <span className="sr-only">(completed)</span>}
                   </span>
-                  <span>{label}</span>
                 </li>
-              ),
-            )}
+              );
+            })}
           </ol>
+        </div>
+        <div className="px-6 pb-6 pt-7 sm:px-8">
+          <p className="text-[13px] text-muted">Step {step} of {totalSteps}</p>
+          <h2 id="onboarding-step-title" className="mt-1 mb-6 font-display text-[32px] font-bold leading-tight">
+            {stepHeading}
+          </h2>
           <AnimatePresence mode="wait">
             {/* Step 1: Student or Professional */}
             {step === 1 && (
@@ -238,57 +230,38 @@ export function OnboardingForm({ roles, skills }: { roles: Role[]; skills: Avail
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.15 }}
                 className="space-y-5"
               >
-                <Label className="text-base">I am a...</Label>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <button
-                    type="button"
-                    aria-pressed={userType === "student"}
-                    onClick={() => setUserType("student")}
-                    className={[
-                      "flex items-start gap-4 text-left rounded-2xl border p-5 transition",
-                      userType === "student"
-                        ? "border-emerald-400/40 bg-emerald-500/10"
-                        : "border-line bg-paper-soft hover:bg-paper-soft",
-                    ].join(" ")}
-                  >
-                    <div
-                      className={`rounded-xl p-3 ${userType === "student" ? "bg-emerald-500/20" : "bg-paper-soft"}`}
-                    >
-                      <GraduationCap className="w-6 h-6 text-forest" />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-lg">Student</div>
-                      <div className="mt-1 text-sm text-muted">
-                        Currently studying or recently graduated
-                      </div>
-                    </div>
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={userType === "professional"}
-                    onClick={() => setUserType("professional")}
-                    className={[
-                      "flex items-start gap-4 text-left rounded-2xl border p-5 transition",
-                      userType === "professional"
-                        ? "border-blue-400/40 bg-blue-500/10"
-                        : "border-line bg-paper-soft hover:bg-paper-soft",
-                    ].join(" ")}
-                  >
-                    <div
-                      className={`rounded-xl p-3 ${userType === "professional" ? "bg-blue-500/20" : "bg-paper-soft"}`}
-                    >
-                      <Briefcase className="w-6 h-6 text-sky" />
-                    </div>
-                    <div>
-                      <div className="font-semibold text-lg">Professional</div>
-                      <div className="mt-1 text-sm text-muted">
-                        Working or transitioning careers
-                      </div>
-                    </div>
-                  </button>
+                <p className="field-label text-base" id="user-type-label">I am a…</p>
+                <div className="grid gap-3 sm:grid-cols-2" role="group" aria-labelledby="user-type-label">
+                  {([
+                    ["student", "Student", "Currently studying or recently graduated", GraduationCap],
+                    ["professional", "Professional", "Working or transitioning careers", Briefcase],
+                  ] as const).map(([value, title, text, Icon]) => {
+                    const selected = userType === value;
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        aria-pressed={selected}
+                        onClick={() => setUserType(value)}
+                        className={[
+                          "flex min-h-24 items-start gap-4 rounded-xl border p-5 text-left transition duration-150",
+                          selected ? "border-forest bg-sage-soft ring-1 ring-forest" : "border-line-strong bg-surface hover:border-forest/50",
+                        ].join(" ")}
+                      >
+                        <Icon className="mt-0.5 h-6 w-6 text-forest" aria-hidden="true" />
+                        <span className="flex-1">
+                          <span className="block text-lg font-semibold">{title}</span>
+                          <span className="mt-1 block text-sm text-muted">{text}</span>
+                        </span>
+                        <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border ${selected ? "border-forest bg-forest text-white" : "border-line-strong"}`} aria-hidden="true">
+                          {selected && <Check size={14} />}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </motion.div>
             )}
@@ -301,7 +274,7 @@ export function OnboardingForm({ roles, skills }: { roles: Role[]; skills: Avail
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.15 }}
                 className="space-y-5"
               >
                 <p className="text-sm text-muted leading-6">Background details are optional. You can add them in your profile later; they do not award skill scores.</p>
@@ -340,7 +313,7 @@ export function OnboardingForm({ roles, skills }: { roles: Role[]; skills: Avail
                           id="field-education-level"
                           value={educationLevel}
                           onChange={(e) => setEducationLevel(e.target.value)}
-                          className="w-full rounded-2xl border border-line bg-paper-soft text-ink px-4 py-3 text-sm outline-none focus:border-emerald-500/50"
+                          className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink outline-none focus:border-forest focus-visible:ring-2 focus-visible:ring-forest/30"
                           style={{ colorScheme: "light" }}
                         >
                           <option value="">Select</option>
@@ -437,12 +410,12 @@ export function OnboardingForm({ roles, skills }: { roles: Role[]; skills: Avail
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={{ duration: 0.25 }}
+                transition={{ duration: 0.15 }}
                 className="space-y-5"
               >
                 <CareerPicker roles={roles} skills={skills} value={career} onChange={setCareer} disabled={busy} />
 
-                <details className="rounded-xl border border-line p-4"><summary className="cursor-pointer text-sm font-semibold py-2">Add learning context (optional)</summary><div className="space-y-5 mt-4">
+                <details className="rounded-xl border border-line px-4 py-1"><summary className="min-h-11 cursor-pointer py-2.5 text-sm font-semibold">Add learning context (optional)</summary><div className="space-y-5 mt-4">
 
                 <div className="space-y-2">
                   <Label htmlFor="field-current-skills">Current Skills (optional)</Label>
@@ -489,34 +462,36 @@ export function OnboardingForm({ roles, skills }: { roles: Role[]; skills: Avail
 
                 </div></details>
 
-                <div className="rounded-2xl border border-line bg-gradient-to-br from-emerald-500/5 to-paper p-5">
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="w-5 h-5 text-forest" />
-                    <div className="font-semibold">What happens next?</div>
-                  </div>
-                  <p className="mt-2 text-sm text-muted leading-relaxed">
+                <p className="flex items-start gap-3 text-sm leading-6 text-muted">
+                  <Sparkles className="mt-0.5 h-4 w-4 text-moss" aria-hidden="true" />
+                  <span>
+                    <span className="font-semibold text-ink">What happens next? </span>
                     Your workspace will bring together assessments, skill
                     insights, and a learning roadmap for your selected role.
                     Start with a baseline assessment to measure your current
                     skills.
-                  </p>
-                </div>
+                  </span>
+                </p>
               </motion.div>
             )}
           </AnimatePresence>
 
+          {stepError && (
+            <p className="callout mt-6" data-tone="danger" role="alert">{stepError}</p>
+          )}
+
           {/* Navigation */}
-          <div className="mt-6 flex items-center justify-between">
+          <div className="sticky bottom-0 -mx-6 mt-8 flex items-center justify-between gap-3 border-t border-line bg-surface/95 px-6 py-4 backdrop-blur sm:-mx-8 sm:px-8">
             {step > 1 ? (
               <Button variant="ghost" onClick={prevStep} disabled={busy}>
-                <ChevronLeft className="w-4 h-4" /> Back
+                <ChevronLeft className="w-4 h-4" aria-hidden="true" /> Back
               </Button>
             ) : (
               <div />
             )}
             {step < totalSteps ? (
               <Button onClick={nextStep}>
-                {step === 2 ? "Continue to my direction" : "Next"} <ChevronRight className="w-4 h-4" />
+                {step === 2 ? "Continue to my direction" : "Next"} <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </Button>
             ) : (
               <Button disabled={busy} onClick={save}>
@@ -524,8 +499,8 @@ export function OnboardingForm({ roles, skills }: { roles: Role[]; skills: Avail
               </Button>
             )}
           </div>
-        </CardContent>
-      </Card>
-    </motion.div>
+        </div>
+      </section>
+    </div>
   );
 }
