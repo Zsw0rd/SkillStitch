@@ -10,25 +10,33 @@ import "./stitch-art.css";
  */
 type Variant = "hero" | "portrait" | "band";
 
-const ARCHES = [
-  { l: 104, w: 124, t: 30, h: 176, b: 512, face: "porcelain" },
-  { l: 226, w: 134, t: 33, h: 248, b: 494, face: "sand" },
-  { l: 356, w: 144, t: 35, h: 322, b: 476, face: "glass" },
-] as const;
+// Everything stands on one ground line, so nothing needs depth sorting.
+const GROUND = 480;
+// Extrusion runs up and to the right, drawn in 1px slices for a clean edge.
+const DEPTH = Array.from({ length: 12 }, (_, i) => 12 - i);
+const extrude = (step: number) => `translate(${step} ${(-step * 0.66).toFixed(2)})`;
 
-function archPath(l: number, w: number, t: number, h: number, b: number) {
+const ARCHES = [
+  { l: 80, w: 118, t: 30, h: 170, face: "porcelain" },
+  { l: 226, w: 126, t: 32, h: 240, face: "sand" },
+  { l: 380, w: 134, t: 34, h: 310, face: "glass" },
+] as const;
+const RING = { cx: 618, cy: 300, r: 62, stroke: 26 };
+
+function archPath(l: number, w: number, t: number, h: number, b = GROUND) {
   const r = w / 2;
   const top = b - h + r;
   const ir = r - t;
   return `M${l} ${b}V${top}A${r} ${r} 0 0 1 ${l + w} ${top}V${b}H${l + w - t}V${top}A${ir} ${ir} 0 0 0 ${l + t} ${top}V${b}Z`;
 }
 
-const THREAD = "M18 478C92 474 128 452 166 446S248 398 293 382S388 318 428 302S528 284 574 296S664 262 706 160";
+// Over the first arch, under the second, over the third, then through the ring.
+const THREAD = "M8 470C80 468 140 440 200 428S300 396 360 384S470 352 520 336S590 304 640 296S700 282 716 270";
 
 const VIEWBOX: Record<Variant, string> = {
-  hero: "0 90 720 500",
-  portrait: "70 110 600 470",
-  band: "80 150 640 400",
+  hero: "0 120 720 420",
+  portrait: "50 120 680 430",
+  band: "30 140 690 380",
 };
 
 export function StitchArt({ variant = "hero", className = "", interactive = variant === "hero" }: {
@@ -124,18 +132,19 @@ export function StitchArt({ variant = "hero", className = "", interactive = vari
             <feGaussianBlur stdDeviation="7" />
           </filter>
           <clipPath id={g("front")}>
-            <rect x="0" y="0" width="226" height="700" />
-            <rect x="356" y="0" width="219" height="700" />
+            {/* In front of arch one, behind arch two, in front of arch three, then into the ring */}
+            <rect x="0" y="0" width="218" height="700" />
+            <rect x="370" y="0" width={RING.cx - 370} height="700" />
           </clipPath>
         </defs>
 
         {/* Ground and contact shadows */}
-        <ellipse cx="380" cy="505" rx="360" ry="70" fill={`url(#${g("ground")})`} />
+        <ellipse cx="380" cy={GROUND + 6} rx="370" ry="58" fill={`url(#${g("ground")})`} />
         <g className="stitch-art__shadows" filter={`url(#${g("soft")})`} fill="#5b4f3f" opacity=".16">
-          <ellipse cx="172" cy="514" rx="74" ry="9" />
-          <ellipse cx="298" cy="497" rx="80" ry="10" />
-          <ellipse cx="434" cy="480" rx="86" ry="11" />
-          <ellipse cx="582" cy="404" rx="62" ry="8" />
+          {ARCHES.map((a) => (
+            <ellipse key={a.l} cx={a.l + a.w / 2 + 8} cy={GROUND + 2} rx={a.w / 2 + 14} ry="8" />
+          ))}
+          <ellipse cx={RING.cx + 6} cy={GROUND + 2} rx="34" ry="6" />
         </g>
 
         <g className="stitch-art__float">
@@ -145,14 +154,14 @@ export function StitchArt({ variant = "hero", className = "", interactive = vari
           </g>
 
           {/* Arches with extruded depth */}
-          <g className="stitch-art__layer" style={{ ["--depth" as string]: 10 }}>
+          <g className="stitch-art__layer" style={{ ["--depth" as string]: 8 }}>
             {ARCHES.map((a) => {
-              const d = archPath(a.l, a.w, a.t, a.h, a.b);
+              const d = archPath(a.l, a.w, a.t, a.h);
               const glass = a.face === "glass";
               return (
                 <g key={a.l}>
-                  {[10, 8, 6, 4, 2].map((step) => (
-                    <path key={step} d={d} transform={`translate(${step} ${-step * 0.7})`}
+                  {DEPTH.map((step) => (
+                    <path key={step} d={d} transform={extrude(step)}
                       fill={`url(#${g(glass ? "glass-side" : "side")})`} />
                   ))}
                   <path d={d} fill={`url(#${g(a.face)})`} />
@@ -162,15 +171,17 @@ export function StitchArt({ variant = "hero", className = "", interactive = vari
             })}
           </g>
 
-          {/* Goal ring with a slim stand */}
-          <g className="stitch-art__layer stitch-art__goal" style={{ ["--depth" as string]: 16 }}>
-            <rect x="571" y="372" width="10" height="34" rx="3" fill="#c8b7a1" />
-            <ellipse cx="576" cy="406" rx="30" ry="6" fill="#dccdbb" />
-            {[10, 8, 6, 4, 2].map((step) => (
-              <circle key={step} cx="576" cy="294" r="76" fill="none" stroke="#173a32" strokeWidth="30" transform={`translate(${step} ${-step * 0.7})`} />
+          {/* Goal ring on a slim stand, standing on the same ground */}
+          <g className="stitch-art__layer" style={{ ["--depth" as string]: 8 }}>
+            <ellipse cx={RING.cx + 2} cy={GROUND - 1} rx="24" ry="5" fill="#c8b7a1" />
+            <ellipse cx={RING.cx} cy={GROUND - 3} rx="22" ry="4.5" fill="#dccdbb" />
+            <rect x={RING.cx - 4} y={RING.cy + RING.r} width="8" height={GROUND - 3 - RING.cy - RING.r} rx="3" fill="#c8b7a1" />
+            <rect x={RING.cx - 4} y={RING.cy + RING.r} width="3" height={GROUND - 3 - RING.cy - RING.r} rx="1.5" fill="#e6dacb" />
+            {DEPTH.map((step) => (
+              <circle key={step} cx={RING.cx} cy={RING.cy} r={RING.r} fill="none" stroke="#173a32" strokeWidth={RING.stroke} transform={extrude(step)} />
             ))}
-            <circle cx="576" cy="294" r="76" fill="none" stroke={`url(#${g("ring")})`} strokeWidth="30" />
-            <path d="M516 250a76 76 0 0 1 96-30" stroke="#fff" strokeOpacity=".28" strokeWidth="6" strokeLinecap="round" fill="none" />
+            <circle cx={RING.cx} cy={RING.cy} r={RING.r} fill="none" stroke={`url(#${g("ring")})`} strokeWidth={RING.stroke} />
+            <path d={`M${RING.cx - 50} ${RING.cy - 36}a${RING.r} ${RING.r} 0 0 1 78-24`} stroke="#fff" strokeOpacity=".28" strokeWidth="5" strokeLinecap="round" fill="none" />
           </g>
 
           {/* Thread again where it passes in front — this is the weave */}

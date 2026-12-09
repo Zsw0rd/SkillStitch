@@ -60,7 +60,7 @@ export default function PrivacyPage() {
         {
           id: "payments",
           title: "Subscriptions and payment information",
-          content: <p>Where a checkout is available, Razorpay handles the payment details you provide to its checkout and any recurring authorization. SkillStitch sends transaction or plan details and a checkout reference. It uses provider identifiers, verification information, subscription status, billing events and paid-through dates to verify purchases, manage access and investigate billing issues. SkillStitch does not receive or store full payment card numbers or UPI PINs. Screens marked Test Mode simulate payment and do not collect a real payment. See the <LegalLink href="https://razorpay.com/privacy-policy/">Razorpay Privacy Policy</LegalLink> and the SkillStitch <LegalLink href={LEGAL.refunds.href}>Cancellation and Refund Policy</LegalLink>.</p>,
+          content: <p>When you subscribe to StitchUp, Razorpay handles the payment details you provide to its checkout and any recurring authorization. SkillStitch sends transaction or plan details and a checkout reference. It uses provider identifiers, verification information, subscription status, billing events and paid-through dates to verify purchases, manage access and investigate billing issues. SkillStitch does not receive or store full payment card numbers or UPI PINs. See the <LegalLink href="https://razorpay.com/privacy-policy/">Razorpay Privacy Policy</LegalLink> and the SkillStitch <LegalLink href={LEGAL.refunds.href}>Cancellation and Refund Policy</LegalLink>.</p>,
         },
         {
           id: "storage",

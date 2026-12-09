@@ -25,9 +25,6 @@
   .stitch-art__float {
     animation: stitch-float 11s ease-in-out infinite;
   }
-  .stitch-art__goal {
-    transform-box: fill-box;
-  }
   .stitch-art__glint {
     opacity: 1;
     animation: stitch-glint 7.5s cubic-bezier(0.45, 0, 0.3, 1) infinite 1.2s;

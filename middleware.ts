@@ -3,7 +3,7 @@ import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { LEARNER_PATHS, signInDestination } from "@/lib/auth/navigation";
 import { ACCEPT_TERMS_PATH, learnerTermsAccepted, termsAcceptancePath } from "@/lib/legalAccount";
 
-const AUTH_REDIRECT_PATHS = new Set(["/auth/login", "/auth/signup"]);
+const AUTH_REDIRECT_PATHS = new Set(["/auth/login", "/auth/signup", "/auth/admin-login"]);
 const LEARNER_API = /^\/api\/(?:ai|assessments|careers|daily-test|practical|practice-test|roadmap|skill-passport|agent\/(?:actions|notifications|state)|chat\/(?:send|mentor-send|student-conversation))(?:\/|$)/;
 
 function needsSessionCheck(pathname: string) {

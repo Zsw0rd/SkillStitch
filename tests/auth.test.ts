@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import { safeNextPath, signInDestination } from "../lib/auth/navigation";
+import { safeNextPath, signInDestination, workspaceHome } from "../lib/auth/navigation";
 import { completeSignIn, initialProfileFields, SignInError } from "../lib/auth/complete";
 import { LEGAL } from "../lib/legal";
 
@@ -117,4 +117,11 @@ test("profile or role lookup failures do not silently admit an incomplete accoun
     const { client } = database({ fail: table });
     await assert.rejects(() => completeSignIn(client, user), SignInError);
   }
+});
+
+test("public pages send signed-in accounts to their own workspace", () => {
+  assert.equal(workspaceHome(null), "/dashboard");
+  assert.equal(workspaceHome("mentor"), "/admin/mentor");
+  assert.equal(workspaceHome("admin"), "/admin/dashboard");
+  assert.equal(workspaceHome("super_admin"), "/admin/dashboard");
 });
