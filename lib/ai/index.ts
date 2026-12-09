@@ -1,6 +1,7 @@
 import { createGeminiProvider } from "./gemini";
 import { createMockProvider } from "./mock";
 import type { AiProvider } from "./types";
+import { confirmedGeminiKey } from "./privacy";
 
 export * from "./types";
 export * from "./router";
@@ -11,6 +12,6 @@ export function getAiProvider(env: Record<string, string | undefined> = process.
   const id = env.SKILLSTITCH_AI_PROVIDER?.trim() || "gemini";
   if (id === "mock") return env.NODE_ENV !== "production" ? createMockProvider([]) : null;
   if (id !== "gemini") return null;
-  const apiKey = env.GEMINI_API_KEY?.trim();
+  const apiKey = confirmedGeminiKey(env);
   return apiKey ? createGeminiProvider({ apiKey }) : null;
 }

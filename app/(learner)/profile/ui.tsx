@@ -3,14 +3,12 @@
 import { useState, useMemo, useRef } from "react";
 import dynamic from "next/dynamic";
 import { createClient } from "@/lib/supabase/browser";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/toast/bus";
 import { useRouter } from "next/navigation";
-import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { LogOut, Pencil, Copy } from "lucide-react";
@@ -21,7 +19,7 @@ import { PERSONAL_GOAL_NAME } from "@/lib/careerCatalog";
 
 
 
-const ProfileCharts = dynamic(() => import("./charts").then(module => module.ProfileCharts), {ssr:false, loading:() => <div className="panel p-6 text-sm text-muted" style={{minHeight:260}} role="status">Loading your learning charts…</div>});
+const ProfileCharts = dynamic(() => import("./charts").then(module => module.ProfileCharts), {ssr:false, loading:() => <div role="status" style={{minHeight:260}}><div className="skeleton h-64 w-full" /><span className="sr-only">Loading your learning charts…</span></div>});
 
 interface Props {
   initial: any;
@@ -222,126 +220,93 @@ export function ProfileEditor({
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
-      className="space-y-4"
-    >
+    <div className="space-y-12">
       {/* ═══════════ Overview Section ═══════════ */}
-      <Card>
-        <CardContent className="p-6">
-          <div className="flex items-start gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-2xl font-bold text-forest shrink-0">
-              {(fullName || "?")[0].toUpperCase()}
+      <section aria-labelledby="profile-name">
+        <div className="flex items-start gap-4">
+          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl border border-line bg-sage-soft font-display font-bold text-3xl text-forest" aria-hidden="true">
+            {(fullName || "?")[0].toUpperCase()}
+          </div>
+          <div className="min-w-0 flex-1">
+            <h2 id="profile-name" className="font-display text-[32px] font-bold leading-tight">
+              {fullName || "Learner"}
+            </h2>
+            <div className="mt-1 text-sm text-muted">
+              {roleName} · {course || "N/A"}
             </div>
-            <div className="flex-1 min-w-0">
-              <h2 className="!text-2xl font-semibold">
-                {fullName || "Learner"}
-              </h2>
-              <div className="mt-1 text-sm text-muted">
-                {roleName} · {course || "N/A"}
-              </div>
-              {initial.custom_target_role && initial.roles?.name && (
-                <p className="mt-1 text-xs text-muted">
-                  Learning track: {initial.roles.name}
-                </p>
-              )}
-              <div className="mt-2 flex items-center gap-2">
-                <code className="max-w-[200px] sm:max-w-none truncate text-[11px] text-muted bg-paper-soft px-2 py-1 rounded-lg font-mono">
-                  {userId}
-                </code>
-                <button
-                  onClick={copyUUID}
-                  className="text-muted hover:text-muted transition"
-                  title="Copy UUID"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-            <div className="flex items-center gap-3">
-              <Badge tone={isStudent ? "good" : "warn"}>
-                {isStudent ? "Student" : "Professional"}
-              </Badge>
+            {initial.custom_target_role && initial.roles?.name && (
+              <p className="mt-1 text-[13px] text-muted">
+                Learning track: {initial.roles.name}
+              </p>
+            )}
+            <div className="mt-2 flex items-center gap-1">
+              <code className="max-w-[200px] truncate rounded-lg bg-paper-soft px-2 py-1 font-mono text-xs text-muted sm:max-w-none">
+                {userId}
+              </code>
+              <button
+                onClick={copyUUID}
+                className="grid h-11 w-11 place-items-center rounded-lg text-muted transition hover:bg-paper-soft hover:text-ink"
+                title="Copy UUID"
+                aria-label="Copy user ID"
+              >
+                <Copy className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
           </div>
+          <Badge tone={isStudent ? "good" : "warn"}>
+            {isStudent ? "Student" : "Professional"}
+          </Badge>
+        </div>
 
-          {/* Stats row */}
-          {stats && (
-            <div className="mt-5 grid grid-cols-3 gap-3">
-              <div className="rounded-xl bg-paper-soft border border-line p-3 text-center">
-                <div className="text-xl font-bold text-forest">
-                  {stats.level}
-                </div>
-                <div className="text-[10px] text-muted uppercase tracking-wider">
-                  Level
-                </div>
-              </div>
-              <div className="rounded-xl bg-paper-soft border border-line p-3 text-center">
-                <div className="text-xl font-bold text-sky">{stats.xp}</div>
-                <div className="text-[10px] text-muted uppercase tracking-wider">
-                  XP
-                </div>
-              </div>
-              <div className="rounded-xl bg-paper-soft border border-line p-3 text-center">
-                <div className="text-xl font-bold text-rust">
-                  {stats.streak} days
-                </div>
-                <div className="text-[10px] text-muted uppercase tracking-wider">
-                  Streak
-                </div>
-              </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+        {stats && (
+          <div className="mt-8 grid grid-cols-3 gap-6 border-t border-line pt-6">
+            <div className="stat"><span className="stat-value">{stats.level}</span><span className="stat-label">Level</span></div>
+            <div className="stat"><span className="stat-value">{stats.xp}</span><span className="stat-label">XP</span></div>
+            <div className="stat"><span className="stat-value">{stats.streak} days</span><span className="stat-label">Streak</span></div>
+          </div>
+        )}
+      </section>
 
       {radarData.length > 0 && <ProfileCharts radarData={radarData} trendData={trendData} />}
 
       {/* ═══════════ Skill Scores List ═══════════ */}
       {userScores.length > 0 && (
-        <Card>
-          <CardHeader className="p-5 pb-2">
-            <h2 className="text-lg font-semibold">Skill Scores</h2>
-          </CardHeader>
-          <CardContent className="p-5 pt-0 space-y-2">
+        <section aria-labelledby="skill-scores-title">
+          <h2 id="skill-scores-title" className="section-title border-b border-line pb-3">Skill scores</h2>
+          <div className="divided">
             {userScores.map((s: any) => (
-              <div key={s.skill_id} className="flex items-center gap-3">
-                <div className="text-xs text-muted w-28 truncate">
+              <div key={s.skill_id} className="flex items-center gap-4 py-3">
+                <div className="w-36 truncate text-sm sm:w-48">
                   {s.skills?.name}
                 </div>
-                <Progress value={s.score} className="flex-1 h-2" />
-                <div className="text-xs font-medium w-10 text-right">
+                <Progress value={s.score} className="flex-1" />
+                <div className="w-12 text-right text-sm font-medium tabular-nums">
                   {s.score}%
                 </div>
               </div>
             ))}
-          </CardContent>
-        </Card>
+          </div>
+        </section>
       )}
 
       {/* ═══════════ Profile details Section ═══════════ */}
-      <Card>
-        <CardHeader className="p-6 pb-0">
-          <div className="flex items-center justify-between">
-            <h2 className="text-lg font-semibold flex items-center gap-2">
-              <Pencil className="w-4 h-4 text-muted" />
-              Profile details
-            </h2>
-            <Button
-              variant="soft"
-              onClick={toggleEdit}
-              disabled={busy}
-              className="text-xs"
-            >
-              {editMode ? "Cancel" : "Edit"}
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent className="p-6">
+      <section aria-labelledby="profile-details-title">
+        <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
+          <h2 id="profile-details-title" className="section-title flex items-center gap-2">
+            <Pencil className="h-4 w-4 text-muted" aria-hidden="true" />
+            Profile details
+          </h2>
+          <Button
+            variant="soft"
+            onClick={toggleEdit}
+            disabled={busy}
+          >
+            {editMode ? "Cancel" : "Edit"}
+          </Button>
+        </div>
+        <div className="pt-6">
           {!editMode ? (
-            <dl className="grid sm:grid-cols-2 gap-6">
+            <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
               {[
                 {
                   label: isStudent ? "Education" : "Current role",
@@ -356,7 +321,7 @@ export function ProfileEditor({
               ].map((item) => (
                 <div key={item.label}>
                   <dt className="eyebrow">{item.label}</dt>
-                  <dd className="mt-2 text-xs leading-6 text-muted whitespace-pre-wrap">
+                  <dd className="mt-1.5 whitespace-pre-wrap text-sm leading-6 text-muted">
                     {item.value || "Add this to make your profile more useful."}
                   </dd>
                 </div>
@@ -412,7 +377,7 @@ export function ProfileEditor({
                         id="field-education-level"
                         value={educationLevel}
                         onChange={(e) => setEducationLevel(e.target.value)}
-                        className="w-full rounded-2xl border border-line bg-paper-soft text-ink px-4 py-3 text-sm outline-none focus:border-emerald-500/50"
+                        className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink outline-none focus:border-forest focus-visible:ring-2 focus-visible:ring-forest/30"
                         style={{ colorScheme: "light" }}
                       >
                         <option value="">Select</option>
@@ -528,23 +493,21 @@ export function ProfileEditor({
               </div>
 
               {editMode && (
-                <Button disabled={busy} onClick={save} className="w-full">
+                <Button disabled={busy} onClick={save} size="lg">
                   {busy ? "Saving..." : "Save changes"}
                 </Button>
               )}
             </fieldset>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </section>
 
       {/* ═══════════ Logout ═══════════ */}
-      <Card className="bg-paper-soft">
-        <CardContent className="p-4">
-          <Button variant="soft" onClick={logout} className="w-full gap-2">
-            <LogOut className="w-4 h-4" /> Logout
-          </Button>
-        </CardContent>
-      </Card>
-    </motion.div>
+      <section className="border-t border-line pt-6">
+        <Button variant="secondary" onClick={logout} className="gap-2">
+          <LogOut className="h-4 w-4" aria-hidden="true" /> Logout
+        </Button>
+      </section>
+    </div>
   );
 }

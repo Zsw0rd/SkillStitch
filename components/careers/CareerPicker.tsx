@@ -1,9 +1,15 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { BookOpen, Check, Compass, PenLine, Search } from "lucide-react";
+import { BookOpen, Briefcase, Check, Code2, Compass, Database, Handshake, Landmark, Megaphone, PenLine, PencilRuler, Search, ServerCog, Users, Wrench, type LucideIcon } from "lucide-react";
 import { careerCatalogue, careerCoverage, careerForName, careerSkillForKey, careerSkillForName, matchCareers, MAX_FOCUS_SKILLS, PERSONAL_GOAL_NAME, type CareerLevel, type StoredCareer } from "@/lib/careerCatalog";
 import "./careers.css";
+
+const FAMILY_ICONS: Record<string, LucideIcon> = {software: Code2, data: Database, infrastructure: ServerCog, engineering: Wrench, product: PencilRuler, business: Briefcase, marketing: Megaphone, finance: Landmark, people: Users, commercial: Handshake};
+function FamilyLabel({family}: {family: string}) {
+  const Icon = FAMILY_ICONS[family] || Compass;
+  return <span className="career-family-name"><Icon size={14} aria-hidden="true" />{careerCatalogue.families.find(f => f.key === family)?.name}</span>;
+}
 
 export type AvailableSkill = {id: string; name: string};
 export type CareerChoice = {roleId: string; goal: string; level: CareerLevel; focusIds: string[]; context: string};
@@ -48,9 +54,9 @@ export function CareerPicker({roles, skills, value, onChange, disabled = false, 
   }
 
   return <section className="career-picker" aria-label="Choose your career direction">
-    <div className="career-discovery-heading"><Compass size={20} /><div><strong>Find your direction</strong><p>Explore technical, creative and business careers. Choose a foundation, then make it yours.</p></div></div>
+    <div className="career-discovery-heading"><Compass size={20} aria-hidden="true" /><div><strong>Find your direction</strong><p>Explore technical, creative and business careers. Choose a foundation, then make it yours.</p></div></div>
     <div className="career-search-row">
-      <div><label htmlFor={`${uid}-search`}>Search a career or describe the work</label><div className="career-search-input"><Search size={16} /><input ref={searchField} id={`${uid}-search`} type="search" placeholder="Try recruiter, cloud support, graphic designer…" value={query} maxLength={2000} disabled={disabled} aria-invalid={validation?.field === "role" || undefined} aria-describedby={validation?.field === "role" ? `${uid}-role-error` : undefined} onChange={event => {setQuery(event.target.value); setVisible(8);}} /></div>{validation?.field === "role" && <p id={`${uid}-role-error`} className="career-validation-error">{validation.message}</p>}</div>
+      <div><label htmlFor={`${uid}-search`}>Search a career or describe the work</label><div className="career-search-input"><Search size={16} aria-hidden="true" /><input ref={searchField} id={`${uid}-search`} type="search" placeholder="Try recruiter, cloud support, graphic designer…" value={query} maxLength={2000} disabled={disabled} aria-invalid={validation?.field === "role" || undefined} aria-describedby={validation?.field === "role" ? `${uid}-role-error` : undefined} onChange={event => {setQuery(event.target.value); setVisible(8);}} /></div>{validation?.field === "role" && <p id={`${uid}-role-error`} className="career-validation-error">{validation.message}</p>}</div>
       <div><label htmlFor={`${uid}-family`}>Career field</label><select id={`${uid}-family`} value={family} disabled={disabled} onChange={event => {setFamily(event.target.value); setVisible(8);}}><option value="">All fields</option>{careerCatalogue.families.map(item => <option key={item.key} value={item.key}>{item.name}</option>)}</select></div>
     </div>
     <p className="career-result-count" role="status">Showing {Math.min(visible, results.length)} of {results.length} {query ? "matching" : "available"} profiles{query && " · suggestions need your confirmation"}</p>
@@ -58,7 +64,7 @@ export function CareerPicker({roles, skills, value, onChange, disabled = false, 
       {results.slice(0, visible).map(({stored, profile: item, evidence}) => {
         const itemCoverage = careerCoverage(item);
         return <button key={stored.id} type="button" className="career-result" aria-pressed={stored.id === value.roleId} disabled={disabled} onClick={() => choose(stored.id)}>
-          <span className="career-result-top"><span className="career-family-name">{careerCatalogue.families.find(f => f.key === item.family)?.name}</span>{stored.id === value.roleId && <Check size={16} />}</span>
+          <span className="career-result-top"><FamilyLabel family={item.family} />{stored.id === value.roleId && <Check size={16} aria-hidden="true" />}</span>
           <strong>{stored.name}</strong><span className="career-result-description">{item.description}</span>
           <span className="career-result-bottom"><span className={item.release_status === "pilot" ? "career-pilot" : "career-explore"}>{item.release_status === "pilot" ? "Pilot foundation" : "Explore this career"}</span><span>{itemCoverage.covered}/{itemCoverage.total} knowledge areas covered</span></span>
           {!!query && evidence.length > 0 && <span className="career-match-reason">Matches: {evidence.join(", ")}</span>}

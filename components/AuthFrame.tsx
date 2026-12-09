@@ -1,5 +1,6 @@
-import { Check, Sprout } from "lucide-react";
 import { Brand } from "./Brand";
+import { StitchArt } from "./art/StitchArt";
+
 export function AuthFrame({
   children,
   staff = false,
@@ -11,58 +12,22 @@ export function AuthFrame({
     <main className="auth-layout">
       <aside className="auth-story">
         <Brand />
-        <div className="auth-story-content my-auto py-16">
-          <div className="eyebrow mb-7">
-            {staff
-              ? "A place for people who guide."
-              : "A little direction changes everything."}
-          </div>
-          <h2>
-            {staff ? (
-              <>
-                Good guidance.
-                <br />
-                <em>Great possibilities.</em>
-              </>
-            ) : (
-              <>
-                Your potential,
-                <br />
-                <em>in progress.</em>
-              </>
-            )}
+        <div className="auth-story-content mt-auto pt-10">
+          <h2 className="max-w-[13ch]">
+            {staff ? "Guide the people behind the progress." : "Your skills, stitched into what’s next."}
           </h2>
-          <p className="mt-7 max-w-sm text-sm text-muted leading-7">
+          <p className="mt-5 max-w-[42ch] text-[15px] leading-7 text-muted">
             {staff
-              ? "See the person behind the progress. Give learners the context, clarity, and encouragement to keep going."
-              : "Discover what you know. Find what’s missing. Build a learning path that takes you somewhere."}
+              ? "See each learner’s scores, roadmap and practical work in context, and keep every conversation connected."
+              : "Measure where you are, see what your target role needs, and follow a plan that updates as you learn."}
           </p>
-          <div className="mt-10 space-y-5">
-            {(staff
-              ? [
-                  "Understand each learner’s progress",
-                  "Keep conversations connected",
-                  "Make every check-in count",
-                ]
-              : [
-                  "A starting point built around you",
-                  "Small assessments. Visible progress.",
-                  "Guidance whenever you need it",
-                ]
-            ).map((s) => (
-              <div key={s} className="flex items-center gap-3 text-xs">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full border border-forest/20 text-forest">
-                  <Check size={12} />
-                </span>
-                {s}
-              </div>
-            ))}
-          </div>
         </div>
-        <div className="auth-story-content flex items-center justify-between border-t border-forest/15 pt-6 text-[10px] text-muted">
-          <span>Make room for what’s next.</span>
-          <Sprout size={18} />
+        <div className="auth-story-content auth-art mt-6">
+          <StitchArt variant="portrait" interactive={false} />
         </div>
+        <p className="auth-story-content mt-auto pt-6 text-[13px] text-muted">
+          {staff ? "Staff access is limited to invited mentors and administrators." : "Free to start. Export your data or request deletion from account settings."}
+        </p>
       </aside>
       <div className="auth-form-side">{children}</div>
     </main>

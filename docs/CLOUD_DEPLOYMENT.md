@@ -1,7 +1,8 @@
 # Vercel + Supabase deployment
 
-Production hostname: `https://skillstitch.in`. The existing Vercel project
-is `skillstitch` in `zsw0rds-projects`; its plan is Hobby.
+The public production hostname is `https://skillstitch.in`. The legacy Vercel
+hostname redirects to the public domain. Confirm provider callback and domain
+settings in the dashboards before deploying changes to authentication.
 
 ## Runtime
 

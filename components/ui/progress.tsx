@@ -18,12 +18,12 @@ export function Progress({
       aria-valuemax={100}
       aria-label="Progress"
       className={cn(
-        "h-1.5 w-full rounded-full bg-paper-soft overflow-hidden",
+        "h-1.5 w-full rounded-full bg-[#e6e0d6] overflow-hidden",
         className,
       )}
     >
       <div
-        className="h-full rounded-full bg-forest transition-[width] duration-300 ease-out motion-reduce:transition-none"
+        className="h-full rounded-full bg-forest transition-[width] duration-700 ease-calm motion-reduce:transition-none"
         style={{ width: `${v}%` }}
       />
     </div>

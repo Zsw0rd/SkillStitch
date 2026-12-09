@@ -1,3 +1,70 @@
+.skill-passport .passport-sheet {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -28px rgba(32, 39, 35, 0.35);
+  padding: 8px;
+}
+
+.skill-passport .passport-masthead,
+.skill-passport .passport-section {
+  position: relative;
+  padding: 28px 24px;
+}
+
+.skill-passport .passport-masthead {
+  border-bottom: 2px solid var(--forest);
+  margin: 0 0 4px;
+}
+
+.skill-passport .passport-name {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--forest);
+  font-weight: 700;
+}
+
+.skill-passport .passport-note {
+  margin-top: 16px;
+  max-width: 60ch;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.skill-passport .passport-section + .passport-section {
+  border-top: 1px solid var(--line);
+}
+
+.skill-passport .passport-meter {
+  display: inline-block;
+  height: 6px;
+  width: 5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--paper-soft);
+}
+
+.skill-passport .passport-meter > span {
+  display: block;
+  height: 100%;
+  background: var(--forest);
+}
+
+@media (min-width: 640px) {
+  .skill-passport .passport-masthead,
+  .skill-passport .passport-section {
+    padding: 36px 40px;
+  }
+  .skill-passport .passport-name {
+    font-size: 2.5rem;
+  }
+}
+
 @media print {
   body:has(.skill-passport) .workspace-sidebar,
   body:has(.skill-passport) .workspace-header,
@@ -20,9 +87,23 @@
     color: #111;
   }
 
-  body .skill-passport .panel {
+  body .skill-passport .passport-sheet {
+    border: 1px solid #999;
+    border-radius: 0;
     box-shadow: none;
-    background: white;
+    background: #fff;
+    padding: 0;
+  }
+
+  body .skill-passport .passport-masthead,
+  body .skill-passport .passport-section {
+    padding: 16px 20px;
+  }
+
+  body .skill-passport .passport-meter {
+    border: 1px solid #999;
+    background: #fff;
+    print-color-adjust: exact;
   }
 
   body .skill-passport h2 {

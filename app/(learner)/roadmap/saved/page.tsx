@@ -12,8 +12,13 @@ export default async function SavedRoadmapsPage() {
   if (!user) redirect("/auth/login?next=%2Froadmap%2Fsaved");
   const { allowed, unavailable } = await getProWorkspaceAccess(client, user);
   if (!allowed) return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <h1 className="page-title">Saved career roadmaps</h1>
+    <div className="mx-auto max-w-3xl">
+      <header className="page-header">
+        <div>
+          <h1 className="page-title">Saved career roadmaps</h1>
+          <p className="page-description">Saved roadmaps are part of StitchUp.</p>
+        </div>
+      </header>
       <SubscriptionUpgrade description="Keep multiple career plans and switch between them from one workspace." unavailable={unavailable} />
     </div>
   );
@@ -28,11 +33,13 @@ export default async function SavedRoadmapsPage() {
   const active = profile.data?.custom_target_role || role?.name || null;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <header>
-        <Link className="secondary-link mb-3" href="/roadmap">Back to active roadmap</Link>
-        <h1 className="page-title">Saved career roadmaps</h1>
-        <p className="mt-3 text-sm text-muted">Save your role, level and focus skills. Switching roadmaps keeps your assessment history and earned progress.</p>
+    <div className="mx-auto max-w-3xl">
+      <header className="page-header">
+        <div>
+          <h1 className="page-title">Saved career roadmaps</h1>
+          <p className="page-description">Save your role, level and focus skills. Switching roadmaps keeps your assessment history and earned progress.</p>
+        </div>
+        <Link className="secondary-link shrink-0" href="/roadmap">Back to active roadmap</Link>
       </header>
       <SavedRoadmaps active={active} roadmaps={roadmaps.data || []} />
     </div>

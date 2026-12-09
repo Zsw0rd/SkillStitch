@@ -11,6 +11,7 @@ import {
   ClipboardCheck,
   Dumbbell,
   Flag,
+  Inbox,
   LayoutDashboard,
   LoaderCircle,
   LogOut,
@@ -118,6 +119,7 @@ function staffGroups(role: string) {
                 label: "Staff & assignments",
               },
               { href: "/admin/flagged", icon: Flag, label: "Moderation" },
+              { href: "/admin/account-requests", icon: Inbox, label: "Account requests" },
             ],
     },
   ];
@@ -311,7 +313,7 @@ export function WorkspaceShell({
                   <span>{label}</span>
                   <ChevronDown size={15} aria-hidden="true" className={`ml-auto ${expanded ? "rotate-180" : ""}`} />
                 </button>
-                <ul id={listId} hidden={!expanded} className="ml-5 border-l border-line pl-2">
+                <ul id={listId} hidden={!expanded} className="workspace-nav-sub">
                   {pages.map(({ href, label: pageLabel }) => (
                     <li key={href}>
                       <Link
@@ -347,14 +349,14 @@ export function WorkspaceShell({
             >
               <span className="avatar">{initials}</span>
               <span className="min-w-0">
-                <span className="block truncate text-[11px] font-bold">{displayName}</span>
-                {role && <span className="text-[9px] text-muted">{role.replace("_", " ")}</span>}
+                <span className="block truncate text-[13px] font-semibold">{displayName}</span>
+                {role ? <span className="block text-[12px] capitalize text-muted">{role.replace("_", " ")}</span> : <span className="block text-[12px] text-muted">View profile</span>}
               </span>
             </Link>
             <form action="/auth/logout" method="post">
               <button
                 type="submit"
-                className="p-2 text-muted hover:text-rust"
+                className="grid h-10 w-10 place-items-center rounded-lg text-muted hover:bg-paper hover:text-ink"
                 aria-label="Sign out"
                 title="Sign out"
               >
@@ -366,7 +368,7 @@ export function WorkspaceShell({
       </aside>
       <div className="workspace-body" ref={workspaceContent}>
         <header className="workspace-header">
-          <div className="flex min-w-0 items-center gap-3">
+          <div className="workspace-crumbs">
             <button
               ref={trigger}
               className="mobile-menu-button"
@@ -377,14 +379,14 @@ export function WorkspaceShell({
             >
               <Menu size={20} />
             </button>
-            <span className="hidden sm:inline text-[11px] text-muted">
+            <span className="hidden sm:inline">
               {role ? "Staff desk" : "My workspace"}
             </span>
             <ChevronRight
               size={13}
-              className="hidden sm:inline text-muted/60"
+              className="hidden sm:inline text-muted/50" aria-hidden="true"
             />
-            <span className="truncate text-[11px] font-semibold">{pageTitle}</span>
+            <strong className="truncate">{pageTitle}</strong>
           </div>
           <Link href={profileHref} className="avatar" aria-label="My profile">
             {initials}

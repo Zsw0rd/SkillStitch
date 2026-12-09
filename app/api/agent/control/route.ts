@@ -4,6 +4,7 @@ import { withApiTelemetry } from "@/lib/apiOperations";
 import { agentJson, agentRequest, readJson } from "@/lib/agent/http";
 import { ensureAgentProfile, isValidTimezone, loadAgentProfile } from "@/lib/agent/store";
 import { runAgentWorker } from "@/lib/agent/worker";
+import { learnerTermsAccepted } from "@/lib/legalAccount";
 
 const minutes = z.number().int().min(0).max(480);
 const timezone = z.string().max(64).refine(isValidTimezone, "Unsupported timezone");
@@ -33,10 +34,15 @@ const PLAN_INPUTS = ["timezone", "minutes_by_weekday", "max_session_minutes", "h
 async function handlePOST(request: Request) {
   const context = await agentRequest(request, { mutation: true });
   if (context instanceof Response) return context;
-  const { admin, user } = context;
+  const { session, admin, user } = context;
   const parsed = controlSchema.safeParse(await readJson(request));
   if (!parsed.success) return agentJson({ error: "Invalid request" }, 400);
   const body = parsed.data;
+  if (body.op !== "pause" && body.op !== "disable" && body.op !== "forget_constraint") {
+    const accepted = await learnerTermsAccepted(session, user.id).catch(() => null);
+    if (accepted === null) return agentJson({ error: "Terms status is temporarily unavailable." }, 503);
+    if (!accepted) return agentJson({ error: "Accept the current learner terms to enable or change Sage.", code: "terms_required" }, 403);
+  }
   const signal = AbortSignal.timeout(8000);
   let replan = false;
 
@@ -61,7 +67,7 @@ async function handlePOST(request: Request) {
     if (body.op === "forget_constraint") {
       const { error } = await admin.from("agent_memory").delete().eq("user_id", user.id).eq("id", body.memory_id).abortSignal(signal);
       if (error) return agentJson({ error: "Could not remove that constraint." }, 500);
-      replan = true;
+      replan = await learnerTermsAccepted(session, user.id).catch(() => false);
     } else if (update) {
       const { error } = await admin.from("agent_profiles").update(update).eq("user_id", user.id).abortSignal(signal);
       if (error) return agentJson({ error: "Could not save Sage settings." }, 500);

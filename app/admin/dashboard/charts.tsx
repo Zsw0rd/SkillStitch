@@ -1,24 +1,61 @@
 "use client";
 
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
   ResponsiveContainer,
-  AreaChart,
-  Area,
+  LineChart,
+  Line,
+  Legend,
   XAxis,
   YAxis,
   CartesianGrid,
   Tooltip,
   BarChart,
   Bar,
-  Cell,
 } from "recharts";
 
-const BAR_COLORS = ["#32634b", "#3f617e", "#c084fc", "#bd482c", "#f472b6"];
+const FOREST = "#234D43";
+const MOSS = "#397065";
+const SAGE = "#A8C0B5";
+const MUTED = "#5F6863";
+const LINE = "#E3DED6";
+
+const tooltipStyle = {
+  background: "#FDFBF8",
+  border: `1px solid ${LINE}`,
+  borderRadius: 10,
+  fontSize: 13,
+  padding: "8px 12px",
+};
 
 interface Props {
   userGrowthData: { date: string; users: number; newUsers: number }[];
   levelDistribution: { level: string; count: number }[];
+}
+
+function ChartPanel({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="panel p-5">
+      <h2 className="section-title">{title}</h2>
+      <p className="text-[13px] text-muted">{description}</p>
+      <div className="mt-4 h-60 w-full">{children}</div>
+    </section>
+  );
+}
+
+function ChartEmpty({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex h-full items-center justify-center rounded-xl bg-paper-soft text-sm text-muted">
+      {children}
+    </div>
+  );
 }
 
 export function AdminDashboardCharts({
@@ -26,145 +63,108 @@ export function AdminDashboardCharts({
   levelDistribution,
 }: Props) {
   return (
-    <div className="mt-6 grid lg:grid-cols-2 gap-4">
-      <Card className="bg-paper-soft">
-        <CardHeader className="p-5 pb-2">
-          <h2 className="text-base font-semibold">User Growth</h2>
-          <p className="text-[11px] text-muted">Cumulative registrations</p>
-        </CardHeader>
-        <CardContent className="p-4 pt-0">
-          <div className="w-full" style={{ height: 220 }}>
-            {userGrowthData.length > 1 ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart
-                  data={userGrowthData}
-                  margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
-                >
-                  <defs>
-                    <linearGradient id="userGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop
-                        offset="0%"
-                        stopColor="#32634b"
-                        stopOpacity={0.35}
-                      />
-                      <stop offset="100%" stopColor="#32634b" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e7e9e0" />
-                  <XAxis
-                    dataKey="date"
-                    tick={{ fill: "#697168", fontSize: 9 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    tick={{ fill: "#697168", fontSize: 9 }}
-                    axisLine={false}
-                    tickLine={false}
-                    allowDecimals={false}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      background: "#ffffff",
-                      border: "1px solid #dddfd5",
-                      borderRadius: 10,
-                      fontSize: 11,
-                      padding: "8px 12px",
-                    }}
-                    labelStyle={{ color: "#697168", marginBottom: 4 }}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="users"
-                    stroke="#32634b"
-                    strokeWidth={2}
-                    fill="url(#userGrad)"
-                    name="Total"
-                    dot={false}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="newUsers"
-                    stroke="#3f617e"
-                    strokeWidth={1.5}
-                    fill="none"
-                    name="New"
-                    dot={false}
-                    strokeDasharray="4 3"
-                  />
-                </AreaChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="flex items-center justify-center h-full text-sm text-muted">
-                {userGrowthData.length === 1
-                  ? "Need 2+ data points"
-                  : "No users yet"}
-              </div>
-            )}
-          </div>
-        </CardContent>
-      </Card>
+    <div className="mt-6 grid gap-4 lg:grid-cols-2">
+      <ChartPanel
+        title="User growth"
+        description="Cumulative registrations and new sign-ups per day"
+      >
+        {userGrowthData.length > 1 ? (
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart
+              data={userGrowthData}
+              margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+            >
+              <CartesianGrid stroke={LINE} vertical={false} />
+              <XAxis
+                dataKey="date"
+                tick={{ fill: MUTED, fontSize: 12 }}
+                axisLine={{ stroke: LINE }}
+                tickLine={false}
+              />
+              <YAxis
+                tick={{ fill: MUTED, fontSize: 12 }}
+                axisLine={false}
+                tickLine={false}
+                allowDecimals={false}
+              />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                labelStyle={{ color: MUTED, marginBottom: 4 }}
+              />
+              <Legend
+                iconType="plainline"
+                wrapperStyle={{ fontSize: 12, color: MUTED }}
+              />
+              <Line
+                type="monotone"
+                dataKey="users"
+                stroke={FOREST}
+                strokeWidth={2}
+                name="Total"
+                dot={false}
+              />
+              <Line
+                type="monotone"
+                dataKey="newUsers"
+                stroke={MOSS}
+                strokeWidth={1.5}
+                name="New"
+                dot={false}
+                strokeDasharray="4 3"
+              />
+            </LineChart>
+          </ResponsiveContainer>
+        ) : (
+          <ChartEmpty>
+            {userGrowthData.length === 1
+              ? "Need 2+ data points"
+              : "No users yet"}
+          </ChartEmpty>
+        )}
+      </ChartPanel>
 
-      <Card className="bg-paper-soft">
-        <CardHeader className="p-5 pb-2">
-          <h2 className="text-base font-semibold">Level Distribution</h2>
-          <p className="text-[11px] text-muted">Users by level range</p>
-        </CardHeader>
-        <CardContent className="p-4 pt-0">
-          <div className="w-full" style={{ height: 220 }}>
-            {levelDistribution.some((d) => d.count > 0) ? (
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart
-                  data={levelDistribution}
-                  margin={{ top: 8, right: 8, left: -20, bottom: 0 }}
-                >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e7e9e0" />
-                  <XAxis
-                    dataKey="level"
-                    tick={{ fill: "#697168", fontSize: 10 }}
-                    axisLine={false}
-                    tickLine={false}
-                  />
-                  <YAxis
-                    tick={{ fill: "#697168", fontSize: 9 }}
-                    axisLine={false}
-                    tickLine={false}
-                    allowDecimals={false}
-                  />
-                  <Tooltip
-                    contentStyle={{
-                      background: "#ffffff",
-                      border: "1px solid #dddfd5",
-                      borderRadius: 10,
-                      fontSize: 11,
-                      padding: "8px 12px",
-                    }}
-                    cursor={{ fill: "#eeeee7" }}
-                  />
-                  <Bar
-                    dataKey="count"
-                    radius={[6, 6, 0, 0]}
-                    name="Users"
-                    barSize={36}
-                  >
-                    {levelDistribution.map((_, i) => (
-                      <Cell
-                        key={i}
-                        fill={BAR_COLORS[i % BAR_COLORS.length]}
-                        fillOpacity={0.8}
-                      />
-                    ))}
-                  </Bar>
-                </BarChart>
-              </ResponsiveContainer>
-            ) : (
-              <div className="flex items-center justify-center h-full text-sm text-muted">
-                No data yet
-              </div>
-            )}
-          </div>
-        </CardContent>
-      </Card>
+      <ChartPanel
+        title="Level distribution"
+        description="Learners by level range"
+      >
+        {levelDistribution.some((d) => d.count > 0) ? (
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart
+              data={levelDistribution}
+              margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+            >
+              <CartesianGrid stroke={LINE} vertical={false} />
+              <XAxis
+                dataKey="level"
+                tick={{ fill: MUTED, fontSize: 12 }}
+                axisLine={{ stroke: LINE }}
+                tickLine={false}
+              />
+              <YAxis
+                tick={{ fill: MUTED, fontSize: 12 }}
+                axisLine={false}
+                tickLine={false}
+                allowDecimals={false}
+              />
+              <Tooltip
+                contentStyle={tooltipStyle}
+                cursor={{ fill: "#EFEAE3" }}
+              />
+              <Bar
+                dataKey="count"
+                fill={SAGE}
+                stroke={FOREST}
+                strokeWidth={1}
+                radius={[4, 4, 0, 0]}
+                name="Learners"
+                barSize={36}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        ) : (
+          <ChartEmpty>No data yet</ChartEmpty>
+        )}
+      </ChartPanel>
     </div>
   );
 }

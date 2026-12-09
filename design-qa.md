@@ -6,9 +6,9 @@ Reviewed 5 November 2026 against the user's selected option 2. No actionable P0/
 
 ## Visual evidence and comparison conditions
 
-- Source visual truth: `C:/Users/Alok/.codex/generated_images/01a1964c-e99d-75a0-8c24-da660d577322/exec-f9f02b10-0148-44a9-85fa-4387403c079d.png` (1487 × 1058).
+- Source visual truth: `~/.codex/generated_images/01a1964c-e99d-75a0-8c24-da660d577322/exec-f9f02b10-0148-44a9-85fa-4387403c079d.png` (1487 × 1058).
 - Implementation: `http://localhost:3000/roadmap`, Chrome, actual disposable Frontend Developer workspace; Web Fundamentals selected and expanded, three visible resources, remaining resources available in a sheet.
-- Evidence directory: `C:/Users/Alok/.codex/visualizations/2026/11/01/01a1964c-e99d-75a0-8c24-da660d577322/`.
+- Evidence directory: `~/.codex/visualizations/2026/11/01/01a1964c-e99d-75a0-8c24-da660d577322/`.
 - Latest desktop screenshot: `atlas-desktop-final.png` (1487 × 1048). Observed CSS client viewport: 1487 × 1058; the capture excludes 10 pixels at the bottom. Compared at native pixel width without stretching. The bottom action dock and all map controls are visible.
 - Full-view combined input: `atlas-comparison-final.jpg`; both source and implementation were opened together. Focused combined inputs: `atlas-comparison-type.jpg` and `atlas-comparison-dock.jpg` (native, separately labelled crops, no distortion).
 - Responsive evidence: `atlas-tablet.png` at CSS 836 × 931; `atlas-mobile-dock.png` at CSS 390 × 845; `atlas-mobile-resources.png` at CSS 404 × 845 while the modal removes the page scrollbar. CSS scroll width equals client width in the tested tablet and phone states.

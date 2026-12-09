@@ -1,13 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { LEARNER_PATHS, signInDestination } from "@/lib/auth/navigation";
+import { ACCEPT_TERMS_PATH, learnerTermsAccepted, termsAcceptancePath } from "@/lib/legalAccount";
 
 const AUTH_REDIRECT_PATHS = new Set(["/auth/login", "/auth/signup"]);
+const LEARNER_API = /^\/api\/(?:ai|assessments|careers|daily-test|practical|practice-test|resume|roadmap|skill-passport|agent\/(?:actions|notifications|state)|chat\/(?:send|mentor-send|student-conversation))(?:\/|$)/;
 
 function needsSessionCheck(pathname: string) {
   return (
     pathname.startsWith("/admin") ||
     LEARNER_PATHS.has(pathname) ||
+    pathname === ACCEPT_TERMS_PATH ||
+    LEARNER_API.test(pathname) ||
     AUTH_REDIRECT_PATHS.has(pathname)
   );
 }
@@ -98,9 +102,15 @@ export async function middleware(req: NextRequest) {
     return response;
   }
   const {
-    data: { user },
+    data: { user: authUser },
   } = await supabase.auth.getUser();
+  const user = authUser?.is_anonymous ? null : authUser;
   const isAuthPage = AUTH_REDIRECT_PATHS.has(pathname);
+  const isLearnerApi = LEARNER_API.test(pathname);
+  if (authUser?.is_anonymous && isLearnerApi) {
+    return NextResponse.json({ error: "Sign in with a learner account." }, { status: 401, headers: { "Cache-Control": "private, no-store" } });
+  }
+  if (!user && isLearnerApi) return res;
   if (!user && !isAuthPage) {
     const login = new URL(
       pathname.startsWith("/admin") ? "/auth/admin-login" : "/auth/login",
@@ -108,6 +118,24 @@ export async function middleware(req: NextRequest) {
     );
     login.searchParams.set("next", pathname + req.nextUrl.search);
     return redirect(login.pathname + login.search);
+  }
+  if (user && (isLearnerApi || (LEARNER_PATHS.has(pathname) && pathname !== "/account"))) {
+    const accepted = await learnerTermsAccepted(supabase, user.id).catch(() => null);
+    if (!accepted) {
+      const staff = await supabase.from("admin_users").select("admin_role").eq("id", user.id).maybeSingle();
+      if (!staff.data?.admin_role) {
+        if (isLearnerApi) {
+          const unavailable = accepted === null || Boolean(staff.error);
+          const response = NextResponse.json({
+            error: unavailable ? "Terms status is temporarily unavailable." : "Review and accept the current learner terms to continue.",
+            code: unavailable ? "terms_unavailable" : "terms_required",
+          }, { status: unavailable ? 503 : 403, headers: { "Cache-Control": "private, no-store" } });
+          res.cookies.getAll().forEach(cookie => response.cookies.set(cookie));
+          return response;
+        }
+        return redirect(termsAcceptancePath(pathname + req.nextUrl.search));
+      }
+    }
   }
   if (
     user &&
@@ -143,13 +171,14 @@ export async function middleware(req: NextRequest) {
         .select("onboarded")
         .eq("id", user.id)
         .maybeSingle();
-      return redirect(
-        signInDestination({
-          role,
-          onboarded: !!profile?.onboarded,
-          next: req.nextUrl.searchParams.get("next"),
-        }),
-      );
+      const destination = signInDestination({
+        role,
+        onboarded: !!profile?.onboarded,
+        next: req.nextUrl.searchParams.get("next"),
+      });
+      if (role || destination.split("?")[0] === "/account") return redirect(destination);
+      const accepted = await learnerTermsAccepted(supabase, user.id).catch(() => null);
+      return redirect(accepted ? destination : termsAcceptancePath(destination));
     }
   }
   res.headers.set("Cache-Control", "private, no-store");
@@ -160,5 +189,6 @@ export const config = {
   runtime: "nodejs",
   matcher: [
     "/((?!api|_next/static|_next/image|favicon.ico|icon.svg|assets|fonts|google.svg).*)",
+    "/api/:path*",
   ],
 };

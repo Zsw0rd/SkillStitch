@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AiMessage, AiProvider, AiToolDeclaration } from "../ai/types";
 import { resolveModel } from "../ai/router";
+import { minimizeAiText } from "../ai/privacy";
 import { AGENT_LIMITS } from "./config";
 import { guardedGenerate } from "./inference";
 import { addDays } from "./planner";
@@ -85,8 +86,8 @@ export function renderContext(context: SageContext) {
     `track=${clean(context.role, 80)} level=${context.level}`,
     `skills: ${skills.join("; ") || "none"}`,
     `weekly_minutes(Mon..Sun)=${context.minutesByWeekday.join(",")}`,
-    `goals: ${context.goals.slice(0, 5).map((goal, index) => `G${index + 1} ${clean(goal.title, 60)}${goal.target_date ? ` by ${goal.target_date}` : ""} [${goal.status}]`).join("; ") || "none"}`,
-    `tasks: ${upcoming.map((task, index) => `T${index + 1} ${task.scheduled_date} ${task.kind} ${clean(task.title, 60)} ${task.minutes}m [${task.status}]`).join("; ") || "none"}`,
+    `goals: ${context.goals.slice(0, 5).map((goal, index) => `G${index + 1} ${clean(minimizeAiText(goal.title), 60)}${goal.target_date ? ` by ${goal.target_date}` : ""} [${goal.status}]`).join("; ") || "none"}`,
+    `tasks: ${upcoming.map((task, index) => `T${index + 1} ${task.scheduled_date} ${task.kind} ${clean(minimizeAiText(task.title), 60)} ${task.minutes}m [${task.status}]`).join("; ") || "none"}`,
   ];
   return { text: `<LEARNER_CONTEXT>\n${lines.join("\n")}\n</LEARNER_CONTEXT>`, taskRefs, goalRefs };
 }
@@ -104,7 +105,7 @@ function recentHistory(history: SageTurn[]): AiMessage[] {
   const turns: AiMessage[] = [];
   let budget: number = AGENT_LIMITS.chatHistoryChars;
   for (const turn of history.slice(-AGENT_LIMITS.chatHistoryTurns).reverse()) {
-    const text = turn.content.slice(0, Math.max(0, budget));
+    const text = minimizeAiText(turn.content).slice(0, Math.max(0, budget));
     if (!text) break;
     budget -= text.length;
     turns.unshift(turn.role === "user" ? { role: "user", text } : { role: "model", text });
@@ -155,8 +156,9 @@ export async function handleSageMessage(input: HandleSageInput): Promise<SageAge
   const rendered = renderContext(context);
   const history = recentHistory(input.history);
   const last = history.at(-1);
-  const current: AiMessage = { role: "user", text: `${rendered.text}\n${input.message.slice(0, 2000)}` };
-  const messages = last?.role === "user" && last.text === input.message ? [...history.slice(0, -1), current] : [...history, current];
+  const currentMessage = minimizeAiText(input.message).slice(0, 2000);
+  const current: AiMessage = { role: "user", text: `${rendered.text}\n${currentMessage}` };
+  const messages = last?.role === "user" && last.text === currentMessage ? [...history.slice(0, -1), current] : [...history, current];
 
   const guarded = await guardedGenerate(input.admin, input.provider, input.userId, "chat", {
     model: resolveModel("chat"),

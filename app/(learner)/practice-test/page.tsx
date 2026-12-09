@@ -1,12 +1,14 @@
 import { redirect } from "next/navigation";
 import { createHash } from "node:crypto";
 import { z } from "zod";
+import { SubscriptionUpgrade } from "@/components/SubscriptionUpgrade";
 import { getLearnerSession } from "@/lib/supabase/learner";
 import { loadCareerRequirements } from "@/lib/careerRequirements";
 import { hasKnowledgeCoverage } from "@/lib/careerCatalog";
 import { PracticeTestClient } from "./ui";
 import { assessmentContextKey } from "@/lib/assessmentContext";
 import { loadFocusedPracticeSkill } from "@/lib/focusedPractice";
+import { getProFeatureAccess } from "@/lib/subscriptionEntitlements";
 
 export default async function PracticeTestPage({ searchParams }: { searchParams: Promise<{ focus?: string }> }) {
     const { client: supabase, user } = await getLearnerSession();
@@ -17,6 +19,12 @@ export default async function PracticeTestPage({ searchParams }: { searchParams:
 
     const { focus: requested } = await searchParams;
     const focusId = z.string().uuid().safeParse(requested);
+    if (focusId.success) {
+        const access = await getProFeatureAccess(supabase, user);
+        if (access !== "available") return (
+            <SubscriptionUpgrade feature="Focused practice" description="Take a knowledge check on a specific skill with StitchUp." unavailable={access === "unavailable"} />
+        );
+    }
     const focus = focusId.success ? await loadFocusedPracticeSkill(supabase, focusId.data) : null;
     if (requested !== undefined && !focus) redirect("/practice-test");
     const contextKey = assessmentContextKey(profile);
@@ -30,7 +38,7 @@ export default async function PracticeTestPage({ searchParams }: { searchParams:
     const skillNames = roleSkills.map(rs => rs.skills?.name).filter(name => name && hasKnowledgeCoverage(name));
 
     return (
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
             <PracticeTestClient
                 key={focus?.id || "roadmap"}
                 ownerId={user.id}

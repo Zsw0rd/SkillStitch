@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AdminShell } from "@/components/AdminShell";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { AdminDashboardCharts } from "./charts";
 
@@ -97,56 +96,40 @@ export default async function AdminDashboardPage() {
       role={adminUser.admin_role}
       displayName={adminUser.display_name || user.email || "Admin"}
     >
-      <div className="max-w-5xl mx-auto">
-        <div className="flex items-center gap-3">
-          <h1 className="page-title">The community, in motion.</h1>
+      <div className="mx-auto max-w-6xl">
+        <header className="page-header">
+          <div>
+            <h1 className="page-title">Platform overview</h1>
+            <p className="page-description">
+              Welcome back, {adminUser.display_name || user.email}. Learner
+              activity, mentoring staff and moderation at a glance.
+            </p>
+          </div>
           <Badge
+            className="shrink-0 self-start capitalize sm:self-end"
             tone={adminUser.admin_role === "super_admin" ? "good" : "neutral"}
           >
             {adminUser.admin_role.replace("_", " ")}
           </Badge>
-        </div>
-        <p className="mt-2 text-sm text-muted">
-          Welcome back, {adminUser.display_name || user.email}
-        </p>
+        </header>
 
-        <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard
-            label="Registered learners"
-            value={totalUsers}
-            color="emerald"
+        <section
+          aria-label="Key figures"
+          className="panel grid grid-cols-2 divide-line sm:grid-cols-3 lg:grid-cols-6 lg:divide-x"
+        >
+          <Stat label="Registered learners" value={totalUsers} />
+          <Stat label="Daily assessments" value={totalAttempts} />
+          <Stat label="Average experience" value={avgXp} />
+          <Stat label="Average level" value={avgLevel} />
+          <Stat label="Mentoring staff" value={mentorCount} />
+          <Stat
+            label="Flagged messages"
+            value={flaggedCount}
+            tone={flaggedCount > 0 ? "bad" : "neutral"}
+            note={flaggedCount > 0 ? "Needs review" : "None open"}
           />
-          <StatCard
-            label="Daily assessments"
-            value={totalAttempts}
-            color="indigo"
-          />
-          <StatCard label="Average experience" value={avgXp} color="amber" />
-          <StatCard label="Average level" value={avgLevel} color="purple" />
-        </div>
+        </section>
 
-        <div className="mt-4 grid sm:grid-cols-2 gap-4">
-          <Card className="bg-paper-soft">
-            <CardContent className="p-5">
-              <div className="text-2xl font-bold text-sky">{mentorCount}</div>
-              <div className="text-xs text-muted mt-1">Mentoring staff</div>
-            </CardContent>
-          </Card>
-          <Card
-            className={`bg-paper-soft ${flaggedCount > 0 ? "border-rose-500/20" : ""}`}
-          >
-            <CardContent className="p-5">
-              <div
-                className={`text-2xl font-bold ${flaggedCount > 0 ? "text-rust" : "text-muted"}`}
-              >
-                {flaggedCount}
-              </div>
-              <div className="text-xs text-muted mt-1">Flagged Messages</div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Graphs */}
         <AdminDashboardCharts
           userGrowthData={userGrowthData}
           levelDistribution={levelDistribution}
@@ -156,31 +139,26 @@ export default async function AdminDashboardPage() {
   );
 }
 
-function StatCard({
+function Stat({
   label,
   value,
-  color,
+  tone = "neutral",
+  note,
 }: {
   label: string;
   value: string | number;
-  color: string;
+  tone?: "neutral" | "bad";
+  note?: string;
 }) {
-  const colorMap: Record<string, string> = {
-    emerald: "text-forest",
-    indigo: "text-sky",
-    amber: "text-amber-800",
-    purple: "text-sky",
-  };
   return (
-    <Card className="bg-paper-soft">
-      <CardContent className="p-5 text-center">
-        <div
-          className={`text-2xl font-bold ${colorMap[color] || "text-forest"}`}
-        >
-          {value}
-        </div>
-        <div className="text-xs text-muted mt-1">{label}</div>
-      </CardContent>
-    </Card>
+    <div className="stat p-4 sm:p-5">
+      <span className="stat-label">{label}</span>
+      <span
+        className={`stat-value !text-3xl ${tone === "bad" ? "!text-rust" : ""}`}
+      >
+        {value}
+      </span>
+      {note ? <span className="text-xs text-muted">{note}</span> : null}
+    </div>
   );
 }

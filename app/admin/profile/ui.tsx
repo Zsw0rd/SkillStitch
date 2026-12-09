@@ -2,12 +2,11 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/browser";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { toast } from "@/components/toast/bus";
-import { motion } from "framer-motion";
 import { Copy, LogOut, Save } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -51,54 +50,54 @@ export function AdminProfileEditor({
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35 }}
-      className="max-w-lg mx-auto"
-    >
-      <h1 className="page-title mb-6">Your staff profile.</h1>
+    <div className="mx-auto max-w-2xl">
+      <header className="page-header">
+        <div>
+          <h1 className="page-title">Your staff profile</h1>
+          <p className="page-description">
+            Your details as they appear to learners and other staff.
+          </p>
+        </div>
+      </header>
 
-      {/* Profile Overview */}
-      <Card className="bg-surface mb-4">
-        <CardContent className="p-6">
-          <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-2xl font-bold text-sky shrink-0">
-              {(displayName || "?")[0].toUpperCase()}
-            </div>
-            <div className="flex-1 min-w-0">
-              <h2 className="text-xl font-semibold">
-                {displayName || "Staff"}
-              </h2>
-              <div className="text-sm text-muted capitalize">{role}</div>
-              <div className="text-xs text-muted mt-1">{email}</div>
-            </div>
+      <section className="panel divided">
+        <div className="flex items-center gap-4 p-5 sm:p-6">
+          <span
+            className="avatar !h-14 !w-14 !text-xl"
+            aria-hidden="true"
+          >
+            {(displayName || "?")[0].toUpperCase()}
+          </span>
+          <div className="min-w-0 flex-1">
+            <h2 className="truncate text-lg font-semibold text-ink">
+              {displayName || "Staff"}
+            </h2>
+            <p className="truncate text-sm text-muted">{email}</p>
           </div>
-          <div className="mt-4 flex items-center gap-2">
-            <code className="text-[11px] text-muted bg-surface px-2 py-1 rounded-lg font-mono">
-              {userId}
-            </code>
-            <button
-              onClick={copyUUID}
-              className="text-muted hover:text-muted transition"
-              title="Copy UUID"
-            >
-              <Copy className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Edit Display Name */}
-      <Card className="bg-surface mb-4">
-        <CardHeader className="p-5 pb-2">
-          <h3 className="text-sm font-semibold">Edit Details</h3>
-        </CardHeader>
-        <CardContent className="p-5 pt-2 space-y-4">
-          <div className="space-y-2">
-            <Label className="text-xs" htmlFor="field-display-name">
-              Display Name
-            </Label>
+          <Badge tone="neutral" className="capitalize">
+            {role.replace("_", " ")}
+          </Badge>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 px-5 py-4 sm:px-6">
+          <span className="text-[13px] text-muted">Account ID</span>
+          <code className="break-all rounded-lg bg-paper-soft px-2 py-1 font-mono text-xs text-ink">
+            {userId}
+          </code>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={copyUUID}
+            title="Copy UUID"
+            aria-label="Copy account ID"
+          >
+            <Copy className="h-3.5 w-3.5" aria-hidden="true" /> Copy
+          </Button>
+        </div>
+        <div className="space-y-4 p-5 sm:p-6">
+          <h2 className="section-title">Edit details</h2>
+          <div className="field">
+            <Label htmlFor="field-display-name">Display Name</Label>
             <Input
               id="field-display-name"
               value={displayName}
@@ -106,21 +105,17 @@ export function AdminProfileEditor({
               placeholder="Full Name"
             />
           </div>
-          <Button onClick={save} disabled={saving} className="w-full gap-2">
-            <Save className="w-4 h-4" />
+          <Button onClick={save} disabled={saving} className="gap-2">
+            <Save className="h-4 w-4" aria-hidden="true" />
             {saving ? "Saving..." : "Save Changes"}
           </Button>
-        </CardContent>
-      </Card>
-
-      {/* Logout */}
-      <Card className="bg-surface">
-        <CardContent className="p-5">
-          <Button variant="soft" onClick={logout} className="w-full gap-2">
-            <LogOut className="w-4 h-4" /> Logout
+        </div>
+        <div className="p-5 sm:p-6">
+          <Button variant="secondary" onClick={logout} className="gap-2">
+            <LogOut className="h-4 w-4" aria-hidden="true" /> Logout
           </Button>
-        </CardContent>
-      </Card>
-    </motion.div>
+        </div>
+      </section>
+    </div>
   );
 }

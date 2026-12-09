@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { BillingPolicyLinks } from "@/components/BillingPolicyLinks";
 import { Button } from "@/components/ui/button";
+import { loadRazorpayCheckout } from "@/lib/razorpayCheckout";
 
 const AMOUNT = 100;
 const CURRENCY = "INR";
-const CHECKOUT_SCRIPT = "https://checkout.razorpay.com/v1/checkout.js";
 
 type PaymentResult = {
   razorpay_payment_id: string;
@@ -40,7 +41,7 @@ type VerifyPayload = PaymentResult;
 type RetryPayment = { payload: VerifyPayload; attemptId: number };
 
 async function readResponse(response: Response) {
-  return response.json().catch(() => ({})) as Promise<{ error?: string; order_id?: string; amount?: number; currency?: string; success?: boolean }>;
+  return response.json().catch(() => ({})) as Promise<{ error?: string; code?: string; order_id?: string; amount?: number; currency?: string; success?: boolean }>;
 }
 
 function makeReceipt() {
@@ -48,8 +49,6 @@ function makeReceipt() {
 }
 
 export function CheckoutClient({ keyId }: { keyId: string }) {
-  const [scriptReady, setScriptReady] = useState(false);
-  const [scriptError, setScriptError] = useState("");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -59,44 +58,6 @@ export function CheckoutClient({ keyId }: { keyId: string }) {
   const activeAttempt = useRef(0);
   const paymentReturned = useRef<number | null>(null);
   const handledSuccess = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (!keyId) return;
-    if (window.Razorpay) {
-      setScriptReady(true);
-      return;
-    }
-
-    let script = document.querySelector<HTMLScriptElement>(`script[src="${CHECKOUT_SCRIPT}"]`);
-    const created = !script;
-    if (!script) {
-      script = document.createElement("script");
-      script.src = CHECKOUT_SCRIPT;
-      script.async = true;
-    }
-
-    const onLoad = () => {
-      if (window.Razorpay) setScriptReady(true);
-      else {
-        script?.remove();
-        setScriptError("Razorpay Checkout loaded without becoming available. Check your connection and retry by refreshing this page.");
-      }
-    };
-    const onError = () => {
-      script?.remove();
-      setScriptError("Razorpay Checkout could not be loaded. Check your connection and refresh this page to retry.");
-    };
-    script.addEventListener("load", onLoad);
-    script.addEventListener("error", onError);
-    if (created) document.head.appendChild(script);
-    else if (window.Razorpay) onLoad();
-
-    return () => {
-      script?.removeEventListener("load", onLoad);
-      script?.removeEventListener("error", onError);
-      if (!window.Razorpay) script?.remove();
-    };
-  }, [keyId]);
 
   async function verifyPayment(payment: VerifyPayload, attemptId: number) {
     if (attemptId !== activeAttempt.current || verificationInFlight.current) return;
@@ -132,7 +93,7 @@ export function CheckoutClient({ keyId }: { keyId: string }) {
   }
 
   async function startCheckout() {
-    if (inFlight.current || !keyId || !window.Razorpay || !scriptReady) return;
+    if (inFlight.current || !keyId) return;
     inFlight.current = true;
     const attemptId = ++activeAttempt.current;
     paymentReturned.current = null;
@@ -148,10 +109,15 @@ export function CheckoutClient({ keyId }: { keyId: string }) {
         body: JSON.stringify({ amount: AMOUNT, currency: CURRENCY, receipt: makeReceipt() }),
       });
       const body = await readResponse(response);
+      if (response.status === 403 && body.code === "terms_required") {
+        window.location.assign("/auth/accept-terms?next=%2Fcheckout");
+        return;
+      }
       if (!response.ok || !body.order_id || body.amount !== AMOUNT || body.currency !== CURRENCY) {
         throw new Error(body.error || "A test order could not be created. Please try again.");
       }
 
+      await loadRazorpayCheckout();
       const Razorpay = window.Razorpay;
       if (!Razorpay) throw new Error("Razorpay Checkout is unavailable. Refresh the page and try again.");
       let failureMessage = "";
@@ -192,34 +158,35 @@ export function CheckoutClient({ keyId }: { keyId: string }) {
     }
   }
 
-  const canStart = !!keyId && scriptReady && !busy && !inFlight.current && !retryPayment;
+  const canStart = !!keyId && !busy && !inFlight.current && !retryPayment;
 
   return (
-    <div className="mx-auto max-w-3xl">
-      <section className="panel p-6 sm:p-9" aria-labelledby="checkout-title">
+    <div className="mx-auto max-w-2xl py-4">
+      <section aria-labelledby="checkout-title">
         <p className="eyebrow mb-3">Razorpay test mode</p>
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div>
-            <h1 id="checkout-title" className="page-title">Test checkout.</h1>
-            <p className="mt-4 max-w-xl text-sm leading-7 text-muted">
-              This standalone checkout creates a ₹1.00 test order so the payment flow can be exercised. It uses a Razorpay test key and does not charge real money.
-            </p>
-          </div>
-        </div>
+        <h1 id="checkout-title" className="page-title">Test checkout.</h1>
+        <p className="page-description">
+          This checkout simulates a ₹1.00 order. No real money is charged. Use Razorpay test payment details only.
+        </p>
 
-        {!keyId && <p role="status" className="mt-6 rounded-xl border border-line bg-paper-soft p-4 text-sm leading-6 text-muted">Checkout is disabled because a Razorpay test key is not configured. Set NEXT_PUBLIC_RAZORPAY_KEY_ID to a test key to enable it.</p>}
-        {!!keyId && !scriptReady && !scriptError && <p role="status" className="mt-6 text-sm text-muted">Loading Razorpay test checkout…</p>}
-        {scriptError && <p role="alert" className="mt-6 rounded-xl border border-rust/30 bg-peach p-4 text-sm leading-6 text-rust">{scriptError}</p>}
+        <dl className="divided mt-8 rounded-2xl border border-line bg-surface px-6 text-[15px]">
+          <div className="flex items-center justify-between gap-4 py-4"><dt className="text-muted">Amount</dt><dd className="font-semibold">₹1.00</dd></div>
+          <div className="flex items-center justify-between gap-4 py-4"><dt className="text-muted">Mode</dt><dd className="font-semibold">Test, no real charge</dd></div>
+          <div className="flex items-center justify-between gap-4 py-4"><dt className="text-muted">Payment provider</dt><dd className="font-semibold">Razorpay</dd></div>
+        </dl>
+
+        {!keyId && <p role="status" className="callout mt-6" data-tone="warning">Test checkout is currently unavailable.</p>}
 
         <div className="mt-7 flex flex-wrap items-center gap-4">
-          {!retryPayment ? <Button onClick={startCheckout} loading={busy} disabled={!canStart}>
-            {scriptReady ? "Start ₹1.00 test checkout" : "Checkout unavailable"}
-          </Button> : <Button onClick={() => void verifyPayment(retryPayment.payload, retryPayment.attemptId)} loading={busy} disabled={busy}>
+          {!retryPayment ? <Button size="lg" onClick={startCheckout} loading={busy} disabled={!canStart}>
+            {keyId ? "Start ₹1.00 test checkout" : "Checkout unavailable"}
+          </Button> : <Button size="lg" onClick={() => void verifyPayment(retryPayment.payload, retryPayment.attemptId)} loading={busy} disabled={busy}>
             Retry verification
           </Button>}
         </div>
-        {message && <p role="status" className="mt-5 rounded-xl border border-forest/20 bg-forest/5 p-4 text-sm leading-6 text-forest">{message}</p>}
-        {error && <p role="alert" className="mt-5 rounded-xl border border-rust/30 bg-peach p-4 text-sm leading-6 text-rust">{error}</p>}
+        {message && <p role="status" className="callout mt-5" data-tone="success">{message}</p>}
+        {error && <p role="alert" className="callout mt-5" data-tone="danger">{error}</p>}
+        <div className="mt-8 border-t border-line pt-5"><BillingPolicyLinks /></div>
       </section>
     </div>
   );

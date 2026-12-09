@@ -4,7 +4,11 @@ Email/password and Google use the same profile bootstrap and role routing. Googl
 is available on learner login, signup and staff login. Staff access requires an
 existing row in `admin_users`; Google metadata cannot grant a staff role.
 
-## Production configuration
+## Previously recorded provider configuration
+
+`https://skillstitch.in` is the public hostname. These notes describe dashboard
+settings recorded before this legal release. Confirm the actual configuration
+and custom-domain allowlist in Google Auth Platform and Supabase before deployment.
 
 - Google Cloud project ID: `gen-lang-client-0593769349`.
 - OAuth web client: `SkillStitch Web`.
@@ -38,8 +42,11 @@ consent screen currently identifies the Supabase project domain.
 2. The app checks `admin_users` and initializes missing learner profile fields and
    stats. It supports the existing `handle_new_user` trigger and does not insert a
    duplicate profile or overwrite a returning user's profile or earned XP.
-3. New learners go to onboarding. Returning learners go to their requested learner
-   page or dashboard. Staff go to their authorized workspace.
+3. A learner without current acceptance is routed to `/auth/accept-terms` to
+   separately confirm adult eligibility and accept the current learner terms.
+   New learners then go to onboarding and returning learners resume their requested
+   page or dashboard. Account privacy controls remain available during review.
+   Provisioned staff go to their authorized workspace.
 4. A real login ends a previous temporary demo workspace so the demo cannot mask
    the real account. Sign-out stays on the current site origin.
 
@@ -48,7 +55,11 @@ invalid callbacks show a friendly error without echoing provider error details.
 Protected pages refresh session cookies in middleware; the refreshed cookies also
 survive redirects. Logout accepts POST only.
 
-Email signup passes display fields as auth metadata. If email confirmation is
+Email signup presents the Privacy Policy and requires explicit terms acceptance
+and an 18+ self-attestation. A database trigger records the initial email signup
+assertion for the current version with a database-generated timestamp. An
+authenticated learner without that record uses the same gate as Google learners.
+If email confirmation is
 enabled in Supabase, the form shows a check-inbox state and waits for confirmation
 before attempting authenticated profile writes. The same callback completes that
 flow. Confirmation-enabled email delivery was not exercised in this local test.
@@ -108,7 +119,9 @@ The Vercel/Supabase cloud runtime and quality evidence are documented in
 
 When changing domains, update the Google origin and Supabase callback allowlist
 together. Keep Google's redirect URI pointing to Supabase, and keep the public
-privacy notice reachable on the deployed domain.
+Privacy Policy reachable at `/privacy`. Verify the verified custom domain, public
+home, Privacy Policy and Terms URLs, app name/logo and official support mailbox.
+See the [legal release checklist](LEGAL_PRIVACY_RELEASE.md).
 
 The production transactional grading migration is applied. Browser roles cannot
 write earned scores/XP or execute the privileged grading RPC; server-verified

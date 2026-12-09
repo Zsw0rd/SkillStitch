@@ -60,18 +60,19 @@ const fmtDate = (date: string) => new Date(`${date}T00:00:00Z`).toLocaleDateStri
 const fmtTime = (iso: string | null) => (iso ? new Date(iso).toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "");
 const tone = (status: string) => (status === "done" || status === "executed" ? "good" : status === "failed" || status === "rejected" || status === "missed" ? "bad" : status === "pending_approval" ? "warn" : "neutral") as "good" | "bad" | "warn" | "neutral";
 const label = (s: string) => s.replace(/_/g, " ");
+const statusIcon = (status: string) => (status === "done" || status === "executed" ? <Check size={12} aria-hidden="true" /> : status === "failed" || status === "rejected" || status === "missed" ? <CircleAlert size={12} aria-hidden="true" /> : <Clock3 size={12} aria-hidden="true" />);
 
 function Section({ id, title, description, children }: { id: string; title: string; description?: string; children: React.ReactNode }) {
   return (
     <section aria-labelledby={id} className="panel min-w-0 p-4 sm:p-6">
-      <h2 id={id} className="text-lg font-bold text-ink">{title}</h2>
+      <h2 id={id} className="section-title">{title}</h2>
       {description && <p className="mt-1 text-sm leading-6 text-muted">{description}</p>}
       <div className="mt-5">{children}</div>
     </section>
   );
 }
 const Empty = ({ children }: { children: React.ReactNode }) => <p className="text-sm text-muted">{children}</p>;
-const disclosure = "flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-paper [&::-webkit-details-marker]:hidden";
+const disclosure = "flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-paper-soft [&::-webkit-details-marker]:hidden";
 
 function DetailsCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -139,11 +140,12 @@ export function AgentControlCentre() {
   const status = load === "ready" ? profile?.status : undefined;
   const wrap = (body: React.ReactNode) => (
     <div className="mx-auto max-w-6xl">
-      <header className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 sm:mb-8">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#e4ebdf] text-forest sm:h-14 sm:w-14"><Bot size={26} aria-hidden="true" /></span>
+      <header className="page-header !items-center">
+        <span className="icon-tile bg-sage-soft text-forest"><Bot size={22} aria-hidden="true" /></span>
         <div className="flex-1 basis-52">
+          <p className="eyebrow">Study planner</p>
           <h1 className="page-title">Sage agent</h1>
-          <p className="mt-1 text-sm text-muted">Your study planner</p>
+          <p className="page-description">Plans your week from your goals and availability. Sage proposes; you approve anything that changes your plan.</p>
         </div>
         {status && <Badge tone={status === "active" ? "good" : status === "paused" ? "warn" : "neutral"}>{status === "active" ? "Active" : status === "paused" ? "Paused" : "Off"}</Badge>}
       </header>
@@ -158,8 +160,8 @@ export function AgentControlCentre() {
 
   if (!profile || profile.status === "disabled") {
     return wrap(
-      <section className="rounded-2xl border border-[#dce5d8] bg-[#edf2e9] p-6 sm:p-10" aria-labelledby="sage-start">
-        <h2 id="sage-start" className="text-2xl font-semibold sm:text-3xl">{profile ? "Sage is off" : "Make a study plan that fits your week"}</h2>
+      <section className="panel-quiet p-6 sm:p-10" aria-labelledby="sage-start">
+        <h2 id="sage-start" className="font-display font-bold text-3xl sm:text-4xl">{profile ? "Sage is off" : "Make a study plan that fits your week"}</h2>
         <p className="mt-3 max-w-xl text-sm leading-6 text-muted">Sage turns your roadmap, goals and availability into daily activities. You choose whether it can reschedule missed work and send reminders.</p>
         <Button className="mt-6" loading={api.busy("enable")} onClick={() => api.control("enable", { op: "enable", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone }, "Sage is on.")}><Power className="h-4 w-4" aria-hidden="true" />Turn on Sage</Button>
       </section>,
@@ -206,7 +208,7 @@ function AgentWorkspace({ state, profile, api }: { state: AgentState; profile: P
 
   return (
     <>
-      <div ref={tabs} role="tablist" aria-label="Sage workspace" className="mb-5 grid grid-cols-4 gap-0.5 rounded-2xl border border-line bg-paper-soft p-1 sm:mb-6 sm:w-fit sm:gap-1">
+      <div ref={tabs} role="tablist" aria-label="Sage workspace" className="mb-5 grid grid-cols-4 gap-0.5 rounded-xl border border-line bg-paper-soft p-1 sm:mb-6 sm:w-fit sm:gap-1">
         {VIEWS.map(({ id, label: name, icon: Icon }, index) => (
           <button
             key={id}
@@ -219,10 +221,10 @@ function AgentWorkspace({ state, profile, api }: { state: AgentState; profile: P
             tabIndex={view === id ? 0 : -1}
             onClick={() => openView(id)}
             onKeyDown={event => handleTabKeys(event, index)}
-            className="relative flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-xs font-bold text-muted hover:text-ink aria-selected:bg-surface aria-selected:text-forest aria-selected:shadow-soft sm:min-w-28 sm:flex-row sm:gap-2 sm:px-3 sm:text-sm"
+            className="relative flex min-h-11 min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-xs font-semibold text-muted hover:text-ink aria-selected:bg-surface aria-selected:text-forest aria-selected:shadow-soft sm:min-w-28 sm:flex-row sm:gap-2 sm:px-3 sm:text-sm"
           >
             <Icon size={17} aria-hidden="true" />{name}
-            {id === "inbox" && approvalCount + unreadCount > 0 && <span className="absolute right-2 top-1.5 h-2 w-2 rounded-full bg-rust sm:static" aria-hidden="true" />}
+            {id === "inbox" && approvalCount + unreadCount > 0 && <span className="absolute right-2 top-1.5 h-2 w-2 rounded-full bg-forest sm:static" aria-hidden="true" />}
           </button>
         ))}
       </div>
@@ -231,26 +233,26 @@ function AgentWorkspace({ state, profile, api }: { state: AgentState; profile: P
       <div id="sage-panel-today" role="tabpanel" aria-labelledby="sage-tab-today" tabIndex={0} hidden={view !== "today"}>
         <div className="space-y-4 sm:space-y-5">
           {approvalCount > 0 && (
-            <aside className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5 text-sm text-amber-950">
+            <aside className="callout flex-wrap items-center justify-between gap-x-4 gap-y-2" data-tone="warning">
               <p className="flex items-center gap-2 font-semibold"><CircleAlert size={17} aria-hidden="true" />{approvalCount === 1 ? "One change needs your approval" : `${approvalCount} changes need your approval`}</p>
               <Button variant="soft" className={small} onClick={() => openView("inbox", true)}>Review in inbox <ArrowRight size={15} aria-hidden="true" /></Button>
             </aside>
           )}
           {profile.status === "paused" && (
-            <aside className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm">
-              <p className="flex items-center gap-2"><Pause size={17} className="text-muted" aria-hidden="true" />{profile.paused_until ? `Sage is paused until ${fmtTime(profile.paused_until)}.` : "Sage is paused until you resume it."}</p>
+            <aside className="callout flex-wrap items-center justify-between gap-x-4 gap-y-2" data-tone="info">
+              <p className="flex items-center gap-2"><Pause size={17} aria-hidden="true" />{profile.paused_until ? `Sage is paused until ${fmtTime(profile.paused_until)}.` : "Sage is paused until you resume it."}</p>
               <Button variant="soft" className={small} loading={api.busy("resume")} onClick={() => api.control("resume", { op: "resume" }, "Sage resumed.")}>Resume Sage</Button>
             </aside>
           )}
           <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,0.44fr)] lg:gap-5">
             <TodayCard state={state} api={api} showPlan={() => openView("plan", true)} />
-            <aside aria-label="Planning shortcuts" className="overflow-hidden rounded-2xl border border-line bg-surface">
-              <button type="button" className="flex w-full items-center gap-3 p-4 text-left hover:bg-paper sm:p-5" onClick={() => openView("plan", true)}>
+            <aside aria-label="Planning shortcuts" className="panel overflow-hidden">
+              <button type="button" className="flex w-full items-center gap-3 p-4 text-left hover:bg-paper-soft sm:p-5" onClick={() => openView("plan", true)}>
                 <span className="icon-tile text-forest"><Target size={19} aria-hidden="true" /></span>
                 <span className="min-w-0 flex-1"><span className="block text-sm font-bold">Study plan &amp; goals</span><span className="mt-0.5 block text-xs leading-5 text-muted">{state.plan ? "See what’s scheduled next" : "Build a plan around your goals"}</span></span>
                 <ArrowRight size={16} className="text-muted" aria-hidden="true" />
               </button>
-              <button type="button" className="flex w-full items-center gap-3 border-t border-line p-4 text-left hover:bg-paper sm:p-5" onClick={() => openView("settings", true)}>
+              <button type="button" className="flex w-full items-center gap-3 border-t border-line p-4 text-left hover:bg-paper-soft sm:p-5" onClick={() => openView("settings", true)}>
                 <span className="icon-tile text-forest"><Clock3 size={19} aria-hidden="true" /></span>
                 <span className="min-w-0 flex-1"><span className="block text-sm font-bold">Study availability</span><span className="mt-0.5 block text-xs leading-5 text-muted">Set hours or block days off</span></span>
                 <ArrowRight size={16} className="text-muted" aria-hidden="true" />
@@ -310,14 +312,15 @@ function StatusCard({ profile, api }: { profile: Profile; api: Api }) {
 function Approvals({ items, api }: { items: Action[]; api: Api }) {
   const hasPlanProposal = items.some(action => action.tool === "generate_plan");
   return (
-    <section aria-labelledby="agent-approvals" aria-describedby={hasPlanProposal ? "agent-plan-approval-note" : undefined} className="rounded-2xl border border-amber-300 bg-amber-50 p-5 md:p-6">
-      <h2 id="agent-approvals" className="text-base font-semibold text-amber-900">Needs your approval ({items.length})</h2>
-      {hasPlanProposal && <p id="agent-plan-approval-note" className="mt-2 text-sm text-amber-900">Automatic plan updates are on hold until you review the proposed plan.</p>}
-      <ul className="mt-4 space-y-3">
+    <section aria-labelledby="agent-approvals" aria-describedby={hasPlanProposal ? "agent-plan-approval-note" : undefined} className="panel border-amber-200 p-5 md:p-6">
+      <h2 id="agent-approvals" className="section-title flex items-center gap-2"><CircleAlert size={18} className="text-amber-800" aria-hidden="true" />Needs your approval ({items.length})</h2>
+      <p className="mt-1 text-sm text-muted">Sage will not apply these until you approve. Declining leaves your plan unchanged.</p>
+      {hasPlanProposal && <p id="agent-plan-approval-note" className="mt-2 text-sm text-muted">Automatic plan updates are on hold until you review the proposed plan.</p>}
+      <ul className="divided mt-4">
         {items.map(a => (
-          <li key={a.id} className="rounded-xl border border-amber-200 bg-surface p-4">
+          <li key={a.id} className="py-4 first:pt-0 last:pb-0">
             <p className="text-sm font-semibold text-ink">{a.summary}</p>
-            <p className="mt-1 text-xs text-muted">Proposed {fmtTime(a.created_at)}{a.expires_at ? ` · expires ${fmtTime(a.expires_at)}` : ""}</p>
+            <p className="mt-1 text-[13px] text-muted">Awaiting approval · proposed {fmtTime(a.created_at)}{a.expires_at ? ` · expires ${fmtTime(a.expires_at)}` : ""}</p>
             <div className="mt-3 flex gap-2">
               <Button className={small} loading={api.busy(`review:${a.id}`)} onClick={() => api.actionOp(`review:${a.id}`, "approve", a.id)}><Check className="h-3.5 w-3.5" aria-hidden="true" />Approve<span className="sr-only"> {a.summary}</span></Button>
               <Button variant="soft" className={small} disabled={api.busy(`review:${a.id}`)} onClick={() => api.actionOp(`review:${a.id}`, "reject", a.id)}>Decline<span className="sr-only"> {a.summary}</span></Button>
@@ -336,11 +339,11 @@ function TaskRow({ task, state, api }: { task: Task; state: AgentState; api: Api
   const set = (status: string) => api.tool(busyKey, "update_task_status", { task_id: task.id, status });
   const pending = task.status === "pending";
   return (
-    <li aria-busy={busy || undefined} className="min-w-0 rounded-xl border border-line bg-surface px-3.5 py-3 sm:px-4 sm:py-3.5">
+    <li aria-busy={busy || undefined} className="min-w-0 py-3.5 first:pt-0 last:pb-0">
       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
         <div className="min-w-0 flex-[1_1_12rem]">
-          <h3 className={`break-words text-sm font-bold ${task.status === "done" ? "text-muted line-through" : "text-ink"}`}>{task.title}</h3>
-          <p className="mt-1 text-xs leading-5 text-muted">{KIND_LABEL[task.kind]} · {task.minutes} min{task.skill_name ? ` · ${task.skill_name}` : ""}</p>
+          <h3 className={`break-words text-[15px] font-semibold ${task.status === "done" ? "text-muted line-through" : "text-ink"}`}>{task.title}</h3>
+          <p className="mt-1 text-[13px] leading-5 text-muted">{KIND_LABEL[task.kind]} · {task.minutes} min{task.skill_name ? ` · ${task.skill_name}` : ""}</p>
         </div>
         {pending ? (
           <div className="flex flex-wrap gap-2">
@@ -376,17 +379,17 @@ function TodayCard({ state, api, showPlan }: { state: AgentState; api: Api; show
   const pending = tasks.filter(task => task.status === "pending");
   const minutes = pending.reduce((total, task) => total + task.minutes, 0);
   return (
-    <section aria-labelledby="agent-today" className="min-w-0 overflow-hidden rounded-2xl border border-[#dce5d8] bg-surface shadow-soft">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#dce5d8] bg-[#edf2e9] p-4 sm:p-6">
+    <section aria-labelledby="agent-today" className="min-w-0 panel min-w-0 overflow-hidden">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line bg-paper-soft p-4 sm:p-6">
         <div>
-          <p className="mb-1.5 text-xs font-bold text-forest"><time dateTime={state.today}>{fmtDate(state.today)}</time></p>
-          <h2 id="agent-today" className="text-2xl font-bold">Today’s activities</h2>
+          <p className="mb-1.5 text-[13px] font-semibold text-moss"><time dateTime={state.today}>{fmtDate(state.today)}</time></p>
+          <h2 id="agent-today" className="font-display font-bold text-3xl">Today’s activities</h2>
           <p className="mt-1.5 text-sm text-muted" aria-live="polite">{pending.length ? `${pending.length} ${pending.length === 1 ? "activity" : "activities"} left · ${minutes} min` : tasks.length ? "No activities left for today" : "Nothing scheduled for today"}</p>
         </div>
         <CalendarDays size={23} className="mt-1 text-forest" aria-hidden="true" />
       </div>
       {tasks.length > 0 ? (
-        <ul className="space-y-2 p-3 sm:p-4">{[...pending, ...tasks.filter(task => task.status !== "pending")].map(t => <TaskRow key={t.id} task={t} state={state} api={api} />)}</ul>
+        <ul className="divided p-4 sm:p-6">{[...pending, ...tasks.filter(task => task.status !== "pending")].map(t => <TaskRow key={t.id} task={t} state={state} api={api} />)}</ul>
       ) : (
         <div className="p-4 sm:p-6">
           <Empty>{state.plan ? "See your plan for upcoming activities." : "Build a study plan to get your first activities."}</Empty>
@@ -409,7 +412,7 @@ function PlanCard({ state, api }: { state: AgentState; api: Api }) {
     <section className="panel p-4 sm:p-6" aria-labelledby="agent-plan">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 id="agent-plan" className="text-lg font-bold">Study plan</h2>
+          <h2 id="agent-plan" className="section-title">Study plan</h2>
           <p className="mt-1 text-sm leading-6 text-muted">
             {plan ? `${fmtDate(plan.start_date)} to ${fmtDate(addDays(plan.start_date, plan.horizon_days - 1))}${plan.summary?.totalMinutes !== undefined ? ` · ${plan.summary.totalMinutes} min planned` : ""}` : "Build a plan using your study goals and availability."}
           </p>
@@ -465,9 +468,9 @@ function GoalsCard({ state, api }: { state: AgentState; api: Api }) {
   return (
     <Section id="agent-goals" title="Study goals" description="Give Sage a skill, career, assessment or habit to plan around.">
       {state.goals.length === 0 ? <Empty>No goals yet. Add one and Sage will plan around it.</Empty> : (
-        <ul className="space-y-2">
+        <ul className="divided">
           {state.goals.map(g => (
-            <li key={g.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper p-3">
+            <li key={g.id} className="flex flex-wrap items-center justify-between gap-2 py-3">
               <div>
                 <p className="text-sm font-semibold text-ink">{g.title}</p>
                 <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted"><Badge>{g.kind}</Badge><Badge tone={g.status === "active" ? "good" : "warn"}>{g.status}</Badge>{g.target_date ? `Target ${fmtDate(g.target_date)}` : "No target date"}</p>
@@ -518,7 +521,7 @@ function AvailabilityCard({ state, profile, api }: { state: AgentState; profile:
           <legend className="text-xs font-semibold text-ink">Minutes available each day</legend>
           <div className="mt-2 grid grid-cols-4 gap-2.5 sm:grid-cols-7 sm:gap-3">
             {DAYS.map((d, i) => (
-              <div key={d}><label htmlFor={`min-${d}`} className="block text-[11px] font-semibold text-muted">{d}</label><Input id={`min-${d}`} type="number" inputMode="numeric" min={0} max={480} step={5} className="mt-1 !px-2" value={mins[i]} onChange={e => setMins(m => m.map((v, j) => (j === i ? e.target.value : v)))} /></div>
+              <div key={d}><label htmlFor={`min-${d}`} className="block text-xs font-semibold text-muted">{d}</label><Input id={`min-${d}`} type="number" inputMode="numeric" min={0} max={480} step={5} className="mt-1 !px-2" value={mins[i]} onChange={e => setMins(m => m.map((v, j) => (j === i ? e.target.value : v)))} /></div>
             ))}
           </div>
         </fieldset>
@@ -565,19 +568,19 @@ function PermissionsCard({ profile, api }: { profile: Profile; api: Api }) {
         <legend className="text-xs font-semibold text-ink">How much can Sage do on its own?</legend>
         <div className="mt-2 grid gap-2 md:grid-cols-3">
           {AUTONOMY.map(a => (
-            <label key={a.value} className={`flex cursor-pointer gap-3 rounded-xl border p-3 text-sm focus-within:ring-2 focus-within:ring-forest/30 ${profile.autonomy === a.value ? "border-forest bg-forest/5" : "border-line"}`}>
-              <input type="radio" name="autonomy" value={a.value} checked={profile.autonomy === a.value} disabled={api.busy("autonomy")} onChange={() => api.control("autonomy", { op: "settings", autonomy: a.value }, "Autonomy updated.")} className="mt-1 accent-[#32634b]" />
+            <label key={a.value} className={`flex cursor-pointer gap-3 rounded-xl border p-3 text-sm focus-within:ring-2 focus-within:ring-forest/30 ${profile.autonomy === a.value ? "border-forest bg-sage-soft" : "border-line"}`}>
+              <input type="radio" name="autonomy" value={a.value} checked={profile.autonomy === a.value} disabled={api.busy("autonomy")} onChange={() => api.control("autonomy", { op: "settings", autonomy: a.value }, "Autonomy updated.")} className="mt-1 accent-forest" />
               <span><span className="block font-semibold text-ink">{a.label}</span><span className="mt-0.5 block text-xs leading-5 text-muted">{a.text}</span></span>
             </label>
           ))}
         </div>
         <p className="mt-2 text-xs text-muted">Goal changes always need your approval.</p>
-        <p className="mt-2 text-xs text-muted"><Link href="/privacy" className="text-forest underline">Read how SkillStitch handles AI chat data</Link>.</p>
+        <p className="mt-2 text-xs text-muted">Model-assisted chat also requires separate <Link href="/account#external-ai" className="text-moss underline">external AI permission</Link>. Read the <Link href="/privacy#sage" className="text-forest underline">Sage privacy details</Link>.</p>
       </fieldset>
       <div className="mt-5 space-y-3">
         {toggles.map(t => (
           <label key={t.key} className="flex cursor-pointer items-start gap-3 text-sm">
-            <input type="checkbox" role="switch" className="mt-1 h-4 w-4 accent-[#32634b]" checked={Boolean(profile[t.key])} disabled={api.busy(`perm:${t.key}`)} onChange={e => api.control(`perm:${t.key}`, { op: "settings", [t.key]: e.target.checked }, "Permission updated.")} />
+            <input type="checkbox" role="switch" className="mt-1 h-4 w-4 accent-forest" checked={Boolean(profile[t.key])} disabled={api.busy(`perm:${t.key}`)} onChange={e => api.control(`perm:${t.key}`, { op: "settings", [t.key]: e.target.checked }, "Permission updated.")} />
             <span><span className="block font-semibold text-ink">{t.label}</span><span className="block text-xs text-muted">{t.text}</span></span>
           </label>
         ))}
@@ -590,18 +593,18 @@ function ActivityCard({ actions, api }: { actions: Action[]; api: Api }) {
   return (
     <DetailsCard title="Recent activity & undo">
       {actions.length === 0 ? <Empty>Nothing yet. Changes Sage makes will show up here.</Empty> : (
-        <ul className="space-y-2">
+        <ol className="divided">
           {actions.map(a => (
-            <li key={a.id} className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-line p-3">
+            <li key={a.id} className="flex flex-wrap items-start justify-between gap-2 py-3">
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-ink">{a.summary}</p>
-                <p className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted"><Badge tone={tone(a.status)}>{label(a.status)}</Badge>{a.initiated_by === "user" ? "You" : label(a.initiated_by)} · {fmtTime(a.executed_at || a.created_at)}</p>
+                <p className="mt-1 flex flex-wrap items-center gap-2 text-[13px] text-muted"><Badge tone={tone(a.status)}>{statusIcon(a.status)}{label(a.status)}</Badge>{a.initiated_by === "user" ? "You" : label(a.initiated_by)} · {fmtTime(a.executed_at || a.created_at)}</p>
                 {a.result?.message && <p className="mt-1 text-xs text-muted">{a.result.message}</p>}
               </div>
               {a.undoable && <Button variant="soft" className={small} loading={api.busy(`undo:${a.id}`)} onClick={() => api.actionOp(`undo:${a.id}`, "undo", a.id)}><Undo2 className="h-3.5 w-3.5" aria-hidden="true" />Undo<span className="sr-only">: {a.summary}</span></Button>}
             </li>
           ))}
-        </ul>
+        </ol>
       )}
     </DetailsCard>
   );
@@ -611,9 +614,9 @@ function HistoryCard({ state, api }: { state: AgentState; api: Api }) {
   return (
     <DetailsCard title="Plan history">
       {state.history.length === 0 ? <Empty>No earlier plans.</Empty> : (
-        <ul className="space-y-2">
+        <ul className="divided">
           {state.history.map(h => (
-            <li key={h.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line p-3 text-sm">
+            <li key={h.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm">
               <div>
                 <p className="font-semibold text-ink">Version {h.version} <Badge className="ml-1" tone={h.status === "active" ? "good" : "neutral"}>{label(h.status)}</Badge></p>
                 <p className="mt-0.5 text-xs text-muted">{h.reason ? `${h.reason} · ` : ""}by {h.created_by === "user" ? "you" : label(h.created_by)} · {fmtTime(h.created_at)}</p>
@@ -636,12 +639,12 @@ function NotificationsCard({ items, api }: { items: Notice[]; api: Api }) {
           {unread.length > 0 && <Button variant="soft" className={`${small} mb-3`} loading={api.busy("read-all")} onClick={() => api.notify({ op: "read_all" }, "read-all")}>Mark all read ({unread.length})</Button>}
           <ul className="space-y-2">
             {items.map(n => (
-              <li key={n.id} className={`rounded-xl border p-3 ${n.read_at ? "border-line text-muted" : "border-forest/30 bg-forest/5"}`}>
+              <li key={n.id} className={`rounded-xl border p-3 ${n.read_at ? "border-line text-muted" : "border-forest/30 bg-sage-soft"}`}>
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <p className={`text-sm ${n.read_at ? "" : "font-semibold text-ink"}`}>{!n.read_at && <span className="sr-only">Unread: </span>}{n.title}</p>
                     {n.body && <p className="mt-0.5 text-xs text-muted">{n.body}</p>}
-                    <p className="mt-1 text-[11px] text-muted">{fmtTime(n.created_at)}{n.link && n.link.startsWith("/") && !n.link.startsWith("//") ? <> · <Link href={n.link} className="font-semibold text-forest underline underline-offset-2">Open</Link></> : null}</p>
+                    <p className="mt-1 text-xs text-muted">{fmtTime(n.created_at)}{n.link && n.link.startsWith("/") && !n.link.startsWith("//") ? <> · <Link href={n.link} className="font-semibold text-forest underline underline-offset-2">Open</Link></> : null}</p>
                   </div>
                   {!n.read_at && <Button variant="ghost" className={small} loading={api.busy(`read:${n.id}`)} onClick={() => api.notify({ op: "read", ids: [n.id] }, `read:${n.id}`)}>Mark read<span className="sr-only">: {n.title}</span></Button>}
                 </div>
@@ -660,7 +663,7 @@ function Meter({ id, text, value, max }: { id: string; text: string; value: numb
     <div>
       <div className="flex justify-between text-xs"><span id={id} className="font-semibold text-ink">{text}</span><span className="text-muted">{value.toLocaleString()} / {max.toLocaleString()}</span></div>
       <div role="progressbar" aria-labelledby={id} aria-valuemin={0} aria-valuemax={max} aria-valuenow={Math.min(value, max)} aria-valuetext={`${value} of ${max}`} className="mt-1.5 h-2 overflow-hidden rounded-full bg-paper-soft">
-        <div className={`h-full rounded-full ${pct >= 90 ? "bg-rust" : "bg-forest"}`} style={{ width: `${pct}%` }} />
+        <div className={`h-full rounded-full ${pct >= 90 ? "bg-amber-600" : "bg-forest"}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
   );

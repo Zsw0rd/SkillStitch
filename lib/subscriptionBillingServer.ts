@@ -1,6 +1,7 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import Razorpay from "razorpay";
 import { z } from "zod";
+import { learnerTermsAccepted } from "@/lib/legalAccount";
 import { checkoutJson } from "@/lib/razorpayServer";
 import { readBoundedBytes, RequestBodyError } from "@/lib/requestBody";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -323,7 +324,7 @@ async function requireUser() {
     RAZORPAY_SUBSCRIPTIONS_MODE: mode,
     SKILLSTITCH_SUBSCRIPTIONS_ENABLED: enabled ? "true" : "false",
   });
-  return { userId: user.id, configuration };
+  return { client, userId: user.id, configuration };
 }
 
 function requireSameOrigin(request: Request) {
@@ -412,9 +413,12 @@ export async function prepareSubscriptionCheckout(
 export async function subscribeResponse(request: Request) {
   try {
     requireSameOrigin(request);
-    const { userId, configuration } = await requireUser();
+    const { client, userId, configuration } = await requireUser();
     const parsed = subscriptionInput.safeParse(await readBillingJson(request));
     if (!parsed.success) throw new BillingError("Select monthly or yearly billing.", 400);
+    if (!await learnerTermsAccepted(client, userId)) {
+      return checkoutJson({ error: "Accept the current SkillStitch Terms to start checkout.", code: "terms_required" }, 403);
+    }
     const { interval } = parsed.data;
     const provider = createBillingProvider(configuration);
     if (!configuration.checkoutEnabled || !provider || !configuration.plans) {

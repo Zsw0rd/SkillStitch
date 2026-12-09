@@ -70,18 +70,17 @@ export function MentorActions({
   );
   const mentors = staff.filter((s) => canMentor(s.admin_role));
   return (
-    <div className="mt-7 grid lg:grid-cols-2 gap-5">
-      {canManageStaff && <section className="panel p-6">
+    <div className="mt-6 grid gap-5 lg:grid-cols-2">
+      {canManageStaff && <section className="panel p-5 sm:p-6">
         <div className="flex items-center gap-3">
           <span className="icon-tile">
             <UserPlus size={18} />
           </span>
           <div>
-            <p className="eyebrow mb-1">Grow the support circle</p>
-            <h2 className="font-semibold">Add a staff member</h2>
+            <h2 className="section-title">Add a staff member</h2>
           </div>
         </div>
-        <p className="mt-4 text-xs text-muted leading-6">
+        <p className="mt-4 text-[13px] text-muted leading-6">
           Choose an existing account and give them a role in your team.
         </p>
         <div className="mt-5 space-y-4">
@@ -95,7 +94,7 @@ export function MentorActions({
                 const user = allUsers.find((u) => u.id === e.target.value);
                 if (user) setAddName(user.full_name || "");
               }}
-              className="w-full rounded-xl border border-line bg-surface p-3 text-xs"
+              className="min-h-11 w-full rounded-lg border border-line-strong bg-surface p-3 text-sm"
             >
               <option value="">Choose a registered person</option>
               {learners.map((u) => (
@@ -105,7 +104,7 @@ export function MentorActions({
               ))}
             </select>
           </div>
-          <details className="text-[10px] text-muted">
+          <details className="text-[13px] text-muted">
             <summary className="cursor-pointer">
               Use an account ID instead
             </summary>
@@ -114,7 +113,7 @@ export function MentorActions({
               value={addUid}
               onChange={(e) => setAddUid(e.target.value)}
               placeholder="Existing account UUID"
-              className="mt-2 text-xs"
+              className="mt-2"
             />
           </details>
           <div className="grid sm:grid-cols-2 gap-3">
@@ -135,7 +134,7 @@ export function MentorActions({
                 onChange={(e) =>
                   setAddRole(e.target.value as "admin" | "mentor")
                 }
-                className="w-full min-h-12 rounded-xl border border-line bg-surface p-3 text-xs"
+                className="min-h-11 w-full rounded-lg border border-line-strong bg-surface p-3 text-sm"
               >
                 <option value="mentor">Mentor</option>
                 <option value="admin">Administrator</option>
@@ -159,17 +158,16 @@ export function MentorActions({
           </Button>
         </div>
       </section>}
-      <section className="panel p-6">
+      <section className="panel p-5 sm:p-6">
         <div className="flex items-center gap-3">
           <span className="icon-tile">
             <Users size={18} />
           </span>
           <div>
-            <p className="eyebrow mb-1">Make a useful connection</p>
-            <h2 className="font-semibold">Connect a learner & mentor</h2>
+            <h2 className="section-title">Connect a learner & mentor</h2>
           </div>
         </div>
-        <p className="mt-4 text-xs text-muted leading-6">
+        <p className="mt-4 text-[13px] text-muted leading-6">
           An assignment lets a mentor follow a learner’s progress and support
           them in chat.
         </p>
@@ -181,7 +179,7 @@ export function MentorActions({
               id="assignment-mentor"
               value={mentorId}
               onChange={(e) => setMentorId(e.target.value)}
-              className="w-full min-h-12 rounded-xl border border-line bg-surface p-3 text-xs"
+              className="min-h-11 w-full rounded-lg border border-line-strong bg-surface p-3 text-sm"
             >
               <option value="">Choose a mentor</option>
               {mentors.filter(m => m.id === mentorId || (m.display_name || "").toLowerCase().includes(mentorSearch.trim().toLowerCase())).map((m) => (
@@ -198,7 +196,7 @@ export function MentorActions({
               id="assignment-learner"
               value={studentId}
               onChange={(e) => setStudentId(e.target.value)}
-              className="w-full min-h-12 rounded-xl border border-line bg-surface p-3 text-xs"
+              className="min-h-11 w-full rounded-lg border border-line-strong bg-surface p-3 text-sm"
             >
               <option value="">Choose a learner</option>
               {learners.filter(u => u.id === studentId || `${u.full_name || ""} ${u.email || ""}`.toLowerCase().includes(learnerSearch.trim().toLowerCase())).map((u) => (
@@ -209,7 +207,7 @@ export function MentorActions({
             </select>
           </div>
           <Button
-            variant="soft"
+            variant="secondary"
             onClick={assignStudent}
             disabled={!!busy || !mentorId || !studentId}
             loading={busy === "assign"}

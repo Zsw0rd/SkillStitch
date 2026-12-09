@@ -11,13 +11,12 @@ import { loadCareerRequirements } from "@/lib/careerRequirements";
 import { rankLearningSkills, weeklyLearningRoute } from "@/lib/learningPlan";
 import { WeeklyRoute } from "@/components/WeeklyRoute";
 import { roadmapProgress } from "@/lib/roadmapProgress";
+import { StitchArt } from "@/components/art/StitchArt";
 import {
   ArrowUpRight,
   ClipboardCheck,
   Flame,
-  LoaderCircle,
   Route,
-  Sprout,
   Target,
   Zap,
 } from "lucide-react";
@@ -40,19 +39,27 @@ export default async function DashboardPage() {
   const firstName = (profile.full_name || "there").split(" ")[0];
 
   return (
-    <div className="max-w-6xl mx-auto">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <h1 className="page-title">Keep growing, {firstName}.</h1>
-        <div className="flex items-center gap-2 pb-1">
-          <Badge tone="good">{roleName}</Badge>
-          <Badge>{isStudent ? "Student" : "Professional"}</Badge>
+    <div className="mx-auto max-w-6xl">
+      <header className="relative mb-8 overflow-hidden rounded-2xl border border-line bg-surface">
+        <div className="relative z-10 max-w-xl px-6 py-8 sm:px-10 sm:py-10">
+          <p className="eyebrow">Your overview</p>
+          <h1 className="page-title mt-1">Keep growing, {firstName}.</h1>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <Badge tone="good">{roleName}</Badge>
+            <Badge>{isStudent ? "Student" : "Professional"}</Badge>
+          </div>
         </div>
-      </div>
+        <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[44%] md:block" aria-hidden="true">
+          <StitchArt variant="band" interactive={false} className="h-full w-full opacity-90" />
+        </div>
+      </header>
       <Suspense fallback={
-        <p className="panel mt-7 flex items-center gap-2 p-5 text-sm text-muted" role="status">
-          <LoaderCircle size={16} className="motion-safe:animate-spin" aria-hidden="true" />
-          Loading your learning activity…
-        </p>
+        <div className="space-y-6" role="status">
+          <div className="skeleton h-48 w-full rounded-2xl" />
+          <div className="grid grid-cols-3 gap-6"><div className="skeleton h-16" /><div className="skeleton h-16" /><div className="skeleton h-16" /></div>
+          <div className="skeleton h-64 w-full rounded-2xl" />
+          <span className="sr-only">Loading your learning activity…</span>
+        </div>
       }>
         <DashboardOverview supabase={supabase} userId={user.id} profile={profile} />
       </Suspense>
@@ -124,115 +131,47 @@ async function DashboardOverview({ supabase, userId, profile }: {
     (a: any) => a.attempt_date === isoDate(new Date()) && a.completed_at,
   );
   return (
-    <>
-        {partialLoad && <p className="mt-5 rounded-xl border border-rust/30 bg-paper p-4 text-sm" role="alert">Some progress could not be loaded. <Link href="/dashboard" className="underline">Reload your overview</Link> before relying on these suggestions.</p>}
+    <div className="space-y-10">
+        {partialLoad && <p className="callout" data-tone="danger" role="alert">Some progress could not be loaded. <Link href="/dashboard" className="underline">Reload your overview</Link> before relying on these suggestions.</p>}
         {!partialLoad && <WeeklyRoute actions={weeklyLearningRoute(planSkills, todayDone)} />}
-        <div className="mt-7 grid lg:grid-cols-[1fr_1.6fr] gap-5">
-          <section className="panel p-6 flex flex-col">
-            <div className="flex items-center justify-between">
-              <p className="eyebrow">Your momentum</p>
-              <Sprout size={18} strokeWidth={1.5} className="text-forest" />
+
+        <section aria-labelledby="momentum-title">
+          <h2 id="momentum-title" className="sr-only">Your momentum</h2>
+          <div className="grid gap-x-10 gap-y-6 sm:grid-cols-[auto_auto_auto_1fr] sm:items-end">
+            <div className="stat">
+              <span className="stat-value">{level}</span>
+              <span className="stat-label">Activity level</span>
             </div>
-            <div className="mt-6 flex items-end gap-3">
-              <span className="text-5xl font-semibold tracking-[-.06em]">
-                {level}
-              </span>
-              <div className="pb-1">
-                <span className="block text-xs font-semibold">
-                  Activity level
-                </span>
-                <span className="text-[10px] text-muted">
-                  XP tracks participation, not job readiness.
-                </span>
-              </div>
+            <div className="stat">
+              <span className="stat-value">{xp.toLocaleString()}</span>
+              <span className="stat-label flex items-center gap-1.5"><Zap size={13} aria-hidden="true" />Total XP</span>
             </div>
-            <div className="mt-5">
+            <div className="stat">
+              <span className="stat-value">{streak}</span>
+              <span className="stat-label flex items-center gap-1.5"><Flame size={13} aria-hidden="true" />Current streak ({streak === 1 ? "day" : "days"})</span>
+            </div>
+            <div className="min-w-0 sm:pb-1">
               <Progress value={progress} />
-              <p className="mt-2 text-[10px] text-muted">
-                {Math.max(0, intoLevel)} / 500 XP toward level {level + 1}
+              <p className="mt-2 text-[13px] text-muted">
+                {Math.max(0, intoLevel)} / 500 XP toward level {level + 1}. XP tracks participation, not job readiness.
               </p>
             </div>
-            <div className="mt-6 grid grid-cols-2 border-t border-line pt-4">
-              <div>
-                <span className="flex items-center gap-1.5 text-muted text-[10px]">
-                  <Zap size={12} />
-                  Total experience
-                </span>
-                <span className="mt-1 block text-xl font-semibold">
-                  {xp.toLocaleString()}{" "}
-                  <span className="text-[10px] text-muted font-normal">XP</span>
-                </span>
-              </div>
-              <div className="border-l border-line pl-5">
-                <span className="flex items-center gap-1.5 text-muted text-[10px]">
-                  <Flame size={12} className="text-rust" />
-                  Current streak
-                </span>
-                <span className="mt-1 block text-xl font-semibold">
-                  {streak}{" "}
-                  <span className="text-[10px] text-muted font-normal">
-                    {streak === 1 ? "day" : "days"}
-                  </span>
-                </span>
-              </div>
-            </div>
-          </section>
-          <section className="panel p-6">
-            <div className="flex items-center justify-between">
-              <h2 className="font-semibold">Recent daily assessments</h2>
-            </div>
-            {recentAttempts.length ? (
-              <div className="mt-4 divide-y divide-line">
-                {recentAttempts.map((a: any, i: number) => (
-                  <div key={i} className="flex items-center gap-3 py-3">
-                    <span className="h-8 w-8 rounded-lg bg-forest/10 text-forest grid place-items-center">
-                      <ClipboardCheck size={14} />
-                    </span>
-                    <div className="flex-1">
-                      <p className="text-xs font-semibold">Daily assessment</p>
-                      <p className="text-[10px] text-muted mt-1">
-                        {a.attempt_date} · {a.correct_count}/{a.total_count}{" "}
-                        correct
-                      </p>
-                    </div>
-                    <Badge
-                      tone={
-                        a.total_count && a.correct_count / a.total_count >= 0.7
-                          ? "good"
-                          : "neutral"
-                      }
-                    >
-                      {a.total_count
-                        ? Math.round((a.correct_count / a.total_count) * 100)
-                        : 0}
-                      %
-                    </Badge>
-                    <span className="text-[11px] font-semibold text-forest w-16 text-right">
-                      +{a.xp_earned} XP
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="mt-5 text-xs text-muted leading-6">
-                Your activity will appear here after your first assessment.
-              </p>
-            )}
-          </section>
-        </div>
+          </div>
+        </section>
+
         {(skills.length > 0 || roadmapItems.length > 0) && (
-          <div className={`mt-7 grid gap-5 ${skills.length && roadmapItems.length ? "lg:grid-cols-2" : ""}`}>
+          <div className={`grid gap-x-12 gap-y-10 ${skills.length && roadmapItems.length ? "lg:grid-cols-2" : ""}`}>
             {skills.length > 0 && (
-              <section className="panel p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="font-semibold flex items-center gap-2">
-                    <Target size={17} className="text-rust" /> Skills to work on
+              <section aria-labelledby="skills-title">
+                <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
+                  <h2 id="skills-title" className="section-title flex items-center gap-2">
+                    <Target size={17} className="text-moss" aria-hidden="true" /> Skills to work on
                   </h2>
                   <Link href="/progress" className="section-link">
-                    All skills <ArrowUpRight size={13} />
+                    All skills <ArrowUpRight size={13} aria-hidden="true" />
                   </Link>
                 </div>
-                <div className="mt-5 space-y-3">
+                <div className="divided">
                   {skills.map((s: any) => (
                     <SkillRow
                       key={s.skill_id}
@@ -245,37 +184,37 @@ async function DashboardOverview({ supabase, userId, profile }: {
               </section>
             )}
             {roadmapItems.length > 0 && (
-              <section className="panel p-6">
-                <div className="flex items-center justify-between gap-3">
-                  <h2 className="font-semibold flex items-center gap-2">
-                    <Route size={17} className="text-forest" />
+              <section aria-labelledby="roadmap-title">
+                <div className="flex items-center justify-between gap-3 border-b border-line pb-3">
+                  <h2 id="roadmap-title" className="section-title flex items-center gap-2">
+                    <Route size={17} className="text-moss" aria-hidden="true" />
                     Roadmap priorities
                   </h2>
                   <Link href="/roadmap" className="section-link">
-                    Open roadmap <ArrowUpRight size={13} />
+                    Open roadmap <ArrowUpRight size={13} aria-hidden="true" />
                   </Link>
                 </div>
-                <div className="mt-6">
+                <div className="divided">
                   {roadmapItems.map((item: any) => (
                     <Link
                       href={`/roadmap?skill=${encodeURIComponent(item.skill_id)}#learning-map`}
                       key={item.skill_id}
-                      className="group flex items-start gap-4 py-4 border-b border-line last:border-0"
+                      className="group flex min-h-11 items-center gap-4 py-3.5"
                     >
                       <div className="flex-1">
-                        <div className="flex justify-between text-xs font-semibold">
+                        <div className="flex justify-between text-sm font-semibold">
                           <span className="group-hover:text-forest">
                             {item.skills?.name || "Skill"}
                           </span>
-                          <span className="text-muted font-normal">
+                          <span className="font-normal text-muted tabular-nums">
                             {item.progress || 0}%
                           </span>
                         </div>
-                        <div className="mt-3">
+                        <div className="mt-2.5">
                           <Progress value={item.progress || 0} />
                         </div>
                       </div>
-                      <ArrowUpRight size={13} className="text-muted" />
+                      <ArrowUpRight size={14} className="text-muted" aria-hidden="true" />
                     </Link>
                   ))}
                 </div>
@@ -283,6 +222,47 @@ async function DashboardOverview({ supabase, userId, profile }: {
             )}
           </div>
         )}
-    </>
+
+        <section aria-labelledby="recent-title">
+          <div className="border-b border-line pb-3">
+            <h2 id="recent-title" className="section-title">Recent daily assessments</h2>
+          </div>
+          {recentAttempts.length ? (
+            <div className="divided">
+              {recentAttempts.map((a: any, i: number) => (
+                <div key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3.5">
+                  <ClipboardCheck size={16} className="text-moss" aria-hidden="true" />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-semibold">Daily assessment</p>
+                    <p className="mt-0.5 text-[13px] text-muted">
+                      {a.attempt_date} · {a.correct_count}/{a.total_count}{" "}
+                      correct
+                    </p>
+                  </div>
+                  <Badge
+                    tone={
+                      a.total_count && a.correct_count / a.total_count >= 0.7
+                        ? "good"
+                        : "neutral"
+                    }
+                  >
+                    {a.total_count
+                      ? Math.round((a.correct_count / a.total_count) * 100)
+                      : 0}
+                    %
+                  </Badge>
+                  <span className="w-16 text-right text-[13px] font-semibold text-forest">
+                    +{a.xp_earned} XP
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="py-5 text-sm text-muted">
+              Your activity will appear here after your first assessment.
+            </p>
+          )}
+        </section>
+    </div>
   );
 }

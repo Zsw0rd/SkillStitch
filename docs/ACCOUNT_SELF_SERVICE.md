@@ -4,6 +4,9 @@ The Account & privacy page (`/account`) is linked from learner and staff profile
 It provides a scoped application-data export and a recorded deletion-request
 workflow. It does not automatically erase an account or transfer staff access.
 Temporary demos cannot export or change a real account behind their demo session.
+Learners can review terms, grant or withdraw optional external AI processing, and
+open billing support from this screen. Withdrawal remains available while the
+workspace waits for renewed terms acceptance or external AI is disabled.
 
 ## Password recovery
 
@@ -63,7 +66,8 @@ provide a user ID or arbitrary table/column names.
 The JSON attachment includes the allowlisted profile, statistics, skill scores,
 roadmap, resource completions, courses, completed assessment history, private
 career reflections, practical drafts/submissions and feedback shared with this
-learner, saved insights, privacy request status, and the user's own/AI messages.
+learner, saved insights, privacy request status, acceptance and external AI
+preference records, and the user's own/AI messages.
 Mentor-authored chat messages, other learners, private staff moderation, operational
 ledgers/logs, authentication metadata, access/refresh tokens and credentials are
 excluded. The file explicitly describes these limits. It is not a complete

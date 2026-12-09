@@ -2,12 +2,10 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import { createClient as createBrowserClient } from "@/lib/supabase/browser";
-import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/toast/bus";
-import { motion, AnimatePresence } from "framer-motion";
-import { Send, User, GraduationCap, MessageCircle, Trash2 } from "lucide-react";
+import { Send, User, GraduationCap, Trash2 } from "lucide-react";
 
 interface Message {
   id?: string;
@@ -311,142 +309,165 @@ export function MentorChatPanel({
     students.find((s) => s.id === selectedStudent)?.name || "Student";
 
   return (
-    <div className="max-w-6xl mx-auto">
-      <h1 className="page-title flex items-center gap-2">
-        <MessageCircle className="w-6 h-6 text-sky" />
-        Conversations that move things forward.
-      </h1>
-      <p className="text-sm text-muted mt-1">
-        A dedicated space for your assigned learners.
-      </p>
+    <div className="mx-auto max-w-6xl">
+      <header className="page-header">
+        <div>
+          <h1 className="page-title">Conversations</h1>
+          <p className="page-description">
+            A dedicated space for your assigned learners.
+          </p>
+        </div>
+      </header>
 
-      <div className="mt-4 flex gap-4 flex-col md:flex-row">
-        <div className="md:w-56 flex md:flex-col gap-2 overflow-x-auto md:overflow-visible shrink-0">
+      <div className="flex flex-col gap-4 md:flex-row">
+        <nav
+          aria-label="Assigned learners"
+          className="flex shrink-0 gap-2 overflow-x-auto md:w-60 md:flex-col md:overflow-visible"
+        >
           {students.map((s) => (
             <button
               key={s.id}
               onClick={() => loadStudentChat(s.id)}
               disabled={sending}
               aria-pressed={selectedStudent === s.id}
-              className={`whitespace-nowrap text-left rounded-xl px-3 py-2.5 text-sm transition disabled:opacity-60 disabled:cursor-wait ${selectedStudent === s.id ? "bg-indigo-500/10 border border-indigo-500/20 text-ink" : "bg-paper-soft border border-line text-muted hover:bg-paper-soft"}`}
+              className={`min-h-11 whitespace-nowrap rounded-xl border px-3 py-2.5 text-left text-sm transition disabled:cursor-wait disabled:opacity-60 ${selectedStudent === s.id ? "border-forest bg-sage-soft font-semibold text-ink" : "border-line bg-surface text-muted hover:bg-paper-soft hover:text-ink"}`}
             >
-              <div className="flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 shrink-0" />
+              <span className="flex items-center gap-2">
+                <GraduationCap className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="truncate">{s.name}</span>
-              </div>
+              </span>
             </button>
           ))}
           {students.length === 0 && (
-            <div className="text-xs text-muted p-2">No students assigned</div>
+            <p className="p-2 text-[13px] text-muted">No students assigned</p>
           )}
-        </div>
+        </nav>
 
-        <Card className="flex-1 bg-surface overflow-hidden">
-          <CardContent className="p-0">
-            <div className="px-4 py-3 border-b border-line flex items-center justify-between">
-              <div className="text-sm font-medium">{studentName}</div>
-              {conversationId && messages.length > 0 && !clearPending && (
+        <section
+          aria-label={`Conversation with ${studentName}`}
+          className="panel flex min-w-0 flex-1 flex-col overflow-hidden"
+        >
+          <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+            <h2 className="truncate text-sm font-semibold text-ink">
+              {studentName}
+            </h2>
+            {conversationId && messages.length > 0 && !clearPending && (
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={requestClearChat}
+                className="gap-1.5 text-rust"
+              >
+                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                Clear
+              </Button>
+            )}
+          </div>
+
+          {clearPending && !clearRequestedByMe && (
+            <div className="callout mx-4 mt-3 flex-col" data-tone="warning">
+              <p>Student has requested to clear this chat.</p>
+              <div className="flex gap-2">
                 <Button
-                  variant="soft"
-                  onClick={requestClearChat}
-                  className="text-xs gap-1 text-rust"
+                  variant="danger"
+                  size="sm"
+                  onClick={() => respondClearChat(true)}
                 >
-                  <Trash2 className="w-3 h-3" />
-                  Clear
+                  Accept & Clear
                 </Button>
-              )}
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => respondClearChat(false)}
+                >
+                  Reject
+                </Button>
+              </div>
             </div>
+          )}
 
-            {clearPending && !clearRequestedByMe && (
-              <div className="mx-4 mt-3 rounded-xl border border-amber-500/20 bg-amber-500/10 p-3">
-                <p className="text-sm text-amber-800">
-                  Student has requested to clear this chat.
-                </p>
-                <div className="mt-2 flex gap-2">
-                  <Button
-                    onClick={() => respondClearChat(true)}
-                    className="text-xs bg-rose-500/20 text-rust hover:bg-rose-500/30"
-                  >
-                    Accept & Clear
-                  </Button>
-                  <Button
-                    variant="soft"
-                    onClick={() => respondClearChat(false)}
-                    className="text-xs"
-                  >
-                    Reject
-                  </Button>
-                </div>
+          {clearPending && clearRequestedByMe && (
+            <p className="callout mx-4 mt-3" data-tone="warning" role="status">
+              Waiting for student to accept clear request...
+            </p>
+          )}
+
+          <div
+            className="h-[55vh] min-h-72 space-y-3 overflow-y-auto p-4"
+            role="log"
+            aria-label="Messages"
+          >
+            {messages.length === 0 && (
+              <div className="flex h-full items-center justify-center text-center text-sm text-muted">
+                {selectedStudent
+                  ? "No messages yet. Send the first message to start the chat."
+                  : "No students assigned."}
               </div>
             )}
 
-            {clearPending && clearRequestedByMe && (
-              <div className="mx-4 mt-3 rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-sm text-amber-800">
-                Waiting for student to accept clear request...
-              </div>
-            )}
-
-            <div className="h-[50vh] overflow-y-auto p-4 space-y-3">
-              {messages.length === 0 && (
-                <div className="flex items-center justify-center h-full text-sm text-muted">
-                  {selectedStudent
-                    ? "No messages yet. Send the first message to start the chat."
-                    : "No students assigned."}
-                </div>
-              )}
-
-              <AnimatePresence initial={false}>
-                {messages.map((m, i) => (
-                  <motion.div
-                    key={m.id || `${i}-${m.created_at}`}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className={`flex gap-2 ${m.sender_role === "mentor" ? "flex-row-reverse" : ""}`}
+            {messages.map((m, i) => {
+              const mine = m.sender_role === "mentor";
+              return (
+                <div
+                  key={m.id || `${i}-${m.created_at}`}
+                  className={`flex gap-2 ${mine ? "flex-row-reverse" : ""}`}
+                >
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border ${mine ? "border-forest bg-forest text-white" : "border-line bg-paper-soft text-forest"}`}
                   >
+                    {mine ? (
+                      <User className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                    )}
+                    <span className="sr-only">{mine ? "You" : studentName}</span>
+                  </span>
+                  <div className="max-w-[78%]">
                     <div
-                      className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${m.sender_role === "mentor" ? "bg-indigo-500/10 border border-indigo-500/20" : "bg-emerald-500/10 border border-emerald-500/20"}`}
-                    >
-                      {m.sender_role === "mentor" ? (
-                        <User className="w-3.5 h-3.5 text-sky" />
-                      ) : (
-                        <GraduationCap className="w-3.5 h-3.5 text-forest" />
-                      )}
-                    </div>
-                    <div
-                      className={`max-w-[75%] rounded-2xl px-3 py-2 text-sm ${m.sender_role === "mentor" ? "bg-indigo-500/10 border border-indigo-500/15 text-ink" : "bg-paper-soft border border-line text-muted"}`}
+                      className={`whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm leading-6 ${mine ? "bg-sage-soft text-ink" : "border border-line bg-paper-soft text-ink"}`}
                     >
                       {m.content}
                     </div>
-                  </motion.div>
-                ))}
-              </AnimatePresence>
+                    {m.created_at && (
+                      <p
+                        className={`mt-1 text-xs text-muted ${mine ? "text-right" : ""}`}
+                      >
+                        {new Date(m.created_at).toLocaleTimeString([], {
+                          hour: "numeric",
+                          minute: "2-digit",
+                        })}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
 
-              <div ref={bottomRef} />
-            </div>
+            <div ref={bottomRef} />
+          </div>
 
-            <div className="border-t border-line p-3">
-              <form onSubmit={sendMessage} className="flex gap-2">
-                <Input
-                  aria-label="Message to learner"
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder={`Message ${studentName}...`}
-                  disabled={sending || !selectedStudent}
-                  className="flex-1 text-sm"
-                  maxLength={2000}
-                />
-                <Button
-                  type="submit"
-                  aria-label="Send message to learner"
-                  disabled={sending || !input.trim() || !selectedStudent}
-                  className="px-3"
-                >
-                  <Send className="w-4 h-4" />
-                </Button>
-              </form>
-            </div>
-          </CardContent>
-        </Card>
+          <div className="border-t border-line bg-surface p-3">
+            <form onSubmit={sendMessage} className="flex gap-2">
+              <Input
+                aria-label="Message to learner"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder={`Message ${studentName}...`}
+                disabled={sending || !selectedStudent}
+                className="flex-1 text-sm"
+                maxLength={2000}
+              />
+              <Button
+                type="submit"
+                aria-label="Send message to learner"
+                disabled={sending || !input.trim() || !selectedStudent}
+                className="px-3"
+              >
+                <Send className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </form>
+          </div>
+        </section>
       </div>
     </div>
   );

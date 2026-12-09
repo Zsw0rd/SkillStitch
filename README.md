@@ -2,17 +2,25 @@
 
 [Live application](https://skillstitch.in)
 
-AI-powered skill-gap tracking platform built with Next.js + Supabase.
+SkillStitch is an independently operated educational technology platform based
+in Bengaluru, Karnataka, India. It is built with Next.js and Supabase.
+
+[Privacy](https://skillstitch.in/privacy) · [Terms](https://skillstitch.in/terms) ·
+[Refunds](https://skillstitch.in/refunds) · [Contact and grievances](https://skillstitch.in/contact)
+
+For support, privacy, billing and legal enquiries, email <hq@skillstitch.in>.
 
 Start with [current project status](docs/PROJECT_STATUS.md) for the production
 architecture, current follow-up scope and links to the maintained documentation.
 Older analysis/research documents are explicitly historical.
+See [legal and privacy release notes](docs/LEGAL_PRIVACY_RELEASE.md) for the policy
+review, operational procedures, and release requirements.
 
 It provides:
 - Adaptive daily tests and repeatable practice tests with shared request budgets
 - Role-based skill benchmarking and priority roadmap generation
 - Local-model course recommendations, question selection, and skill insights
-- Gemini mentor chatbot (the only remaining external AI feature)
+- Optional Gemini mentor chat, Sage model tools and AI chat moderation, subject to paid-provider setup and learner permission
 - Student/professional onboarding flows
 - Admin and mentor dashboards with chat moderation
 

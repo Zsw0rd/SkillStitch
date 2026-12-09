@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { AdminShell } from "@/components/AdminShell";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export default async function AdminFlaggedPage() {
@@ -35,58 +34,75 @@ export default async function AdminFlaggedPage() {
       role={adminUser.admin_role}
       displayName={adminUser.display_name || user.email || "Admin"}
     >
-      <div className="max-w-4xl mx-auto">
-        <h1 className="page-title">A little care for the conversation.</h1>
-        <p className="mt-2 text-sm text-muted">
-          {(flagged || []).length} messages flagged by AI moderation
-        </p>
+      <div className="mx-auto max-w-5xl">
+        <header className="page-header">
+          <div>
+            <h1 className="page-title">Flagged conversations</h1>
+            <p className="page-description">
+              Messages held for review by AI moderation. Showing the most
+              recent 50.
+            </p>
+          </div>
+          <Badge tone={(flagged || []).length > 0 ? "warn" : "good"}>
+            {(flagged || []).length} flagged
+          </Badge>
+        </header>
 
-        <div className="mt-6 space-y-3">
-          {(flagged || []).map((m: any) => {
-            const conv = m.chat_conversations;
-            const userName =
-              conv?.profiles?.full_name ||
-              conv?.profiles?.email ||
-              "Unknown user";
-
-            return (
-              <Card key={m.id} className="bg-paper-soft border-rose-500/10">
-                <CardContent className="p-4">
-                  <div className="flex items-start gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-xs font-bold text-rust shrink-0 mt-0.5">
-                      !
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium">{userName}</span>
-                        <Badge tone="warn" className="text-[10px]">
-                          {m.sender_role}
-                        </Badge>
-                        <span className="text-[10px] text-muted">
-                          {new Date(m.created_at).toLocaleString()}
-                        </span>
-                      </div>
-                      <div className="mt-1 text-sm text-muted leading-relaxed">
+        {(flagged || []).length > 0 ? (
+          <div className="panel overflow-x-auto">
+            <table className="data-table min-w-[720px]">
+              <thead>
+                <tr>
+                  <th scope="col">Learner</th>
+                  <th scope="col">Sender</th>
+                  <th scope="col">Message</th>
+                  <th scope="col">Reason</th>
+                  <th scope="col">Flagged</th>
+                </tr>
+              </thead>
+              <tbody>
+                {(flagged || []).map((m: any) => {
+                  const conv = m.chat_conversations;
+                  const userName =
+                    conv?.profiles?.full_name ||
+                    conv?.profiles?.email ||
+                    "Unknown user";
+                  return (
+                    <tr key={m.id} className="align-top">
+                      <td className="font-semibold text-ink">{userName}</td>
+                      <td>
+                        <Badge tone="warn">{m.sender_role}</Badge>
+                      </td>
+                      <td className="max-w-md whitespace-pre-wrap break-words leading-6 text-muted">
                         {m.content}
-                      </div>
-                      {m.flag_reason && (
-                        <div className="mt-2 text-xs text-rust bg-rose-500/5 rounded-lg px-3 py-1.5 border border-rose-500/10">
-                          Reason: {m.flag_reason}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
-
-          {(flagged || []).length === 0 && (
-            <div className="rounded-2xl border border-line bg-paper-soft p-8 text-center text-sm text-muted">
-              No messages need review right now.
+                      </td>
+                      <td>
+                        {m.flag_reason ? (
+                          <span className="text-rust">
+                            <span className="sr-only">Reason: </span>
+                            {m.flag_reason}
+                          </span>
+                        ) : (
+                          <span className="text-muted">No reason recorded</span>
+                        )}
+                      </td>
+                      <td className="whitespace-nowrap text-muted">
+                        {new Date(m.created_at).toLocaleString()}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        ) : (
+          <div className="panel">
+            <div className="empty-state">
+              <h3>All clear</h3>
+              <p>No messages need review right now.</p>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </AdminShell>
   );

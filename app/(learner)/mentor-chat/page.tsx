@@ -1,12 +1,19 @@
 import { redirect } from "next/navigation";
 import { getLearnerSession } from "@/lib/supabase/learner";
+import { agentAllowedForUser, agentFeatureEnabled, isDemoClient } from "@/lib/agent/config";
+import { confirmedGeminiKey } from "@/lib/ai/privacy";
+import { externalAiConsent } from "@/lib/legalAccount";
 import { MentorChatUI } from "./ui";
 
 export default async function MentorChatPage() {
     const { client: supabase, user } = await getLearnerSession();
     if (!user) redirect("/auth/login");
+    const demo = isDemoClient(supabase) || Boolean(user.is_anonymous);
+    const externalAiAvailable = !demo && Boolean(confirmedGeminiKey());
+    const sageCommandsAvailable = !demo && agentFeatureEnabled() && agentAllowedForUser(user.id);
 
-    const [{ data: aiConversations }, { data: assignmentRows }] = await Promise.all([
+    const [aiConsent, { data: aiConversations }, { data: assignmentRows }] = await Promise.all([
+        externalAiAvailable ? externalAiConsent(supabase, user.id).catch(() => false) : false,
         supabase.from("chat_conversations")
             .select("id")
             .eq("user_id", user.id)
@@ -105,6 +112,9 @@ export default async function MentorChatPage() {
             mentorInfo={mentorInfo}
             initialHumanMessages={humanMessages}
             initialHumanConversationId={humanConvId}
+            externalAiAvailable={externalAiAvailable}
+            aiConsent={aiConsent}
+            sageCommandsAvailable={sageCommandsAvailable}
         />
     );
 }

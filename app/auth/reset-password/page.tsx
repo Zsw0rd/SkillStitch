@@ -15,6 +15,6 @@ export default async function ResetPasswordPage() {
   const grant = (await cookies()).get(RECOVERY_COOKIE)?.value;
   const allowed = !error && user && session && validRecoveryGrant(grant, user.id, session.access_token);
   return <AuthFrame><section><p className="eyebrow mb-4">Account recovery</p><h1>{allowed ? "Choose a fresh password." : "Start with a fresh reset link."}</h1>
-    {allowed ? <ResetPasswordForm /> : <><p className="mt-4 text-sm leading-7 text-muted">This reset session is missing, expired, or belongs to a different sign-in. Request another link and open it in the browser where you requested it.</p><Link href="/auth/forgot-password" className="primary-link mt-7">Request a reset link →</Link></>}
+    {allowed ? <ResetPasswordForm /> : <><p className="callout mt-6" data-tone="warning">This reset session is missing, expired, or belongs to a different sign-in. Request another link and open it in the browser where you requested it.</p><Link href="/auth/forgot-password" className="primary-link mt-8">Request a reset link →</Link></>}
   </section></AuthFrame>;
 }

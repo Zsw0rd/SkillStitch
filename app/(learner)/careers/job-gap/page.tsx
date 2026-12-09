@@ -29,7 +29,7 @@ export default async function JobPreparationPage({ searchParams }: {
   });
   if (!access || !canUseProFeatures(client, access)) return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <h1 className="page-title">Job preparation</h1>
+      <header className="page-header !mb-0"><div><h1 className="page-title">Job preparation</h1><p className="page-description">Compare a job posting with your skills, then use the matches to prepare for an interview.</p></div></header>
       <SubscriptionUpgrade description="Compare a job description with your skills and rehearse interview answers with StitchUp." unavailable={!access} />
     </div>
   );

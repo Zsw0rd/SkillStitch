@@ -72,19 +72,19 @@ function AdminLoginForm() {
     <section>
       <p className="eyebrow mb-4">Staff desk</p>
       <h1>Welcome to the desk.</h1>
-      <p className="mt-3 text-sm text-muted leading-7">
+      <p className="mt-3 text-[15px] leading-7 text-muted">
         Sign in to support your learners and keep things moving.
       </p>
       {sp.get("error") && (
         <p
           role="alert"
-          className="mt-5 rounded-xl border border-rust/20 bg-rust/5 p-4 text-xs leading-6 text-rust"
+          className="callout mt-5" data-tone="danger"
         >
           {AUTH_ERRORS[sp.get("error")!] || AUTH_ERRORS.oauth_failed}
         </p>
       )}
       <GoogleSignInButton next={next} staff disabled={busy} />
-      <form onSubmit={onLogin} className="mt-6 space-y-5" aria-busy={busy}>
+      <form onSubmit={onLogin} className="mt-7 space-y-5" aria-busy={busy}>
         <div className="space-y-2">
           <Label htmlFor="email">Email address</Label>
           <Input
@@ -114,7 +114,7 @@ function AdminLoginForm() {
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-2 top-2 p-2 text-muted"
+              className="absolute right-1 top-1 inline-flex h-10 w-10 items-center justify-center rounded-lg text-muted transition hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest/40"
             >
               {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
             </button>
@@ -131,7 +131,7 @@ function AdminLoginForm() {
           )}
         </Button>
       </form>
-      <div className="mt-7 border-t border-line pt-6 text-xs text-muted leading-6">
+      <div className="mt-8 border-t border-line pt-6 text-sm leading-6 text-muted">
         <Link href="/auth/login" className="section-link">
           Back to learner sign in <ArrowRight size={12} />
         </Link>
@@ -144,7 +144,7 @@ export default function AdminLoginPage() {
     <AuthFrame staff>
       <Suspense
         fallback={
-          <p className="text-sm text-muted" role="status">
+          <p className="text-[15px] text-muted" role="status">
             Preparing your workspace…
           </p>
         }

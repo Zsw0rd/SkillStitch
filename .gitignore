@@ -52,6 +52,9 @@ playwright-report/
 
 # Misc
 *.pem
+agent.md
+# Private local account exports and database backups.
+/backup/
 
 # Local ML runtime, downloaded sources, and generated checkpoints
 .venv-ml/

@@ -19,7 +19,7 @@ export default async function AdminProfilePage() {
 
     return (
         <AdminShell role={adminRow.admin_role} displayName={adminRow.display_name || user.email || "Admin"}>
-            <div className="mb-6 flex flex-wrap gap-5"><Link href="/account" className="secondary-link">Account & privacy ↗</Link>{["admin", "super_admin"].includes(adminRow.admin_role) && <Link href="/admin/account-requests" className="secondary-link">Account requests ↗</Link>}</div>
+            <div className="mx-auto mb-6 flex max-w-2xl flex-wrap gap-3"><Link href="/account" className="secondary-link">Account & privacy ↗</Link>{["admin", "super_admin"].includes(adminRow.admin_role) && <Link href="/admin/account-requests" className="secondary-link">Account requests ↗</Link>}</div>
             <AdminProfileEditor
                 userId={user.id}
                 email={user.email || ""}

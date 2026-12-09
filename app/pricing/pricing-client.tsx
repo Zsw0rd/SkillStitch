@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Check, Sparkles } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Check, Minus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { BillingPolicyLinks } from "@/components/BillingPolicyLinks";
+import { loadRazorpayCheckout } from "@/lib/razorpayCheckout";
+import { formatPlanPrice, subscriptionPlans } from "@/lib/subscriptionPlans";
+import { LEGAL } from "@/lib/legal";
 
 type BillingStatus = {
   tier: "free" | "pro";
@@ -20,14 +26,13 @@ type PricingCheckoutOptions = {
   modal: { ondismiss: () => void }; theme: { color: string };
 };
 
-const SCRIPT = "https://checkout.razorpay.com/v1/checkout.js";
 const freeFeatures = [
   ["resume-analysis", "Résumé analysis"], ["basic-skill-gap", "Basic skill gap analysis"],
   ["one-roadmap", "One active roadmap"], ["daily-assessments", "Daily assessments"],
   ["basic-tracking", "Basic progress tracking"], ["limited-sage", "Limited Sage access"],
   ["selected-projects", "Selected practical projects"],
 ];
-const proFeatures = [
+const stitchUpFeatures = [
   ["saved-roadmaps", "Multiple saved roadmaps"], ["advanced-assessments", "Advanced assessments"],
   ["job-matching", "Actual job description matching"], ["sage-limits", "Higher Sage limits"],
   ["advanced-practical", "Advanced practical projects"], ["passport-download", "Downloadable Skill Passport"],
@@ -42,25 +47,12 @@ function formatDate(value: string | null) {
   const date = new Date(value);
   return Number.isNaN(date.valueOf()) ? "" : new Intl.DateTimeFormat("en-IN", { dateStyle: "long" }).format(date);
 }
-function addCheckoutScript() {
-  if (window.Razorpay) return Promise.resolve();
-  return new Promise<void>((resolve, reject) => {
-    let script = document.querySelector<HTMLScriptElement>(`script[src="${SCRIPT}"]`);
-    const created = !script;
-    if (!script) { script = document.createElement("script"); script.src = SCRIPT; script.async = true; }
-    const fail = () => {
-      script.remove();
-      reject(new Error("Razorpay Checkout could not load. Check your connection and try again."));
-    };
-    const done = () => window.Razorpay ? resolve() : fail();
-    script.addEventListener("load", done, { once: true });
-    script.addEventListener("error", fail, { once: true });
-    if (created) document.head.appendChild(script);
-    if (window.Razorpay) done();
-  });
-}
-
-export function PricingClient() {
+const yearlySaving = subscriptionPlans.monthly.amount * 12 - subscriptionPlans.yearly.amount;
+const savingLabel = yearlySaving > 0
+  ? new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(yearlySaving / 100)
+  : "";
+export function PricingClient({ publicCheckoutMode }: { publicCheckoutMode: BillingStatus["mode"] }) {
+  const router = useRouter();
   const [interval, setInterval] = useState<"monthly" | "yearly">("yearly");
   const [status, setStatus] = useState<BillingStatus | null>(null);
   const [signedIn, setSignedIn] = useState(false);
@@ -106,7 +98,7 @@ export function PricingClient() {
         // Keep the exact Checkout result so a delayed provider update can be retried
         // without opening another mandate or losing its confirmation signature.
         setRetryPayment(payment);
-        setMessage("Your payment authorization was received. StitchUp access is still being confirmed; refresh status or retry this confirmation shortly.");
+        setMessage("Your payment authorization was received. StitchUp access is still being confirmed. Refresh status or retry confirmation shortly.");
       }
     } catch (failure) {
       setRetryPayment(payment);
@@ -127,10 +119,14 @@ export function PricingClient() {
     try {
       const response = await fetch("/api/billing/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ interval }) });
       const body = await responseBody(response);
+      if (response.status === 403 && body.code === "terms_required") {
+        router.push("/auth/accept-terms?next=%2Fpricing");
+        return;
+      }
       if (response.status === 409) await refreshStatus();
       if (!response.ok || !body.subscriptionId || !body.keyId) throw new Error(body.error || "Subscription checkout could not be started.");
       setStatus(previous => previous && { ...previous, status: "created", interval });
-      await addCheckoutScript();
+      await loadRazorpayCheckout();
       const Razorpay = window.Razorpay;
       if (!Razorpay) throw new Error("Razorpay Checkout is unavailable. Refresh and try again.");
       const SubscriptionCheckout = Razorpay as unknown as new (options: PricingCheckoutOptions) => { open: () => void; on: (event: "payment.failed", cb: (failure: { error?: { description?: string } }) => void) => void };
@@ -177,81 +173,111 @@ export function PricingClient() {
           ? "Cancellation scheduled. StitchUp stays available through the end of your current billing period."
           : "Cancellation scheduled. No further renewal is planned."
         : billing.tier === "pro"
-          ? `Subscription cancelled. Your StitchUp access remains${formatDate(billing.currentPeriodEnd) ? ` through ${formatDate(billing.currentPeriodEnd)}` : " for the current paid period"}; no further renewal is planned.`
+          ? `Subscription cancelled. Your StitchUp access remains${formatDate(billing.currentPeriodEnd) ? ` through ${formatDate(billing.currentPeriodEnd)}` : " for the current paid period"}. No further renewal is planned.`
         : "The open subscription has been cancelled. No future paid period will start.");
     } catch (failure) { setError(failure instanceof Error ? failure.message : "Cancellation could not be scheduled."); }
     finally { setBusy(false); }
   }
 
-  const currentPro = status?.tier === "pro";
+  const hasStitchUp = status?.tier === "pro";
   const terminalStatuses = ["cancelled", "completed", "expired"];
   const hasOpenMandate = !!status?.status && !terminalStatuses.includes(status.status);
   const periodLabel = status?.cancelAtPeriodEnd || !hasOpenMandate ? "StitchUp access ends" : "Current paid period ends";
   const periodDate = formatDate(status?.currentPeriodEnd || null);
   const canCancelMandate = hasOpenMandate && status?.status !== "created" && status?.status !== "creating" && !status?.cancelAtPeriodEnd;
-  const canStartCheckout = !currentPro && (!hasOpenMandate || status?.status === "created");
+  const canStartCheckout = !hasStitchUp && (!hasOpenMandate || status?.status === "created");
   const pendingInterval = status?.status === "created" ? status.interval : null;
+  const checkoutMode = status ? (status.checkoutEnabled ? status.mode : null) : publicCheckoutMode;
 
   return <section className="pricing-wrap">
     <header className="pricing-heading">
-      <p className="eyebrow">A plan for every next step</p>
+      <p className="eyebrow">Plans and pricing</p>
       <h1>Grow at your pace.</h1>
       <p>Start with the essentials, then unlock more ways to build practical skills and show your progress.</p>
     </header>
 
     {loading && <p className="subscription-status" role="status">Checking your plan…</p>}
     {!loading && signedIn && status && <div className="subscription-status" role="status">
-      <strong>{currentPro ? "StitchUp" : "SkillStitch Free"}</strong>
-      {hasOpenMandate && status.status && <> · {status.status.replaceAll("_", " ")}</>}
+      <strong>{hasStitchUp ? "StitchUp" : "SkillStitch Free"}</strong>
+      {hasOpenMandate && status.status && <> · {status.status === "created" ? "Checkout open" : status.status.replaceAll("_", " ")}</>}
       {status.mode === "test" && <> · test mode</>}
-      {currentPro && periodDate && <><br />{periodLabel}: <strong>{periodDate}</strong></>}
-      {!currentPro && status.status === "expired" && periodDate && <><br />StitchUp access expired.</>}
-      {canCancelMandate && <button type="button" onClick={() => setCancelConfirm((value) => !value)}>Cancel subscription</button>}
-      {hasOpenMandate && !currentPro && !retryPayment && <button type="button" disabled={busy} onClick={() => void refreshBillingStatus()}>Refresh status</button>}
+      {hasStitchUp && periodDate && <><br />{periodLabel}: <strong>{periodDate}</strong></>}
+      {!hasStitchUp && status.status === "expired" && periodDate && <><br />StitchUp access expired.</>}
+      {canCancelMandate && <button type="button" className="status-action" data-tone="danger" onClick={() => setCancelConfirm((value) => !value)}>Cancel subscription</button>}
+      {hasOpenMandate && !hasStitchUp && !retryPayment && <button type="button" className="status-action" disabled={busy} onClick={() => void refreshBillingStatus()}>Refresh status</button>}
       {status.cancelAtPeriodEnd && <><br />Cancellation is scheduled; no further renewal is planned.</>}
-      {cancelConfirm && <div className="mt-3 rounded-xl border border-rust/20 bg-white p-4 text-ink">
-        <p className="font-semibold">Cancel this subscription?</p>
-        <p className="mt-1 text-muted">{currentPro ? `Your StitchUp features stay available${periodDate ? ` through ${periodDate}` : " until your current period ends"}. You will not be charged for another period.` : "This stops the open subscription from renewing or starting future paid periods. Any payment currently being processed may still need to settle."}</p>
-        <div className="mt-3 flex flex-wrap gap-3"><button type="button" className="rounded-lg bg-rust px-4 py-2 text-[11px] font-bold text-white disabled:opacity-50" disabled={busy} onClick={() => void cancelAtEnd()}>{busy ? "Scheduling…" : "Confirm cancellation"}</button><button type="button" className="rounded-lg border border-line px-4 py-2 text-[11px] font-bold" onClick={() => setCancelConfirm(false)}>Keep StitchUp</button></div>
+      {cancelConfirm && <div className="cancel-panel">
+        <p>Cancel this subscription?</p>
+        <p>{hasStitchUp ? `Your StitchUp features stay available${periodDate ? ` through ${periodDate}` : " until your current paid period ends"}. Cancellation stops future renewals once confirmed.` : "Cancellation stops the open subscription from renewing or starting future paid periods once confirmed."} Any payment already in progress may still settle.</p>
+        <div className="mt-4 flex flex-wrap gap-3"><Button variant="danger" size="sm" className="!min-h-11" disabled={busy} onClick={() => void cancelAtEnd()}>{busy ? "Scheduling…" : "Confirm cancellation"}</Button><Button variant="secondary" size="sm" className="!min-h-11" onClick={() => setCancelConfirm(false)}>Keep StitchUp</Button></div>
       </div>}
     </div>}
 
-    <div className="billing-switch" aria-label="Billing interval">
-      <button type="button" aria-pressed={interval === "monthly"} disabled={busy || loading} onClick={() => setInterval("monthly")}>Monthly</button>
-      <button type="button" aria-pressed={interval === "yearly"} disabled={busy || loading} onClick={() => setInterval("yearly")}>Yearly <small aria-hidden="true">Save 37%</small></button>
+    <div className="billing-switch-wrap">
+      <div className="billing-switch" role="group" aria-label="Billing interval">
+        <button type="button" aria-pressed={interval === "monthly"} disabled={busy || loading} onClick={() => setInterval("monthly")}>Monthly</button>
+        <button type="button" aria-pressed={interval === "yearly"} disabled={busy || loading} onClick={() => setInterval("yearly")}>Yearly</button>
+      </div>
+      <p className="billing-saving">{interval === "yearly" && savingLabel ? `Paying yearly costs ${savingLabel} less than twelve monthly payments.` : "\u00a0"}</p>
     </div>
 
     <div className="pricing-cards">
       <article className="plan-card" aria-labelledby="free-plan">
         <h2 className="plan-name" id="free-plan">Free</h2>
         <p className="plan-note">A thoughtful foundation for your next move.</p>
-        <div className="plan-price"><strong>₹0</strong><span>/ forever</span></div>
+        <div className="plan-price"><strong>₹0</strong></div>
         <p className="plan-billing-note">No card required</p>
-        <Link className="plan-action flex items-center justify-center" href={signedIn ? "/dashboard" : "/auth/signup"}>{currentPro ? "Included with StitchUp" : signedIn ? "Your current plan" : "Get started free"}</Link>
+        <Link className="plan-action flex items-center justify-center" href={signedIn ? "/dashboard" : "/auth/signup"}>{hasStitchUp ? "Included with StitchUp" : signedIn ? "Your current plan" : "Get started free"}</Link>
         <h3>Everything you need to begin</h3>
-        <ul className="plan-list">{freeFeatures.map(([id, text]) => <li id={id} key={id}><Check size={14} />{text}</li>)}</ul>
+        <ul className="plan-list">{freeFeatures.map(([id, text]) => <li id={id} key={id}><Check size={16} aria-hidden="true" />{text}</li>)}</ul>
       </article>
       <article className="plan-card pro" aria-labelledby="pro-plan">
-        <span className="plan-ribbon"><Sparkles size={11} className="inline mr-1" />More room to grow</span>
         <h2 className="plan-name" id="pro-plan">StitchUp</h2>
         <p className="plan-note">More depth, practice, and proof of your progress.</p>
-        <div className="plan-price"><strong>{interval === "monthly" ? "₹199" : "₹1,499"}</strong><span>/{interval === "monthly" ? "month" : "year"}</span></div>
-        <p id="stitchup-billing-note" className="plan-billing-note">
-          {status?.mode === "test" ? "Razorpay Test Mode. No real money is charged." : interval === "yearly" ? "Billed annually · auto-renews" : "Billed monthly · auto-renews"}
+        <div className="plan-price"><strong>{formatPlanPrice(interval)}</strong><span>/{interval === "monthly" ? "month" : "year"}</span></div>
+        <p id="pro-billing-note" className="plan-billing-note">
+          {checkoutMode === "test" && <><strong>Razorpay Test Mode.</strong> No real money is charged. </>}
+          {checkoutMode === "live" && <>Renews {interval === "yearly" ? "yearly" : "monthly"} after you authorize recurring payments in Razorpay. </>}
+          {!checkoutMode && "New subscriptions are currently unavailable. "}
+          StitchUp access starts after payment verification.
           {pendingInterval && pendingInterval !== interval && " Continuing will close your earlier unpaid checkout."}
         </p>
-        <button className="plan-action" aria-describedby="stitchup-billing-note" type="button" onClick={() => void subscribe()} disabled={busy || loading || !!retryPayment || (signedIn && (!status?.checkoutEnabled || !canStartCheckout))}>
-          {busy ? "One moment…" : currentPro ? "You’re on StitchUp" : hasOpenMandate && status?.status !== "created" ? "Subscription in progress" : signedIn && !status?.checkoutEnabled ? "Checkout unavailable" : pendingInterval === interval ? "Resume checkout" : signedIn ? "Continue to Razorpay" : "Choose StitchUp"}
+        <BillingPolicyLinks />
+        <button aria-describedby="pro-billing-note" className="plan-action" type="button" onClick={() => void subscribe()} disabled={busy || loading || !!retryPayment || !checkoutMode || !canStartCheckout}>
+          {busy ? "One moment…" : hasStitchUp ? "You’re on StitchUp" : hasOpenMandate && status?.status !== "created" ? "Subscription in progress" : !checkoutMode ? "Checkout unavailable" : pendingInterval === interval ? "Resume checkout" : signedIn ? "Continue to Razorpay" : "Sign in to choose StitchUp"}
         </button>
         <h3>Everything in Free, plus</h3>
-        <ul className="plan-list">{proFeatures.map(([id, text]) => <li id={id} key={id}><Check size={14} />{text}</li>)}</ul>
-        <div className="pro-details" id="pro-tools"><h3>StitchUp tools</h3><ul className="plan-list"><li><Check size={14} /><Link href="/roadmap/saved" className="underline underline-offset-2">Saved roadmaps</Link></li><li><Check size={14} /><Link href="/careers/job-gap?section=interview#interview" className="underline underline-offset-2">Job preparation</Link></li><li><Check size={14} /><Link href="/progress#assessment-comparison" className="underline underline-offset-2">30-day accuracy comparison</Link></li></ul></div>
+        <ul className="plan-list">{stitchUpFeatures.map(([id, text]) => <li id={id} key={id}><Check size={16} aria-hidden="true" />{text}</li>)}</ul>
+        <div className="pro-details" id="pro-tools"><h3>StitchUp tools</h3><ul className="plan-list"><li><Check size={16} aria-hidden="true" /><Link href="/roadmap/saved">Saved roadmaps</Link></li><li><Check size={16} aria-hidden="true" /><Link href="/careers/job-gap?section=interview#interview">Job preparation</Link></li><li><Check size={16} aria-hidden="true" /><Link href="/progress#assessment-comparison">30-day accuracy comparison</Link></li></ul></div>
       </article>
     </div>
     {error && <p className="pricing-feedback error" role="alert">{error}</p>}
     {message && <p className="pricing-feedback success" role="status">{message}</p>}
-    {retryPayment && <div className="pricing-feedback success flex flex-wrap items-center justify-between gap-3"><span>Retry confirmation with the same payment details.</span><div className="flex gap-2"><button className="rounded-lg border border-forest/20 px-3 py-2 font-semibold" type="button" disabled={busy} onClick={() => void refreshBillingStatus()}>Refresh status</button><button className="rounded-lg bg-forest px-3 py-2 font-semibold text-white" type="button" disabled={busy} onClick={() => void confirmPayment(retryPayment)}>{busy ? "Confirming…" : "Retry confirmation"}</button></div></div>}
-    {signedIn && status && !status.checkoutEnabled && !currentPro && <p className="pricing-feedback error" role="status">StitchUp checkout is being set up. Your Free plan remains available.</p>}
-    <p className="mx-auto mt-6 max-w-2xl text-center text-[10px] leading-6 text-muted">Secure subscription checkout is handled by Razorpay. You can cancel any time; cancellation takes effect at the end of the paid period.</p>
+    {retryPayment && <div className="pricing-feedback success flex flex-wrap items-center justify-between gap-3"><span>Retry confirmation with the same payment details.</span><div className="flex gap-2"><Button variant="secondary" size="sm" className="!min-h-11" disabled={busy} onClick={() => void refreshBillingStatus()}>Refresh status</Button><Button size="sm" className="!min-h-11" disabled={busy} onClick={() => void confirmPayment(retryPayment)}>{busy ? "Confirming…" : "Retry confirmation"}</Button></div></div>}
+    <p className="pricing-note">Manage cancellation here. When you cancel an active paid subscription, access continues until the verified paid period ends.</p>
+
+    <section className="pricing-section" aria-labelledby="compare-title">
+      <h2 id="compare-title">Compare the plans</h2>
+      <p>StitchUp includes everything in Free, plus the features below.</p>
+      <table className="compare-table">
+        <caption className="sr-only">Features included in Free and StitchUp</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col" className="col-plan">Free</th><th scope="col" className="col-plan col-pro">StitchUp</th></tr></thead>
+        <tbody>
+          <tr className="compare-group"><th scope="colgroup" colSpan={3}>In Free</th></tr>
+          {freeFeatures.map(([id, text]) => <tr key={id}><th scope="row">{text}</th><td><Check size={18} aria-hidden="true" /><span className="sr-only">Included</span></td><td className="col-pro"><Check size={18} aria-hidden="true" /><span className="sr-only">Included</span></td></tr>)}
+          <tr className="compare-group"><th scope="colgroup" colSpan={3}>Added with StitchUp</th></tr>
+          {stitchUpFeatures.map(([id, text]) => <tr key={id}><th scope="row">{text}</th><td><Minus size={18} aria-hidden="true" /><span className="sr-only">Not included</span></td><td className="col-pro"><Check size={18} aria-hidden="true" /><span className="sr-only">Included</span></td></tr>)}
+        </tbody>
+      </table>
+    </section>
+
+    <section className="pricing-section" aria-labelledby="faq-title">
+      <h2 id="faq-title">Good to know</h2>
+      <div className="faq">
+        <div><h3>What happens if I cancel?</h3><p>Cancellation stops future renewals. Your StitchUp features stay available through the end of the paid period you have already covered, then your account returns to Free.</p></div>
+        <div><h3>How many Sage messages do I get?</h3><p>Sage allows 10 messages per day on Free and 100 per day on StitchUp. The daily count resets at midnight UTC.</p></div>
+        <div><h3>How do refunds work?</h3><p>Ordinary cancellation does not automatically refund a paid period. For a duplicate payment, a wrong amount or a charge you did not authorize, see the <Link href={LEGAL.refunds.href}>Cancellation and Refund Policy</Link>.</p></div>
+      </div>
+    </section>
   </section>;
 }

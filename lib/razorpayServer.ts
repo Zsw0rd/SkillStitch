@@ -36,9 +36,9 @@ export async function readCheckoutJson(request: Request): Promise<unknown> {
   }
 }
 
-export async function checkoutUserId() {
-  const client = await createAuthServerClient();
-  const { data: { user }, error } = await client.auth.getUser();
+export async function checkoutUserId(client?: Awaited<ReturnType<typeof createAuthServerClient>>) {
+  const authClient = client ?? await createAuthServerClient();
+  const { data: { user }, error } = await authClient.auth.getUser();
   return !error && user && !user.is_anonymous ? user.id : null;
 }
 
