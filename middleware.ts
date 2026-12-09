@@ -4,7 +4,7 @@ import { LEARNER_PATHS, signInDestination } from "@/lib/auth/navigation";
 import { ACCEPT_TERMS_PATH, learnerTermsAccepted, termsAcceptancePath } from "@/lib/legalAccount";
 
 const AUTH_REDIRECT_PATHS = new Set(["/auth/login", "/auth/signup"]);
-const LEARNER_API = /^\/api\/(?:ai|assessments|careers|daily-test|practical|practice-test|resume|roadmap|skill-passport|agent\/(?:actions|notifications|state)|chat\/(?:send|mentor-send|student-conversation))(?:\/|$)/;
+const LEARNER_API = /^\/api\/(?:ai|assessments|careers|daily-test|practical|practice-test|roadmap|skill-passport|agent\/(?:actions|notifications|state)|chat\/(?:send|mentor-send|student-conversation))(?:\/|$)/;
 
 function needsSessionCheck(pathname: string) {
   return (
@@ -189,6 +189,9 @@ export const config = {
   runtime: "nodejs",
   matcher: [
     "/((?!api|_next/static|_next/image|favicon.ico|icon.svg|assets|fonts|google.svg).*)",
-    "/api/:path*",
+    // Resume uploads (up to 4 MB) bypass middleware: production builds lose large
+    // request bodies cloned through it. The route authenticates on its own and
+    // parsing saves nothing until the learner applies fields elsewhere.
+    "/api/((?!resume(?:/|$)).*)",
   ],
 };
