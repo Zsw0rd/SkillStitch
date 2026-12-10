@@ -1,0 +1,374 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "ml-operations",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Google Cloud: MLOps continuous delivery and automation pipelines",
+      "url": "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning"
+    },
+    {
+      "title": "MLflow documentation",
+      "url": "https://mlflow.org/docs/latest/index.html"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "ml-operations.lifecycle",
+      "name": "ML lifecycle and baselines",
+      "description": "Stages from data to deployment and monitoring, and why simple baselines come first.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "ml-operations.lifecycle.stages",
+          "statement": "Order the stages of an ML lifecycle and state what MLOps adds to each.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "ml-operations.lifecycle.baseline",
+          "statement": "Explain why a simple or rule-based baseline should precede a complex model.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.lifecycle.ci-cd-ct",
+          "statement": "Distinguish continuous integration, continuous delivery and continuous training for ML.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-operations.versioning",
+      "name": "Versioning and registries",
+      "description": "Tracking code, data, parameters and model versions so results can be reproduced.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "ml-operations.lifecycle"
+      ],
+      "objectives": [
+        {
+          "id": "ml-operations.versioning.version-data",
+          "statement": "Explain why training data is versioned alongside model code.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.versioning.registry",
+          "statement": "State what a model registry links to a model version and what registration alone does not establish.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.versioning.lineage",
+          "statement": "Identify which artefacts must be recorded to trace a deployed prediction to its model.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-operations.training-serving",
+      "name": "Training-serving consistency",
+      "description": "Avoiding skew between how features are computed in training and in production.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "ml-operations.versioning"
+      ],
+      "objectives": [
+        {
+          "id": "ml-operations.training-serving.skew",
+          "statement": "Identify training-serving skew when preprocessing differs between the two environments.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.training-serving.bundled-preprocessing",
+          "statement": "Explain why preprocessing must be versioned and deployed with model weights.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.training-serving.batch-online",
+          "statement": "Compare batch prediction and online serving requirements beyond the model file.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-operations.release-testing",
+      "name": "Evaluation gates and testing",
+      "description": "Validating candidates against baselines before release without tuning on the final evaluation set.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "ml-operations.versioning"
+      ],
+      "objectives": [
+        {
+          "id": "ml-operations.release-testing.release-gate",
+          "statement": "Choose what a release gate should compare a candidate model against.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.release-testing.eval-leak",
+          "statement": "Repair a process where a candidate is repeatedly tuned against the final evaluation set.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.release-testing.pipeline-ci",
+          "statement": "Describe what ML pipeline continuous integration should test, including data and schema checks.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-operations.deployment",
+      "name": "Deployment and rollout strategies",
+      "description": "Canary releases, shadow tests, rollback and latency measurement.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "ml-operations.release-testing",
+        "ml-operations.training-serving"
+      ],
+      "objectives": [
+        {
+          "id": "ml-operations.deployment.canary",
+          "statement": "Explain what a canary rollout supports and what signals decide promotion.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.deployment.rollback",
+          "statement": "Plan a rollback that restores compatible weights and preprocessing together.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.deployment.latency",
+          "statement": "Judge a latency report by whether it covers cold starts and real network conditions.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-operations.monitoring",
+      "name": "Monitoring and drift",
+      "description": "Detecting data drift, concept drift and degraded usefulness in production.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "ml-operations.deployment"
+      ],
+      "objectives": [
+        {
+          "id": "ml-operations.monitoring.data-drift",
+          "statement": "Define data drift and distinguish it from concept drift.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "ml-operations.monitoring.health-vs-quality",
+          "statement": "Explain why a healthy endpoint can still return poor answers and what extra monitoring is needed.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.monitoring.retraining-trigger",
+          "statement": "Decide a retraining cadence or trigger from observed drift and cost.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ml-operations.governance-privacy",
+      "name": "Privacy and governance in ML systems",
+      "description": "Logging, caching and data boundaries for sensitive requests.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "ml-operations.lifecycle"
+      ],
+      "objectives": [
+        {
+          "id": "ml-operations.governance-privacy.logging-risk",
+          "statement": "Identify the risk of logging raw prediction requests without a data policy.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.governance-privacy.cache-boundaries",
+          "statement": "Diagnose a boundary failure when private queries are stored in a shared cache.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ml-operations.governance-privacy.access-audit",
+          "statement": "Choose access controls and audit records for model and data artefacts.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

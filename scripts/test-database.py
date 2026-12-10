@@ -56,6 +56,7 @@ def main():
         db.execute((ROOT / "supabase/tests/sage_chat_privacy.sql").read_text(encoding="utf8"))
         print("PASS Sage chat privacy, provenance, moderation and human mentor messaging")
         db.execute((ROOT / "supabase/tests/legal_preferences.sql").read_text(encoding="utf8"))
+        db.execute((ROOT / "supabase/tests/learning_engine_v2.sql").read_text(encoding="utf8"))
         skill = str(db.execute("select id from public.skills order by name limit 1").fetchone()[0])
         learners = [str(uuid4()), str(uuid4())]
         for learner in learners:

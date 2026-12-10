@@ -1,0 +1,303 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "recruiting",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "SHRM: Recruitment and Selection toolkit",
+      "url": "https://www.shrm.org/topics-tools/tools/toolkits/managing-employee-recruitment-selection"
+    },
+    {
+      "title": "CIPD: Recruitment factsheet",
+      "url": "https://www.cipd.org/uk/knowledge/factsheets/recruitment-factsheet/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "recruiting.requirements",
+      "name": "Role Requirements and Job Design",
+      "description": "Define what the role needs.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "recruiting.requirements.analysis",
+          "statement": "Distinguish essential from desirable requirements in a role profile.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "recruiting.requirements.posting",
+          "statement": "Draft an inclusive, accurate job posting with clear responsibilities and requirements.",
+          "cognitive": "create",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recruiting.sourcing",
+      "name": "Sourcing and Attraction",
+      "description": "Find and attract suitable candidates.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "recruiting.requirements"
+      ],
+      "objectives": [
+        {
+          "id": "recruiting.sourcing.channels",
+          "statement": "Choose sourcing channels suited to the role and talent market.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "recruiting.sourcing.boolean",
+          "statement": "Build a search string to find candidates matching stated criteria.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "recruiting.sourcing.pipeline",
+          "statement": "Analyse recruiting funnel conversion rates to find where candidates are lost.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recruiting.screening",
+      "name": "Screening and Shortlisting",
+      "description": "Assess applications consistently against criteria.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "recruiting.requirements"
+      ],
+      "objectives": [
+        {
+          "id": "recruiting.screening.criteria",
+          "statement": "Apply job-related criteria consistently to shortlist candidates.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "recruiting.screening.bias",
+          "statement": "Identify sources of bias in screening and recommend controls.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recruiting.interviews",
+      "name": "Structured Interviews",
+      "description": "Plan and run reliable interviews.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "recruiting.requirements"
+      ],
+      "objectives": [
+        {
+          "id": "recruiting.interviews.structure",
+          "statement": "Explain why structured interviews with scoring anchors predict performance better than unstructured ones.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "recruiting.interviews.questions",
+          "statement": "Design behavioural and situational questions linked to role competencies.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "recruiting.interviews.scoring",
+          "statement": "Evaluate interview evidence against a rubric and reach a justified rating.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recruiting.selection",
+      "name": "Selection and Decision Making",
+      "description": "Combine evidence into hiring decisions.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "recruiting.interviews"
+      ],
+      "objectives": [
+        {
+          "id": "recruiting.selection.compare",
+          "statement": "Compare candidates on evidence from multiple assessments and resolve disagreements.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "recruiting.selection.offer",
+          "statement": "Plan an offer and negotiation within approved pay range and policy.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recruiting.communication",
+      "name": "Candidate Communication",
+      "description": "Keep candidates informed and respected.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "recruiting.communication.updates",
+          "statement": "Write timely, respectful candidate updates and rejections with constructive tone.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "recruiting.communication.experience",
+          "statement": "Evaluate a recruiting process from the candidate's point of view and suggest improvements.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recruiting.compliance",
+      "name": "Fairness, Privacy and Compliance",
+      "description": "Treat candidates fairly and protect data.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "recruiting.compliance.fairness",
+          "statement": "Identify discriminatory questions or practices and replace them with job-related alternatives.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "recruiting.compliance.data",
+          "statement": "Handle candidate personal data lawfully, retaining and deleting it by policy.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

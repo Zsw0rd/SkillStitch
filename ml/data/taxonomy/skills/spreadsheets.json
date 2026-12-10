@@ -1,0 +1,426 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "spreadsheets",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Microsoft Excel help and learning",
+      "url": "https://support.microsoft.com/en-us/excel"
+    },
+    {
+      "title": "Google Sheets function list",
+      "url": "https://support.google.com/docs/table/25273"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "spreadsheets.cells-ranges",
+      "name": "Cells, ranges and references",
+      "description": "Cell addressing, ranges, relative, absolute and cross-sheet references.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "spreadsheets.cells-ranges.range-notation",
+          "statement": "Interpret range notation such as A2:A6 and cross-sheet references like 'North Sales'!A1.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "spreadsheets.cells-ranges.reference-types",
+          "statement": "Predict how relative, absolute and mixed references change when a formula is copied.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "spreadsheets.cells-ranges.formula-start",
+          "statement": "Identify how formulas begin and how they differ from text and number entries.",
+          "cognitive": "remember",
+          "levels": [
+            1,
+            1
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spreadsheets.core-functions",
+      "name": "Core functions",
+      "description": "SUM, AVERAGE, COUNT, COUNTA, MIN and MAX and how blanks, zeros and text affect them.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "spreadsheets.cells-ranges"
+      ],
+      "objectives": [
+        {
+          "id": "spreadsheets.core-functions.aggregates",
+          "statement": "Calculate the result of SUM, AVERAGE and COUNT on a stated range.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "spreadsheets.core-functions.blanks-text",
+          "statement": "Predict how empty cells, zeros and text change averages and counts.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical",
+            "mcq"
+          ]
+        },
+        {
+          "id": "spreadsheets.core-functions.count-variants",
+          "statement": "Choose among COUNT, COUNTA and COUNTBLANK for a counting task.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spreadsheets.logic-conditionals",
+      "name": "Logical and conditional formulas",
+      "description": "IF, nested conditions, SUMIF(S), COUNTIF(S) and AVERAGEIF.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "spreadsheets.core-functions"
+      ],
+      "objectives": [
+        {
+          "id": "spreadsheets.logic-conditionals.if-result",
+          "statement": "Evaluate the output of an IF formula for a given input.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "spreadsheets.logic-conditionals.conditional-aggregates",
+          "statement": "Write or choose a SUMIFS or COUNTIFS formula that totals values meeting criteria.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "spreadsheets.logic-conditionals.weighted-rates",
+          "statement": "Explain why averaging percentages with different denominators misleads and compute a weighted result.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spreadsheets.lookup",
+      "name": "Lookup and reference functions",
+      "description": "VLOOKUP, XLOOKUP and INDEX/MATCH with exact versus approximate matching.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "spreadsheets.cells-ranges"
+      ],
+      "objectives": [
+        {
+          "id": "spreadsheets.lookup.exact-approx",
+          "statement": "Explain how exact and approximate matching change a lookup's result.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "spreadsheets.lookup.lookup-errors",
+          "statement": "Diagnose lookup errors caused by mismatched types, whitespace or wrong column index.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "debugging",
+            "scenario"
+          ]
+        },
+        {
+          "id": "spreadsheets.lookup.choose-lookup",
+          "statement": "Choose a lookup function appropriate to table layout and robustness needs.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spreadsheets.data-prep",
+      "name": "Data entry, sorting and cleaning",
+      "description": "Tidy layout, sorting, filtering, text and date handling, and import locale issues.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "spreadsheets.data-prep.sort-integrity",
+          "statement": "Explain why all related columns must be sorted together.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "spreadsheets.data-prep.dates-locales",
+          "statement": "Identify problems when importing dates or decimals from different locales.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "spreadsheets.data-prep.text-cleanup",
+          "statement": "Choose text functions such as TRIM, LEFT and SUBSTITUTE to clean a column.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spreadsheets.pivot-summaries",
+      "name": "Pivot tables and summaries",
+      "description": "Summarising by category with pivot tables, source-range requirements and refresh.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "spreadsheets.data-prep",
+        "spreadsheets.core-functions"
+      ],
+      "objectives": [
+        {
+          "id": "spreadsheets.pivot-summaries.pivot-layout",
+          "statement": "Place fields in rows, columns and values to produce a requested summary.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "spreadsheets.pivot-summaries.pivot-source",
+          "statement": "Explain why each source column needs a header and how new rows can fall outside a pivot's source.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "spreadsheets.pivot-summaries.pivot-validation",
+          "statement": "Reconcile a pivot total with the source data and explain differences.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spreadsheets.charts-reporting",
+      "name": "Charts and presentation",
+      "description": "Choosing chart types and formatting numbers for reports.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "spreadsheets.core-functions"
+      ],
+      "objectives": [
+        {
+          "id": "spreadsheets.charts-reporting.chart-type",
+          "statement": "Choose a chart type for comparison, trend or composition in a spreadsheet.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "spreadsheets.charts-reporting.number-format",
+          "statement": "Format values as percentages, currency and dates without changing underlying values.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "spreadsheets.charts-reporting.percent-change",
+          "statement": "Calculate percentage change and percentage-point difference between values.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spreadsheets.model-integrity",
+      "name": "Model design, auditing and protection",
+      "description": "Assumption cells, error checking, auditing formulas and protecting worksheets.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "spreadsheets.logic-conditionals",
+        "spreadsheets.pivot-summaries"
+      ],
+      "objectives": [
+        {
+          "id": "spreadsheets.model-integrity.assumptions",
+          "statement": "Restructure a model to isolate assumptions in labelled input cells instead of hard-coded values.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "spreadsheets.model-integrity.audit-formula",
+          "statement": "Find a formula that skips a row or double counts even when the total appears to agree.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        },
+        {
+          "id": "spreadsheets.model-integrity.protection",
+          "statement": "Evaluate protection and validation settings that reduce accidental overwriting in a shared workbook.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

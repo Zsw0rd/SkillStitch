@@ -1,0 +1,360 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "analysis",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "IIBA Business Analysis Body of Knowledge (BABOK)",
+      "url": "https://www.iiba.org/business-analysis-body-of-knowledge/"
+    },
+    {
+      "title": "ASQ: Five Whys",
+      "url": "https://asq.org/quality-resources/five-whys"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "analysis.problem-definition",
+      "name": "Problem definition and stakeholders",
+      "description": "Writing a clear problem statement and identifying who is affected.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "analysis.problem-definition.problem-statement",
+          "statement": "Write a problem statement that describes the gap, impact and scope without prescribing a solution.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "analysis.problem-definition.stakeholders",
+          "statement": "Identify stakeholders and their interests for a proposed service change.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "analysis.problem-definition.clarify-request",
+          "statement": "Ask the clarifying question that turns a vague request into a measurable need.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis.elicitation",
+      "name": "Requirements elicitation",
+      "description": "Interviews, observation, workshops and triangulating sources.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "analysis.problem-definition"
+      ],
+      "objectives": [
+        {
+          "id": "analysis.elicitation.technique-choice",
+          "statement": "Choose elicitation techniques such as interview, observation or workshop for a situation.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "analysis.elicitation.observe-vs-ask",
+          "statement": "Explain why observing a workflow reveals needs that interviews miss.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "analysis.elicitation.multi-source",
+          "statement": "Reduce the risk of requirements built from a single interview by triangulating sources.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis.requirements-quality",
+      "name": "Requirements specification and traceability",
+      "description": "Writing testable requirements and linking needs to deliverables and tests.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "analysis.elicitation"
+      ],
+      "objectives": [
+        {
+          "id": "analysis.requirements-quality.testable",
+          "statement": "Rewrite a vague requirement such as 'fast' into a verifiable one with a measure.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "analysis.requirements-quality.traceability",
+          "statement": "Explain what traceability connects and how it exposes gaps and scope creep.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "analysis.requirements-quality.prioritise",
+          "statement": "Prioritise requirements using value, risk and dependency.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis.data-analysis",
+      "name": "Data-informed analysis",
+      "description": "Defining metrics consistently, reconciling sources and reading distributions.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "analysis.problem-definition"
+      ],
+      "objectives": [
+        {
+          "id": "analysis.data-analysis.metric-definition",
+          "statement": "Check that a ratio metric uses a consistent numerator, denominator and period.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "analysis.data-analysis.reconcile",
+          "statement": "Investigate why two sources report different totals before choosing one.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "analysis.data-analysis.distribution",
+          "statement": "Explain why an average can hide a distribution and when to use median or percentiles.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis.root-cause",
+      "name": "Root cause analysis",
+      "description": "5 Whys, fishbone diagrams, hypotheses and evidence for causes.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "analysis.data-analysis"
+      ],
+      "objectives": [
+        {
+          "id": "analysis.root-cause.five-whys",
+          "statement": "Conduct a 5 Whys chain in which each answer builds on the previous one and rests on evidence.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "analysis.root-cause.hypothesis-vs-cause",
+          "statement": "Distinguish a root-cause hypothesis from a confirmed cause and plan tests.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "analysis.root-cause.before-after",
+          "statement": "Check confounders before attributing an error rise to a policy change.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis.options-evaluation",
+      "name": "Options analysis and recommendations",
+      "description": "Comparing solutions with criteria, assumptions, risks and trade-offs.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "analysis.root-cause",
+        "analysis.requirements-quality"
+      ],
+      "objectives": [
+        {
+          "id": "analysis.options-evaluation.criteria",
+          "statement": "Build a comparison of options against explicit criteria including cost and risk.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "analysis.options-evaluation.assumption-sensitivity",
+          "statement": "Test how a recommendation changes when a key uncertain assumption varies.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        },
+        {
+          "id": "analysis.options-evaluation.shifted-cost",
+          "statement": "Identify when an option shifts work or cost to another party and include it in the comparison.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis.delivery-followthrough",
+      "name": "Implementation and benefits follow-through",
+      "description": "Acceptance criteria, change impact, and measuring whether the solution worked.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "analysis.options-evaluation"
+      ],
+      "objectives": [
+        {
+          "id": "analysis.delivery-followthrough.acceptance",
+          "statement": "Define acceptance criteria and owners that make a selected solution's follow-through concrete.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "analysis.delivery-followthrough.benefit-measure",
+          "statement": "Choose indicators and a review date to verify that a solution met its goal.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

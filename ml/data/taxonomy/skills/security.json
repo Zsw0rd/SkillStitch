@@ -1,0 +1,401 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "security",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "OWASP Top 10",
+      "url": "https://owasp.org/www-project-top-ten/"
+    },
+    {
+      "title": "NIST SP 800-63B Digital Identity Guidelines",
+      "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+    },
+    {
+      "title": "NIST Computer Security Resource Center",
+      "url": "https://csrc.nist.gov/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "security.cia-fundamentals",
+      "name": "CIA triad and security thinking",
+      "description": "Confidentiality, integrity, availability, threats, risk and defence in depth.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "security.cia-fundamentals.cia",
+          "statement": "Match scenarios to confidentiality, integrity or availability.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "security.cia-fundamentals.threat-risk",
+          "statement": "Identify an asset, threat and vulnerability in a described system.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.cia-fundamentals.defence-depth",
+          "statement": "Explain how layered controls reduce risk when one control fails.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security.authn",
+      "name": "Authentication and passwords",
+      "description": "Factors, MFA, password storage with salted adaptive hashes, and brute-force defence.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "security.cia-fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "security.authn.factors",
+          "statement": "Identify which pairs of authentication methods are genuinely different factor types.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "security.authn.password-storage",
+          "statement": "Explain why passwords are stored using salted, slow hashes and how to upgrade old hashes.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.authn.brute-force",
+          "statement": "Choose mitigations such as rate limiting and lockout for automated login guessing.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.authn.authn-vs-authz",
+          "statement": "Distinguish what authentication establishes from what authorization decides.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security.authz-least-privilege",
+      "name": "Authorization and least privilege",
+      "description": "Access control models, least privilege and broken access control.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "security.authn"
+      ],
+      "objectives": [
+        {
+          "id": "security.authz-least-privilege.least-privilege",
+          "statement": "Apply least privilege to reduce a service account's database role.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.authz-least-privilege.broken-access",
+          "statement": "Identify missing authorization checks, such as unguessable URLs without access control.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.authz-least-privilege.rbac",
+          "statement": "Design role-based permissions for a set of user tasks.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security.injection-input",
+      "name": "Injection and input handling",
+      "description": "SQL injection, XSS, parameterised queries and context-specific encoding.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "security.authz-least-privilege"
+      ],
+      "objectives": [
+        {
+          "id": "security.injection-input.parameterised",
+          "statement": "Explain why parameterised queries prevent SQL injection.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.injection-input.context-encoding",
+          "statement": "Analyse a flow where input is sanitised for display but concatenated into a query later.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.injection-input.code-review",
+          "statement": "Find and fix an injection flaw in a short code snippet.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security.sessions-web",
+      "name": "Sessions and web security",
+      "description": "Session lifecycle, cookies, CSRF, and secure invalidation after sign-out.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "security.authn"
+      ],
+      "objectives": [
+        {
+          "id": "security.sessions-web.session-lifecycle",
+          "statement": "Describe what should happen to a session at sign-out and after privilege change.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.sessions-web.cookie-flags",
+          "statement": "Choose cookie and token attributes that limit theft and cross-site misuse.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.sessions-web.stolen-session",
+          "statement": "Plan containment steps for a suspected stolen session.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security.crypto-basics",
+      "name": "Cryptography basics",
+      "description": "Hashing, symmetric and asymmetric encryption, TLS and key handling.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "security.cia-fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "security.crypto-basics.primitives",
+          "statement": "Choose between hashing, encryption and signing for a stated goal.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.crypto-basics.tls",
+          "statement": "Explain what TLS protects and what it does not protect.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "security.crypto-basics.key-management",
+          "statement": "Identify unsafe handling of secrets and keys, such as hard-coded credentials.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "security.ops-response",
+      "name": "Logging, patching and incident response",
+      "description": "Secure logging, updates, backups and the phases of incident response.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "security.cia-fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "security.ops-response.secure-logging",
+          "statement": "Decide which data to exclude from authentication logs while keeping them diagnostic.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.ops-response.patching",
+          "statement": "Explain why supported security updates are applied and how to prioritise them.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "security.ops-response.backup-restore",
+          "statement": "Explain why protected backups must be restored in tests.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "security.ops-response.incident-plan",
+          "statement": "Evaluate a response plan for containment, eradication and recovery order.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

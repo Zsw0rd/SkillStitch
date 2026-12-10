@@ -1,0 +1,332 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "customer-research",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "NN/g: User Interviews 101",
+      "url": "https://www.nngroup.com/articles/user-interviews/"
+    },
+    {
+      "title": "GOV.UK Service Manual: User research",
+      "url": "https://www.gov.uk/service-manual/user-research"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "customer-research.research-questions",
+      "name": "Research questions and method choice",
+      "description": "Turn decisions into answerable questions and choose methods.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "customer-research.research-questions.questions",
+          "statement": "Turn a business decision into specific, answerable research questions.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "customer-research.research-questions.method-choice",
+          "statement": "Select a research method based on the question, such as observation, interview or survey.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "customer-research.research-questions.limits",
+          "statement": "Explain what exploratory research can and cannot establish.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customer-research.participants",
+      "name": "Recruitment and sampling",
+      "description": "Plan who to include and avoid biased samples.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "customer-research.research-questions"
+      ],
+      "objectives": [
+        {
+          "id": "customer-research.participants.plan",
+          "statement": "Plan participant criteria to cover relevant user groups including non-users and edge cases.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "customer-research.participants.sampling-bias",
+          "statement": "Identify the bias created by interviewing only existing power users.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "customer-research.participants.screener",
+          "statement": "Design screener questions that select intended participants without revealing the right answers.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customer-research.ethics-consent",
+      "name": "Consent and data protection",
+      "description": "Protect participants and their data.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "customer-research.ethics-consent.consent",
+          "statement": "Explain what informed consent must tell participants.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "customer-research.ethics-consent.data-handling",
+          "statement": "Plan storage, retention and access for identifiable recordings.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "customer-research.ethics-consent.privacy-risk",
+          "statement": "Evaluate a research plan for privacy risks and propose controls.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customer-research.interviewing",
+      "name": "Interviewing",
+      "description": "Plan and run in-depth interviews.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "customer-research.research-questions"
+      ],
+      "objectives": [
+        {
+          "id": "customer-research.interviewing.guide",
+          "statement": "Draft a discussion guide with a clear structure and open questions.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "customer-research.interviewing.probing",
+          "statement": "Use neutral follow-up questions to explore a vague claim about a difficult task.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "customer-research.interviewing.leading-questions",
+          "statement": "Identify and rewrite leading or hypothetical questions.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "customer-research.interviewing.pilot",
+          "statement": "Evaluate a pilot interview to decide how to revise the guide.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customer-research.observation",
+      "name": "Observation and fieldwork",
+      "description": "Watch real behaviour in context.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "customer-research.research-questions"
+      ],
+      "objectives": [
+        {
+          "id": "customer-research.observation.observe-vs-interpret",
+          "statement": "Distinguish an observation from an interpretation in field notes.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "customer-research.observation.say-do-gap",
+          "statement": "Explain how observed behaviour can differ from what participants say.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "customer-research.observation.note-taking",
+          "statement": "Capture field notes that record behaviour, context and quotes separately.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customer-research.synthesis",
+      "name": "Synthesis and reporting",
+      "description": "Turn data into supported insights.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "customer-research.interviewing"
+      ],
+      "objectives": [
+        {
+          "id": "customer-research.synthesis.cluster",
+          "statement": "Group observations into themes and trace each theme to evidence.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "customer-research.synthesis.calibrate-claims",
+          "statement": "Evaluate whether a claim is worded with appropriate caution for the evidence.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "customer-research.synthesis.report",
+          "statement": "Design a findings report that separates evidence, insight and recommendation.",
+          "cognitive": "create",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getLearnerSession } from "@/lib/supabase/learner";
 import { RoadmapClient } from "./ui";
+import { learningFlags } from "@/lib/learningEngine/flags";
 import { assessmentContextKey } from "@/lib/assessmentContext";
 
 export default async function RoadmapPage({ searchParams }: { searchParams: Promise<{ skill?: string }> }) {
@@ -16,7 +17,7 @@ export default async function RoadmapPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="atlas-roadmap-page">
-      <RoadmapClient ownerId={user.id} contextKey={assessmentContextKey(profile)} role={role ? {...role, trackName: role.name, name: profile.custom_target_role || role.name} : null} preferences={profile} initialSkillId={typeof requested.skill === "string" ? requested.skill : undefined} initialViewMode={profile.roadmap_view_mode || "tree"} />
+      <RoadmapClient ownerId={user.id} contextKey={assessmentContextKey(profile)} role={role ? {...role, trackName: role.name, name: profile.custom_target_role || role.name} : null} preferences={profile} initialSkillId={typeof requested.skill === "string" ? requested.skill : undefined} masteryOn={learningFlags().mastery === "on"} initialViewMode={profile.roadmap_view_mode || "tree"} />
     </div>
   );
 }

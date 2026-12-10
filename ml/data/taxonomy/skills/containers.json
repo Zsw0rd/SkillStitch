@@ -1,0 +1,440 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "containers",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Docker Documentation",
+      "url": "https://docs.docker.com/"
+    },
+    {
+      "title": "Open Container Initiative",
+      "url": "https://opencontainers.org/about/overview/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "containers.concepts",
+      "name": "Container concepts",
+      "description": "What containers are and how they differ from virtual machines.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "containers.concepts.containers-vs-vms",
+          "statement": "Compare containers with virtual machines in isolation, size and startup time.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "containers.concepts.image-vs-container",
+          "statement": "Distinguish an image from a running container and a registry from a repository.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "containers.concepts.isolation",
+          "statement": "Explain how namespaces and cgroups isolate and limit container processes.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "containers.images-dockerfile",
+      "name": "Images and Dockerfiles",
+      "description": "Building images.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "containers.concepts"
+      ],
+      "objectives": [
+        {
+          "id": "containers.images-dockerfile.dockerfile-instructions",
+          "statement": "Interpret FROM, RUN, COPY, ENV, CMD and ENTRYPOINT instructions in a Dockerfile.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "containers.images-dockerfile.layers-cache",
+          "statement": "Explain image layers and order Dockerfile steps to use the build cache effectively.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "containers.images-dockerfile.small-images",
+          "statement": "Reduce image size and attack surface with multi-stage builds and minimal bases.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "containers.images-dockerfile.reproducible-builds",
+          "statement": "Make builds reproducible by pinning base image and dependency versions.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "containers.running-containers",
+      "name": "Running containers",
+      "description": "Lifecycle and common commands.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "containers.concepts"
+      ],
+      "objectives": [
+        {
+          "id": "containers.running-containers.run-lifecycle",
+          "statement": "Use run, ps, logs, exec and stop to manage a container.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "practical"
+          ]
+        },
+        {
+          "id": "containers.running-containers.env-config",
+          "statement": "Pass configuration through environment variables and arguments.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "containers.running-containers.troubleshoot-exit",
+          "statement": "Diagnose a container that exits immediately using its logs and exit code.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "containers.ports-volumes",
+      "name": "Ports, volumes and networking",
+      "description": "Connectivity and persistent data.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "containers.running-containers"
+      ],
+      "objectives": [
+        {
+          "id": "containers.ports-volumes.port-mapping",
+          "statement": "Interpret host-to-container port mapping and predict what is reachable.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "containers.ports-volumes.volumes",
+          "statement": "Choose between volumes, bind mounts and the writable layer for persistent data.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "containers.ports-volumes.container-networks",
+          "statement": "Explain how containers on a user-defined network reach each other by name.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "containers.compose-orchestration",
+      "name": "Multi-container apps",
+      "description": "Compose and orchestration basics.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "containers.ports-volumes"
+      ],
+      "objectives": [
+        {
+          "id": "containers.compose-orchestration.compose-files",
+          "statement": "Read a Compose file to determine services, networks and start dependencies.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "containers.compose-orchestration.service-readiness",
+          "statement": "Distinguish a container started from a service ready and use health-aware dependencies.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "containers.compose-orchestration.orchestration-purpose",
+          "statement": "Explain what an orchestrator adds such as scheduling, scaling and self-healing.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "containers.ci-cd",
+      "name": "CI/CD pipelines",
+      "description": "Automating build, test and deployment.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "containers.images-dockerfile"
+      ],
+      "objectives": [
+        {
+          "id": "containers.ci-cd.pipeline-stages",
+          "statement": "Describe the stages of a build, test and deploy pipeline and what each protects against.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "containers.ci-cd.image-tagging",
+          "statement": "Tag and promote images immutably rather than relying on the latest tag.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "containers.ci-cd.deployment-strategies",
+          "statement": "Compare rolling, blue-green and canary deployments for a given risk profile.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "containers.health-rollback",
+      "name": "Health checks and rollback",
+      "description": "Detecting failure and recovering.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "containers.running-containers"
+      ],
+      "objectives": [
+        {
+          "id": "containers.health-rollback.health-checks",
+          "statement": "Define liveness and readiness checks and the failures each detects.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "containers.health-rollback.rollback",
+          "statement": "Plan a rollback to a previous image version and the data considerations involved.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "containers.health-rollback.observability",
+          "statement": "Use logs, metrics and restart counts to decide whether a deployment is healthy.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "containers.secrets-security",
+      "name": "Secrets and container security",
+      "description": "Keeping credentials and images safe.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "containers.images-dockerfile"
+      ],
+      "objectives": [
+        {
+          "id": "containers.secrets-security.secrets-handling",
+          "statement": "Identify unsafe secret handling such as baking credentials into images or environment dumps.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "containers.secrets-security.least-privilege",
+          "statement": "Run containers as non-root with minimal capabilities and a read-only filesystem where possible.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "containers.secrets-security.image-scanning",
+          "statement": "Interpret vulnerability scan results and decide on remediation.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

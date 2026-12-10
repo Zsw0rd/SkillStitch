@@ -12,7 +12,7 @@ test("planning distinguishes unassessed skills from measured zero and explains r
   assert.equal(ranked[0].id, "sql");
   assert.match(ranked[0].reason, /0\/100/);
   assert.deepEqual(ranked[0].prerequisiteFor, ["Python"]);
-  assert.match(ranked[1].reason, /No knowledge baseline/);
+  assert.match(ranked[1].reason, /Not enough evidence/);
   assert.equal(ranked[2].id, "charts");
   assert.deepEqual(skills.map(skill => skill.score), [0, null, 85]);
 });

@@ -1,0 +1,402 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "testing",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "ISTQB Foundation Level Syllabus",
+      "url": "https://www.istqb.org/certifications/certified-tester-foundation-level"
+    },
+    {
+      "title": "Google Testing Blog",
+      "url": "https://testing.googleblog.com/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "testing.fundamentals",
+      "name": "Testing fundamentals",
+      "description": "Purpose, principles and terminology.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "testing.fundamentals.purpose",
+          "statement": "Explain why testing shows the presence of defects but not their absence.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "testing.fundamentals.terminology",
+          "statement": "Distinguish defect, failure, test case, expected result and test oracle.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "testing.fundamentals.verification-validation",
+          "statement": "Distinguish verification from validation with examples.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing.test-levels",
+      "name": "Test levels and types",
+      "description": "Unit, integration, system and regression testing.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "testing.fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "testing.test-levels.levels",
+          "statement": "Match unit, integration, system and acceptance tests to what they check.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "testing.test-levels.regression",
+          "statement": "Explain the role of regression testing and select tests to rerun after a change.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "testing.test-levels.test-pyramid",
+          "statement": "Evaluate a test suite balance using the test pyramid.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing.test-design",
+      "name": "Test case design",
+      "description": "Deriving effective test cases.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "testing.fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "testing.test-design.equivalence-partitions",
+          "statement": "Partition an input domain into equivalence classes and choose representative values.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "testing.test-design.boundary-values",
+          "statement": "Identify boundary values for a stated input range including both sides of each limit.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical",
+            "mcq"
+          ]
+        },
+        {
+          "id": "testing.test-design.decision-tables",
+          "statement": "Derive test cases from a decision table or state model of the rules.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "testing.test-design.negative-tests",
+          "statement": "Design negative and edge cases such as empty, null, oversized and malformed input.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing.unit-testing",
+      "name": "Writing unit tests",
+      "description": "Isolated automated tests.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "testing.test-design"
+      ],
+      "objectives": [
+        {
+          "id": "testing.unit-testing.arrange-act-assert",
+          "statement": "Write a unit test with clear arrange, act and assert steps.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "practical"
+          ]
+        },
+        {
+          "id": "testing.unit-testing.assertions",
+          "statement": "Choose assertions that actually verify behaviour and spot tests that cannot fail.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "testing.unit-testing.test-doubles",
+          "statement": "Choose between stubs, mocks and fakes to isolate a unit from its dependencies.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "testing.unit-testing.testable-code",
+          "statement": "Evaluate code for testability and suggest refactoring such as dependency injection.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing.defect-reporting",
+      "name": "Defect reporting and reproducibility",
+      "description": "Describing and triaging bugs.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "testing.fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "testing.defect-reporting.bug-report",
+          "statement": "Write a defect report with reproduction steps, expected and actual results and environment.",
+          "cognitive": "create",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "testing.defect-reporting.reproducibility",
+          "statement": "Isolate the conditions that make an intermittent defect reproducible.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "testing.defect-reporting.severity-priority",
+          "statement": "Distinguish severity from priority and rank defects accordingly.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing.test-reliability",
+      "name": "Reliable automation",
+      "description": "Avoiding flaky tests and maintaining suites.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "testing.unit-testing"
+      ],
+      "objectives": [
+        {
+          "id": "testing.test-reliability.flaky-causes",
+          "statement": "Diagnose causes of flaky tests such as timing, shared state and order dependence.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        },
+        {
+          "id": "testing.test-reliability.determinism",
+          "statement": "Make tests deterministic by controlling time, randomness and external services.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "testing.test-reliability.ci-gating",
+          "statement": "Decide how test results gate a CI pipeline and what to do with failing or quarantined tests.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "testing.coverage-risk",
+      "name": "Coverage and risk",
+      "description": "Measuring and prioritising testing effort.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "testing.test-levels",
+        "testing.test-design"
+      ],
+      "objectives": [
+        {
+          "id": "testing.coverage-risk.coverage",
+          "statement": "Interpret statement and branch coverage and what a coverage percentage does not guarantee.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "testing.coverage-risk.risk-based",
+          "statement": "Prioritise testing effort by likelihood and impact of failure.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "testing.coverage-risk.exploratory",
+          "statement": "Plan a time-boxed exploratory test session with a clear charter.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        }
+      ]
+    }
+  ]
+}

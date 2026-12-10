@@ -1,0 +1,304 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "events",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "HSE: Event safety guidance",
+      "url": "https://www.hse.gov.uk/event-safety/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "events.objectives-planning",
+      "name": "Objectives and planning",
+      "description": "Define why the event exists and plan to it.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "events.objectives-planning.objectives",
+          "statement": "Write event objectives that can be checked afterwards.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "events.objectives-planning.proportion",
+          "statement": "Explain why planning detail should be proportionate to event size and risk.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "events.venue-capacity",
+      "name": "Venue and capacity",
+      "description": "Choose and use venues within safe and legal limits.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "events.objectives-planning"
+      ],
+      "objectives": [
+        {
+          "id": "events.venue-capacity.capacity",
+          "statement": "Set attendance limits within the venue's authorised operating arrangements.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        },
+        {
+          "id": "events.venue-capacity.layout",
+          "statement": "Judge a layout for access, circulation and sightlines.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "events.run-sheet",
+      "name": "Schedules and run sheets",
+      "description": "Sequence the event and its set-up.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "events.objectives-planning"
+      ],
+      "objectives": [
+        {
+          "id": "events.run-sheet.run-sheet",
+          "statement": "Build a run sheet with times, owners and cues.",
+          "cognitive": "create",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "events.run-sheet.overrun",
+          "statement": "Coordinate a recovery when a session starts late and squeezes the next slot.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "events.suppliers-budget",
+      "name": "Suppliers and budget",
+      "description": "Brief suppliers and control cost.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "events.objectives-planning"
+      ],
+      "objectives": [
+        {
+          "id": "events.suppliers-budget.supplier-brief",
+          "statement": "Prepare a supplier brief with scope, times, access and responsibilities.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "events.suppliers-budget.commitments",
+          "statement": "Track committed as well as paid costs in an event budget.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "events.safety-risk",
+      "name": "Safety, risk and contingencies",
+      "description": "Manage risk before, during and after.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "events.venue-capacity"
+      ],
+      "objectives": [
+        {
+          "id": "events.safety-risk.phases",
+          "statement": "Recognise that build, event and breakdown phases need safety management.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "events.safety-risk.site-induction",
+          "statement": "Decide what a site induction must cover.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "events.safety-risk.contingency",
+          "statement": "Turn a risk such as bad weather into a contingency with a trigger and decision owner.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "events.safety-risk.emergency-plan",
+          "statement": "Review whether an emergency plan is proportionate to the event.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "events.attendees-data",
+      "name": "Attendee experience and data",
+      "description": "Include attendees and protect their data.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "events.objectives-planning"
+      ],
+      "objectives": [
+        {
+          "id": "events.attendees-data.access-needs",
+          "statement": "Collect relevant accessibility needs during planning and act on them.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "events.attendees-data.registration-data",
+          "statement": "Limit registration data to what is needed and set retention.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "events.debrief",
+      "name": "Communication and debrief",
+      "description": "Coordinate during the event and learn after.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "events.run-sheet"
+      ],
+      "objectives": [
+        {
+          "id": "events.debrief.comms-plan",
+          "statement": "Plan communication channels and escalation during the event.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "events.debrief.debrief",
+          "statement": "Run a debrief that compares outcomes to objectives and assigns improvements.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

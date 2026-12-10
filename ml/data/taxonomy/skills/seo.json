@@ -1,0 +1,406 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "seo",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Google Search Central: SEO Starter Guide",
+      "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide"
+    },
+    {
+      "title": "Google Search Central documentation",
+      "url": "https://developers.google.com/search/docs"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "seo.crawl-index",
+      "name": "Crawling and Indexing",
+      "description": "How search engines discover, render and store pages.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "seo.crawl-index.basics",
+          "statement": "Explain the difference between crawling, indexing and ranking.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "seo.crawl-index.robots",
+          "statement": "Distinguish what robots.txt, noindex and sitemaps each control and when to use them.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "seo.crawl-index.diagnose",
+          "statement": "Diagnose why a page is not indexed from crawl and index status signals.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seo.intent",
+      "name": "Search Intent and Keyword Research",
+      "description": "Understand what searchers want and map it to pages.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "seo.intent.intent",
+          "statement": "Classify queries as informational, navigational, commercial or transactional.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "seo.intent.research",
+          "statement": "Select target keywords for a page using intent, relevance and realistic competition.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "seo.intent.mapping",
+          "statement": "Map a keyword set to pages so that no two pages compete for the same intent.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seo.on-page",
+      "name": "On-Page Elements",
+      "description": "Titles, descriptions, headings and content structure.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "seo.intent"
+      ],
+      "objectives": [
+        {
+          "id": "seo.on-page.title",
+          "statement": "Write a title and meta description that match page content and search intent.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "seo.on-page.headings",
+          "statement": "Apply a logical heading hierarchy to organise page content.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "seo.on-page.quality",
+          "statement": "Evaluate a page for helpful, original content rather than keyword stuffing.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seo.site-structure",
+      "name": "Site Architecture and Internal Links",
+      "description": "URL design, internal linking and canonicalisation.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "seo.crawl-index"
+      ],
+      "objectives": [
+        {
+          "id": "seo.site-structure.urls",
+          "statement": "Choose clear, stable URL structures and avoid unnecessary parameters.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "seo.site-structure.internal",
+          "statement": "Design internal links with descriptive anchor text that distribute relevance to important pages.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "seo.site-structure.canonical",
+          "statement": "Decide when to use canonical tags to handle duplicate or near-duplicate pages.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seo.structured-data",
+      "name": "Structured Data and Rich Results",
+      "description": "Markup that helps search engines interpret content.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "seo.on-page"
+      ],
+      "objectives": [
+        {
+          "id": "seo.structured-data.purpose",
+          "statement": "Explain what structured data is and why it must reflect visible page content.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "seo.structured-data.choose",
+          "statement": "Select an appropriate schema type for a given page, such as article, product or FAQ.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "seo.structured-data.validate",
+          "statement": "Interpret validation and rich result report errors and decide on fixes.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seo.technical",
+      "name": "Technical and Page Experience",
+      "description": "Speed, mobile, rendering and security signals.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "seo.crawl-index"
+      ],
+      "objectives": [
+        {
+          "id": "seo.technical.cwv",
+          "statement": "Describe what Core Web Vitals measure and why they affect user experience.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "seo.technical.mobile",
+          "statement": "Check a page for mobile-friendliness issues such as viewport, tap targets and blocked resources.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "seo.technical.priority",
+          "statement": "Prioritise technical fixes by expected impact and effort for a given site.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seo.links-authority",
+      "name": "Links and Authority",
+      "description": "Backlinks, reputation and avoiding spam practices.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "seo.site-structure"
+      ],
+      "objectives": [
+        {
+          "id": "seo.links-authority.value",
+          "statement": "Explain why links from relevant, trusted sources signal authority.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "seo.links-authority.risk",
+          "statement": "Evaluate link-building tactics for compliance with search spam policies.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seo.measurement",
+      "name": "Measurement and Reporting",
+      "description": "Use search data to find opportunities and prove outcomes.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "seo.intent"
+      ],
+      "objectives": [
+        {
+          "id": "seo.measurement.metrics",
+          "statement": "Interpret impressions, clicks, click-through rate and average position.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "seo.measurement.opportunity",
+          "statement": "Analyse search performance data to find pages with high impressions but low click-through.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        },
+        {
+          "id": "seo.measurement.report",
+          "statement": "Draft an SEO report that links changes to measurable outcomes and next actions.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    }
+  ]
+}

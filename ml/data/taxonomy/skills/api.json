@@ -1,0 +1,395 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "api",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "MDN: HTTP",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP"
+    },
+    {
+      "title": "RFC 9110: HTTP Semantics",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110"
+    },
+    {
+      "title": "OWASP API Security Top 10",
+      "url": "https://owasp.org/API-Security/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "api.http-basics",
+      "name": "HTTP request and response",
+      "description": "Anatomy of requests and responses.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "api.http-basics.message-anatomy",
+          "statement": "Identify the method, URL, headers and body of an HTTP request and the parts of a response.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "api.http-basics.headers",
+          "statement": "Choose headers such as Content-Type, Accept and Authorization appropriate to a request.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "api.http-basics.client-server",
+          "statement": "Explain the stateless request-response model of HTTP.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "api.methods-semantics",
+      "name": "Methods and idempotency",
+      "description": "Meaning and safety of HTTP methods.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "api.http-basics"
+      ],
+      "objectives": [
+        {
+          "id": "api.methods-semantics.method-choice",
+          "statement": "Choose GET, POST, PUT, PATCH or DELETE for a described operation.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "api.methods-semantics.safe-idempotent",
+          "statement": "Classify methods as safe or idempotent and explain what retrying them means.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "api.methods-semantics.idempotency-keys",
+          "statement": "Design a mechanism such as an idempotency key so a retried payment request is not applied twice.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "api.status-codes",
+      "name": "Status codes and errors",
+      "description": "Communicating outcomes and failures.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "api.http-basics"
+      ],
+      "objectives": [
+        {
+          "id": "api.status-codes.code-classes",
+          "statement": "Match status code classes 2xx, 3xx, 4xx and 5xx to the kind of outcome they report.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "api.status-codes.code-choice",
+          "statement": "Choose the most accurate status code such as 201, 400, 401, 403, 404, 409 or 422 for a scenario.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "api.status-codes.error-design",
+          "statement": "Evaluate whether an error response is consistent, informative and safe to expose.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "api.resource-design",
+      "name": "REST resource design",
+      "description": "URLs, resources and representations.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "api.methods-semantics"
+      ],
+      "objectives": [
+        {
+          "id": "api.resource-design.resource-naming",
+          "statement": "Design clear noun-based resource URLs and nested relationships.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "api.resource-design.json-payloads",
+          "statement": "Read and write JSON request and response bodies that match a described schema.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "practical"
+          ]
+        },
+        {
+          "id": "api.resource-design.versioning-evolution",
+          "statement": "Evaluate approaches to versioning and backwards-compatible changes of an API.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "api.authn-authz",
+      "name": "Authentication and authorisation",
+      "description": "Proving identity and controlling access.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "api.http-basics",
+        "api.status-codes"
+      ],
+      "objectives": [
+        {
+          "id": "api.authn-authz.authn-vs-authz",
+          "statement": "Distinguish authentication from authorisation and map them to 401 and 403 responses.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "api.authn-authz.credential-schemes",
+          "statement": "Compare API keys, bearer tokens and OAuth flows and when each is suitable.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "api.authn-authz.token-handling",
+          "statement": "Identify unsafe handling of tokens or secrets such as logging them or placing them in URLs.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "api.authn-authz.object-authorization",
+          "statement": "Detect broken object-level authorisation where a caller can access another user's records.",
+          "cognitive": "analyze",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "api.validation-pagination",
+      "name": "Validation, filtering and pagination",
+      "description": "Handling input and large result sets.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "api.resource-design",
+        "api.status-codes"
+      ],
+      "objectives": [
+        {
+          "id": "api.validation-pagination.input-validation",
+          "statement": "Decide which inputs to validate server-side and what error to return for invalid data.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        },
+        {
+          "id": "api.validation-pagination.pagination",
+          "statement": "Explain offset and cursor pagination and how each handles large or changing data sets.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "api.validation-pagination.pagination-choice",
+          "statement": "Choose pagination, filtering and sorting parameters for a given API use case.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "api.reliability",
+      "name": "Reliability and rate limiting",
+      "description": "Resilient clients and protected servers.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "api.methods-semantics",
+        "api.status-codes"
+      ],
+      "objectives": [
+        {
+          "id": "api.reliability.retries",
+          "statement": "Design retry behaviour with backoff for transient failures while avoiding duplicate effects.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "api.reliability.rate-limits",
+          "statement": "Interpret 429 responses and rate-limit headers and adapt client behaviour.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "api.reliability.caching",
+          "statement": "Explain how cache headers and ETags enable caching and conditional requests.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

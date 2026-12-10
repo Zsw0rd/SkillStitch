@@ -7,6 +7,10 @@ import { Progress } from "@/components/ui/progress";
 import { SkillRow } from "@/components/SkillRow";
 import { categoryFromScore } from "@/lib/gapLogic";
 import { isoDate } from "@/lib/date";
+import { learningFlags } from "@/lib/learningEngine/flags";
+import { getLearningContext } from "@/lib/learningContext";
+import { loadLearningProfile, type ProfileClient } from "@/lib/learningProfile";
+import { ConfidenceBadge, type ConfidenceLevel } from "@/components/learning/ConfidenceBadge";
 import { loadCareerRequirements } from "@/lib/careerRequirements";
 import { rankLearningSkills, weeklyLearningRoute } from "@/lib/learningPlan";
 import { WeeklyRoute } from "@/components/WeeklyRoute";
@@ -106,6 +110,16 @@ async function DashboardOverview({ supabase, userId, profile }: {
     supabase.from("roadmap_courses").select("skill_id,completed,url").eq("user_id", userId),
   ]);
 
+  // Evidence confidence is shown only when mastery is fully enabled; shadow mode never reaches learners.
+  const confidenceBySkill = new Map<string, ConfidenceLevel>();
+  if (learningFlags().mastery === "on") {
+    try {
+      const context = await getLearningContext(supabase as Parameters<typeof getLearningContext>[0], userId);
+      const profileResult = await loadLearningProfile(supabase as unknown as ProfileClient, userId, context);
+      if (profileResult.available) for (const s of profileResult.skills) confidenceBySkill.set(s.skillId, s.knowledge.confidence);
+    } catch { /* confidence is optional; render as before */ }
+  }
+
   const stats = statsRes.data;
   const recentAttempts = attemptsRes.data || [];
   const activeSkills = new Set(requirements.map(row => row.skill_id));
@@ -173,12 +187,14 @@ async function DashboardOverview({ supabase, userId, profile }: {
                 </div>
                 <div className="divided">
                   {skills.map((s: any) => (
-                    <SkillRow
-                      key={s.skill_id}
-                      name={s.skills?.name || "Skill"}
-                      score={Number(s.score ?? 0)}
-                      category={categoryFromScore(Number(s.score ?? 0))}
-                    />
+                    <div key={s.skill_id}>
+                      <SkillRow
+                        name={s.skills?.name || "Skill"}
+                        score={Number(s.score ?? 0)}
+                        category={categoryFromScore(Number(s.score ?? 0))}
+                      />
+                      {confidenceBySkill.has(s.skill_id) && <div className="-mt-1.5 pb-3"><ConfidenceBadge confidence={confidenceBySkill.get(s.skill_id)!} /></div>}
+                    </div>
                   ))}
                 </div>
               </section>

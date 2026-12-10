@@ -1,0 +1,307 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "accounting",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "OpenStax: Principles of Accounting, Volume 1",
+      "url": "https://openstax.org/details/books/principles-financial-accounting"
+    },
+    {
+      "title": "IFRS Foundation: Conceptual Framework",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/conceptual-framework/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "accounting.equation",
+      "name": "The Accounting Equation",
+      "description": "Assets, liabilities and equity.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "accounting.equation.classify",
+          "statement": "Classify items as assets, liabilities, equity, income or expenses.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "accounting.equation.equation",
+          "statement": "Apply the accounting equation to find a missing balance after a transaction.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accounting.double-entry",
+      "name": "Double Entry and Journals",
+      "description": "Record transactions as balanced debits and credits.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "accounting.equation"
+      ],
+      "objectives": [
+        {
+          "id": "accounting.double-entry.rules",
+          "statement": "Explain how debits and credits affect each account type.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "accounting.double-entry.journal",
+          "statement": "Record transactions such as sales, purchases and payments as balanced journal entries.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "accounting.double-entry.trial",
+          "statement": "Prepare a trial balance and identify errors that cause it to be out of balance.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accounting.cash-accrual",
+      "name": "Cash and Accrual Accounting",
+      "description": "Timing of recognition.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "accounting.double-entry"
+      ],
+      "objectives": [
+        {
+          "id": "accounting.cash-accrual.compare",
+          "statement": "Contrast cash and accrual accounting and when each is appropriate.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "accounting.cash-accrual.adjust",
+          "statement": "Prepare adjusting entries for accruals, prepayments and deferred income.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accounting.depreciation",
+      "name": "Fixed Assets and Depreciation",
+      "description": "Capitalise and depreciate assets.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "accounting.double-entry"
+      ],
+      "objectives": [
+        {
+          "id": "accounting.depreciation.capitalise",
+          "statement": "Decide whether an expenditure should be capitalised or expensed.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "accounting.depreciation.depn",
+          "statement": "Calculate depreciation using straight-line and reducing-balance methods.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accounting.inventory",
+      "name": "Receivables, Payables and Inventory",
+      "description": "Everyday working capital accounting.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "accounting.double-entry"
+      ],
+      "objectives": [
+        {
+          "id": "accounting.inventory.bad-debt",
+          "statement": "Estimate and record an allowance for doubtful debts.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "accounting.inventory.cogs",
+          "statement": "Calculate cost of goods sold and closing inventory under FIFO and weighted average.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accounting.reconciliation",
+      "name": "Reconciliations",
+      "description": "Compare ledgers with external evidence.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "accounting.double-entry"
+      ],
+      "objectives": [
+        {
+          "id": "accounting.reconciliation.bank",
+          "statement": "Prepare a bank reconciliation and identify timing differences and errors.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "accounting.reconciliation.control",
+          "statement": "Analyse reconciling items and decide which require correction in the ledger.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accounting.statements",
+      "name": "Financial Statements",
+      "description": "Prepare and read the main statements.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "accounting.cash-accrual"
+      ],
+      "objectives": [
+        {
+          "id": "accounting.statements.prepare",
+          "statement": "Prepare an income statement and balance sheet from adjusted trial balance data.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "accounting.statements.link",
+          "statement": "Explain how the three statements link and trace a transaction through each.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        },
+        {
+          "id": "accounting.statements.quality",
+          "statement": "Evaluate whether statements fairly present results, identifying misclassification or omission.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

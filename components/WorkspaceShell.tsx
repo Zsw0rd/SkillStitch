@@ -119,6 +119,7 @@ function staffGroups(role: string) {
                 label: "Staff & assignments",
               },
               { href: "/admin/flagged", icon: Flag, label: "Moderation" },
+              { href: "/admin/content-quality", icon: ClipboardCheck, label: "Content quality" },
               { href: "/admin/account-requests", icon: Inbox, label: "Account requests" },
             ],
     },

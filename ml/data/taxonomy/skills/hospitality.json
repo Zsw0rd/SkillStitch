@@ -1,0 +1,312 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "hospitality",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "ICO: Guide to UK GDPR",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "hospitality.reservations-arrivals",
+      "name": "Reservations and arrivals",
+      "description": "Handle bookings and guest check-in.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "hospitality.reservations-arrivals.booking",
+          "statement": "Describe how a reservation moves from booking to arrival.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "hospitality.reservations-arrivals.check-in",
+          "statement": "Process an arrival using verified booking details.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hospitality.reservations-arrivals.handover",
+          "statement": "Write a shift handover with open guest issues and owners.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hospitality.rooms-housekeeping",
+      "name": "Room status and housekeeping",
+      "description": "Manage room readiness accurately.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "hospitality.reservations-arrivals"
+      ],
+      "objectives": [
+        {
+          "id": "hospitality.rooms-housekeeping.statuses",
+          "statement": "Describe room statuses such as occupied, vacant dirty, clean and inspected.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "hospitality.rooms-housekeeping.inspect",
+          "statement": "Explain why housekeeping completion differs from inspected-ready status.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hospitality.rooms-housekeeping.attendant",
+          "statement": "Describe a room attendant's core tasks.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hospitality.occupancy-metrics",
+      "name": "Occupancy and basic metrics",
+      "description": "Calculate simple performance measures.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "hospitality.rooms-housekeeping"
+      ],
+      "objectives": [
+        {
+          "id": "hospitality.occupancy-metrics.occupancy",
+          "statement": "Calculate occupancy from occupied and available rooms.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "hospitality.occupancy-metrics.adr-revpar",
+          "statement": "Calculate average daily rate and RevPAR.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "hospitality.occupancy-metrics.interpret",
+          "statement": "Interpret metrics together to judge performance.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hospitality.service-recovery",
+      "name": "Service recovery",
+      "description": "Resolve failures so the guest feels heard.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "hospitality.reservations-arrivals"
+      ],
+      "objectives": [
+        {
+          "id": "hospitality.service-recovery.listen-first",
+          "statement": "Listen and clarify before deciding how to help.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hospitality.service-recovery.authority",
+          "statement": "Avoid promising remedies beyond your authority and escalate correctly.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hospitality.service-recovery.complete-recovery",
+          "statement": "Judge when recovery is complete beyond the operational fix.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hospitality.privacy-security",
+      "name": "Guest privacy and security",
+      "description": "Protect guest information.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "hospitality.reservations-arrivals"
+      ],
+      "objectives": [
+        {
+          "id": "hospitality.privacy-security.disclose",
+          "statement": "Decline to give one guest another guest's room details and handle the request safely.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hospitality.privacy-security.data-handling",
+          "statement": "Explain why guest data is limited to what is needed.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hospitality.safety-access",
+      "name": "Safety, allergies and access",
+      "description": "Escalate safety and access needs correctly.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "hospitality.service-recovery"
+      ],
+      "objectives": [
+        {
+          "id": "hospitality.safety-access.allergy",
+          "statement": "Pass a food-allergy request accurately to responsible qualified staff.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hospitality.safety-access.incident",
+          "statement": "Follow the property procedure when an incident may involve safety.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hospitality.safety-access.special-access",
+          "statement": "Respond to a special-access request by routing it and recording needs.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hospitality.safety-access.food-costs",
+          "statement": "Identify prime food-service operating costs.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    }
+  ]
+}

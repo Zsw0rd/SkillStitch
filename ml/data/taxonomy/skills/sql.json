@@ -1,0 +1,496 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "sql",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "PostgreSQL Documentation: SQL Language",
+      "url": "https://www.postgresql.org/docs/current/sql.html"
+    },
+    {
+      "title": "SQLite SQL Reference",
+      "url": "https://www.sqlite.org/lang.html"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "sql.relational-basics",
+      "name": "Relational model basics",
+      "description": "Tables, rows, keys and relationships.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "sql.relational-basics.tables-keys",
+          "statement": "Explain tables, rows, primary keys and foreign keys and how they link data.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "sql.relational-basics.relationships",
+          "statement": "Identify one-to-many and many-to-many relationships and the tables needed to model them.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "sql.relational-basics.datatypes-null",
+          "statement": "Explain data types and how NULL differs from zero or an empty string.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql.select-filter",
+      "name": "SELECT and filtering",
+      "description": "Retrieving, filtering, sorting and limiting rows.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "sql.relational-basics"
+      ],
+      "objectives": [
+        {
+          "id": "sql.select-filter.select-columns",
+          "statement": "Write SELECT statements that project specific columns and aliases.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "sql.select-filter.where",
+          "statement": "Predict which rows a WHERE clause returns using comparison, AND, OR, IN, BETWEEN and LIKE.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "sql.select-filter.null-logic",
+          "statement": "Predict query results involving NULL, including IS NULL and three-valued logic.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "sql.select-filter.order-limit",
+          "statement": "Use ORDER BY, LIMIT and DISTINCT to predict or produce a specified result set.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql.aggregation",
+      "name": "Aggregation and grouping",
+      "description": "Aggregate functions, GROUP BY and HAVING.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "sql.select-filter"
+      ],
+      "objectives": [
+        {
+          "id": "sql.aggregation.aggregate-functions",
+          "statement": "Calculate results of COUNT, SUM, AVG, MIN and MAX including the effect of NULLs.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "numerical"
+          ]
+        },
+        {
+          "id": "sql.aggregation.group-by",
+          "statement": "Write GROUP BY queries that summarise rows per category.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "sql.aggregation.having-vs-where",
+          "statement": "Distinguish WHERE from HAVING and place filters at the correct stage of a query.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "sql.aggregation.grouping-errors",
+          "statement": "Debug queries that select non-grouped columns or mis-count due to grouping mistakes.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql.joins",
+      "name": "Joins",
+      "description": "Combining tables with inner, outer and self joins.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "sql.select-filter"
+      ],
+      "objectives": [
+        {
+          "id": "sql.joins.inner-join",
+          "statement": "Predict the rows produced by an INNER JOIN on a key.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "sql.joins.outer-join",
+          "statement": "Predict the rows and NULLs produced by LEFT, RIGHT and FULL joins.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "sql.joins.join-choice",
+          "statement": "Choose the correct join type to answer a question such as customers without orders.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "sql.joins.row-multiplication",
+          "statement": "Diagnose duplicated or lost rows caused by join conditions or one-to-many relationships.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "sql.joins.self-join",
+          "statement": "Write a self-join to compare rows within one table such as employees and managers.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql.subqueries-ctes",
+      "name": "Subqueries and CTEs",
+      "description": "Nested queries and common table expressions.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "sql.aggregation",
+        "sql.joins"
+      ],
+      "objectives": [
+        {
+          "id": "sql.subqueries-ctes.subqueries",
+          "statement": "Write and trace scalar, IN and correlated subqueries.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "sql.subqueries-ctes.ctes",
+          "statement": "Restructure a nested query as a common table expression to improve readability.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "sql.subqueries-ctes.exists",
+          "statement": "Choose between IN, EXISTS and joins for a given filtering requirement.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "code_output",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql.window-functions",
+      "name": "Window functions",
+      "description": "Ranking and running calculations over partitions.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "sql.aggregation"
+      ],
+      "objectives": [
+        {
+          "id": "sql.window-functions.ranking",
+          "statement": "Predict the output of ROW_NUMBER, RANK and DENSE_RANK over a partition.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "sql.window-functions.running-totals",
+          "statement": "Write window aggregates such as running totals and moving averages.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "code_output",
+            "numerical"
+          ]
+        },
+        {
+          "id": "sql.window-functions.window-vs-group",
+          "statement": "Compare window functions with GROUP BY and choose the one suited to a reporting need.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql.data-modification",
+      "name": "Data modification and transactions",
+      "description": "INSERT, UPDATE, DELETE, constraints and transactions.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "sql.relational-basics",
+        "sql.select-filter"
+      ],
+      "objectives": [
+        {
+          "id": "sql.data-modification.dml",
+          "statement": "Write INSERT, UPDATE and DELETE statements with correct WHERE clauses.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "sql.data-modification.constraints",
+          "statement": "Explain how primary key, unique, foreign key and NOT NULL constraints protect data integrity.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "sql.data-modification.transactions",
+          "statement": "Explain atomicity and how transactions with commit and rollback keep data consistent.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "sql.data-modification.unsafe-updates",
+          "statement": "Identify risks in an UPDATE or DELETE statement such as a missing WHERE clause.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sql.design-performance",
+      "name": "Schema design and performance",
+      "description": "Normalisation, indexes and query efficiency.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "sql.joins",
+        "sql.data-modification"
+      ],
+      "objectives": [
+        {
+          "id": "sql.design-performance.normalisation",
+          "statement": "Identify redundancy and update anomalies and decide how normalisation would resolve them.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "sql.design-performance.indexes",
+          "statement": "Explain how an index speeds lookups and the trade-off it adds to writes.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "sql.design-performance.query-plans",
+          "statement": "Interpret a query plan or slow-query symptoms to propose an effective improvement.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        }
+      ]
+    }
+  ]
+}

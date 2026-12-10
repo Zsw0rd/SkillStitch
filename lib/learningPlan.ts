@@ -1,3 +1,6 @@
+import { legacyPlan, planCategory, type PlanCategory } from "./gapLogic";
+import { roadmapProgress } from "./roadmapProgress";
+
 export type PlanSkill = {
   id: string;
   name: string;
@@ -8,29 +11,32 @@ export type PlanSkill = {
 export type PlanDependency = { prerequisite_skill_id: string; dependent_skill_id: string };
 export type RankedPlanSkill = PlanSkill & { reason: string; prerequisiteFor: string[] };
 
-/** A transparent learning order, not a prediction of employability or time to mastery. */
+/**
+ * Canonical ordering (DECISIONS D3/D10): delegates to planLearning via the legacy-score adapter.
+ * null score = unassessed (diagnose lane); numeric score = moderate-confidence estimate.
+ */
 export function rankLearningSkills(skills: PlanSkill[], dependencies: PlanDependency[] = []): RankedPlanSkill[] {
-  const unique = [...new Map(skills.map(skill => [skill.id, skill])).values()];
-  const byId = new Map(unique.map(skill => [skill.id, skill]));
-  const underTarget = (skill: PlanSkill) => skill.score === null || skill.score < skill.target;
-  return unique.map(skill => {
-    const prerequisiteFor = [...new Set(dependencies
-      .filter(row => row.prerequisite_skill_id === skill.id && row.dependent_skill_id !== skill.id)
-      .map(row => byId.get(row.dependent_skill_id))
-      .filter((item): item is PlanSkill => !!item && underTarget(item))
-      .map(item => item.name))].sort();
-    const reason = skill.score === null
-      ? `No knowledge baseline yet${prerequisiteFor.length ? `; also supports ${prerequisiteFor.join(", ")}` : "."}`
-      : skill.score < skill.target
-        ? `${skill.score}/100 against your ${skill.target}/100 learning target${prerequisiteFor.length ? `; supports ${prerequisiteFor.join(", ")}` : "."}`
-        : "Learning target reached. Revisit it through practical work and later reassessment.";
-    const gap = Math.max(0, skill.target - (skill.score ?? 0));
-    const priority = underTarget(skill)
-      ? (skill.score === null ? 100 : gap) * Math.max(.1, skill.importance) * (prerequisiteFor.length ? 1.5 : 1)
-      : -1;
-    return { ...skill, prerequisiteFor, reason, priority };
-  }).sort((a, b) => b.priority - a.priority || a.name.localeCompare(b.name))
-    .map(({ priority: _priority, ...skill }) => skill);
+  const byId = new Map(skills.map(s => [s.id, s]));
+  return legacyPlan(skills, dependencies).map(p => ({ ...byId.get(p.id)!, reason: p.reason, prerequisiteFor: p.prerequisiteFor }));
+}
+
+export type RoadmapRowInput = { id: string; score: number | null; importance?: number | null; name?: string; target?: number | null };
+export type RoadmapRow = { user_id: string; role_id: string; skill_id: string; category: PlanCategory; priority: number; progress: number; status: string; updated_at: string };
+
+/** Pure row builder for user_roadmap, shared with app/api/roadmap/generate. One planLearning call over all skills. */
+export function buildRoadmapRows(
+  userId: string, roleId: string, skills: RoadmapRowInput[], dependencies: PlanDependency[],
+  resources: { skill_id: string; completed: boolean; url?: string | null }[], statuses: Map<string, string>, now = new Date().toISOString(),
+): RoadmapRow[] {
+  const ranked = legacyPlan(skills.map(s => ({ id: s.id, name: s.name ?? s.id, score: s.score, target: s.target ?? 70, importance: s.importance ?? 0.8 })), dependencies);
+  const priority = new Map(ranked.map(p => [p.id, p.priority]));
+  return skills.map(skill => ({
+    user_id: userId, role_id: roleId, skill_id: skill.id,
+    category: planCategory(skill.score),
+    priority: Number((priority.get(skill.id) ?? 0).toFixed(3)),
+    progress: roadmapProgress(skill.score ?? 0, resources.filter(r => r.skill_id === skill.id)),
+    status: statuses.get(skill.id) || "todo", updated_at: now,
+  }));
 }
 
 export type WeeklyAction = { key: string; title: string; description: string; href: string; action: string };

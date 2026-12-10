@@ -1,0 +1,30 @@
+{
+  "batch_id": "python-20261210063942-3725",
+  "topic": "python",
+  "objectives": [
+    "python.control-flow.loops",
+    "python.control-flow.off-by-one",
+    "python.functions.arguments",
+    "python.functions.scope",
+    "python.functions.mutable-defaults",
+    "python.functions.lambdas-closures",
+    "python.functions.recursion",
+    "python.data-structures.mutability",
+    "python.data-structures.comprehensions",
+    "python.data-structures.data-processing",
+    "python.strings.indexing-slicing",
+    "python.strings.formatting",
+    "python.errors-debugging.try-except",
+    "python.errors-debugging.raising",
+    "python.oop-basics.methods",
+    "python.oop-basics.inheritance",
+    "python.oop-basics.dunder",
+    "python.fundamentals.truthiness",
+    "python.fundamentals.operators",
+    "python.oop-basics.design-choice"
+  ],
+  "n": 40,
+  "generator_label": "claude-sonnet-subagent:LE-B5-gen",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T06:39:42Z"
+}

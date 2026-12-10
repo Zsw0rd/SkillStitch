@@ -1,0 +1,318 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "research",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Open Textbook: Research Methods in Psychology",
+      "url": "https://opentext.wsu.edu/carriecuttler/"
+    },
+    {
+      "title": "Open Textbook: Scientific Inquiry in Social Work",
+      "url": "https://scientificinquiryinsocialwork.pressbooks.com/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "research.evidence-hypotheses",
+      "name": "Evidence and hypotheses",
+      "description": "Frame questions and testable claims.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "research.evidence-hypotheses.empirical",
+          "statement": "Explain what it means for knowledge to be grounded in observable evidence.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "research.evidence-hypotheses.hypothesis",
+          "statement": "Write a testable hypothesis from a research question.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "research.evidence-hypotheses.variables",
+          "statement": "Identify independent, dependent and control variables in a study.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research.study-design",
+      "name": "Study design",
+      "description": "Choose between experimental, observational and case designs.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "research.evidence-hypotheses"
+      ],
+      "objectives": [
+        {
+          "id": "research.study-design.design-types",
+          "statement": "Compare experiments, surveys, cohort studies and case studies.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "research.study-design.random-assignment",
+          "statement": "Explain what random assignment helps address.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "research.study-design.design-choice",
+          "statement": "Choose a study design that fits a question given feasibility and ethical constraints.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research.sampling",
+      "name": "Sampling",
+      "description": "Select who is studied and understand how that affects claims.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "research.study-design"
+      ],
+      "objectives": [
+        {
+          "id": "research.sampling.sampling-methods",
+          "statement": "Distinguish random, stratified and convenience sampling.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "research.sampling.selection-bias",
+          "statement": "Identify selection bias in a described sample.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "research.sampling.sample-size",
+          "statement": "Judge whether a sample is large and representative enough for a stated claim.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research.surveys-qual",
+      "name": "Surveys and qualitative methods",
+      "description": "Collect and code self-report and interview data.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "research.evidence-hypotheses"
+      ],
+      "objectives": [
+        {
+          "id": "research.surveys-qual.survey-pilot",
+          "statement": "Explain why and how to pilot a survey.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "research.surveys-qual.question-wording",
+          "statement": "Revise survey questions that are leading or double-barrelled.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "research.surveys-qual.coding-agreement",
+          "statement": "Resolve disagreement between two coders using a codebook and agreement checks.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research.bias-confounding",
+      "name": "Bias and confounding",
+      "description": "Recognise threats to valid inference.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "research.study-design"
+      ],
+      "objectives": [
+        {
+          "id": "research.bias-confounding.confounders",
+          "statement": "Identify a confounding variable in a described study.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "research.bias-confounding.blinding",
+          "statement": "Explain what blinding reduces.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "research.bias-confounding.correlation-causation",
+          "statement": "Evaluate a claim that moves from correlation to causation and state what would support causation.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "research.reporting-replication",
+      "name": "Reporting and replication",
+      "description": "Report honestly and let others check the work.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "research.sampling",
+        "research.bias-confounding"
+      ],
+      "objectives": [
+        {
+          "id": "research.reporting-replication.uncertainty",
+          "statement": "Report uncertainty and limitations alongside results.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "research.reporting-replication.retain-materials",
+          "statement": "Decide which data, code and protocol must be retained so analysis can be reproduced.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "research.reporting-replication.appraise",
+          "statement": "Appraise a published claim for design, sampling and reporting weaknesses.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

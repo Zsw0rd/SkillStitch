@@ -40,7 +40,7 @@ def process_memory():
 
 
 def safe_operation(path):
-    return {"/health": "health", "/assessment": "assessment", "/recommend": "recommendation",
+    return {"/health": "health", "/assessment": "assessment", "/assessment/pool": "assessment_pool", "/recommend": "recommendation",
             "/analyze": "insight", "/resume/parse": "resume", "/practical/sql": "sql_practical"}.get(path, "guest" if path.startswith("/guest/") else "other")
 
 

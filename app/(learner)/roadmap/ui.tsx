@@ -7,10 +7,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/browser";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { SkillMasteryDetail } from "@/components/learning/SkillMasteryDetail";
 import { Progress } from "@/components/ui/progress";
 import { cn } from "@/components/ui/cn";
 import { toast } from "@/components/toast/bus";
-import { categoryFromScore, priorityScore } from "@/lib/gapLogic";
+import { categoryFromScore, legacyPlan } from "@/lib/gapLogic";
 import { AnimatePresence, motion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -86,7 +87,9 @@ export function RoadmapClient({
   preferences,
   initialViewMode = "tree",
   initialSkillId,
+  masteryOn = false,
 }: {
+  masteryOn?: boolean;
   ownerId: string;
   contextKey: string;
   role: any;
@@ -258,7 +261,11 @@ export function RoadmapClient({
       dependencyMap.set(row.prerequisite_skill_id, set);
     });
 
-    const roleSkillIds = new Set(roleSkills.map((row: any) => row.skill_id));
+    const canonical = new Map(legacyPlan(roleSkills.map((row: any) => ({
+      id: row.skill_id, name: row.skills?.name || "Skill",
+      score: Object.prototype.hasOwnProperty.call(scores, row.skill_id) ? Number(scores[row.skill_id]) : null,
+      target: Number(row.target ?? 70), importance: Number(row.weight ?? 0.8),
+    })), deps).map(plan => [plan.id, plan.priority]));
     const coursesBySkill = new Map<string, RoadmapCourse[]>();
     courses.forEach((course) => {
       const list = coursesBySkill.get(course.skill_id) || [];
@@ -277,22 +284,8 @@ export function RoadmapClient({
       const score = Number(scores[row.skill_id] ?? 0);
       const category = categoryFromScore(score) as Category;
       const dependencySet = dependencyMap.get(row.skill_id);
-      let dependencyBonus = 1;
-
-      if (dependencySet) {
-        for (const dependencySkillId of dependencySet) {
-          if (roleSkillIds.has(dependencySkillId)) {
-            dependencyBonus = 2;
-            break;
-          }
-        }
-      }
-
-      const priority = priorityScore({
-        score,
-        roleWeight: Number(row.weight ?? 0.8),
-        dependencyBonus,
-      });
+      const dependencyBonus = dependencySet && [...dependencySet].some(id => roleSkills.some((r: any) => r.skill_id === id)) ? 2 : 1;
+      const priority = Number((canonical.get(row.skill_id) ?? 0).toFixed(3));
 
       const skillCourses = [...(coursesBySkill.get(row.skill_id) || [])].sort(
         (a, b) => a.sort_order - b.sort_order,
@@ -667,6 +660,7 @@ export function RoadmapClient({
 
       {role && visibleSkills.length > 0 && viewMode === "list" && (
         <RoadmapClassicView
+          masteryOn={masteryOn}
           skills={visibleSkills}
           expanded={expanded}
           latestAssessmentByCourse={latestAssessmentByCourse}
@@ -861,7 +855,7 @@ export function RoadmapClient({
                                 <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rust" />
                               )}
                               <div>
-                                <div className="font-medium">
+                                <div className="whitespace-pre-wrap font-medium">
                                   {question.prompt}
                                 </div>
                                 {!isCorrect && (
@@ -895,6 +889,7 @@ export function RoadmapClient({
 }
 
 function RoadmapClassicView(_: {
+  masteryOn?: boolean;
   skills: SkillNode[];
   expanded: string | null;
   latestAssessmentByCourse: Map<string, CourseAssessment>;
@@ -977,6 +972,7 @@ function RoadmapClassicView(_: {
                 >
                   <div className="px-5 pb-6 sm:px-6">
                     <SkillDetailPanel
+                      masteryOn={_.masteryOn}
                       skill={skill}
                       latestAssessmentByCourse={latestAssessmentByCourse}
                       onOpenSkillAssessment={onOpenSkillAssessment}
@@ -994,6 +990,7 @@ function RoadmapClassicView(_: {
 }
 
 function SkillDetailPanel(_: {
+  masteryOn?: boolean;
   skill: SkillNode;
   latestAssessmentByCourse: Map<string, CourseAssessment>;
   onOpenSkillAssessment: (skillName: string, skillId: string) => void;
@@ -1012,6 +1009,7 @@ function SkillDetailPanel(_: {
 
   return (
     <div className="space-y-5">
+      <SkillMasteryDetail skillId={skill.skill_id} enabled={_.masteryOn === true} />
       <div className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <p className="text-[15px] font-semibold text-ink">{skill.assessable === false ? "Practical review · knowledge check pending" : "Knowledge assessment"}</p>

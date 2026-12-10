@@ -1,0 +1,344 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "audit",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "IAASB: International Standards on Auditing",
+      "url": "https://www.iaasb.org/"
+    },
+    {
+      "title": "The Institute of Internal Auditors: Standards",
+      "url": "https://www.theiia.org/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "audit.fundamentals",
+      "name": "Assurance and Audit Fundamentals",
+      "description": "Purpose and types of audit.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "audit.fundamentals.purpose",
+          "statement": "Explain the purpose of an audit and the difference between assurance and consulting.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "audit.fundamentals.types",
+          "statement": "Distinguish internal, external, financial and operational audits.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audit.independence",
+      "name": "Independence and Professional Skepticism",
+      "description": "Ethical foundations.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "audit.fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "audit.independence.independence",
+          "statement": "Identify threats to independence and the safeguards that address them.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "audit.independence.skepticism",
+          "statement": "Apply professional skepticism to challenge an explanation that lacks corroborating evidence.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audit.risk",
+      "name": "Risk Assessment and Planning",
+      "description": "Focus audit work where risk is greatest.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "audit.fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "audit.risk.risk",
+          "statement": "Assess inherent and control risk for a process or account balance.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "audit.risk.materiality",
+          "statement": "Set and apply a materiality threshold to evaluate misstatements.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "audit.risk.plan",
+          "statement": "Draft an audit plan linking risks to planned procedures.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audit.assertions",
+      "name": "Assertions and Evidence",
+      "description": "What evidence supports which claim.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "audit.fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "audit.assertions.assertions",
+          "statement": "Match audit procedures to assertions such as existence, completeness and valuation.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "audit.assertions.evidence",
+          "statement": "Evaluate the reliability and sufficiency of evidence from different sources.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audit.controls",
+      "name": "Internal Controls",
+      "description": "Design and test controls.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "audit.risk"
+      ],
+      "objectives": [
+        {
+          "id": "audit.controls.types",
+          "statement": "Classify controls as preventive, detective, manual or automated.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "audit.controls.test",
+          "statement": "Design a test of control and interpret exceptions.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "audit.controls.gaps",
+          "statement": "Evaluate a control environment for design gaps and recommend improvements.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audit.sampling",
+      "name": "Sampling and Testing",
+      "description": "Select and evaluate samples.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "audit.assertions"
+      ],
+      "objectives": [
+        {
+          "id": "audit.sampling.select",
+          "statement": "Select a sample using random, systematic or monetary unit approaches.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "audit.sampling.project",
+          "statement": "Evaluate sample results, project errors to the population and conclude.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audit.documentation",
+      "name": "Documentation and Working Papers",
+      "description": "Record work so another can rely on it.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "audit.assertions"
+      ],
+      "objectives": [
+        {
+          "id": "audit.documentation.workpapers",
+          "statement": "Prepare a working paper that records the objective, procedure, evidence and conclusion.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "audit.documentation.review",
+          "statement": "Review a working paper for completeness and unsupported conclusions.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "audit.reporting",
+      "name": "Findings and Reporting",
+      "description": "Communicate issues and conclusions.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "audit.documentation"
+      ],
+      "objectives": [
+        {
+          "id": "audit.reporting.finding",
+          "statement": "Write an audit finding covering condition, criteria, cause, effect and recommendation.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "audit.reporting.opinion",
+          "statement": "Evaluate misstatements and scope limits to decide on the type of conclusion.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

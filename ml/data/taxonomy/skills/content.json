@@ -1,0 +1,355 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "content",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Gov.UK Content Design: planning, writing and managing content",
+      "url": "https://www.gov.uk/guidance/content-design"
+    },
+    {
+      "title": "Nielsen Norman Group: Writing for the Web",
+      "url": "https://www.nngroup.com/topic/writing-web/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "content.audience",
+      "name": "Audience and User Needs",
+      "description": "Identify who the content serves and what they need to do.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "content.audience.needs",
+          "statement": "Explain how user needs statements differ from business goals and topics.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "content.audience.research",
+          "statement": "Use search terms, support queries and feedback to identify content gaps.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content.strategy",
+      "name": "Content Strategy and Planning",
+      "description": "Set goals, themes, priorities and calendars.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "content.audience"
+      ],
+      "objectives": [
+        {
+          "id": "content.strategy.goals",
+          "statement": "Link content goals to measurable audience and organisational outcomes.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "content.strategy.prioritise",
+          "statement": "Prioritise content opportunities using audience value, effort and strategic fit.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "content.strategy.calendar",
+          "statement": "Design an editorial calendar that balances new publishing with maintenance.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content.briefs",
+      "name": "Briefs and Structure",
+      "description": "Turn needs into clear briefs and logical page structure.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "content.audience"
+      ],
+      "objectives": [
+        {
+          "id": "content.briefs.brief",
+          "statement": "Draft a content brief stating audience, purpose, key messages, evidence and success measure.",
+          "cognitive": "create",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "content.briefs.structure",
+          "statement": "Organise content in a logical order with the most important information first.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content.plain-language",
+      "name": "Plain Language Writing",
+      "description": "Write clearly, concisely and accessibly.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "content.plain-language.principles",
+          "statement": "Describe plain language principles such as short sentences, active voice and familiar words.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "content.plain-language.rewrite",
+          "statement": "Rewrite dense or jargon-heavy copy into clear, accessible text.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "content.plain-language.accessible",
+          "statement": "Apply accessibility practices to content, such as meaningful links and alternative text.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content.editing",
+      "name": "Editing and Quality Control",
+      "description": "Edit for accuracy, consistency, tone and style.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "content.plain-language"
+      ],
+      "objectives": [
+        {
+          "id": "content.editing.edit",
+          "statement": "Edit a draft for accuracy, consistency, grammar and house style.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "content.editing.voice",
+          "statement": "Analyse a draft for tone mismatches against an agreed voice and audience.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "content.editing.review",
+          "statement": "Evaluate content using a checklist covering accuracy, clarity, bias and legal risk.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content.evidence",
+      "name": "Evidence and Sourcing",
+      "description": "Use credible sources and represent claims honestly.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "content.evidence.sources",
+          "statement": "Evaluate the credibility of a source before using it to support a claim.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "content.evidence.claims",
+          "statement": "Attribute claims properly and avoid overstating what evidence shows.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content.governance",
+      "name": "Governance and Lifecycle",
+      "description": "Own, review, update and retire content.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "content.strategy"
+      ],
+      "objectives": [
+        {
+          "id": "content.governance.ownership",
+          "statement": "Explain why every piece of content needs an owner, review date and retirement rule.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "content.governance.audit",
+          "statement": "Analyse a content inventory to decide what to keep, update, merge or remove.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "content.performance",
+      "name": "Content Performance",
+      "description": "Measure whether content meets its purpose.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "content.strategy"
+      ],
+      "objectives": [
+        {
+          "id": "content.performance.measure",
+          "statement": "Select metrics that match a content goal, such as task completion or search visibility.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "content.performance.improve",
+          "statement": "Evaluate performance data and recommend content improvements.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

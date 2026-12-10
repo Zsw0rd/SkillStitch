@@ -1,0 +1,472 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "react",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "React Documentation: Learn React",
+      "url": "https://react.dev/learn"
+    },
+    {
+      "title": "React Reference",
+      "url": "https://react.dev/reference/react"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "react.jsx-components",
+      "name": "Components and JSX",
+      "description": "Defining and composing components.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "react.jsx-components.jsx-rules",
+          "statement": "Identify valid JSX including a single root, closing tags, className and expression braces.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "debugging"
+          ]
+        },
+        {
+          "id": "react.jsx-components.composition",
+          "statement": "Compose components and predict the rendered output including children.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "react.jsx-components.pure-rendering",
+          "statement": "Explain why rendering should be a pure function of props and state.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react.props",
+      "name": "Props and data flow",
+      "description": "One-way data flow between components.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "react.jsx-components"
+      ],
+      "objectives": [
+        {
+          "id": "react.props.passing-props",
+          "statement": "Pass and destructure props, including default values and callbacks.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "react.props.props-readonly",
+          "statement": "Explain why props must not be mutated and how a child asks a parent to change data.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "debugging"
+          ]
+        },
+        {
+          "id": "react.props.lifting-state",
+          "statement": "Decide which component should own shared state and lift it up accordingly.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react.state",
+      "name": "State",
+      "description": "Local state and updates.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "react.props"
+      ],
+      "objectives": [
+        {
+          "id": "react.state.usestate",
+          "statement": "Predict how useState updates the UI after an event.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "react.state.batching-functional",
+          "statement": "Predict results of multiple state updates in one handler and when to use the functional update form.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "react.state.immutable-updates",
+          "statement": "Update arrays and objects in state immutably instead of mutating them.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "react.state.state-structure",
+          "statement": "Evaluate state shape, avoiding redundant or derived state.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react.rendering-lists",
+      "name": "Conditional rendering and lists",
+      "description": "Rendering collections with keys.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "react.jsx-components"
+      ],
+      "objectives": [
+        {
+          "id": "react.rendering-lists.conditional",
+          "statement": "Render content conditionally with ternaries and logical AND, avoiding common falsy-value pitfalls.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "react.rendering-lists.list-map",
+          "statement": "Render lists with map and choose stable keys.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "react.rendering-lists.key-bugs",
+          "statement": "Diagnose state or ordering bugs caused by index or missing keys.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "debugging",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react.effects",
+      "name": "Effects and lifecycle",
+      "description": "Synchronising with external systems.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "react.state"
+      ],
+      "objectives": [
+        {
+          "id": "react.effects.effect-deps",
+          "statement": "Predict when an effect runs given its dependency array.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "react.effects.cleanup",
+          "statement": "Write cleanup for subscriptions, timers and requests to avoid leaks and stale updates.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "react.effects.effect-need",
+          "statement": "Decide whether logic needs an effect or can be computed during rendering or in an event handler.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "react.effects.data-fetching",
+          "statement": "Fetch data in an effect with loading, error and race-condition handling.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react.forms-events",
+      "name": "Forms and events",
+      "description": "Controlled inputs and event handling.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "react.state"
+      ],
+      "objectives": [
+        {
+          "id": "react.forms-events.controlled-inputs",
+          "statement": "Build controlled inputs and predict their behaviour when value or onChange is missing.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "react.forms-events.form-submit",
+          "statement": "Handle submission, prevent default and validate fields with error messages.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "practical"
+          ]
+        },
+        {
+          "id": "react.forms-events.event-handlers",
+          "statement": "Distinguish passing a handler from calling it during render.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react.hooks-reuse",
+      "name": "Hooks and reuse",
+      "description": "Rules of hooks, refs, context and custom hooks.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "react.state",
+        "react.effects"
+      ],
+      "objectives": [
+        {
+          "id": "react.hooks-reuse.rules-of-hooks",
+          "statement": "Identify violations of the rules of hooks such as conditional calls.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "debugging"
+          ]
+        },
+        {
+          "id": "react.hooks-reuse.context-refs",
+          "statement": "Choose between props, context and refs for sharing values or accessing DOM nodes.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "react.hooks-reuse.custom-hooks",
+          "statement": "Extract repeated stateful logic into a custom hook with a clear interface.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "react.hooks-reuse.memoization",
+          "statement": "Evaluate whether useMemo, useCallback or memo will help with a rendering performance problem.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react.accessible-ui",
+      "name": "Accessible UI",
+      "description": "Building interfaces everyone can use.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "react.jsx-components",
+        "react.rendering-lists"
+      ],
+      "objectives": [
+        {
+          "id": "react.accessible-ui.semantic-aria",
+          "statement": "Use semantic elements and ARIA attributes appropriately in components.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "react.accessible-ui.keyboard-focus",
+          "statement": "Ensure interactive components work with keyboard and manage focus correctly.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "react.accessible-ui.a11y-review",
+          "statement": "Identify accessibility defects in a described component.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

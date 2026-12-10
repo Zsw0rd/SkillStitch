@@ -20,6 +20,7 @@ import { QuestionOptions } from "@/components/QuestionOptions";
 import { useAssessmentDraft } from "@/components/useAssessmentDraft";
 import { AssessmentDraftNotice } from "@/components/AssessmentDraftNotice";
 import { useQuestionNavigation } from "@/components/useQuestionNavigation";
+import { ReportQuestionButton } from "@/components/learning/ReportQuestionButton";
 
 type Question = {
   id: string;
@@ -31,7 +32,7 @@ type Question = {
   explanation?: string;
 };
 
-export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage }: { ownerId: string; contextKey: string; existingAttempt: any; coverage: {covered: number; total: number} }) {
+export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage, reportsEnabled = false }: { ownerId: string; contextKey: string; existingAttempt: any; coverage: {covered: number; total: number}; reportsEnabled?: boolean }) {
   const [loading, setLoading] = useState(false);
   const [stage, setStage] = useState<"start" | "quiz" | "review" | "done">(
     "start",
@@ -288,7 +289,7 @@ export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage
               <div className="h-full rounded-full bg-forest" style={{ width: `${progress}%` }} />
             </div>
           </div>
-          <div ref={questionHeading} role="heading" aria-level={2} tabIndex={-1} className="mb-6 max-w-[65ch] text-[19px] font-semibold leading-8 text-ink outline-none sm:text-[20px]" aria-live="polite" aria-atomic="true">
+          <div ref={questionHeading} role="heading" aria-level={2} tabIndex={-1} className="mb-6 max-w-[65ch] whitespace-pre-wrap text-[19px] font-semibold leading-8 text-ink outline-none sm:text-[20px]" aria-live="polite" aria-atomic="true">
             {q.prompt}
           </div>
 
@@ -371,7 +372,7 @@ export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage
                       </p>
                       <Badge tone="neutral">{question.skill_name}</Badge>
                     </div>
-                    <p className="mt-2 max-w-[65ch] text-[16px] font-medium leading-7">{question.prompt}</p>
+                    <p className="mt-2 max-w-[65ch] whitespace-pre-wrap text-[16px] font-medium leading-7">{question.prompt}</p>
                     <p className="mt-2 text-sm leading-6 text-muted">
                       Your answer:{" "}
                       <span className="font-semibold text-ink">
@@ -393,6 +394,7 @@ export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage
                         {question.explanation}
                       </p>
                     )}
+                    {reportsEnabled && <ReportQuestionButton questionId={question.id} />}
                   </li>
                 );
               })}

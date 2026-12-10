@@ -1,0 +1,391 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "projects",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "PMI Project Management Resources",
+      "url": "https://www.pmi.org/learning/library"
+    },
+    {
+      "title": "GOV.UK Service Manual: Agile delivery",
+      "url": "https://www.gov.uk/service-manual/agile-delivery"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "projects.scope",
+      "name": "Scope and requirements",
+      "description": "Define what a project will and will not deliver and capture requirements clearly.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "projects.scope.define-scope",
+          "statement": "Explain what a project scope statement defines, including deliverables, boundaries and exclusions.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "projects.scope.write-requirements",
+          "statement": "Draft a testable requirement with a clear acceptance criterion from a vague stakeholder request.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "projects.scope.breakdown",
+          "statement": "Decompose a deliverable into work packages small enough to estimate and assign.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projects.change-control",
+      "name": "Change control",
+      "description": "Assess and handle requests that alter agreed scope, time or cost.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "projects.scope"
+      ],
+      "objectives": [
+        {
+          "id": "projects.change-control.assess-change",
+          "statement": "Analyse a scope change request for its impact on schedule, cost, quality and risk before accepting it.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "projects.change-control.scope-creep",
+          "statement": "Identify signs of uncontrolled scope creep in a project update.",
+          "cognitive": "remember",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "projects.change-control.decide-change",
+          "statement": "Evaluate whether to approve, defer or reject a change given constraints and stakeholder priorities.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projects.scheduling",
+      "name": "Scheduling and dependencies",
+      "description": "Sequence tasks, estimate duration and find the critical path.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "projects.scope"
+      ],
+      "objectives": [
+        {
+          "id": "projects.scheduling.dependencies",
+          "statement": "Describe finish-to-start, start-to-start and other task dependencies.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "projects.scheduling.duration",
+          "statement": "Calculate earliest project duration from task durations and dependencies.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "projects.scheduling.critical-path",
+          "statement": "Identify the critical path and calculate float for non-critical tasks.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "projects.scheduling.compress",
+          "statement": "Evaluate schedule recovery options such as crashing or fast-tracking against their risks and quality trade-offs.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projects.resources",
+      "name": "Resources and workload",
+      "description": "Plan people and capacity so work is realistically assigned.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "projects.scheduling"
+      ],
+      "objectives": [
+        {
+          "id": "projects.resources.allocation",
+          "statement": "Assign people to tasks without exceeding their available capacity.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "projects.resources.overallocation",
+          "statement": "Detect and resolve overallocation where one person is booked on simultaneous full-time tasks.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        },
+        {
+          "id": "projects.resources.blockers",
+          "statement": "Choose an appropriate response to a blocked task, including escalation.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projects.risk",
+      "name": "Risk management",
+      "description": "Identify, assess, respond to and monitor project risks.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "projects.risk.risk-vs-issue",
+          "statement": "Distinguish a risk from an issue and from an assumption.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "projects.risk.risk-record",
+          "statement": "Write a risk record that states cause, event, impact, likelihood, owner and response.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "projects.risk.assess",
+          "statement": "Prioritise risks by combining likelihood, impact and proximity.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "projects.risk.responses",
+          "statement": "Choose between avoid, mitigate, transfer and accept responses and justify the trade-off.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projects.stakeholders",
+      "name": "Stakeholders and reporting",
+      "description": "Engage stakeholders and report progress honestly.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "projects.stakeholders.identify",
+          "statement": "Identify project stakeholders and describe their interest and influence.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "projects.stakeholders.engagement",
+          "statement": "Plan communication to match stakeholder needs, frequency and channel.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "projects.stakeholders.status-report",
+          "statement": "Draft a status report that separates progress, risks, decisions needed and forecast.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "projects.review",
+      "name": "Monitoring and retrospectives",
+      "description": "Track progress and learn from delivery.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "projects.scheduling"
+      ],
+      "objectives": [
+        {
+          "id": "projects.review.progress",
+          "statement": "Compare planned and actual progress to forecast whether milestones will be met.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        },
+        {
+          "id": "projects.review.retrospective",
+          "statement": "Explain the purpose of a retrospective and what a useful one produces.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "projects.review.actions",
+          "statement": "Turn retrospective findings into specific actions with owners and follow-up.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

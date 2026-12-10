@@ -1,0 +1,400 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "manufacturing",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Lean Enterprise Institute: Lean Lexicon",
+      "url": "https://www.lean.org/lexicon-terms/"
+    },
+    {
+      "title": "NIST Manufacturing Extension Partnership",
+      "url": "https://www.nist.gov/mep"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "manufacturing.processes",
+      "name": "Manufacturing processes",
+      "description": "Forming, subtractive, additive and joining processes and what each suits.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "manufacturing.processes.process-families",
+          "statement": "Classify a process as casting, machining, forming, joining or additive from its description.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "manufacturing.processes.process-choice",
+          "statement": "Choose a process for a part given material, volume and geometry.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "manufacturing.processes.dfm",
+          "statement": "Explain how design for manufacturing lowers cost and defects.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturing.flow-capacity",
+      "name": "Flow, capacity and bottlenecks",
+      "description": "Line balancing, throughput, work in process and bottlenecks.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "manufacturing.processes"
+      ],
+      "objectives": [
+        {
+          "id": "manufacturing.flow-capacity.bottleneck-rate",
+          "statement": "Calculate the throughput of a serial line from station rates.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "manufacturing.flow-capacity.wip",
+          "statement": "Define work in process and predict how buffers and bottlenecks change it.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "manufacturing.flow-capacity.improve-bottleneck",
+          "statement": "Evaluate whether an improvement at a non-bottleneck station raises output.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturing.lean-waste",
+      "name": "Lean principles and waste",
+      "description": "Value, the seven wastes, JIT, pull systems and value stream thinking.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "manufacturing.flow-capacity"
+      ],
+      "objectives": [
+        {
+          "id": "manufacturing.lean-waste.waste-types",
+          "statement": "Identify the recognised waste category in a described activity.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "manufacturing.lean-waste.pull-jit",
+          "statement": "Explain what triggers demand-pull production and what JIT seeks to reduce.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "manufacturing.lean-waste.value-stream",
+          "statement": "Analyse a value stream to separate value-adding time from waiting.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturing.workplace-5s",
+      "name": "5S and visual management",
+      "description": "Sort, set in order, shine, standardise, sustain and visual controls.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "manufacturing.lean-waste"
+      ],
+      "objectives": [
+        {
+          "id": "manufacturing.workplace-5s.five-s",
+          "statement": "Describe each of the 5S steps and state what a sustained system requires.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "manufacturing.workplace-5s.visual-control",
+          "statement": "Design a visual control such as a tool shadow board so abnormality is immediately evident.",
+          "cognitive": "create",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturing.quality-in-process",
+      "name": "Yield and in-process quality",
+      "description": "First-pass yield, rework, inspection versus improvement and defect recurrence.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "manufacturing.flow-capacity"
+      ],
+      "objectives": [
+        {
+          "id": "manufacturing.quality-in-process.first-pass-yield",
+          "statement": "Calculate first-pass yield from started and first-pass-good units.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "manufacturing.quality-in-process.rework-definition",
+          "statement": "Interpret yield figures when rework and first-check definitions vary.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "manufacturing.quality-in-process.recurring-defect",
+          "statement": "Decide a corrective action when a defect returns after a reminder to operators.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturing.standard-work",
+      "name": "Standard work and document control",
+      "description": "Work instructions, time studies and controlled revisions.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "manufacturing.lean-waste"
+      ],
+      "objectives": [
+        {
+          "id": "manufacturing.standard-work.document-control",
+          "statement": "Identify the control needed when a revised work instruction coexists with an old copy.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "manufacturing.standard-work.time-study",
+          "statement": "Judge the limitation of a time study based on only the fastest observed cycle.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "manufacturing.standard-work.change-review",
+          "statement": "Review whether removing an inspection step to raise output affects quality and risk.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturing.maintenance-safety",
+      "name": "Maintenance and safety",
+      "description": "Preventive maintenance, downtime and basic safe operation.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "manufacturing.processes"
+      ],
+      "objectives": [
+        {
+          "id": "manufacturing.maintenance-safety.preventive",
+          "statement": "Explain why preventive maintenance is planned and what it avoids.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "manufacturing.maintenance-safety.oee",
+          "statement": "Interpret availability, performance and quality components of equipment effectiveness.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "manufacturing.maintenance-safety.safe-practice",
+          "statement": "Recognise unsafe actions and escalate a machinery fault correctly.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manufacturing.continuous-improvement",
+      "name": "Continuous improvement",
+      "description": "Kaizen, PDCA cycles and sustaining gains after a change.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "manufacturing.quality-in-process",
+        "manufacturing.standard-work"
+      ],
+      "objectives": [
+        {
+          "id": "manufacturing.continuous-improvement.kaizen-cycle",
+          "statement": "Explain what follows after a process change removes one delay.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "manufacturing.continuous-improvement.improvement-plan",
+          "statement": "Design an improvement plan with a measure, owner and standardisation step.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

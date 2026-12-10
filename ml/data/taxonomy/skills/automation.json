@@ -1,0 +1,376 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "automation",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "IEC 61131-3 programming languages for PLCs",
+      "url": "https://webstore.iec.ch/en/publication/4552"
+    },
+    {
+      "title": "Arduino language reference",
+      "url": "https://docs.arduino.cc/language-reference/"
+    },
+    {
+      "title": "OSHA Control of Hazardous Energy (lockout/tagout)",
+      "url": "https://www.osha.gov/control-hazardous-energy"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "automation.control-basics",
+      "name": "Control system basics",
+      "description": "Inputs, outputs, sensors, actuators, controllers and open versus closed loops.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "automation.control-basics.components",
+          "statement": "Classify devices as sensors, controllers or actuators in a described system.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "automation.control-basics.feedback",
+          "statement": "Explain feedback in a closed-loop system and why it reduces error.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "automation.control-basics.signals",
+          "statement": "Distinguish digital and analog signals and give examples of each.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation.plc-scan",
+      "name": "PLC execution and timing",
+      "description": "The scan cycle, scan time, input sampling and missed pulses.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "automation.control-basics"
+      ],
+      "objectives": [
+        {
+          "id": "automation.plc-scan.scan-cycle",
+          "statement": "Describe the order of the PLC scan cycle and what cyclic execution implies.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "automation.plc-scan.missed-pulse",
+          "statement": "Predict when a short input pulse is missed between scans and name a remedy.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "automation.plc-scan.scan-time",
+          "statement": "Choose the timing metric to check as logic complexity and communications load grow.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation.logic-programming",
+      "name": "Ladder and structured logic",
+      "description": "Contacts, coils, timers, latches and state sequences.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "automation.plc-scan"
+      ],
+      "objectives": [
+        {
+          "id": "automation.logic-programming.ladder-trace",
+          "statement": "Trace a short ladder or Boolean logic rung to determine the output state.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "automation.logic-programming.seal-in",
+          "statement": "Explain how a latch or seal-in circuit holds an output.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "automation.logic-programming.sequence-design",
+          "statement": "Design a state sequence with start, stop and reset conditions.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation.microcontroller-io",
+      "name": "Microcontroller I/O (Arduino style)",
+      "description": "pinMode, digitalRead, analogRead and serial output.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "automation.control-basics"
+      ],
+      "objectives": [
+        {
+          "id": "automation.microcontroller-io.pin-config",
+          "statement": "Predict what pinMode, digitalRead and digitalWrite do in a short sketch.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "automation.microcontroller-io.serial-output",
+          "statement": "State what Serial.println prints for a stored sensor reading.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "automation.microcontroller-io.debounce",
+          "statement": "Explain why a flickering input needs debouncing or filtering.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation.alarms-modes",
+      "name": "Alarms, interlocks and operating modes",
+      "description": "Alarm design, interlocks, acknowledgement and manual versus automatic modes.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "automation.logic-programming"
+      ],
+      "objectives": [
+        {
+          "id": "automation.alarms-modes.alarm-content",
+          "statement": "State what a useful alarm should identify and require.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "automation.alarms-modes.acknowledge",
+          "statement": "Explain what acknowledging a fault means while the physical cause remains.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "automation.alarms-modes.mode-conflict",
+          "statement": "Specify what the design does when a manual request arrives during an automatic step.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation.safety-functions",
+      "name": "Functional safety awareness",
+      "description": "Why ordinary software interlocks are not validated safety functions, and lockout practice.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "automation.alarms-modes"
+      ],
+      "objectives": [
+        {
+          "id": "automation.safety-functions.safety-vs-control",
+          "statement": "Explain why an ordinary software interlock must not be assumed to be a validated safety function.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "automation.safety-functions.lockout",
+          "statement": "Recognise appropriate lockout and escalation behaviour when meeting a real machinery fault.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "automation.safety-functions.risk-review",
+          "statement": "Evaluate whether a proposed automation change requires formal safety review.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation.simulation-testing",
+      "name": "Simulation, testing and documentation",
+      "description": "Test cases, simulation limits, I/O lists and change control.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "automation.logic-programming"
+      ],
+      "objectives": [
+        {
+          "id": "automation.simulation-testing.test-case",
+          "statement": "Write a simulation test case with inputs, expected outputs and pass criteria.",
+          "cognitive": "create",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "automation.simulation-testing.sim-limits",
+          "statement": "Explain what a passing desktop simulation does and does not establish.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "automation.simulation-testing.doc-sync",
+          "statement": "Assess the risk when a sequence changes without updating I/O and test documentation.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

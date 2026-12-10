@@ -1,0 +1,452 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "data-science",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Think Stats (Allen Downey)",
+      "url": "https://greenteapress.com/wp/think-stats-2e/"
+    },
+    {
+      "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
+      "url": "https://www.itl.nist.gov/div898/handbook/"
+    },
+    {
+      "title": "pandas User Guide",
+      "url": "https://pandas.pydata.org/docs/user_guide/index.html"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "data-science.lifecycle",
+      "name": "Data science lifecycle and problem framing",
+      "description": "Stages from question and data capture to maintenance, and turning stakeholder needs into answerable questions.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "data-science.lifecycle.stages",
+          "statement": "Order the stages of the data science lifecycle and state the purpose of each.",
+          "cognitive": "remember",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "data-science.lifecycle.questions",
+          "statement": "Convert a vague stakeholder request into a measurable, answerable data question.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-science.lifecycle.data-types",
+          "statement": "Classify data as structured, semi-structured or unstructured and by measurement scale.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-science.data-collection",
+      "name": "Data collection and sampling",
+      "description": "Sources, surveys, sampling methods and biases in how data is gathered.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "data-science.lifecycle"
+      ],
+      "objectives": [
+        {
+          "id": "data-science.data-collection.sampling",
+          "statement": "Compare random, stratified and convenience sampling and their effect on representativeness.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-science.data-collection.collection-bias",
+          "statement": "Identify selection and measurement bias in a described collection method.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-science.data-collection.source-choice",
+          "statement": "Choose between survey, sensor, log or third-party data for a given question.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-science.cleaning",
+      "name": "Data cleaning and preparation",
+      "description": "Handling missing values, outliers, units and inconsistent formats before analysis.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "data-science.data-collection"
+      ],
+      "objectives": [
+        {
+          "id": "data-science.cleaning.missing-outliers",
+          "statement": "Choose a treatment for missing values or outliers and justify its effect on results.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-science.cleaning.unit-consistency",
+          "statement": "Detect and reconcile mixed units or formats, such as Celsius and Fahrenheit sources.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        },
+        {
+          "id": "data-science.cleaning.pandas-wrangling",
+          "statement": "Predict the result of common pandas operations such as filter, groupby and merge.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "data-science.cleaning.cleaning-goals",
+          "statement": "Explain the goals of data cleaning and the risks of over-cleaning.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-science.descriptive-stats",
+      "name": "Descriptive statistics",
+      "description": "Measures of centre and spread, distributions and summary of data.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "data-science.lifecycle"
+      ],
+      "objectives": [
+        {
+          "id": "data-science.descriptive-stats.centre",
+          "statement": "Calculate mean, median and mode and choose the one that suits a skewed distribution.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "data-science.descriptive-stats.spread",
+          "statement": "Calculate and interpret range, variance and standard deviation for a small dataset.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "data-science.descriptive-stats.distributions",
+          "statement": "Interpret histograms and box plots to describe shape, skew and outliers.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-science.probability",
+      "name": "Probability fundamentals",
+      "description": "Basic probability, conditional probability and common distributions.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "data-science.descriptive-stats"
+      ],
+      "objectives": [
+        {
+          "id": "data-science.probability.basic-probability",
+          "statement": "Calculate probabilities of simple and compound events with equally likely outcomes.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "data-science.probability.conditional",
+          "statement": "Apply conditional probability and Bayes' rule to a worked scenario.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "data-science.probability.distributions",
+          "statement": "Describe when binomial and normal distributions are appropriate models.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-science.inference",
+      "name": "Inference and correlation",
+      "description": "Confidence intervals, hypothesis tests, correlation and the limits of causal claims.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "data-science.probability",
+        "data-science.cleaning"
+      ],
+      "objectives": [
+        {
+          "id": "data-science.inference.hypothesis",
+          "statement": "Interpret a p-value and decide whether to reject a null hypothesis at a stated threshold.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-science.inference.correlation",
+          "statement": "Interpret a correlation coefficient and explain why correlation does not establish causation.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-science.inference.confounding",
+          "statement": "Analyse a before-and-after result for confounders before attributing a cause.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-science.inference.intervals",
+          "statement": "Interpret a confidence interval for a sample estimate.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-science.modelling-workflow",
+      "name": "Modelling and deployment overview",
+      "description": "Exploratory analysis, choosing a model type, evaluating it and serving predictions.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "data-science.cleaning",
+        "data-science.descriptive-stats"
+      ],
+      "objectives": [
+        {
+          "id": "data-science.modelling-workflow.eda",
+          "statement": "Choose exploratory analyses that answer an immediate EDA goal such as spotting anomalies.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-science.modelling-workflow.model-type",
+          "statement": "Match classification, regression and clustering to the kind of question being asked.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "data-science.modelling-workflow.evaluate-deploy",
+          "statement": "Explain what an application sends to and receives from a deployed prediction service.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-science.communication-ethics",
+      "name": "Communicating results and data ethics",
+      "description": "Presenting findings clearly and handling privacy, fairness and responsible use.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "data-science.inference"
+      ],
+      "objectives": [
+        {
+          "id": "data-science.communication-ethics.concrete-findings",
+          "statement": "Rewrite a vague finding into a concrete, quantified statement with context.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-science.communication-ethics.ethics",
+          "statement": "Identify privacy and fairness issues in a data project, such as bias in published audits.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-science.communication-ethics.project-tradeoffs",
+          "statement": "Evaluate whether a projected workflow improvement is supported by measured outcomes such as rework.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

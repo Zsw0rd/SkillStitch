@@ -29,6 +29,7 @@ const STAFF_PATHS = new Set([
   "/admin/mentors",
   "/admin/flagged",
   "/admin/profile",
+  "/admin/content-quality",
   "/admin/mentor",
   "/admin/mentor/chat",
   "/admin/mentor/reviews",

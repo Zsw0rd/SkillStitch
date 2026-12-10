@@ -1,0 +1,334 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "procurement",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "CIPS: Chartered Institute of Procurement & Supply",
+      "url": "https://www.cips.org/knowledge/"
+    },
+    {
+      "title": "CIPS: Procurement and supply resources",
+      "url": "https://www.cips.org/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "procurement.requirements",
+      "name": "Requirements and Specification",
+      "description": "Define clearly what is needed.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "procurement.requirements.need",
+          "statement": "Translate a business need into a clear specification of requirements.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "procurement.requirements.criteria",
+          "statement": "Separate mandatory from desirable requirements and define measurable acceptance criteria.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procurement.sourcing",
+      "name": "Sourcing and Supplier Evaluation",
+      "description": "Find and compare suppliers.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "procurement.requirements"
+      ],
+      "objectives": [
+        {
+          "id": "procurement.sourcing.market",
+          "statement": "Identify potential suppliers and gather comparable information.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "procurement.sourcing.scoring",
+          "statement": "Evaluate suppliers using a weighted scoring model with documented rationale.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procurement.quotations",
+      "name": "Quotations and Tendering",
+      "description": "Run fair, comparable requests.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "procurement.requirements"
+      ],
+      "objectives": [
+        {
+          "id": "procurement.quotations.rfq",
+          "statement": "Distinguish RFQ, RFP and tender and when each is appropriate.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "procurement.quotations.compare",
+          "statement": "Compare quotations on a like-for-like basis, noting differences in scope and terms.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procurement.tco",
+      "name": "Total Cost of Ownership",
+      "description": "Look beyond unit price.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "procurement.quotations"
+      ],
+      "objectives": [
+        {
+          "id": "procurement.tco.tco",
+          "statement": "Calculate total cost of ownership including acquisition, operation and disposal costs.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "procurement.tco.decide",
+          "statement": "Evaluate competing offers where the lowest price does not give the lowest total cost.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procurement.purchase-orders",
+      "name": "Purchase Orders and Contracts",
+      "description": "Commit correctly and with authority.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "procurement.requirements"
+      ],
+      "objectives": [
+        {
+          "id": "procurement.purchase-orders.po",
+          "statement": "Describe the contents and purpose of a purchase order.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "procurement.purchase-orders.authority",
+          "statement": "Check approvals and spending authority before committing to a purchase.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "procurement.purchase-orders.terms",
+          "statement": "Identify contract terms that allocate risk, such as price, delivery and liability.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procurement.matching",
+      "name": "Receipt and Three-way Matching",
+      "description": "Pay only for what was ordered and received.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "procurement.purchase-orders"
+      ],
+      "objectives": [
+        {
+          "id": "procurement.matching.match",
+          "statement": "Perform a three-way match of purchase order, goods receipt and invoice.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "procurement.matching.resolve",
+          "statement": "Investigate and resolve mismatches in price, quantity or quality.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procurement.ethics",
+      "name": "Ethics and Compliance",
+      "description": "Act with integrity.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "procurement.ethics.conflicts",
+          "statement": "Identify conflicts of interest, gifts and favouritism and choose a compliant action.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "procurement.ethics.fair",
+          "statement": "Evaluate a process for transparency and equal treatment of suppliers.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "procurement.supplier-risk",
+      "name": "Supplier Risk and Performance",
+      "description": "Monitor and manage suppliers.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "procurement.sourcing"
+      ],
+      "objectives": [
+        {
+          "id": "procurement.supplier-risk.risk",
+          "statement": "Assess supply risk by dependency, concentration, financial strength and continuity.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "procurement.supplier-risk.kpis",
+          "statement": "Evaluate supplier performance using KPIs and decide on corrective action.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    }
+  ]
+}

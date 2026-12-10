@@ -1,0 +1,340 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "sales",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "HubSpot Sales Training",
+      "url": "https://academy.hubspot.com/courses/inbound-sales"
+    },
+    {
+      "title": "Harvard Business School Online: sales fundamentals",
+      "url": "https://online.hbs.edu/blog/post/sales-skills"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "sales.process",
+      "name": "Sales Process and Pipeline",
+      "description": "Stages, definitions and pipeline hygiene.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "sales.process.stages",
+          "statement": "Describe typical sales pipeline stages and the exit criteria for each.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "sales.process.hygiene",
+          "statement": "Maintain an accurate pipeline by updating stages, next steps and close dates.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sales.research",
+      "name": "Prospecting and Preparation",
+      "description": "Research accounts and prepare relevant outreach.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "sales.research.research",
+          "statement": "Use public information to prepare a relevant reason to contact a prospect.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "sales.research.outreach",
+          "statement": "Draft a concise outreach message that is personalised and states a clear next step.",
+          "cognitive": "create",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sales.discovery",
+      "name": "Discovery and Questioning",
+      "description": "Uncover needs through structured questions and listening.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "sales.discovery.questions",
+          "statement": "Distinguish open, closed and probing questions and choose the right one for the moment.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "sales.discovery.needs",
+          "statement": "Analyse discovery answers to separate stated wants from underlying business needs.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "sales.discovery.listening",
+          "statement": "Summarise a prospect's situation accurately and confirm understanding before proposing.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sales.qualification",
+      "name": "Qualification",
+      "description": "Decide which opportunities merit effort.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "sales.discovery"
+      ],
+      "objectives": [
+        {
+          "id": "sales.qualification.frameworks",
+          "statement": "Explain qualification criteria such as budget, authority, need and timing.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "sales.qualification.decide",
+          "statement": "Evaluate whether an opportunity is qualified and decide whether to advance, nurture or disqualify.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sales.solution",
+      "name": "Solution Fit and Value",
+      "description": "Link features to outcomes and quantify value.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "sales.discovery"
+      ],
+      "objectives": [
+        {
+          "id": "sales.solution.benefits",
+          "statement": "Translate product features into benefits that address a stated need.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "sales.solution.value",
+          "statement": "Calculate a simple return on investment or payback period to support a value case.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sales.objections",
+      "name": "Objection Handling",
+      "description": "Respond to concerns honestly and constructively.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "sales.solution"
+      ],
+      "objectives": [
+        {
+          "id": "sales.objections.types",
+          "statement": "Classify objections such as price, timing, trust or competitor and explain what each signals.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "sales.objections.respond",
+          "statement": "Respond to an objection by acknowledging, clarifying and addressing the underlying concern.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sales.negotiation",
+      "name": "Negotiation and Closing",
+      "description": "Agree terms, trade concessions and secure commitment.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "sales.objections"
+      ],
+      "objectives": [
+        {
+          "id": "sales.negotiation.tradeoffs",
+          "statement": "Analyse which concessions protect value and which should be traded for something in return.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "sales.negotiation.close",
+          "statement": "Propose a clear next step or close that matches the buyer's decision process.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "sales.negotiation.discount",
+          "statement": "Evaluate a discount request against margin impact and deal strategy.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sales.ethics",
+      "name": "Ethical Selling and Follow-up",
+      "description": "Honest conduct, consent and consistent follow-up.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "sales.ethics.ethics",
+          "statement": "Identify misleading claims, pressure tactics or consent issues and choose an ethical response.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "sales.ethics.followup",
+          "statement": "Plan follow-up that adds value and respects the prospect's stated preferences.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        }
+      ]
+    }
+  ]
+}

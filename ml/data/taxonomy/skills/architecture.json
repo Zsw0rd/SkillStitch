@@ -1,0 +1,437 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "architecture",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Software Architecture Guide (Martin Fowler)",
+      "url": "https://martinfowler.com/architecture/"
+    },
+    {
+      "title": "AWS Well-Architected Framework",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "architecture.requirements-qualities",
+      "name": "Requirements and quality attributes",
+      "description": "Functional needs and non-functional qualities that drive design.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "architecture.requirements-qualities.functional-vs-quality",
+          "statement": "Distinguish functional requirements from quality attributes such as performance, availability and security.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "architecture.requirements-qualities.quality-scenarios",
+          "statement": "Translate a vague quality goal into a measurable scenario or target.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.requirements-qualities.tradeoffs",
+          "statement": "Evaluate how improving one quality attribute can degrade another in a given system.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture.components-interfaces",
+      "name": "Components and interfaces",
+      "description": "Decomposing systems and defining contracts.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "architecture.requirements-qualities"
+      ],
+      "objectives": [
+        {
+          "id": "architecture.components-interfaces.decomposition",
+          "statement": "Divide a system into components with clear responsibilities.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "architecture.components-interfaces.interface-contracts",
+          "statement": "Define an interface contract that hides implementation details.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.components-interfaces.dependency-direction",
+          "statement": "Analyse dependency direction and identify cycles or layering violations.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture.cohesion-coupling",
+      "name": "Cohesion and coupling",
+      "description": "Design quality of modules.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "architecture.components-interfaces"
+      ],
+      "objectives": [
+        {
+          "id": "architecture.cohesion-coupling.identify-cohesion",
+          "statement": "Identify low cohesion in a module that mixes unrelated responsibilities.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.cohesion-coupling.coupling-forms",
+          "statement": "Recognise tight coupling through shared data, concrete dependencies or hidden assumptions.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "architecture.cohesion-coupling.refactor-design",
+          "statement": "Propose a change that reduces coupling and justify its cost.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture.architectural-styles",
+      "name": "Architectural styles",
+      "description": "Layered, client-server, event-driven and service-based designs.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "architecture.cohesion-coupling"
+      ],
+      "objectives": [
+        {
+          "id": "architecture.architectural-styles.style-characteristics",
+          "statement": "Describe the structure and typical strengths of layered, event-driven and microservice styles.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "architecture.architectural-styles.monolith-vs-services",
+          "statement": "Compare a modular monolith with microservices for a team and product context.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.architectural-styles.style-fit",
+          "statement": "Select an architectural style for a set of requirements and justify the trade-offs.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture.data-and-state",
+      "name": "Data and state management",
+      "description": "Where data lives and how consistency is handled.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "architecture.components-interfaces"
+      ],
+      "objectives": [
+        {
+          "id": "architecture.data-and-state.data-ownership",
+          "statement": "Assign data ownership to components and avoid shared mutable databases.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.data-and-state.consistency",
+          "statement": "Explain strong versus eventual consistency and when each is acceptable.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.data-and-state.storage-choice",
+          "statement": "Choose a storage approach such as relational, document or cache for given access patterns.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture.caching-queues",
+      "name": "Caching and asynchronous messaging",
+      "description": "Improving latency and decoupling with caches and queues.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "architecture.data-and-state"
+      ],
+      "objectives": [
+        {
+          "id": "architecture.caching-queues.caching-strategy",
+          "statement": "Choose where to cache and describe invalidation and staleness risks.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "architecture.caching-queues.queue-benefits",
+          "statement": "Explain how queues smooth load and decouple producers from consumers.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.caching-queues.delivery-semantics",
+          "statement": "Analyse at-least-once delivery and design consumers to be idempotent.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture.reliability-scalability",
+      "name": "Reliability and scalability",
+      "description": "Surviving failure and growth.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "architecture.requirements-qualities",
+        "architecture.architectural-styles"
+      ],
+      "objectives": [
+        {
+          "id": "architecture.reliability-scalability.single-points",
+          "statement": "Identify single points of failure in an architecture and mitigate them.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.reliability-scalability.scaling",
+          "statement": "Distinguish vertical from horizontal scaling and find the bottleneck that limits each.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.reliability-scalability.failure-handling",
+          "statement": "Apply timeouts, retries and circuit breakers to contain failure.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.reliability-scalability.capacity-estimate",
+          "statement": "Estimate request rate and storage needs for a described workload.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture.documenting-decisions",
+      "name": "Documenting and evaluating designs",
+      "description": "Communicating and reviewing architecture.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "architecture.requirements-qualities"
+      ],
+      "objectives": [
+        {
+          "id": "architecture.documenting-decisions.diagrams",
+          "statement": "Draw a simple context or component diagram that communicates a design.",
+          "cognitive": "create",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.documenting-decisions.decision-records",
+          "statement": "Write an architecture decision record with context, options and consequences.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "architecture.documenting-decisions.design-review",
+          "statement": "Review a proposed design against its stated requirements and risks.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

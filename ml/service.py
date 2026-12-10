@@ -19,7 +19,7 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 import numpy as np
 from fastapi import Depends, FastAPI, Header, HTTPException, UploadFile, File, Request
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from ml.guest import guests
 from ml.resume import parse_resume, MAX_BYTES
 from ml.retrieval import passages
@@ -29,6 +29,21 @@ from ml.assessment_selection import RESOURCE_ASSESSMENT_UNAVAILABLE, question_in
 from ml.resource_scopes import guide_for_resource, guide_only_question_ids
 from ml.sql_practical import QUERY_LIMIT, QueryError, evaluate_query
 from ml.focused_practice import authored_focused_questions
+
+_QUESTION_MAP = None
+
+
+def _question_map() -> dict:
+    """question id -> {subskill_id, objective_id}; loaded once, absence tolerated."""
+    global _QUESTION_MAP
+    if _QUESTION_MAP is None:
+        try:
+            rows = json.loads((ROOT / "data/taxonomy/question-map.json").read_text(encoding="utf8")).get("rows", {})
+            _QUESTION_MAP = rows if isinstance(rows, dict) else {}
+        except (OSError, ValueError, AttributeError):
+            _QUESTION_MAP = {}
+    return _QUESTION_MAP
+
 
 class Skill(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -45,6 +60,27 @@ class RecommendationRequest(BaseModel):
     limit: int = Field(default=4, ge=1, le=5)
 
 
+SLOT_KINDS = ("weakness", "misunderstood", "retention", "challenge")
+SPILL_ORDER = ("weakness", "challenge", "retention", "misunderstood")
+
+
+class DailySlot(BaseModel):
+    """One daily-blueprint slot (LE-B6). Objective ids are taxonomy objectives."""
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["weakness", "misunderstood", "retention", "challenge"]
+    count: int = Field(ge=0, le=20)
+    skill_ids: list[str] = Field(default_factory=list, max_length=40)
+    objective_ids: list[str] = Field(default_factory=list, max_length=200)
+    difficulty_delta: int = Field(default=0, ge=-1, le=1)
+
+    @field_validator("skill_ids", "objective_ids")
+    @classmethod
+    def _bounded(cls, values):
+        if any(len(value) > 160 for value in values):
+            raise ValueError("identifier too long")
+        return values
+
+
 class AssessmentRequest(RecommendationRequest):
     count: int = Field(default=10, ge=1, le=20)
     difficulty: int = Field(default=1, ge=1, le=5)
@@ -52,6 +88,70 @@ class AssessmentRequest(RecommendationRequest):
     purpose: Literal["skill", "course"] = "skill"
     resource_url: str = Field(default="", max_length=2000)
     focused: bool = False
+    recent_question_ids: list[str] = Field(default_factory=list, max_length=2000)
+    seen_question_ids: list[str] = Field(default_factory=list, max_length=5000)
+    seen_family_ids: list[str] = Field(default_factory=list, max_length=5000)
+    per_skill_difficulty: dict[str, int] = Field(default_factory=dict, max_length=40)
+    allow_revision: bool = False
+    slots: list[DailySlot] | None = Field(default=None, max_length=4)
+
+    @model_validator(mode="after")
+    def _slots_fit(self):
+        if self.slots and sum(slot.count for slot in self.slots) > self.count:
+            raise ValueError("slot counts exceed count")
+        return self
+
+    @field_validator("recent_question_ids", "seen_question_ids", "seen_family_ids")
+    @classmethod
+    def _bounded_ids(cls, values):
+        if any(len(value) > 100 for value in values):
+            raise ValueError("identifier too long")
+        return values
+
+    @field_validator("per_skill_difficulty")
+    @classmethod
+    def _bounded_levels(cls, values):
+        if any(not 1 <= level <= 5 for level in values.values()):
+            raise ValueError("difficulty must be 1..5")
+        return values
+
+
+class AssessmentPoolRequest(BaseModel):
+    """One-skill candidate pool for a server-side adaptive session (DECISIONS D7).
+
+    Keys are returned because Next.js stores the pool server-side only
+    (assessment_sessions, service role) and grades each step itself.
+    """
+    model_config = ConfigDict(extra="forbid")
+    skill: Skill
+    role: str = Field(default="Learner", max_length=200)
+    recent_question_ids: list[str] = Field(default_factory=list, max_length=2000)
+    seen_question_ids: list[str] = Field(default_factory=list, max_length=5000)
+    seen_family_ids: list[str] = Field(default_factory=list, max_length=5000)
+    limit: int = Field(default=48, ge=1, le=60)
+    # Entitlement cap chosen by Next.js (free skill checks stay at levels 1-2).
+    max_level: int = Field(default=5, ge=1, le=5)
+
+    @field_validator("recent_question_ids", "seen_question_ids", "seen_family_ids")
+    @classmethod
+    def _bounded_ids(cls, values):
+        if any(len(value) > 100 for value in values):
+            raise ValueError("identifier too long")
+        return values
+
+
+def _pool_question(question: dict, skill: Skill) -> dict:
+    """Serving shape identical to assessment(): keys plus V2 metadata (D11, D14)."""
+    q = dict(question)
+    q["skill_id"] = skill.id
+    q["skill_name"] = skill.name
+    q["family_id"] = q.get("family_id") or q["id"]
+    q["version"] = q.get("version", 1)
+    q["option_count"] = len(q["options"])
+    q["authoring_objective_id"] = q.pop("objective_id", None)
+    q["objective_id"] = q.get("taxonomy_objective_id") or _question_map().get(q["id"], {}).get("objective_id")
+    q["subskill_id"] = q.get("subskill_id") or _question_map().get(q["id"], {}).get("subskill_id")
+    return q
 
 
 class AnalysisRequest(RecommendationRequest):
@@ -130,6 +230,7 @@ class LearningEngine:
                 keys = json.loads((directory / "public-queries.json").read_text(encoding="utf8"))
                 with np.load(directory / "public-queries.npz", allow_pickle=False) as cached:
                     self.embedding_cache.update(zip(keys, cached["vectors"]))
+            self._append_generated()
             return
         import torch
         from sentence_transformers import SentenceTransformer
@@ -143,6 +244,12 @@ class LearningEngine:
         self.model = SentenceTransformer(str(checkpoint), device=device, local_files_only=True, trust_remote_code=False)
         self.model.eval()
         self._catalogue_vectors(checkpoint)
+        self._append_generated()
+
+    def _append_generated(self):
+        # After the career ordering checks; off unless ML_GENERATED_QUESTIONS=1 and the hash verifies.
+        from ml.generated_serving import append_to_engine
+        append_to_engine(self)
 
     def _catalogue_vectors(self, checkpoint: Path):
         # Only public catalogue/question embeddings enter this cache. Resume
@@ -280,7 +387,9 @@ class LearningEngine:
         if resource_scoped and not request.resource_url.strip():
             raise HTTPException(422, {"code": RESOURCE_ASSESSMENT_UNAVAILABLE})
         candidate_pools = []
-        available = []
+        recent = set(request.recent_question_ids)
+        seen_questions = set(request.seen_question_ids)
+        seen_families = set(request.seen_family_ids)
         for skill in request.skills:
             topic = self.topic(skill.name)
             indices = [i for i, q in enumerate(self.questions) if q["id"] not in self.excluded_question_ids and topic and topic in q["topics"]]
@@ -290,13 +399,31 @@ class LearningEngine:
             else:
                 indices = [i for i in indices if question_in_skill_scope(self.questions[i], topic) and self.questions[i]["id"] not in self.guide_only_question_ids]
             candidate_pools.append((skill, topic, indices))
-            levels = [self.questions[i]["difficulty"] for i in indices]
-            if levels:
-                available.append(max(levels))
-        # A foundation-only bank must never be labelled an expert assessment.
-        effective_difficulty = min(request.difficulty, min(available)) if available else request.difficulty
+        if request.slots:
+            return self._slot_assessment(request, candidate_pools, resource_scoped, rng)
+        served_levels, fallbacks = [], []
         for skill, topic, indices in candidate_pools:
-            candidates = [i for i in indices if (self.questions[i]["difficulty"] <= 2 if effective_difficulty <= 2 else self.questions[i]["difficulty"] == effective_difficulty)]
+            fresh = [i for i in indices if self.questions[i]["id"] not in recent]
+            if not fresh and indices and request.allow_revision:
+                fresh = indices
+            levels = sorted({self.questions[i]["difficulty"] for i in fresh})
+            requested = request.per_skill_difficulty.get(skill.id, request.difficulty)
+            if not levels:
+                resolved = requested
+            elif requested in levels or (requested <= 2 and any(level <= 2 for level in levels)):
+                resolved = requested
+            else:
+                resolved = min(levels, key=lambda level: (abs(level - requested), level))
+            if levels and resolved != requested:
+                fallbacks.append({"skill_id": skill.id, "requested": requested, "served": resolved})
+            if levels:
+                served_levels.append(resolved)
+            candidate_pools_resolved = [i for i in fresh if (self.questions[i]["difficulty"] <= 2 if resolved <= 2 else self.questions[i]["difficulty"] == resolved)]
+            skill_resolved = (skill, topic, candidate_pools_resolved, resolved)
+            pools.append(skill_resolved)
+        effective_difficulty = min(served_levels) if served_levels else request.difficulty
+        ranked = []
+        for skill, topic, candidates, resolved in pools:
             if not candidates:
                 unsupported.append(skill.name)
                 continue
@@ -308,9 +435,11 @@ class LearningEngine:
                 public_context = not request.context or request.context[:500] in self.public_assessment_contexts[topic]
                 similarities = self.encode_queries([query], public=public_context)[0] @ self.question_vectors[candidates].T
                 # Source pre/post labels and authored difficulty are estimates, not a learned ability scale.
-                scores = similarities - np.array([abs(self.questions[i]["difficulty"] - effective_difficulty) * .18 for i in candidates]) + rng.gumbel(0, .05, len(candidates))
+                exposure = np.array([(.35 if self.questions[i]["id"] in seen_questions else 0) + (.2 if (self.questions[i].get("family_id") or self.questions[i]["id"]) in seen_families else 0) for i in candidates])
+                scores = similarities - np.array([abs(self.questions[i]["difficulty"] - resolved) * .18 for i in candidates]) - exposure + rng.gumbel(0, .05, len(candidates))
                 order = [candidates[int(i)] for i in np.argsort(-scores)]
-            pools.append({"skill": skill, "indices": order, "weight": 2 if skill.score is None or skill.score < 50 else 1})
+            ranked.append({"skill": skill, "indices": order, "weight": 2 if skill.score is None or skill.score < 50 else 1, "difficulty": resolved})
+        pools = ranked
         if not pools:
             if resource_scoped:
                 raise HTTPException(422, {"code": RESOURCE_ASSESSMENT_UNAVAILABLE})
@@ -334,12 +463,207 @@ class LearningEngine:
                     seen.add(q["id"])
                     q["skill_id"] = pool["skill"].id
                     q["skill_name"] = pool["skill"].name
+                    q["family_id"] = q.get("family_id") or q["id"]
+                    q["version"] = q.get("version", 1)
+                    q["option_count"] = len(q["options"])
+                    # Bank objective_id values ("git-01") number questions one-to-one; they are not
+                    # reusable learning objectives (D11). Only taxonomy objectives count as evidence diversity.
+                    q["authoring_objective_id"] = q.pop("objective_id", None)
+                    q["objective_id"] = q.get("taxonomy_objective_id") or _question_map().get(q["id"], {}).get("objective_id")
+                    q["subskill_id"] = q.get("subskill_id") or _question_map().get(q["id"], {}).get("subskill_id")
                     selected.append(q)
                     added = True
             if not added:
                 break
         rng.shuffle(selected)
-        return {"questions": selected, "difficulty": effective_difficulty, "difficultyLabel": ["", "Easy", "Moderate", "Intermediate", "Hard", "Expert"][effective_difficulty], "question_source": "explicitly linked resource questions" if resource_scoped else "focused workplace scenarios and eligible skill questions" if focused else "retrieved curriculum and original authored knowledge scenarios; practical work reviewed separately", "unsupported_skills": unsupported, "model": self.report["model"]}
+        for question in selected:
+            if "family_id" not in question:  # authored focused items
+                question["family_id"] = question["id"]
+                question["version"] = question.get("version", 1)
+                question["option_count"] = len(question["options"])
+                question.setdefault("objective_id", None)
+                question.setdefault("subskill_id", None)
+        return {"coverage": "full" if len(selected) >= request.count else "limited", "difficulty_fallbacks": fallbacks, "questions": selected, "difficulty": effective_difficulty, "difficultyLabel": ["", "Easy", "Moderate", "Intermediate", "Hard", "Expert"][effective_difficulty], "question_source": "explicitly linked resource questions" if resource_scoped else "focused workplace scenarios and eligible skill questions" if focused else "retrieved curriculum and original authored knowledge scenarios; practical work reviewed separately", "unsupported_skills": unsupported, "model": self.report["model"]}
+
+    def _serving_copy(self, index: int, skill: Skill) -> dict:
+        q = dict(self.questions[index])
+        q["skill_id"], q["skill_name"] = skill.id, skill.name
+        q["family_id"] = q.get("family_id") or q["id"]
+        q["version"] = q.get("version", 1)
+        q["option_count"] = len(q["options"])
+        q["authoring_objective_id"] = q.pop("objective_id", None)
+        q["objective_id"] = q.get("taxonomy_objective_id") or _question_map().get(q["id"], {}).get("objective_id")
+        q["subskill_id"] = q.get("subskill_id") or _question_map().get(q["id"], {}).get("subskill_id")
+        return q
+
+    def _slot_assessment(self, request: AssessmentRequest, candidate_pools, resource_scoped: bool, rng) -> dict:
+        """Daily blueprint fill (LE-B6). Same eligibility, exclusion and difficulty rules as the plain path.
+
+        Slots fill in request order; unfilled capacity spills weakness -> challenge -> retention ->
+        misunderstood, then to any eligible skill question ("open"). Never pads off-skill. No skill
+        exceeds ceil(0.4 * count) unless nothing else is eligible.
+        """
+        recent, seen_q, seen_f = set(request.recent_question_ids), set(request.seen_question_ids), set(request.seen_family_ids)
+        fresh_by_skill: dict[str, list[int]] = {}
+        sims: dict[tuple[str, int], float] = {}
+        skills = {skill.id: skill for skill, _, _ in candidate_pools}
+        for skill, topic, indices in candidate_pools:
+            fresh = [i for i in indices if self.questions[i]["id"] not in recent]
+            if not fresh and indices and request.allow_revision:
+                fresh = indices
+            fresh_by_skill[skill.id] = fresh
+            if fresh:
+                query = f"{skill.name}. {TOPICS[topic]}. {request.context[:500]}"
+                public_context = not request.context or request.context[:500] in self.public_assessment_contexts[topic]
+                values = self.encode_queries([query], public=public_context)[0] @ self.question_vectors[fresh].T
+                sims.update({(skill.id, i): float(v) for i, v in zip(fresh, values)})
+        if not any(fresh_by_skill.values()):
+            if resource_scoped:
+                raise HTTPException(422, {"code": RESOURCE_ASSESSMENT_UNAVAILABLE})
+            raise HTTPException(422, "No question-bank coverage for the requested skills")
+        unsupported = [skill.name for skill, _, _ in candidate_pools if not fresh_by_skill[skill.id]]
+        noise = {key: float(rng.gumbel(0, .05)) for key in sims}
+        fallbacks: list[dict] = []
+
+        def exposure(i):
+            q = self.questions[i]
+            return (.35 if q["id"] in seen_q else 0) + (.2 if (q.get("family_id") or q["id"]) in seen_f else 0)
+
+        def requested_level(skill_id, delta):
+            return min(5, max(1, request.per_skill_difficulty.get(skill_id, request.difficulty) + delta))
+
+        def note(skill_id, requested, served):
+            entry = {"skill_id": skill_id, "requested": requested, "served": served}
+            if requested != served and entry not in fallbacks:
+                fallbacks.append(entry)
+
+        def ranked(skill_id, delta, pool=None, restrict_level=True):
+            """Candidates of one skill at its (delta-shifted) level, best first; nearest-level fallback."""
+            fresh = fresh_by_skill[skill_id] if pool is None else pool
+            levels = sorted({self.questions[i]["difficulty"] for i in fresh})
+            want = requested_level(skill_id, delta)
+            if not levels:
+                return []
+            resolved = want if want in levels or (want <= 2 and any(level <= 2 for level in levels)) else min(levels, key=lambda level: (abs(level - want), level))
+            if restrict_level:
+                fresh = [i for i in fresh if (self.questions[i]["difficulty"] <= 2 if resolved <= 2 else self.questions[i]["difficulty"] == resolved)]
+            if resolved != want:
+                note(skill_id, want, resolved)
+            order = sorted(fresh, key=lambda i: -(sims[(skill_id, i)] - abs(self.questions[i]["difficulty"] - resolved) * .18 - exposure(i) + noise[(skill_id, i)]))
+            return [(i, skill_id) for i in order]
+
+        def interleave(lists):
+            out, depth = [], 0
+            while any(depth < len(l) for l in lists):
+                out += [l[depth] for l in lists if depth < len(l)]
+                depth += 1
+            return out
+
+        def candidates(slot: DailySlot):
+            listed = [sid for sid in (slot.skill_ids or list(skills)) if sid in skills]
+            if slot.kind in ("weakness", "challenge"):
+                return interleave([ranked(sid, slot.difficulty_delta) for sid in listed])
+            wanted = set(slot.objective_ids)
+            by_objective: dict[str, list[tuple[int, str]]] = {}
+            for sid in skills:
+                if slot.skill_ids and sid not in listed:
+                    continue
+                pool = [i for i in fresh_by_skill[sid]
+                        if self.questions[i]["id"] not in recent
+                        and (self.questions[i].get("taxonomy_objective_id") or _question_map().get(self.questions[i]["id"], {}).get("objective_id")) in wanted]
+                for i, owner in ranked(sid, slot.difficulty_delta, pool, restrict_level=False):
+                    objective = self.questions[i].get("taxonomy_objective_id") or _question_map().get(self.questions[i]["id"], {}).get("objective_id")
+                    by_objective.setdefault(objective, []).append((i, owner))
+            # Different question of the same objective: nearest to the requested level first, one objective at a time.
+            for items in by_objective.values():
+                items.sort(key=lambda item: abs(self.questions[item[0]]["difficulty"] - requested_level(item[1], slot.difficulty_delta)))
+            return interleave([by_objective[o] for o in sorted(by_objective)])
+
+        cap = (2 * request.count + 4) // 5 if sum(bool(v) for v in fresh_by_skill.values()) > 1 else request.count  # ceil(0.4 * count), integers
+        selected: list[dict] = []
+        used: set[str] = set()
+        per_skill: dict[str, int] = {}
+        slot_fill = {kind: 0 for kind in SLOT_KINDS}
+        slot_fill["open"] = 0
+
+        def take(items, n, label, enforce=True) -> int:
+            taken = 0
+            for i, owner in items:
+                if taken >= n or len(selected) >= request.count:
+                    break
+                qid = self.questions[i]["id"]
+                if qid in used or (enforce and per_skill.get(owner, 0) >= cap):
+                    continue
+                q = self._serving_copy(i, skills[owner])
+                q["slot"] = label
+                selected.append(q)
+                used.add(qid)
+                per_skill[owner] = per_skill.get(owner, 0) + 1
+                slot_fill[label] += 1
+                taken += 1
+            return taken
+
+        shortfall = 0
+        for slot in request.slots:
+            shortfall += slot.count - take(candidates(slot), slot.count, slot.kind)
+        shortfall += request.count - sum(slot.count for slot in request.slots)
+        # Spill unfilled capacity to the remaining slots, then to any eligible skill question.
+        for kind in SPILL_ORDER:
+            for slot in request.slots:
+                if slot.kind == kind and shortfall > 0:
+                    shortfall -= take(candidates(slot), shortfall, kind)
+        open_pool = interleave([ranked(sid, 0) for sid in skills])
+        everything = interleave([ranked(sid, 0, restrict_level=False) for sid in skills])
+        for items, enforce in ((open_pool, True), (everything, True), (open_pool, False), (everything, False)):
+            if len(selected) < request.count:
+                take(items, request.count - len(selected), "open", enforce)
+        rng.shuffle(selected)
+        served = [q["difficulty"] for q in selected]
+        effective = min(served) if served else request.difficulty
+        return {"coverage": "full" if len(selected) >= request.count else "limited", "difficulty_fallbacks": fallbacks, "questions": selected, "slot_fill": {k: v for k, v in slot_fill.items() if v or k != "open"}, "difficulty": effective, "difficultyLabel": ["", "Easy", "Moderate", "Intermediate", "Hard", "Expert"][effective], "question_source": "daily blueprint from eligible skill questions", "unsupported_skills": unsupported, "model": self.report["model"]}
+
+    def assessment_pool(self, request: AssessmentPoolRequest) -> dict:
+        """Adaptive candidate pool for one skill across all levels up to max_level.
+
+        Eligibility matches assessment() for purpose "skill" (quality exclusions,
+        topic, skill scope, guide-only). Recent questions are a hard exclusion
+        (D5, no revision). Order: round-robin by level; inside a level the least
+        represented subskill first, then relevance minus exposure penalties.
+        The only randomness is the Gumbel tie-break.
+        """
+        skill = request.skill
+        topic = self.topic(skill.name)
+        recent = set(request.recent_question_ids)
+        indices = [i for i, q in enumerate(self.questions)
+                   if topic and topic in q["topics"] and q["id"] not in self.excluded_question_ids
+                   and question_in_skill_scope(q, topic) and q["id"] not in self.guide_only_question_ids
+                   and q["id"] not in recent and q["difficulty"] <= request.max_level]
+        if not indices:
+            raise HTTPException(422, "No question-bank coverage for the requested skill")
+        seen_questions = set(request.seen_question_ids)
+        seen_families = set(request.seen_family_ids)
+        similarities = self.encode_queries([f"{skill.name}. {TOPICS[topic]}"], public=True)[0] @ self.question_vectors[indices].T
+        exposure = np.array([(.35 if self.questions[i]["id"] in seen_questions else 0)
+                             + (.2 if (self.questions[i].get("family_id") or self.questions[i]["id"]) in seen_families else 0)
+                             for i in indices])
+        scores = similarities - exposure + np.random.default_rng().gumbel(0, .05, len(indices))
+        by_level: dict[int, list[dict]] = {}
+        for rank in np.argsort(-scores, kind="stable"):
+            question = _pool_question(self.questions[indices[int(rank)]], skill)
+            by_level.setdefault(question["difficulty"], []).append(question)
+        levels = sorted(by_level)
+        selected, per_subskill = [], {}
+        while len(selected) < request.limit and any(by_level.values()):
+            for level in levels:
+                queue = by_level[level]
+                if not queue or len(selected) >= request.limit:
+                    continue
+                pick = min(range(len(queue)), key=lambda k: (per_subskill.get(queue[k]["subskill_id"], 0), k))
+                question = queue.pop(pick)
+                per_subskill[question["subskill_id"]] = per_subskill.get(question["subskill_id"], 0) + 1
+                selected.append(question)
+        return {"skill_id": skill.id, "questions": selected, "levels_available": levels,
+                "coverage": "full" if len(selected) >= request.limit else "limited", "model": self.report["model"]}
 
     def analyze(self, request: AnalysisRequest) -> dict:
         recommendations = self.recommend(request)
@@ -429,6 +753,11 @@ def recommend(request: RecommendationRequest):
 @app.post("/assessment", dependencies=[Depends(authorize)])
 def assessment(request: AssessmentRequest):
     return get_engine().assessment(request)
+
+
+@app.post("/assessment/pool", dependencies=[Depends(authorize)])
+def assessment_pool(request: AssessmentPoolRequest):
+    return get_engine().assessment_pool(request)
 
 
 @app.post("/analyze", dependencies=[Depends(authorize)])

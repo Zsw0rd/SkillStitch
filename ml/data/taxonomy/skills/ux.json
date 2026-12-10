@@ -1,0 +1,385 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "ux",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "NN/g: Usability 101",
+      "url": "https://www.nngroup.com/articles/usability-101-introduction-to-usability/"
+    },
+    {
+      "title": "GOV.UK Service Manual: User research",
+      "url": "https://www.gov.uk/service-manual/user-research"
+    },
+    {
+      "title": "W3C WCAG 2 Overview",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "ux.ux-foundations",
+      "name": "UX foundations and research phases",
+      "description": "Understand user-centred design and where research fits.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "ux.ux-foundations.user-centred",
+          "statement": "Explain why design decisions are grounded in evidence about users and their tasks.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "ux.ux-foundations.research-phases",
+          "statement": "Match discovery, alpha and beta research to the questions each phase answers.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ux.information-architecture",
+      "name": "Information architecture and navigation",
+      "description": "Organise content and labels so people find things.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "ux.ux-foundations"
+      ],
+      "objectives": [
+        {
+          "id": "ux.information-architecture.ia-purpose",
+          "statement": "Explain what information architecture is concerned with.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "ux.information-architecture.labels",
+          "statement": "Decide on navigation labels when internal terminology is misunderstood by users.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ux.information-architecture.structure",
+          "statement": "Group and name content categories based on how users expect to find them.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ux.task-flows",
+      "name": "Task flows and states",
+      "description": "Design the full path through a task, including interruption and recovery.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "ux.ux-foundations"
+      ],
+      "objectives": [
+        {
+          "id": "ux.task-flows.map-flow",
+          "statement": "Map a task flow with decisions, entry points and end states.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "ux.task-flows.resume",
+          "statement": "Define what happens when a user leaves mid-task and returns later.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ux.task-flows.progressive-disclosure",
+          "statement": "Explain when progressive disclosure reduces complexity.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ux.prototyping",
+      "name": "Wireframes and prototypes",
+      "description": "Use low-cost models to test ideas early.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "ux.task-flows"
+      ],
+      "objectives": [
+        {
+          "id": "ux.prototyping.lofi-purpose",
+          "statement": "Explain the purpose of a low-fidelity wireframe and why prototypes are made.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "ux.prototyping.fidelity",
+          "statement": "Choose prototype fidelity appropriate to the question being tested.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ux.prototyping.build",
+          "statement": "Create a clickable prototype of a task flow ready for usability testing.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ux.feedback-errors",
+      "name": "Feedback, errors and forms",
+      "description": "Tell users what is happening and help them recover.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "ux.task-flows"
+      ],
+      "objectives": [
+        {
+          "id": "ux.feedback-errors.loading-states",
+          "statement": "Specify a clear loading or confirmation state after a user submits.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ux.feedback-errors.form-errors",
+          "statement": "Write error messages that say what went wrong and how to fix it.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "ux.feedback-errors.preserve-input",
+          "statement": "Explain why valid form input should be preserved after an error.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ux.feedback-errors.critique",
+          "statement": "Critique a flow's error handling against recovery, accessibility and effort trade-offs.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ux.usability-testing",
+      "name": "Usability testing",
+      "description": "Plan and run tests and interpret what happens.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "ux.prototyping"
+      ],
+      "objectives": [
+        {
+          "id": "ux.usability-testing.moderated",
+          "statement": "Describe what participants and moderators do in moderated usability testing.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "ux.usability-testing.think-aloud",
+          "statement": "Facilitate think-aloud without leading participants.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ux.usability-testing.record-observations",
+          "statement": "Record what a participant does and says before interpreting hesitation.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ux.usability-testing.prioritise-findings",
+          "statement": "Prioritise usability findings by severity, frequency and effort to fix.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ux.accessibility",
+      "name": "Accessible interaction",
+      "description": "Design for people with different abilities and contexts.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "ux.ux-foundations"
+      ],
+      "objectives": [
+        {
+          "id": "ux.accessibility.principles",
+          "statement": "Describe the four WCAG principles: perceivable, operable, understandable and robust.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "ux.accessibility.keyboard-focus",
+          "statement": "Check that an interaction works by keyboard with a visible focus order.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "ux.accessibility.inclusive-design",
+          "statement": "Identify design choices that exclude users with temporary, situational or permanent limitations.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

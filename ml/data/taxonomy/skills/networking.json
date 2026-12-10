@@ -1,0 +1,453 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "networking",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Cloudflare Learning Center: Networking",
+      "url": "https://www.cloudflare.com/learning/network-layer/what-is-a-network-layer/"
+    },
+    {
+      "title": "MDN: How the web works",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_Web_works"
+    },
+    {
+      "title": "RFC 1918: Address Allocation for Private Internets",
+      "url": "https://www.rfc-editor.org/rfc/rfc1918"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "networking.models-layers",
+      "name": "Network models and layers",
+      "description": "OSI and TCP/IP layers.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "networking.models-layers.layer-roles",
+          "statement": "Match protocols and devices to the OSI or TCP/IP layer where they operate.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.models-layers.encapsulation",
+          "statement": "Explain how data is encapsulated into segments, packets and frames.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.models-layers.network-devices",
+          "statement": "Distinguish hubs, switches, routers and firewalls by function.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking.ip-addressing",
+      "name": "IP addressing and subnetting",
+      "description": "IPv4, CIDR and address planning.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "networking.models-layers"
+      ],
+      "objectives": [
+        {
+          "id": "networking.ip-addressing.ipv4-structure",
+          "statement": "Identify network and host portions of an IPv4 address given a subnet mask.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.ip-addressing.subnet-calc",
+          "statement": "Calculate network address, broadcast address and usable host count for a CIDR block.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "networking.ip-addressing.private-ranges",
+          "statement": "Recognise private, loopback and link-local address ranges.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.ip-addressing.subnet-design",
+          "statement": "Design a subnet plan that divides an address block to meet host counts per segment.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking.dns",
+      "name": "DNS",
+      "description": "Name resolution.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "networking.models-layers"
+      ],
+      "objectives": [
+        {
+          "id": "networking.dns.resolution-flow",
+          "statement": "Describe how a recursive resolver finds an address from root, TLD and authoritative servers.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.dns.record-types",
+          "statement": "Match A, AAAA, CNAME, MX and TXT records to their purposes.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.dns.dns-troubleshooting",
+          "statement": "Diagnose name-resolution failures with nslookup or dig and consider caching and TTL.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking.dhcp-arp",
+      "name": "DHCP and local delivery",
+      "description": "Address assignment and local link behaviour.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "networking.ip-addressing"
+      ],
+      "objectives": [
+        {
+          "id": "networking.dhcp-arp.dhcp-process",
+          "statement": "Describe the DHCP discover, offer, request and acknowledge exchange.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.dhcp-arp.arp-mac",
+          "statement": "Explain how ARP maps IP addresses to MAC addresses on a local network.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.dhcp-arp.address-conflicts",
+          "statement": "Diagnose problems such as duplicate addresses or APIPA addresses.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking.tcp-udp",
+      "name": "TCP, UDP and ports",
+      "description": "Transport protocols.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "networking.models-layers"
+      ],
+      "objectives": [
+        {
+          "id": "networking.tcp-udp.tcp-vs-udp",
+          "statement": "Compare TCP and UDP and choose between them for an application.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "networking.tcp-udp.handshake",
+          "statement": "Describe the TCP three-way handshake and connection teardown.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.tcp-udp.ports-sockets",
+          "statement": "Identify well-known ports and how port numbers distinguish services.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.tcp-udp.tcp-reliability",
+          "statement": "Explain how acknowledgements, retransmission and congestion control affect throughput.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking.routing",
+      "name": "Routing and forwarding",
+      "description": "Moving packets between networks.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "networking.ip-addressing"
+      ],
+      "objectives": [
+        {
+          "id": "networking.routing.default-gateway",
+          "statement": "Explain how a host decides between delivering locally and using its default gateway.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "networking.routing.routing-tables",
+          "statement": "Select the matching route from a routing table using longest-prefix match.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical",
+            "code_output"
+          ]
+        },
+        {
+          "id": "networking.routing.nat",
+          "statement": "Explain how NAT lets private hosts share a public address and what it breaks.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking.troubleshooting",
+      "name": "Connectivity troubleshooting",
+      "description": "Locating faults methodically.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "networking.dns",
+        "networking.dhcp-arp",
+        "networking.routing"
+      ],
+      "objectives": [
+        {
+          "id": "networking.troubleshooting.diagnostic-tools",
+          "statement": "Use ping, traceroute and netstat or ss to test reachability and open ports.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "practical",
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.troubleshooting.layered-approach",
+          "statement": "Isolate a fault by testing from physical and local layers outward.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "networking.troubleshooting.interpret-results",
+          "statement": "Interpret ping and traceroute output to locate where connectivity fails.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking.network-security-services",
+      "name": "Network services and security basics",
+      "description": "Firewalls, TLS and common services.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "networking.tcp-udp"
+      ],
+      "objectives": [
+        {
+          "id": "networking.network-security-services.firewall-rules",
+          "statement": "Interpret firewall rules and predict which traffic is allowed or blocked.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "networking.network-security-services.tls-basics",
+          "statement": "Explain what TLS provides and the role of certificates in HTTPS.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "networking.network-security-services.vpn-segmentation",
+          "statement": "Evaluate how VPNs and network segmentation reduce exposure.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

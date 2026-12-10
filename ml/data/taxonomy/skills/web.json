@@ -1,0 +1,429 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "web",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "MDN Web Docs: Learn web development",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development"
+    },
+    {
+      "title": "HTML Living Standard",
+      "url": "https://html.spec.whatwg.org/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "web.html",
+      "name": "HTML structure and semantics",
+      "description": "Document structure, semantic elements, forms and links.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "web.html.document-structure",
+          "statement": "Identify the roles of html, head, body and common elements in a document.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "web.html.semantic-html",
+          "statement": "Choose semantic elements such as header, nav, main and button over generic div for a given purpose.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "web.html.forms",
+          "statement": "Build forms with labels, input types and validation attributes that behave correctly.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "practical"
+          ]
+        },
+        {
+          "id": "web.html.accessibility-basics",
+          "statement": "Identify accessibility problems in markup such as missing alt text or labels.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web.css-layout",
+      "name": "CSS selectors and the box model",
+      "description": "Selectors, specificity, cascade and the box model.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "web.html"
+      ],
+      "objectives": [
+        {
+          "id": "web.css-layout.selectors",
+          "statement": "Determine which elements a CSS selector matches.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "web.css-layout.specificity",
+          "statement": "Predict which rule wins given specificity, order and inheritance.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "web.css-layout.box-model",
+          "statement": "Calculate rendered element size from content, padding, border, margin and box-sizing.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical",
+            "mcq"
+          ]
+        },
+        {
+          "id": "web.css-layout.debugging-css",
+          "statement": "Diagnose why a style is not applying using the cascade and specificity.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "debugging",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web.responsive-layout",
+      "name": "Layout and responsive design",
+      "description": "Flexbox, grid and responsive techniques.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "web.css-layout"
+      ],
+      "objectives": [
+        {
+          "id": "web.responsive-layout.flexbox",
+          "statement": "Use flexbox properties to achieve a described one-dimensional layout.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "web.responsive-layout.grid",
+          "statement": "Use CSS grid to define rows, columns and placement for a two-dimensional layout.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "web.responsive-layout.media-queries",
+          "statement": "Apply media queries and relative units to adapt a layout across screen sizes.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "web.responsive-layout.layout-choice",
+          "statement": "Choose between flexbox, grid and positioning for a given interface requirement.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web.javascript-basics",
+      "name": "JavaScript fundamentals",
+      "description": "Types, variables, functions and control flow in JavaScript.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "web.javascript-basics.types-coercion",
+          "statement": "Predict results of JavaScript comparisons and type coercion including == versus ===.",
+          "cognitive": "analyze",
+          "levels": [
+            1,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "web.javascript-basics.scope-hoisting",
+          "statement": "Predict behaviour of let, const and var including block scope and hoisting.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "web.javascript-basics.functions-closures",
+          "statement": "Predict outputs of function expressions, arrow functions and closures.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "web.javascript-basics.arrays-objects",
+          "statement": "Use array methods map, filter and reduce and object access to predict results.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web.dom-events",
+      "name": "The DOM and events",
+      "description": "Selecting, updating and reacting to the document.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "web.html",
+        "web.javascript-basics"
+      ],
+      "objectives": [
+        {
+          "id": "web.dom-events.dom-selection",
+          "statement": "Select and modify DOM elements with querySelector and related methods.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "web.dom-events.event-handling",
+          "statement": "Attach event handlers and explain event bubbling, capturing and delegation.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "scenario"
+          ]
+        },
+        {
+          "id": "web.dom-events.dom-debugging",
+          "statement": "Debug interaction code where an event listener does not fire or fires repeatedly.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web.async-http",
+      "name": "Asynchronous JavaScript and HTTP",
+      "description": "Promises, async/await and fetching data.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "web.javascript-basics",
+        "web.dom-events"
+      ],
+      "objectives": [
+        {
+          "id": "web.async-http.event-loop",
+          "statement": "Predict the order of output among synchronous code, timers and promise callbacks.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "web.async-http.promises-async",
+          "statement": "Write and debug promise chains and async/await code with error handling.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "web.async-http.fetch-data",
+          "statement": "Fetch JSON from an endpoint, handle failed responses and update the page.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "web.browser-security-performance",
+      "name": "Browser, security and performance",
+      "description": "How browsers load pages and basic web security and performance.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "web.html",
+        "web.css-layout"
+      ],
+      "objectives": [
+        {
+          "id": "web.browser-security-performance.rendering",
+          "statement": "Describe the steps by which a browser turns HTML, CSS and JavaScript into a rendered page.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "web.browser-security-performance.web-security",
+          "statement": "Identify cross-site scripting and similar risks and the practices that prevent them.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "web.browser-security-performance.performance",
+          "statement": "Evaluate page-load problems and choose improvements such as caching, compression or lazy loading.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

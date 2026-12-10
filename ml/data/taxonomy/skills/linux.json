@@ -1,0 +1,465 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "linux",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "The Linux Command Line (William Shotts)",
+      "url": "https://linuxcommand.org/tlcl.php"
+    },
+    {
+      "title": "GNU Bash Reference Manual",
+      "url": "https://www.gnu.org/software/bash/manual/bash.html"
+    },
+    {
+      "title": "The Linux man-pages project",
+      "url": "https://man7.org/linux/man-pages/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "linux.shell-basics",
+      "name": "Shell basics and navigation",
+      "description": "Working in the command line.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "linux.shell-basics.navigation",
+          "statement": "Use pwd, cd, ls and relative or absolute paths to locate files.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "linux.shell-basics.file-commands",
+          "statement": "Use cp, mv, rm, mkdir and touch and predict their effect on the file tree.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "practical"
+          ]
+        },
+        {
+          "id": "linux.shell-basics.help-docs",
+          "statement": "Use man pages and --help to find options for an unfamiliar command.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "practical",
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux.text-pipes",
+      "name": "Text processing and pipes",
+      "description": "Combining commands to inspect text.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "linux.shell-basics"
+      ],
+      "objectives": [
+        {
+          "id": "linux.text-pipes.redirection",
+          "statement": "Predict the effect of redirection and pipes such as >, >>, 2> and |.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "linux.text-pipes.text-tools",
+          "statement": "Use grep, sort, uniq, cut, head and tail to extract information from text.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "linux.text-pipes.pipeline-building",
+          "statement": "Build a pipeline that answers a question about a log or data file.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical",
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux.permissions",
+      "name": "Permissions and ownership",
+      "description": "Users, groups and access modes.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "linux.shell-basics"
+      ],
+      "objectives": [
+        {
+          "id": "linux.permissions.mode-bits",
+          "statement": "Interpret rwx permissions and octal modes such as 644 and 755.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "linux.permissions.chmod-chown",
+          "statement": "Choose chmod and chown commands to grant required access without over-permitting.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "scenario"
+          ]
+        },
+        {
+          "id": "linux.permissions.permission-debugging",
+          "statement": "Diagnose a permission denied error, considering directory execute bits and ownership.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "debugging",
+            "scenario"
+          ]
+        },
+        {
+          "id": "linux.permissions.sudo-least-privilege",
+          "statement": "Judge when elevated privileges are warranted and the risk of running as root.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux.processes",
+      "name": "Processes and services",
+      "description": "Observing and controlling running programs.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "linux.shell-basics"
+      ],
+      "objectives": [
+        {
+          "id": "linux.processes.process-inspection",
+          "statement": "Use ps, top and kill to find and signal a process.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "practical"
+          ]
+        },
+        {
+          "id": "linux.processes.signals-jobs",
+          "statement": "Distinguish signals such as SIGTERM and SIGKILL and foreground from background jobs.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "linux.processes.services",
+          "statement": "Use systemctl to start, stop, enable and inspect a service.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "linux.processes.resource-troubleshooting",
+          "statement": "Diagnose high CPU, memory or disk usage by examining processes and resources.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux.filesystem",
+      "name": "Filesystem and storage",
+      "description": "Layout, links and disk usage.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "linux.shell-basics"
+      ],
+      "objectives": [
+        {
+          "id": "linux.filesystem.fhs-layout",
+          "statement": "Locate configuration, logs and binaries in the standard directory hierarchy.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "linux.filesystem.links",
+          "statement": "Distinguish hard links from symbolic links and predict behaviour when a target is removed.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "linux.filesystem.disk-usage",
+          "statement": "Use df, du and mount to investigate space and mounted filesystems.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux.logs-troubleshooting",
+      "name": "Logs and troubleshooting",
+      "description": "Finding the cause of problems.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "linux.text-pipes",
+        "linux.processes"
+      ],
+      "objectives": [
+        {
+          "id": "linux.logs-troubleshooting.reading-logs",
+          "statement": "Locate and read system and application logs with journalctl, tail and grep.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "linux.logs-troubleshooting.systematic-diagnosis",
+          "statement": "Work from symptom to cause using logs, process state and configuration.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "linux.logs-troubleshooting.log-filtering",
+          "statement": "Filter logs by time, severity or pattern to isolate an incident.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux.scripting",
+      "name": "Shell scripting",
+      "description": "Automating tasks.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "linux.text-pipes",
+        "linux.permissions"
+      ],
+      "objectives": [
+        {
+          "id": "linux.scripting.variables-conditions",
+          "statement": "Predict the behaviour of shell variables, quoting and conditional tests.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "linux.scripting.loops-exit-codes",
+          "statement": "Use loops and exit codes to control script flow and detect failure.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "linux.scripting.safe-scripts",
+          "statement": "Make a script safe with quoting, error checking and set -euo pipefail.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux.packages-users",
+      "name": "Packages and administration",
+      "description": "Installing software and managing users.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "linux.permissions"
+      ],
+      "objectives": [
+        {
+          "id": "linux.packages-users.package-management",
+          "statement": "Use a package manager to install, update and remove software.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "practical"
+          ]
+        },
+        {
+          "id": "linux.packages-users.user-management",
+          "statement": "Create users and groups and assign them appropriate access.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "linux.packages-users.ssh-basics",
+          "statement": "Connect to a remote host with SSH and explain key-based authentication.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        }
+      ]
+    }
+  ]
+}

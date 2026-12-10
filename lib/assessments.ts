@@ -1,6 +1,7 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes, randomUUID } from "node:crypto";
 import { z } from "zod";
 import { LearningError, localQuestionSchema, type LocalQuestion } from "./localMl";
+import { buildEvidence } from "./learningEvidence";
 
 const metadataSchema = z.object({
   purpose: z.enum(["daily", "practice", "course", "skill"]),
@@ -33,6 +34,8 @@ export function createAssessment(userId: string, questions: LocalQuestion[], met
   const assessment_token = Buffer.concat([iv, cipher.getAuthTag(), encrypted]).toString("base64url");
   return {
     assessment_token,
+    // Not secret: identifies the sealed session for exposure rows and question reports.
+    session_id: session.id,
     expires_at: session.expiresAt,
     questions: questions.map(({ correct_index, explanation, option_feedback, ...publicQuestion }) => publicQuestion),
   };
@@ -94,5 +97,8 @@ export function gradeAssessment(userId: string, input: z.infer<typeof submission
     return { id: question.id, selected_index: selected, correct_index: question.correct_index, explanation: question.explanation, is_correct,
       ...(selectedFeedback && !is_correct ? { selected_feedback: selectedFeedback } : {}) };
   });
-  return { assessmentId: session.id, metadata: session.metadata, correct, total: session.questions.length, score: Math.round(correct / session.questions.length * 100), skills: Array.from(skills.values()), review };
+  // Evidence is derived only from the sealed questions and the server verdicts above, never from client input.
+  // Server-side only: commit helpers strip it before storage and it is never returned to the browser.
+  const evidence = buildEvidence(session.questions, review);
+  return { assessmentId: session.id, metadata: session.metadata, correct, total: session.questions.length, score: Math.round(correct / session.questions.length * 100), skills: Array.from(skills.values()), review, evidence };
 }

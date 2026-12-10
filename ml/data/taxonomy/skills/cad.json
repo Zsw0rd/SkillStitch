@@ -1,0 +1,360 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "cad",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Autodesk AutoCAD documentation",
+      "url": "https://help.autodesk.com/view/ACD/2025/ENU/"
+    },
+    {
+      "title": "ASME Y14.5 Dimensioning and Tolerancing",
+      "url": "https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "cad.coordinates-units",
+      "name": "Coordinates and units",
+      "description": "Cartesian coordinates, absolute versus relative entry, and setting drawing units first.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "cad.coordinates-units.coordinate-entry",
+          "statement": "Predict where a point lands using absolute, relative and polar coordinate entry.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical",
+            "mcq"
+          ]
+        },
+        {
+          "id": "cad.coordinates-units.units",
+          "statement": "Explain why drawing units are set before creating geometry.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cad.drawing-tools",
+      "name": "Drawing and snap tools",
+      "description": "Lines, circles, object snaps, tracking and modification commands.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "cad.coordinates-units"
+      ],
+      "objectives": [
+        {
+          "id": "cad.drawing-tools.object-snaps",
+          "statement": "Choose an object snap or temporary override to locate a precise point.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "cad.drawing-tools.geometry-calcs",
+          "statement": "Calculate radius, diameter and circumference relations for circular features.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "cad.drawing-tools.modify",
+          "statement": "Choose a modify command such as trim, offset or fillet to achieve a stated edit.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cad.sketch-constraints",
+      "name": "Sketching, constraints and design intent",
+      "description": "Parametric constraints, dimensions that capture intent, and robust edits.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "cad.drawing-tools"
+      ],
+      "objectives": [
+        {
+          "id": "cad.sketch-constraints.design-intent",
+          "statement": "Choose constraints and dimensions that keep a hole centred when a plate is resized.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "cad.sketch-constraints.over-constraint",
+          "statement": "Diagnose an over- or under-constrained sketch from its behaviour.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        },
+        {
+          "id": "cad.sketch-constraints.parametric-vs-direct",
+          "statement": "Compare parametric and direct modelling approaches for a modification.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cad.views-documentation",
+      "name": "Orthographic views and layouts",
+      "description": "Projected views, sections, layouts, scale and paper space.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "cad.drawing-tools"
+      ],
+      "objectives": [
+        {
+          "id": "cad.views-documentation.orthographic",
+          "statement": "Identify which orthographic views are needed to define a nontrivial part.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "cad.views-documentation.scale-layout",
+          "statement": "Reason about scale, model space and paper space when placing views on a sheet.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "cad.views-documentation.print-scaling",
+          "statement": "Explain why stated dimensions govern regardless of a printed drawing's reduced size.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cad.dimensioning",
+      "name": "Dimensioning and annotation",
+      "description": "Dimension types, centrelines, notes and unambiguous dimension schemes.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "cad.views-documentation"
+      ],
+      "objectives": [
+        {
+          "id": "cad.dimensioning.dimension-types",
+          "statement": "Choose diameter, radius, linear or angular dimensions appropriate to a feature.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "cad.dimensioning.unambiguous",
+          "statement": "Revise a drawing whose features are dimensioned from unrelated edges into a clear scheme.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "cad.dimensioning.centerlines",
+          "statement": "Explain what centerlines indicate on circular and symmetric features.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cad.tolerances-datums",
+      "name": "Tolerances and datums",
+      "description": "Limit dimensions, plus-minus tolerance and datums as shared references.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "cad.dimensioning"
+      ],
+      "objectives": [
+        {
+          "id": "cad.tolerances-datums.tolerance-check",
+          "statement": "Determine whether a measured value lies within a stated plus or minus tolerance.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "cad.tolerances-datums.datums",
+          "statement": "Explain how datums resolve ambiguity in positioning a feature.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "cad.tolerances-datums.stack-up",
+          "statement": "Calculate the worst-case tolerance stack for a simple chain of dimensions.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cad.design-review-handoff",
+      "name": "Design for manufacture and handoff",
+      "description": "Reviewing manufacturability, accessibility for assembly or service, and release control.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "cad.tolerances-datums"
+      ],
+      "objectives": [
+        {
+          "id": "cad.design-review-handoff.manufacturability",
+          "statement": "Identify features such as tool-inaccessible corners that a manufacturing review must raise.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "cad.design-review-handoff.service-access",
+          "statement": "Evaluate an assembly for fastener and tool access during service.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "cad.design-review-handoff.handoff-package",
+          "statement": "Specify what a drawing handoff must state, including material, revision and substitution authority.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

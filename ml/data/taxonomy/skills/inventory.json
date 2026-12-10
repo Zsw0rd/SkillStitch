@@ -1,0 +1,360 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "inventory",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "ASCM (APICS) Supply Chain Dictionary and resources",
+      "url": "https://www.ascm.org/learning-development/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "inventory.stock-records",
+      "name": "Stock records and receiving",
+      "description": "Keep accurate records of what is in stock and where.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "inventory.stock-records.transactions",
+          "statement": "Describe receipt, issue and adjustment transactions that change a stock balance.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "inventory.stock-records.locations",
+          "statement": "Use location identifiers so items can be found and picked reliably.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "inventory.stock-records.stockout",
+          "statement": "Define a stockout and describe its effect on service.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inventory.counts-accuracy",
+      "name": "Counts and discrepancies",
+      "description": "Verify records against the physical stock.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "inventory.stock-records"
+      ],
+      "objectives": [
+        {
+          "id": "inventory.counts-accuracy.cycle-count",
+          "statement": "Explain how cycle counting differs from a full stocktake.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "inventory.counts-accuracy.count-priority",
+          "statement": "Prioritise counts by item value, movement and risk.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "inventory.counts-accuracy.reconcile",
+          "statement": "Respond to a difference between a count and the recorded balance by investigating before adjusting.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "inventory.counts-accuracy.accuracy",
+          "statement": "Calculate inventory record accuracy from counted and recorded quantities.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inventory.flow-fifo",
+      "name": "Stock rotation and traceability",
+      "description": "Dispatch in the right order and trace batches.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "inventory.stock-records"
+      ],
+      "objectives": [
+        {
+          "id": "inventory.flow-fifo.rotation",
+          "statement": "Choose FIFO or first-expiry-first-out dispatch for perishable or dated items.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "inventory.flow-fifo.traceability",
+          "statement": "Use batch and lot records to trace affected stock during a recall.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "inventory.flow-fifo.classify-wip",
+          "statement": "Classify items as raw materials, work in process or finished goods by position.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inventory.demand-lead-time",
+      "name": "Demand and lead time",
+      "description": "Quantify how fast stock is used and how long to replenish.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "inventory.demand-lead-time.lead-time",
+          "statement": "Define replenishment lead time and explain why variability matters.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "inventory.demand-lead-time.lead-time-demand",
+          "statement": "Calculate expected demand during lead time from daily demand and lead time.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "inventory.demand-lead-time.demand-variation",
+          "statement": "Judge how demand variation changes the buffer needed.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inventory.reorder-safety",
+      "name": "Reorder points and safety stock",
+      "description": "Set when to order and how much buffer to hold.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "inventory.demand-lead-time"
+      ],
+      "objectives": [
+        {
+          "id": "inventory.reorder-safety.safety-stock",
+          "statement": "Explain that safety stock buffers uncertainty in demand and lead time.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "inventory.reorder-safety.reorder-point",
+          "statement": "Calculate a reorder point from lead-time demand and safety stock.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "inventory.reorder-safety.service-vs-cost",
+          "statement": "Evaluate how much safety stock to hold given service targets and carrying cost.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inventory.order-quantity",
+      "name": "Order quantity and costs",
+      "description": "Balance ordering and holding costs.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "inventory.reorder-safety"
+      ],
+      "objectives": [
+        {
+          "id": "inventory.order-quantity.holding-ordering",
+          "statement": "Distinguish ordering, holding and stockout costs.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "inventory.order-quantity.eoq",
+          "statement": "Calculate economic order quantity from demand, ordering cost and holding cost.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "inventory.order-quantity.abc",
+          "statement": "Classify items by annual usage value and choose control policies for each class.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inventory.pull-systems",
+      "name": "Pull and kanban",
+      "description": "Replenish based on consumption signals.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "inventory.demand-lead-time"
+      ],
+      "objectives": [
+        {
+          "id": "inventory.pull-systems.kanban",
+          "statement": "Explain how a kanban signal triggers upstream replenishment in a pull system.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "inventory.pull-systems.push-pull",
+          "statement": "Compare push and pull replenishment for a given situation.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

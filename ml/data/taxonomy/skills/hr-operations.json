@@ -1,0 +1,326 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "hr-operations",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "SHRM: HR topics and tools",
+      "url": "https://www.shrm.org/topics-tools"
+    },
+    {
+      "title": "CIPD: People data and HR information",
+      "url": "https://www.cipd.org/uk/knowledge/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "hr-operations.onboarding",
+      "name": "Onboarding",
+      "description": "Prepare, welcome and equip new hires.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "hr-operations.onboarding.checklist",
+          "statement": "Sequence pre-boarding, day-one and first-month tasks for a new starter.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hr-operations.onboarding.documents",
+          "statement": "Collect and verify the documents and approvals required before a new hire starts.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr-operations.records",
+      "name": "Employee Records and Data Quality",
+      "description": "Create and maintain accurate records.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "hr-operations.records.accuracy",
+          "statement": "Keep employee records accurate, complete and consistently formatted.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hr-operations.records.audit",
+          "statement": "Analyse HR data for errors, duplicates and inconsistencies and recommend corrections.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr-operations.confidentiality",
+      "name": "Confidentiality and Access",
+      "description": "Protect sensitive people data.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "hr-operations.confidentiality.need-to-know",
+          "statement": "Decide who may access employee information based on role and need to know.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hr-operations.confidentiality.breach",
+          "statement": "Evaluate a possible disclosure of personal data and choose the correct response.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr-operations.service",
+      "name": "Service Requests and Case Handling",
+      "description": "Triage, resolve and track employee queries.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "hr-operations.service.triage",
+          "statement": "Triage HR queries by urgency, category and owner.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hr-operations.service.communicate",
+          "statement": "Write a clear response to an employee query that sets out next steps and timelines.",
+          "cognitive": "create",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "hr-operations.service.tracking",
+          "statement": "Track cases to resolution with accurate status and service targets.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr-operations.policy",
+      "name": "Policies and Procedures",
+      "description": "Apply and explain policy consistently.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "hr-operations.policy.apply",
+          "statement": "Apply a policy consistently to a routine case and document the reasoning.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hr-operations.policy.exceptions",
+          "statement": "Evaluate a request for an exception for fairness, precedent and risk.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr-operations.lifecycle",
+      "name": "Changes, Absence and Leave",
+      "description": "Process employee changes accurately.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "hr-operations.records"
+      ],
+      "objectives": [
+        {
+          "id": "hr-operations.lifecycle.change",
+          "statement": "Process a change such as role, location or hours with the right approvals and records.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hr-operations.lifecycle.absence",
+          "statement": "Record absence and leave correctly against policy and notify payroll where required.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr-operations.offboarding",
+      "name": "Offboarding",
+      "description": "Manage exits securely and respectfully.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "hr-operations.records"
+      ],
+      "objectives": [
+        {
+          "id": "hr-operations.offboarding.exit",
+          "statement": "Sequence offboarding tasks including access removal, asset return and final records.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hr-operations.offboarding.interview",
+          "statement": "Analyse exit feedback for recurring themes and share them appropriately.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hr-operations.escalation",
+      "name": "Escalation and Reporting",
+      "description": "Know when to escalate and how to report.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "hr-operations.service"
+      ],
+      "objectives": [
+        {
+          "id": "hr-operations.escalation.escalate",
+          "statement": "Identify matters such as harassment, safety or legal risk that need prompt escalation.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "hr-operations.escalation.metrics",
+          "statement": "Interpret HR metrics such as turnover, time to fill and absence rates.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    }
+  ]
+}

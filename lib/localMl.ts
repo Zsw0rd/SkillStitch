@@ -13,6 +13,13 @@ export const localQuestionSchema = z
     skill_name: z.string().min(1).max(160),
     difficulty: z.number().int().min(1).max(5),
     source_url: z.string().url(),
+    family_id: z.string().max(120).optional(),
+    version: z.number().int().min(1).optional(),
+    option_count: z.number().int().min(2).max(6).optional(),
+    objective_id: z.string().max(160).nullable().optional(),
+    subskill_id: z.string().max(160).nullable().optional(),
+    /** Daily blueprint slot this question filled (LE-B6); "open" = any eligible skill question. */
+    slot: z.string().max(20).optional(),
   })
   .refine((q) => q.correct_index < q.options.length && (!q.option_feedback || q.option_feedback.length === q.options.length), "Invalid answer key or feedback");
 
@@ -37,7 +44,7 @@ export class LearningError extends Error {
 export const RESOURCE_ASSESSMENT_UNAVAILABLE_MESSAGE = "No resource-specific check is available for this resource. Choose a skill check for broader practice.";
 
 export async function callLocalMl<T>(
-  path: "/recommend" | "/assessment" | "/analyze",
+  path: "/recommend" | "/assessment" | "/assessment/pool" | "/analyze",
   payload: unknown,
   schema: z.ZodType<T>,
 ): Promise<T> {
@@ -86,7 +93,23 @@ export const assessmentResponseSchema = z.object({
   difficultyLabel: z.string(),
   model: z.string(),
   unsupported_skills: z.array(z.string()),
+  coverage: z.enum(["full", "limited"]).optional(),
+  difficulty_fallbacks: z
+    .array(z.object({ skill_id: z.string(), requested: z.number().int().min(1).max(5), served: z.number().int().min(1).max(5) }))
+    .optional(),
+  slot_fill: z.record(z.string(), z.number().int().min(0).max(20)).optional(),
 });
+
+/** POST /assessment/pool: one skill, all levels, WITH keys. Server-only (adaptive sessions, D7). */
+export const ADAPTIVE_POOL_LIMIT = 60;
+export const assessmentPoolResponseSchema = z.object({
+  skill_id: z.string().uuid(),
+  questions: z.array(localQuestionSchema).min(1).max(ADAPTIVE_POOL_LIMIT),
+  levels_available: z.array(z.number().int().min(1).max(5)).max(5),
+  coverage: z.enum(["full", "limited"]).optional(),
+  model: z.string(),
+});
+export type AssessmentPoolResponse = z.infer<typeof assessmentPoolResponseSchema>;
 
 export const recommendationResponseSchema = z.object({
   model: z.string(),

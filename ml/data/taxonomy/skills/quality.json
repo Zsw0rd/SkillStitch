@@ -1,0 +1,431 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "quality",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "ASQ Quality Resources",
+      "url": "https://asq.org/quality-resources"
+    },
+    {
+      "title": "NIST/SEMATECH Process or Product Monitoring and Control",
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/pmc.htm"
+    },
+    {
+      "title": "ISO 9001 quality management overview",
+      "url": "https://www.iso.org/iso-9001-quality-management.html"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "quality.concepts",
+      "name": "Quality concepts and operational definitions",
+      "description": "Defining quality, defects and measurable characteristics.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "quality.concepts.quality-definition",
+          "statement": "State the definition of quality used in the course, such as fitness for use or conformance to requirements.",
+          "cognitive": "remember",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "quality.concepts.operational-definition",
+          "statement": "Write an operational definition of a defect so different inspectors would agree.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.concepts.process-model",
+          "statement": "Describe the process model of inputs, process and outputs and where quality is controlled.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality.variation",
+      "name": "Variation and process stability",
+      "description": "Common versus special cause variation and stable but incapable processes.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "quality.concepts"
+      ],
+      "objectives": [
+        {
+          "id": "quality.variation.cause-types",
+          "statement": "Classify variation as common cause or special cause from a description.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.variation.stable-vs-capable",
+          "statement": "Explain how a stable process can still produce output outside specifications.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.variation.control-vs-spec",
+          "statement": "Contrast control limits with specification limits and when each applies.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality.data-collection",
+      "name": "Data collection and stratification",
+      "description": "Check sheets, sampling and keeping labels such as machine, shift and supplier.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "quality.concepts"
+      ],
+      "objectives": [
+        {
+          "id": "quality.data-collection.check-sheet",
+          "statement": "Design a check sheet to capture defect counts by type and source.",
+          "cognitive": "create",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.data-collection.stratify",
+          "statement": "Stratify mixed data by machine or shift so differences are visible.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.data-collection.sampling-logic",
+          "statement": "Explain why unlabelled samples from different machines lose information.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality.basic-tools",
+      "name": "Pareto, histograms and cause-and-effect",
+      "description": "Pareto charts, histograms, fishbone diagrams and scatter diagrams.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "quality.data-collection"
+      ],
+      "objectives": [
+        {
+          "id": "quality.basic-tools.pareto",
+          "statement": "Read a Pareto chart to identify the vital few defect categories.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.basic-tools.histogram-spec",
+          "statement": "Compare a histogram of measurements with specification limits.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.basic-tools.fishbone",
+          "statement": "Group possible causes into categories with a cause-and-effect diagram.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality.control-charts",
+      "name": "Control charts",
+      "description": "Plotting, limits and responding to signals from process data.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "quality.variation",
+        "quality.basic-tools"
+      ],
+      "objectives": [
+        {
+          "id": "quality.control-charts.chart-type",
+          "statement": "Choose X-bar/R, p or c charts for variable or attribute data.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.control-charts.signal-rules",
+          "statement": "Identify out-of-control signals such as a point beyond limits or a run on one side.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.control-charts.signal-investigation",
+          "statement": "Investigate a chart signal that follows a change in sample selection before reacting to the process.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality.pdca-corrective",
+      "name": "PDCA and corrective action",
+      "description": "Containment, root cause, corrective action and effectiveness checks.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "quality.basic-tools"
+      ],
+      "objectives": [
+        {
+          "id": "quality.pdca-corrective.containment",
+          "statement": "Distinguish containment, correction and corrective action for a defect.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.pdca-corrective.check-stage",
+          "statement": "Explain the purpose of the Check stage in PDCA.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "quality.pdca-corrective.effectiveness",
+          "statement": "Specify the evidence that shows a corrective action actually worked, beyond a written procedure.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality.inspection-sampling",
+      "name": "Inspection and acceptance sampling",
+      "description": "Specifications, sample results and what zero observed defects can claim.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "quality.variation"
+      ],
+      "objectives": [
+        {
+          "id": "quality.inspection-sampling.sample-conclusion",
+          "statement": "Interpret a sample with no observed defects without overstating the lot quality.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.inspection-sampling.supplier-quality",
+          "statement": "Analyse a supplier whose overall rate is acceptable but one critical dimension fails repeatedly.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.inspection-sampling.measurement-system",
+          "statement": "Explain how measurement error affects conclusions about product quality.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quality.quality-systems",
+      "name": "Quality management and records",
+      "description": "Quality records, documentation, audits and standards such as ISO 9001.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "quality.concepts"
+      ],
+      "objectives": [
+        {
+          "id": "quality.quality-systems.records",
+          "statement": "Identify what makes a quality record useful for later review.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "quality.quality-systems.iso9001",
+          "statement": "State the purpose of a quality management system standard such as ISO 9001.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "quality.quality-systems.audit-findings",
+          "statement": "Differentiate an audit finding from a root cause and from a corrective action.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

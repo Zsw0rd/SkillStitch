@@ -1,0 +1,295 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "success",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Customer Success Association",
+      "url": "https://www.customersuccessassociation.com/"
+    },
+    {
+      "title": "Gainsight Pulse resources",
+      "url": "https://www.gainsight.com/customer-success/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "success.onboarding",
+      "name": "Onboarding",
+      "description": "Get customers to first value quickly.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "success.onboarding.value",
+          "statement": "Define time to first value and explain why it predicts retention.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "success.onboarding.plan",
+          "statement": "Draft an onboarding plan with milestones, owners and success criteria.",
+          "cognitive": "create",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "success.support",
+      "name": "Service and Support",
+      "description": "Handle requests with clarity, empathy and accuracy.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "success.support.triage",
+          "statement": "Triage incoming requests by severity, impact and customer context.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "success.support.reply",
+          "statement": "Write a clear, empathetic reply that resolves or advances an issue.",
+          "cognitive": "create",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "success.escalation",
+      "name": "Escalation and Incident Handling",
+      "description": "Escalate well and manage customer communication in incidents.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "success.support"
+      ],
+      "objectives": [
+        {
+          "id": "success.escalation.when",
+          "statement": "Decide when and how to escalate an issue with the information engineering needs.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "success.escalation.comms",
+          "statement": "Evaluate customer updates during an incident for transparency, timing and tone.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "success.adoption",
+      "name": "Adoption and Health",
+      "description": "Track usage and health signals.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "success.onboarding"
+      ],
+      "objectives": [
+        {
+          "id": "success.adoption.signals",
+          "statement": "Interpret usage and engagement signals as indicators of customer health.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "success.adoption.score",
+          "statement": "Analyse a customer health score and identify the weakest drivers.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "success.outcomes",
+      "name": "Customer Outcomes and Value",
+      "description": "Define and demonstrate customer goals.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "success.onboarding"
+      ],
+      "objectives": [
+        {
+          "id": "success.outcomes.goals",
+          "statement": "Capture customer goals as measurable outcomes and agree how to track them.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "success.outcomes.review",
+          "statement": "Prepare a business review that shows outcomes achieved and next steps.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "success.retention",
+      "name": "Retention, Churn and Renewal",
+      "description": "Prevent churn and secure renewals.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "success.adoption"
+      ],
+      "objectives": [
+        {
+          "id": "success.retention.churn",
+          "statement": "Calculate customer and revenue churn and retention rates.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "success.retention.risk",
+          "statement": "Diagnose churn risk and prioritise interventions by impact.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "success.retention.expansion",
+          "statement": "Evaluate whether an expansion opportunity is appropriate given customer health and goals.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "success.feedback",
+      "name": "Feedback and Voice of Customer",
+      "description": "Collect and route insight.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "success.support"
+      ],
+      "objectives": [
+        {
+          "id": "success.feedback.collect",
+          "statement": "Choose appropriate ways to gather feedback, such as surveys, interviews and ticket analysis.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "success.feedback.route",
+          "statement": "Synthesise recurring feedback into themes and route it to product or support owners.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

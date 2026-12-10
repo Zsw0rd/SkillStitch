@@ -1,0 +1,294 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "payroll",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "American Payroll Association",
+      "url": "https://www.americanpayroll.org/"
+    },
+    {
+      "title": "CIPD: Payroll and pay administration",
+      "url": "https://www.cipd.org/uk/knowledge/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "payroll.pay-basics",
+      "name": "Gross to Net Pay",
+      "description": "Understand pay components and calculate net pay.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "payroll.pay-basics.terms",
+          "statement": "Define gross pay, net pay, deductions and employer costs.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "payroll.pay-basics.calc",
+          "statement": "Calculate net pay from gross pay, given stated deductions and contributions.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "payroll.pay-basics.rates",
+          "statement": "Convert between annual, monthly, weekly and hourly pay rates.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payroll.time",
+      "name": "Timesheets and Hours",
+      "description": "Convert hours worked into pay.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "payroll.pay-basics"
+      ],
+      "objectives": [
+        {
+          "id": "payroll.time.hours",
+          "statement": "Calculate regular and premium pay from recorded hours and rates.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "payroll.time.verify",
+          "statement": "Review timesheets for missing, duplicate or implausible entries.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payroll.deductions",
+      "name": "Deductions and Benefits",
+      "description": "Apply statutory and voluntary deductions correctly.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "payroll.pay-basics"
+      ],
+      "objectives": [
+        {
+          "id": "payroll.deductions.types",
+          "statement": "Classify deductions as pre-tax, post-tax, statutory or voluntary.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "payroll.deductions.apply",
+          "statement": "Apply deductions in the correct order and check that net pay is not reduced improperly.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payroll.approvals",
+      "name": "Approvals and Controls",
+      "description": "Segregate duties and authorise changes.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "payroll.approvals.segregation",
+          "statement": "Explain why payroll changes need independent authorisation and evidence.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "payroll.approvals.fraud",
+          "statement": "Evaluate payroll red flags such as ghost employees and unauthorised bank detail changes.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payroll.reconciliation",
+      "name": "Reconciliation and Review",
+      "description": "Verify payroll output before and after payment.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "payroll.pay-basics"
+      ],
+      "objectives": [
+        {
+          "id": "payroll.reconciliation.variance",
+          "statement": "Analyse period-on-period payroll variances and explain the likely causes.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "payroll.reconciliation.gl",
+          "statement": "Reconcile payroll totals to the general ledger and bank payments.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payroll.corrections",
+      "name": "Errors and Corrections",
+      "description": "Fix mistakes accurately and promptly.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "payroll.reconciliation"
+      ],
+      "objectives": [
+        {
+          "id": "payroll.corrections.overpay",
+          "statement": "Calculate and plan recovery of an overpayment in line with policy and fairness.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        },
+        {
+          "id": "payroll.corrections.underpay",
+          "statement": "Correct an underpayment promptly and communicate it to the employee.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payroll.confidentiality",
+      "name": "Confidentiality and Records",
+      "description": "Protect pay data and keep records.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "payroll.confidentiality.privacy",
+          "statement": "Handle pay information confidentially and share it only with authorised people.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "payroll.confidentiality.retention",
+          "statement": "Explain why payroll records must be kept accurately and retained for the required period.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "financial-analysis",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "OpenStax: Principles of Accounting, Volume 2",
+      "url": "https://openstax.org/details/books/principles-managerial-accounting"
+    },
+    {
+      "title": "CFA Institute: Financial statement analysis",
+      "url": "https://www.cfainstitute.org/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "financial-analysis.statements",
+      "name": "Reading Financial Statements",
+      "description": "Understand what each statement shows.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "financial-analysis.statements.read",
+          "statement": "Explain what the income statement, balance sheet and cash flow statement each reveal.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "financial-analysis.statements.common-size",
+          "statement": "Prepare common size statements and interpret changes in structure.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "financial-analysis.margins",
+      "name": "Profitability and Margins",
+      "description": "Measure how well the business earns profit.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "financial-analysis.statements"
+      ],
+      "objectives": [
+        {
+          "id": "financial-analysis.margins.margins",
+          "statement": "Calculate gross, operating and net margins.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "financial-analysis.margins.returns",
+          "statement": "Calculate return on assets and return on equity and interpret them.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "financial-analysis.margins.drivers",
+          "statement": "Analyse the drivers of a change in margin between periods.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "financial-analysis.liquidity",
+      "name": "Liquidity and Working Capital",
+      "description": "Short-term financial health.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "financial-analysis.statements"
+      ],
+      "objectives": [
+        {
+          "id": "financial-analysis.liquidity.ratios",
+          "statement": "Calculate current and quick ratios.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "financial-analysis.liquidity.cycle",
+          "statement": "Calculate receivable, inventory and payable days and the cash conversion cycle.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "financial-analysis.liquidity.interpret",
+          "statement": "Interpret liquidity ratios in light of industry norms and trend.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "financial-analysis.leverage",
+      "name": "Leverage and Solvency",
+      "description": "Debt capacity and risk.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "financial-analysis.statements"
+      ],
+      "objectives": [
+        {
+          "id": "financial-analysis.leverage.ratios",
+          "statement": "Calculate debt-to-equity and interest cover.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "financial-analysis.leverage.risk",
+          "statement": "Evaluate a company's solvency risk from leverage and coverage trends.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "financial-analysis.cash-flow",
+      "name": "Cash Flow Analysis",
+      "description": "Link profit to cash.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "financial-analysis.statements"
+      ],
+      "objectives": [
+        {
+          "id": "financial-analysis.cash-flow.reconcile",
+          "statement": "Explain why profit and operating cash flow differ using working capital and non-cash items.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "financial-analysis.cash-flow.free",
+          "statement": "Calculate free cash flow and judge whether it covers investment and distributions.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "financial-analysis.variance",
+      "name": "Variance Analysis",
+      "description": "Compare actual with plan or prior period.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "financial-analysis.margins"
+      ],
+      "objectives": [
+        {
+          "id": "financial-analysis.variance.calc",
+          "statement": "Calculate favourable and adverse variances against budget.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "financial-analysis.variance.explain",
+          "statement": "Analyse variances to separate price, volume and mix effects.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "financial-analysis.budgets",
+      "name": "Budgeting and Forecasting",
+      "description": "Build and test plans.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "financial-analysis.variance"
+      ],
+      "objectives": [
+        {
+          "id": "financial-analysis.budgets.build",
+          "statement": "Build a simple budget or forecast from stated assumptions.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical",
+            "practical"
+          ]
+        },
+        {
+          "id": "financial-analysis.budgets.scenarios",
+          "statement": "Evaluate base, upside and downside scenarios and their sensitivity to key assumptions.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "financial-analysis.recommendation",
+      "name": "Judgement and Communication",
+      "description": "Turn analysis into advice.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "financial-analysis.liquidity",
+        "financial-analysis.leverage"
+      ],
+      "objectives": [
+        {
+          "id": "financial-analysis.recommendation.benchmark",
+          "statement": "Benchmark a company against peers and prior periods with appropriate caution.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "financial-analysis.recommendation.recommend",
+          "statement": "Draft a recommendation that states findings, limitations and decision implications.",
+          "cognitive": "create",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    }
+  ]
+}

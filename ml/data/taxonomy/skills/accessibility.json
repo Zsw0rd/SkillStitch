@@ -1,0 +1,444 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "accessibility",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "WCAG 2.2 (W3C)",
+      "url": "https://www.w3.org/TR/WCAG22/"
+    },
+    {
+      "title": "W3C WAI: Accessibility Fundamentals",
+      "url": "https://www.w3.org/WAI/fundamentals/"
+    },
+    {
+      "title": "WAI-ARIA Authoring Practices Guide",
+      "url": "https://www.w3.org/WAI/ARIA/apg/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "accessibility.foundations",
+      "name": "Accessibility principles and standards",
+      "description": "POUR principles, WCAG conformance levels and who benefits.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "accessibility.foundations.pour",
+          "statement": "Match WCAG success criteria to the perceivable, operable, understandable and robust principles.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "accessibility.foundations.conformance",
+          "statement": "Explain the difference between WCAG levels A, AA and AAA.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "accessibility.foundations.user-needs",
+          "statement": "Describe how disabilities affect interaction with a page and which supports address them.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessibility.text-alternatives",
+      "name": "Text alternatives and media",
+      "description": "Alt text for informative, decorative and complex images, plus captions and transcripts.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [
+        "accessibility.foundations"
+      ],
+      "objectives": [
+        {
+          "id": "accessibility.text-alternatives.informative-alt",
+          "statement": "Write alternative text that conveys the purpose of an informative image.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.text-alternatives.decorative",
+          "statement": "Decide when an image is decorative and how to hide it from assistive technology.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "accessibility.text-alternatives.media",
+          "statement": "Identify captions, transcripts and audio description required for media.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessibility.structure-semantics",
+      "name": "Semantic structure and landmarks",
+      "description": "Headings, landmarks, lists, tables and meaningful HTML.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "accessibility.foundations"
+      ],
+      "objectives": [
+        {
+          "id": "accessibility.structure-semantics.headings",
+          "statement": "Explain why meaningful heading structure matters beyond visual size.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.structure-semantics.semantic-html",
+          "statement": "Choose native HTML elements instead of generic containers with roles.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.structure-semantics.landmarks",
+          "statement": "Identify page landmarks that support navigation by assistive technology users.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessibility.keyboard-focus",
+      "name": "Keyboard operation and focus",
+      "description": "Focus order, visible focus, keyboard traps and modal dialogs.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "accessibility.structure-semantics"
+      ],
+      "objectives": [
+        {
+          "id": "accessibility.keyboard-focus.keyboard-access",
+          "statement": "Identify interactive elements that cannot be operated with a keyboard.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.keyboard-focus.traps",
+          "statement": "Define a keyboard trap and recognise one in a described interaction.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "accessibility.keyboard-focus.modal-focus",
+          "statement": "Diagnose a modal dialog that leaves focus on the background control and say what is missing.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessibility.visual-design",
+      "name": "Colour, contrast and responsive text",
+      "description": "Contrast ratios, colour-only cues, text resizing and reflow.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "accessibility.foundations"
+      ],
+      "objectives": [
+        {
+          "id": "accessibility.visual-design.contrast",
+          "statement": "Evaluate whether text contrast meets WCAG against its actual background.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.visual-design.colour-only",
+          "statement": "Repair a chart or state that uses colour alone to distinguish meaning.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.visual-design.resize-reflow",
+          "statement": "Detect clipped content or hidden controls when text is enlarged or zoomed.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessibility.forms-errors",
+      "name": "Forms, labels and error handling",
+      "description": "Accessible names, labels, error identification and suggestions.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "accessibility.structure-semantics"
+      ],
+      "objectives": [
+        {
+          "id": "accessibility.forms-errors.labels",
+          "statement": "Explain why each form control needs an accessible label.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.forms-errors.error-messages",
+          "statement": "Write error feedback that identifies the field and suggests a fix without relying on colour.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.forms-errors.timing",
+          "statement": "Choose a treatment for a timer when a form has no essential time requirement.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessibility.aria-names",
+      "name": "ARIA and accessible names",
+      "description": "Roles, names, states and when ARIA helps or harms.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "accessibility.structure-semantics",
+        "accessibility.keyboard-focus"
+      ],
+      "objectives": [
+        {
+          "id": "accessibility.aria-names.accessible-name",
+          "statement": "Identify what an icon-only control must expose to assistive technology.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.aria-names.first-rule-aria",
+          "statement": "Explain why native elements are preferred to ARIA and when ARIA is required.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "accessibility.aria-names.aria-states",
+          "statement": "Predict the effect of incorrect ARIA states or roles on screen reader users.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "accessibility.testing-process",
+      "name": "Accessibility testing and process",
+      "description": "Combining automated tools, manual checks and assistive technology throughout design.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "accessibility.visual-design",
+        "accessibility.forms-errors"
+      ],
+      "objectives": [
+        {
+          "id": "accessibility.testing-process.automated-limits",
+          "statement": "Explain why an automated scan alone cannot establish conformance.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.testing-process.test-plan",
+          "statement": "Plan testing that mixes automated scans, keyboard checks and screen-reader review.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.testing-process.record-issue",
+          "statement": "Record an accessibility observation with the criterion, impact and repair.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "accessibility.testing-process.shift-left",
+          "statement": "Argue when accessibility evaluation should begin in a redesign and why.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

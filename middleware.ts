@@ -4,12 +4,15 @@ import { LEARNER_PATHS, signInDestination } from "@/lib/auth/navigation";
 import { ACCEPT_TERMS_PATH, learnerTermsAccepted, termsAcceptancePath } from "@/lib/legalAccount";
 
 const AUTH_REDIRECT_PATHS = new Set(["/auth/login", "/auth/signup", "/auth/admin-login"]);
-const LEARNER_API = /^\/api\/(?:ai|assessments|careers|daily-test|practical|practice-test|roadmap|skill-passport|agent\/(?:actions|notifications|state)|chat\/(?:send|mentor-send|student-conversation))(?:\/|$)/;
+const LEARNER_API = /^\/api\/(?:ai|assessments|careers|daily-test|learning|practical|practice-test|questions|roadmap|skill-passport|agent\/(?:actions|notifications|state)|chat\/(?:send|mentor-send|student-conversation))(?:\/|$)/;
+
+// Dynamic learner pages (exact-match LEARNER_PATHS cannot list them).
+const isLearnerPage = (pathname: string) => LEARNER_PATHS.has(pathname) || pathname.startsWith("/skill-check/");
 
 function needsSessionCheck(pathname: string) {
   return (
     pathname.startsWith("/admin") ||
-    LEARNER_PATHS.has(pathname) ||
+    isLearnerPage(pathname) ||
     pathname === ACCEPT_TERMS_PATH ||
     LEARNER_API.test(pathname) ||
     AUTH_REDIRECT_PATHS.has(pathname)
@@ -119,7 +122,7 @@ export async function middleware(req: NextRequest) {
     login.searchParams.set("next", pathname + req.nextUrl.search);
     return redirect(login.pathname + login.search);
   }
-  if (user && (isLearnerApi || (LEARNER_PATHS.has(pathname) && pathname !== "/account"))) {
+  if (user && (isLearnerApi || (isLearnerPage(pathname) && pathname !== "/account"))) {
     const accepted = await learnerTermsAccepted(supabase, user.id).catch(() => null);
     if (!accepted) {
       const staff = await supabase.from("admin_users").select("admin_role").eq("id", user.id).maybeSingle();

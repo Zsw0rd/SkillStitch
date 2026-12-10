@@ -1,0 +1,410 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "git",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Pro Git book",
+      "url": "https://git-scm.com/book/en/v2"
+    },
+    {
+      "title": "Git reference documentation",
+      "url": "https://git-scm.com/docs"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "git.basics",
+      "name": "Repositories and the basic workflow",
+      "description": "Working tree, staging area and commits.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "git.basics.three-areas",
+          "statement": "Explain the working tree, staging area and repository and which command moves changes between them.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "git.basics.commit-workflow",
+          "statement": "Predict repository state after a sequence of add, commit and status commands.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "git.basics.commit-quality",
+          "statement": "Judge whether a commit is focused and its message informative.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git.history",
+      "name": "Inspecting history",
+      "description": "Log, diff, show and blame.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "git.basics"
+      ],
+      "objectives": [
+        {
+          "id": "git.history.log-diff",
+          "statement": "Choose log, diff, show or blame to answer a question about what changed and when.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "practical"
+          ]
+        },
+        {
+          "id": "git.history.commit-ids",
+          "statement": "Explain commit hashes, HEAD and relative references such as HEAD~1.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "git.history.bisect",
+          "statement": "Describe how git bisect locates the commit that introduced a defect.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git.branching",
+      "name": "Branching",
+      "description": "Creating, switching and reasoning about branches.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "git.basics"
+      ],
+      "objectives": [
+        {
+          "id": "git.branching.branch-model",
+          "statement": "Explain that a branch is a movable pointer to a commit and what HEAD points to.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "git.branching.switching",
+          "statement": "Predict what happens to uncommitted changes and files when switching branches.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "git.branching.workflows",
+          "statement": "Compare feature-branch and trunk-based workflows for a given team situation.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git.merging",
+      "name": "Merging and rebasing",
+      "description": "Integrating branches and resolving conflicts.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "git.branching"
+      ],
+      "objectives": [
+        {
+          "id": "git.merging.merge-types",
+          "statement": "Distinguish fast-forward from three-way merges and the history each produces.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "git.merging.conflicts",
+          "statement": "Resolve a merge conflict by interpreting conflict markers and choosing the correct final content.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "git.merging.rebase",
+          "statement": "Compare merge and rebase and explain why rewriting shared history is risky.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "git.merging.cherry-pick",
+          "statement": "Decide when cherry-picking a commit is appropriate.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git.remotes",
+      "name": "Remotes and collaboration",
+      "description": "Clone, fetch, pull, push and pull requests.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "git.branching"
+      ],
+      "objectives": [
+        {
+          "id": "git.remotes.fetch-pull",
+          "statement": "Distinguish fetch from pull and explain what each changes locally.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "git.remotes.push-rejected",
+          "statement": "Diagnose why a push is rejected and choose a safe way to resolve it.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        },
+        {
+          "id": "git.remotes.pull-requests",
+          "statement": "Describe the purpose of a pull request and review practices around it.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "git.remotes.force-push",
+          "statement": "Evaluate when force pushing is safe and when it endangers collaborators.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git.undoing",
+      "name": "Undoing changes",
+      "description": "Recovering from mistakes safely.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "git.history"
+      ],
+      "objectives": [
+        {
+          "id": "git.undoing.restore-reset",
+          "statement": "Choose between restore, reset and revert to undo a change in a given situation.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "git.undoing.reset-modes",
+          "statement": "Explain what soft, mixed and hard reset do to HEAD, the index and the working tree.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "git.undoing.reflog",
+          "statement": "Use the reflog to recover commits that appear lost.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "git.undoing.stash",
+          "statement": "Use stash to set aside uncommitted work and restore it later.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "git.hygiene",
+      "name": "Repository hygiene and security",
+      "description": "Ignoring files, tags and keeping secrets out of history.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "git.basics"
+      ],
+      "objectives": [
+        {
+          "id": "git.hygiene.gitignore",
+          "statement": "Decide which files belong in .gitignore and why tracked files are unaffected by it.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "git.hygiene.secrets",
+          "statement": "Explain the response required when a credential has been committed to a repository.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "git.hygiene.tags-releases",
+          "statement": "Explain how tags mark releases and how they differ from branches.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    }
+  ]
+}

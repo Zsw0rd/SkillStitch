@@ -13,6 +13,8 @@
     "ml:train-expanded": "node scripts/ml.mjs train-expanded",
     "ml:train-large": "node scripts/ml.mjs train-large",
     "ml:activate-large": "node scripts/ml.mjs activate-large",
+    "taxonomy:export": "node scripts/export-taxonomy-index.mjs",
+    "content:coverage": "node scripts/export-content-coverage.mjs",
     "test:careers": "node scripts/test-careers.mjs",
     "test:demo": "node scripts/test-demo.mjs",
     "test:staff-demo": "node scripts/test-staff-demo.mjs",

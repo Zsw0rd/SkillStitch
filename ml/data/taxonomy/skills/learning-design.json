@@ -1,0 +1,292 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "learning-design",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Vanderbilt CFT: Bloom's Taxonomy",
+      "url": "https://cft.vanderbilt.edu/guides-sub-pages/blooms-taxonomy/"
+    },
+    {
+      "title": "Kirkpatrick Partners: The Kirkpatrick Model",
+      "url": "https://www.kirkpatrickpartners.com/the-kirkpatrick-model/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "learning-design.objectives",
+      "name": "Learning objectives",
+      "description": "Write objectives that state observable capability.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "learning-design.objectives.observable-verbs",
+          "statement": "Choose observable verbs over vague ones such as understand or know.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "learning-design.objectives.write-objective",
+          "statement": "Write an objective that states who will do what, under which conditions, to what standard.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "learning-design.objectives.level-fit",
+          "statement": "Judge whether an objective matches the cognitive level the work requires.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning-design.assessment-alignment",
+      "name": "Assessment alignment",
+      "description": "Make assessments measure the stated objectives.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "learning-design.objectives"
+      ],
+      "objectives": [
+        {
+          "id": "learning-design.assessment-alignment.match-activity",
+          "statement": "Choose an assessment activity that matches the objective's verb.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "learning-design.assessment-alignment.rubrics",
+          "statement": "Add observable scoring criteria to a practical assessment.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "learning-design.assessment-alignment.alignment-check",
+          "statement": "Evaluate whether objectives, activities and assessment are aligned and fix gaps.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning-design.practice-retrieval",
+      "name": "Practice and retrieval",
+      "description": "Apply evidence-based practice methods.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "learning-design.practice-retrieval.retrieval",
+          "statement": "Describe retrieval practice and why it strengthens memory.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "learning-design.practice-retrieval.spacing",
+          "statement": "Schedule spaced practice across more than one session.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "learning-design.practice-retrieval.worked-examples",
+          "statement": "Use worked examples that make reasoning visible for novices and fade them over time.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning-design.feedback",
+      "name": "Feedback",
+      "description": "Give feedback that improves performance.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "learning-design.objectives"
+      ],
+      "objectives": [
+        {
+          "id": "learning-design.feedback.actionable",
+          "statement": "Write feedback that is specific, timely and points to a next step.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "learning-design.feedback.prior-knowledge",
+          "statement": "Explain how prior knowledge and misconceptions affect new learning and adjust instruction.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning-design.accessible-learning",
+      "name": "Accessible and inclusive learning",
+      "description": "Remove avoidable barriers.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "learning-design.objectives"
+      ],
+      "objectives": [
+        {
+          "id": "learning-design.accessible-learning.barriers",
+          "statement": "Identify barriers in learning materials for people with different abilities and contexts.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "learning-design.accessible-learning.alternatives",
+          "statement": "Offer alternatives such as captions and text equivalents without lowering the objective.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learning-design.transfer-evaluation",
+      "name": "Transfer and evaluation",
+      "description": "Check training works on the job.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "learning-design.assessment-alignment"
+      ],
+      "objectives": [
+        {
+          "id": "learning-design.transfer-evaluation.workplace-evidence",
+          "statement": "Choose evidence of workplace application after training.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "learning-design.transfer-evaluation.scale-decision",
+          "statement": "Evaluate whether an enthusiastic pilot justifies expanding a training programme.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "learning-design.transfer-evaluation.kirkpatrick",
+          "statement": "Distinguish reaction, learning, behaviour and results as evaluation levels.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    }
+  ]
+}

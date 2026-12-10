@@ -1,0 +1,576 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "python",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Python Tutorial",
+      "url": "https://docs.python.org/3/tutorial/"
+    },
+    {
+      "title": "Python Standard Library",
+      "url": "https://docs.python.org/3/library/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "python.fundamentals",
+      "name": "Fundamentals and types",
+      "description": "Variables, core types, operators, type conversion and truthiness.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "python.fundamentals.types",
+          "statement": "Identify the type of a value or expression and explain how int, float, str, bool and None differ.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.fundamentals.operators",
+          "statement": "Predict the result of arithmetic, comparison and logical expressions including // % ** and operator precedence.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "python.fundamentals.conversion",
+          "statement": "Predict the outcome of type conversions and mixed-type operations, including when they raise errors.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "python.fundamentals.truthiness",
+          "statement": "Explain which values are truthy or falsy and how that affects conditions and boolean operators.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python.control-flow",
+      "name": "Control flow",
+      "description": "Branching and looping constructs.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "python.fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "python.control-flow.conditionals",
+          "statement": "Trace if/elif/else chains to determine which branch executes for given inputs.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "python.control-flow.loops",
+          "statement": "Predict the output of for and while loops, including range bounds and loop variables.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.control-flow.loop-control",
+          "statement": "Predict the effect of break, continue and loop else clauses on loop execution.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "python.control-flow.off-by-one",
+          "statement": "Debug loops with off-by-one errors, wrong bounds or non-terminating conditions.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "debugging",
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python.functions",
+      "name": "Functions",
+      "description": "Defining and calling functions, arguments, scope and return values.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "python.fundamentals",
+        "python.control-flow"
+      ],
+      "objectives": [
+        {
+          "id": "python.functions.arguments",
+          "statement": "Predict how positional, keyword and default arguments bind to parameters.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "python.functions.scope",
+          "statement": "Trace name resolution through local, enclosing, global and builtin scopes, including global and nonlocal.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "python.functions.mutable-defaults",
+          "statement": "Debug functions that misbehave because of mutable default arguments or shared state.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "debugging",
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.functions.lambdas-closures",
+          "statement": "Predict the behaviour of lambdas, closures and higher-order functions such as map, sorted with key.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.functions.recursion",
+          "statement": "Trace a recursive function and identify its base case and recursive case.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python.data-structures",
+      "name": "Lists, tuples, sets and dictionaries",
+      "description": "Built-in collections, their operations and when to use each.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "python.fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "python.data-structures.list-ops",
+          "statement": "Predict the result of list and dict operations such as indexing, slicing, append, pop, get and update.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.data-structures.mutability",
+          "statement": "Explain mutability, aliasing and shallow versus deep copies, and predict how mutation affects other references.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "python.data-structures.set-tuple",
+          "statement": "Choose between list, tuple, set and dict for a given requirement based on ordering, uniqueness and mutability.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.data-structures.comprehensions",
+          "statement": "Write and read list, dict and set comprehensions with conditions and nested loops.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.data-structures.data-processing",
+          "statement": "Write code that groups, counts or aggregates records held in lists of dictionaries.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "practical",
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python.strings",
+      "name": "Strings and text",
+      "description": "String methods, slicing, formatting and basic text processing.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "python.fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "python.strings.indexing-slicing",
+          "statement": "Predict the result of string indexing and slicing with positive, negative and step values.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.strings.methods",
+          "statement": "Choose and apply string methods such as split, join, strip, replace and find to transform text.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "python.strings.formatting",
+          "statement": "Predict the output of f-strings and format specifiers for numbers and padding.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.strings.immutability",
+          "statement": "Explain string immutability and why methods return new strings rather than modifying in place.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python.modules-files",
+      "name": "Modules and files",
+      "description": "Importing code, working with files and paths, and the standard library.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "python.functions",
+        "python.strings"
+      ],
+      "objectives": [
+        {
+          "id": "python.modules-files.imports",
+          "statement": "Explain how import forms work and how name collisions or missing modules cause errors.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.modules-files.file-io",
+          "statement": "Read and write text files using with-blocks and predict the resulting file contents.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "python.modules-files.stdlib",
+          "statement": "Choose an appropriate standard-library module such as json, csv, pathlib or datetime for a task.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "practical"
+          ]
+        },
+        {
+          "id": "python.modules-files.main-guard",
+          "statement": "Explain what the __name__ == '__main__' guard does and when it matters.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python.errors-debugging",
+      "name": "Exceptions and debugging",
+      "description": "Exception handling, reading tracebacks and systematic debugging.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "python.control-flow",
+        "python.functions"
+      ],
+      "objectives": [
+        {
+          "id": "python.errors-debugging.try-except",
+          "statement": "Predict the flow of try, except, else and finally blocks for given inputs.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "python.errors-debugging.tracebacks",
+          "statement": "Read a traceback to identify the exception type, failing line and likely cause.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "debugging"
+          ]
+        },
+        {
+          "id": "python.errors-debugging.raising",
+          "statement": "Raise and catch specific exceptions appropriately instead of using bare except clauses.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "python.errors-debugging.defensive",
+          "statement": "Evaluate where input validation or exception handling is appropriate and where it hides bugs.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "python.oop-basics",
+      "name": "Object-oriented basics",
+      "description": "Classes, instances, methods and simple inheritance.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "python.functions",
+        "python.data-structures"
+      ],
+      "objectives": [
+        {
+          "id": "python.oop-basics.classes",
+          "statement": "Predict instance and class attribute behaviour, including what self refers to.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "python.oop-basics.methods",
+          "statement": "Explain the difference between instance methods, class methods and static methods.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.oop-basics.inheritance",
+          "statement": "Predict method resolution and super() behaviour in simple inheritance hierarchies.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "python.oop-basics.dunder",
+          "statement": "Use special methods such as __init__, __str__ and __eq__ to predict how objects print and compare.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "python.oop-basics.design-choice",
+          "statement": "Evaluate whether composition, inheritance or a plain function best fits a small design problem.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

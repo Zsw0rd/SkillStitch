@@ -1,0 +1,347 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "brand",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "American Marketing Association: Branding",
+      "url": "https://www.ama.org/topics/branding/"
+    },
+    {
+      "title": "Think with Google",
+      "url": "https://www.thinkwithgoogle.com/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "brand.fundamentals",
+      "name": "Brand Fundamentals",
+      "description": "What a brand is and how it creates value.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "brand.fundamentals.concept",
+          "statement": "Explain the difference between a brand, a product and a logo.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "brand.fundamentals.equity",
+          "statement": "Describe brand equity and how awareness, associations and loyalty contribute to it.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brand.audience",
+      "name": "Audience and Brand Research",
+      "description": "Understand who the brand serves and how it is perceived.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "brand.fundamentals"
+      ],
+      "objectives": [
+        {
+          "id": "brand.audience.perception",
+          "statement": "Use survey, interview and social listening evidence to describe current brand perception.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "brand.audience.gap",
+          "statement": "Analyse the gap between intended and perceived brand positioning.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brand.positioning",
+      "name": "Positioning and Differentiation",
+      "description": "Choose a distinct and credible place in the market.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "brand.audience"
+      ],
+      "objectives": [
+        {
+          "id": "brand.positioning.statement",
+          "statement": "Draft a positioning statement naming the target, frame of reference, difference and reason to believe.",
+          "cognitive": "create",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "brand.positioning.competitors",
+          "statement": "Compare competitor positioning to find an open and defensible space.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "brand.positioning.credible",
+          "statement": "Evaluate whether a positioning claim is distinctive, relevant and supported by proof.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brand.promise",
+      "name": "Brand Promise and Values",
+      "description": "Define purpose, promise and proof points.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "brand.positioning"
+      ],
+      "objectives": [
+        {
+          "id": "brand.promise.promise",
+          "statement": "Express a brand promise that is specific, deliverable and meaningful to customers.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "brand.promise.proof",
+          "statement": "Identify the proof points and behaviours needed to keep a brand promise credible.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brand.identity",
+      "name": "Verbal and Visual Identity",
+      "description": "Name, voice, logo, colour and typography decisions.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "brand.positioning"
+      ],
+      "objectives": [
+        {
+          "id": "brand.identity.voice",
+          "statement": "Define a brand voice with tone attributes and examples of do and do not.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "brand.identity.visual",
+          "statement": "Explain how colour, type and imagery choices support brand personality and recognition.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "brand.identity.accessibility",
+          "statement": "Evaluate identity choices for legibility and accessibility across contexts.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brand.guidelines",
+      "name": "Guidelines and Consistency",
+      "description": "Document and apply a brand system.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "brand.identity"
+      ],
+      "objectives": [
+        {
+          "id": "brand.guidelines.guidelines",
+          "statement": "Describe what brand guidelines should contain and who they are for.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "brand.guidelines.review",
+          "statement": "Review a piece of creative against brand guidelines and recommend corrections.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brand.architecture",
+      "name": "Brand Architecture and Extension",
+      "description": "Manage multiple products, sub-brands and extensions.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "brand.positioning"
+      ],
+      "objectives": [
+        {
+          "id": "brand.architecture.models",
+          "statement": "Compare branded house, house of brands and endorsed models for a given portfolio.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "brand.architecture.extension",
+          "statement": "Evaluate a proposed brand extension for fit, dilution risk and opportunity.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brand.measurement",
+      "name": "Measuring Brand Health",
+      "description": "Track awareness, consideration and equity over time.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "brand.audience"
+      ],
+      "objectives": [
+        {
+          "id": "brand.measurement.metrics",
+          "statement": "Select brand health metrics such as awareness, consideration and net promoter score.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "brand.measurement.interpret",
+          "statement": "Interpret a brand tracking report and recommend actions without over-reading short-term movement.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    }
+  ]
+}

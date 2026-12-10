@@ -8,6 +8,7 @@ import { hasKnowledgeCoverage } from "@/lib/careerCatalog";
 import { PracticeTestClient } from "./ui";
 import { assessmentContextKey } from "@/lib/assessmentContext";
 import { loadFocusedPracticeSkill } from "@/lib/focusedPractice";
+import { learningFlags } from "@/lib/learningEngine/flags";
 import { getProFeatureAccess } from "@/lib/subscriptionEntitlements";
 
 export default async function PracticeTestPage({ searchParams }: { searchParams: Promise<{ focus?: string }> }) {
@@ -46,6 +47,7 @@ export default async function PracticeTestPage({ searchParams }: { searchParams:
                 focus={focus}
                 recentAttempts={recentAttempts || []}
                 skillNames={focus ? [focus.name] : skillNames}
+                reportsEnabled={learningFlags().reports}
             />
         </div>
     );

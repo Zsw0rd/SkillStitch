@@ -1,0 +1,301 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "supply-chain",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "ASCM Supply Chain Resources",
+      "url": "https://www.ascm.org/learning-development/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "supply-chain.flows-mapping",
+      "name": "Supply chain flows and mapping",
+      "description": "See how material, information and money move.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "supply-chain.flows-mapping.flows",
+          "statement": "Name the material, information and financial flows in a supply chain.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "supply-chain.flows-mapping.value-stream",
+          "statement": "Map material and information flow together to find delay and waste.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "supply-chain.flows-mapping.echelons",
+          "statement": "Describe supplier, manufacturer, distributor and customer tiers.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supply-chain.demand-forecasting",
+      "name": "Demand and forecasting",
+      "description": "Estimate demand and interpret forecast error.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "supply-chain.flows-mapping"
+      ],
+      "objectives": [
+        {
+          "id": "supply-chain.demand-forecasting.forecast-methods",
+          "statement": "Compare naive, moving-average and judgemental forecasts.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "supply-chain.demand-forecasting.forecast-error",
+          "statement": "Calculate forecast error and mean absolute deviation.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "supply-chain.demand-forecasting.bullwhip",
+          "statement": "Explain the bullwhip effect and its causes.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "supply-chain.demand-forecasting.collab",
+          "statement": "Evaluate information-sharing to reduce demand distortion upstream.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supply-chain.capacity-bottlenecks",
+      "name": "Capacity and bottlenecks",
+      "description": "Match supply capacity to demand.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "supply-chain.flows-mapping"
+      ],
+      "objectives": [
+        {
+          "id": "supply-chain.capacity-bottlenecks.constraint",
+          "statement": "Define a capacity constraint and identify one in a process.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "supply-chain.capacity-bottlenecks.gap",
+          "statement": "Calculate the capacity gap between demand and capacity.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "supply-chain.capacity-bottlenecks.relieve",
+          "statement": "Choose actions to relieve a bottleneck without moving it elsewhere.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supply-chain.lean-jit",
+      "name": "Lean and just-in-time",
+      "description": "Reduce waste while keeping flow.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "supply-chain.capacity-bottlenecks"
+      ],
+      "objectives": [
+        {
+          "id": "supply-chain.lean-jit.jit-elements",
+          "statement": "State what just-in-time aims to deliver and its operating elements.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "supply-chain.lean-jit.takt",
+          "statement": "Calculate takt time from available time and customer demand.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "supply-chain.lean-jit.jit-risk",
+          "statement": "Evaluate the fragility of lean inventory against disruption risk.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supply-chain.supplier-lead-time",
+      "name": "Supplier selection and lead time",
+      "description": "Compare suppliers on total value, not just price.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "supply-chain.flows-mapping"
+      ],
+      "objectives": [
+        {
+          "id": "supply-chain.supplier-lead-time.lead-time-variability",
+          "statement": "Explain why supplier lead-time variability matters beyond the average.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "supply-chain.supplier-lead-time.total-cost",
+          "statement": "Compare a cheaper but slower and less reliable supplier on total cost and service.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supply-chain.risk-resilience",
+      "name": "Risk and resilience",
+      "description": "Plan for disruption.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "supply-chain.supplier-lead-time"
+      ],
+      "objectives": [
+        {
+          "id": "supply-chain.risk-resilience.contingency",
+          "statement": "Identify triggers, owners and actions a contingency plan must include.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "supply-chain.risk-resilience.service-vs-stock",
+          "statement": "Review a service target that improves while obsolete stock rises sharply and recommend action.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

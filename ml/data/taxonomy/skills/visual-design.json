@@ -1,0 +1,325 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "visual-design",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Material Design 3 Foundations",
+      "url": "https://m3.material.io/foundations"
+    },
+    {
+      "title": "W3C WCAG 2 Understanding Contrast",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "visual-design.hierarchy",
+      "name": "Visual hierarchy",
+      "description": "Direct attention using size, weight, colour and position.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "visual-design.hierarchy.emphasis",
+          "statement": "Explain how size, weight and contrast signal importance.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "visual-design.hierarchy.audit",
+          "statement": "Analyse a screen to find competing focal points and propose a clearer order.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visual-design.hierarchy.apply",
+          "statement": "Apply hierarchy to a layout so the primary action is obvious.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual-design.typography",
+      "name": "Typography",
+      "description": "Choose and pair type for readability.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "visual-design.typography.readability",
+          "statement": "Describe how line length, size and line height affect readability.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "visual-design.typography.type-scale",
+          "statement": "Define a type scale with distinct roles for headings, body and labels.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "visual-design.typography.interface-type",
+          "statement": "Choose type suited to task-focused product interfaces.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual-design.spacing-layout",
+      "name": "Spacing, grids and alignment",
+      "description": "Create order with consistent spacing and grids.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "visual-design.hierarchy"
+      ],
+      "objectives": [
+        {
+          "id": "visual-design.spacing-layout.whitespace",
+          "statement": "Explain how whitespace groups items and reduces clutter.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "visual-design.spacing-layout.grid",
+          "statement": "Use a grid to align content and keep consistent margins.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "visual-design.spacing-layout.alignment-data",
+          "statement": "Align numbers in tables so values can be compared.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visual-design.spacing-layout.responsive",
+          "statement": "Adapt a layout across breakpoints while keeping hierarchy.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual-design.colour-contrast",
+      "name": "Colour and contrast",
+      "description": "Use colour with purpose and sufficient contrast.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "visual-design.colour-contrast.contrast-ratios",
+          "statement": "Check text and background colours against WCAG contrast thresholds.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        },
+        {
+          "id": "visual-design.colour-contrast.colour-alone",
+          "statement": "Explain why colour must not be the only carrier of meaning in a chart or status.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visual-design.colour-contrast.accent-use",
+          "statement": "Evaluate a palette with many accent colours and choose a restrained system.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visual-design.colour-contrast.brand-conflict",
+          "statement": "Decide how to adapt a brand colour that fails contrast for small functional text.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual-design.consistency-systems",
+      "name": "Consistency and design tokens",
+      "description": "Build repeatable systems from tokens and components.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "visual-design.typography",
+        "visual-design.colour-contrast"
+      ],
+      "objectives": [
+        {
+          "id": "visual-design.consistency-systems.tokens",
+          "statement": "Explain what colour and type tokens record and why roles beat raw values.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "visual-design.consistency-systems.components",
+          "statement": "Reuse components and patterns so similar actions look alike.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visual-design.consistency-systems.revise-review",
+          "statement": "Judge a polished visual revision that harms functionality such as hiding an error message.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual-design.icons-imagery",
+      "name": "Icons and imagery",
+      "description": "Use graphics to support, not replace, meaning.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "visual-design.icons-imagery.icon-labels",
+          "statement": "Explain when an icon should be paired with a text label.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "visual-design.icons-imagery.image-purpose",
+          "statement": "Choose imagery that supports content and has suitable text alternatives.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

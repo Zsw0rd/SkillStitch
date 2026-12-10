@@ -1,0 +1,319 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "electronics",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "All About Circuits Textbook",
+      "url": "https://www.allaboutcircuits.com/textbook/"
+    },
+    {
+      "title": "Khan Academy: Electrical engineering",
+      "url": "https://www.khanacademy.org/science/electrical-engineering"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "electronics.quantities-ohm",
+      "name": "Voltage, current, resistance and Ohm's law",
+      "description": "Core quantities, units, reference nodes and V = IR.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "electronics.quantities-ohm.quantities",
+          "statement": "Match voltage, current and resistance to their definitions and units.",
+          "cognitive": "remember",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "electronics.quantities-ohm.ohms-law",
+          "statement": "Calculate a missing voltage, current or resistance using Ohm's law.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "electronics.quantities-ohm.reference-node",
+          "statement": "Explain why voltage needs a reference node.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electronics.series-parallel",
+      "name": "Series and parallel circuits",
+      "description": "Equivalent resistance and which quantity is shared in each configuration.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "electronics.quantities-ohm"
+      ],
+      "objectives": [
+        {
+          "id": "electronics.series-parallel.series",
+          "statement": "Calculate equivalent resistance and identify the common current in a series path.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "electronics.series-parallel.parallel",
+          "statement": "Calculate the equivalent resistance of parallel resistors and identify the common voltage.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "electronics.series-parallel.mixed",
+          "statement": "Reduce a mixed series-parallel network to a single equivalent resistance.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electronics.power-energy",
+      "name": "Power and energy",
+      "description": "P = VI, I squared R and energy over time.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "electronics.quantities-ohm"
+      ],
+      "objectives": [
+        {
+          "id": "electronics.power-energy.power",
+          "statement": "Calculate power absorbed by a DC load from voltage and current.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "electronics.power-energy.energy",
+          "statement": "Calculate energy used by a constant load over a stated time.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "electronics.power-energy.rating",
+          "statement": "Judge whether a component's dissipation exceeds its rating and what to change.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electronics.dividers-kirchhoff",
+      "name": "Kirchhoff's laws and voltage dividers",
+      "description": "KVL, KCL, dividers and loading of dividers.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "electronics.series-parallel"
+      ],
+      "objectives": [
+        {
+          "id": "electronics.dividers-kirchhoff.kcl-kvl",
+          "statement": "Apply Kirchhoff's current and voltage laws to find an unknown in a simple circuit.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "electronics.dividers-kirchhoff.divider",
+          "statement": "Calculate the output of an ideal resistive voltage divider.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "electronics.dividers-kirchhoff.loading",
+          "statement": "Predict how a meter or load connected across a divider output changes the voltage.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electronics.components-tolerances",
+      "name": "Components and tolerances",
+      "description": "Resistors, capacitors, diodes, tolerance ranges and measured values.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "electronics.quantities-ohm"
+      ],
+      "objectives": [
+        {
+          "id": "electronics.components-tolerances.tolerance",
+          "statement": "Decide whether a measured resistor value lies within its marked tolerance.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "electronics.components-tolerances.capacitor",
+          "statement": "Describe a capacitor in a simple model as storing energy in an electric field.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "electronics.components-tolerances.diode-basics",
+          "statement": "Explain how a diode conducts in one direction in a simple model.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electronics.measurement",
+      "name": "Measurement and simulation",
+      "description": "Using multimeters correctly and comparing simulated and measured results.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "electronics.dividers-kirchhoff",
+        "electronics.components-tolerances"
+      ],
+      "objectives": [
+        {
+          "id": "electronics.measurement.meter-use",
+          "statement": "Choose series or parallel connection and range when measuring current or voltage.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "electronics.measurement.sim-vs-measure",
+          "statement": "Compare a simulated circuit with a physical reading and list causes of difference.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "electronics.measurement.troubleshoot",
+          "statement": "Diagnose a fault such as an open or short from measured voltages.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

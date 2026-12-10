@@ -1,8 +1,7 @@
 import { trustedLearningWriter } from "@/lib/assessmentPersistence";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { categoryFromScore, priorityScore } from "@/lib/gapLogic";
-import { roadmapProgress } from "@/lib/roadmapProgress";
+import { buildRoadmapRows } from "@/lib/learningPlan";
 import { getLearningContext } from "@/lib/learningContext";
 import { LearningError } from "@/lib/localMl";
 import { sameOrigin } from "@/lib/demo/server";
@@ -20,13 +19,10 @@ export async function POST(request: Request) {
       supabase.from("user_roadmap").select("skill_id,status").eq("user_id", user.id).eq("role_id", context.roleId),
     ]);
     if (deps.error || resources.error || existing.error) throw new LearningError("Could not load roadmap progress.", 500);
-    const skillIds = new Set(context.skills.map(skill => skill.id));
     const statuses = new Map((existing.data || []).map(row => [row.skill_id, row.status]));
-    const rows = context.skills.map(skill => {
-      const score = skill.score ?? 0;
-      const dependencyBonus = (deps.data || []).some(row => row.prerequisite_skill_id === skill.id && skillIds.has(row.dependent_skill_id)) ? 2 : 1;
-      return {user_id: user.id, role_id: context.roleId, skill_id: skill.id, category: categoryFromScore(score), priority: priorityScore({score, roleWeight: skill.importance ?? .8, dependencyBonus}), progress: roadmapProgress(score, (resources.data || []).filter(row => row.skill_id === skill.id)), status: statuses.get(skill.id) || "todo", updated_at: new Date().toISOString()};
-    });
+    // Canonical plan: one planLearning call over all skills + dependencies. Unassessed skills are stored as
+    // category "Unassessed" (user_roadmap.category is unconstrained text), never "Missing".
+    const rows = buildRoadmapRows(user.id, context.roleId, context.skills, deps.data || [], resources.data || [], statuses);
     const {error} = await trustedLearningWriter(supabase).from("user_roadmap").upsert(rows, {onConflict: "user_id,role_id,skill_id"});
     if (error) throw new LearningError("Could not save your roadmap.", 500);
     return NextResponse.json({ok: true, count: rows.length});

@@ -1,0 +1,410 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "marketing",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Think with Google",
+      "url": "https://www.thinkwithgoogle.com/"
+    },
+    {
+      "title": "Google Skillshop",
+      "url": "https://skillshop.withgoogle.com/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "marketing.audience",
+      "name": "Audience and Customer Insight",
+      "description": "Define target audiences, segments and needs from evidence.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "marketing.audience.research",
+          "statement": "Explain how segmentation, targeting and personas differ and why each matters to a campaign.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "marketing.audience.segment",
+          "statement": "Analyse customer data to choose a segment that is distinct, reachable and large enough to serve.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "marketing.audience.needs",
+          "statement": "Translate a customer problem into a need statement that can guide messaging.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marketing.positioning",
+      "name": "Positioning and Messaging",
+      "description": "Craft a clear value proposition and message hierarchy.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "marketing.audience"
+      ],
+      "objectives": [
+        {
+          "id": "marketing.positioning.vp",
+          "statement": "Describe the elements of a value proposition: audience, problem, benefit and proof.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "marketing.positioning.differentiate",
+          "statement": "Compare a product with competitors to identify a defensible point of difference.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "marketing.positioning.message",
+          "statement": "Draft a message hierarchy that matches one audience need to a single proof-backed benefit.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marketing.channels",
+      "name": "Channel Selection",
+      "description": "Match channels and formats to audience behaviour and funnel stage.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "marketing.audience"
+      ],
+      "objectives": [
+        {
+          "id": "marketing.channels.funnel",
+          "statement": "Explain awareness, consideration and conversion stages and the goal of each.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "marketing.channels.mix",
+          "statement": "Evaluate a channel mix against audience reach, cost, intent and measurability.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "marketing.channels.fit",
+          "statement": "Select a suitable channel and format for a stated objective and audience.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marketing.campaigns",
+      "name": "Campaign Planning",
+      "description": "Set objectives, budgets, timelines and briefs for campaigns.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "marketing.positioning",
+        "marketing.channels"
+      ],
+      "objectives": [
+        {
+          "id": "marketing.campaigns.objectives",
+          "statement": "Write a campaign objective that is specific, measurable and tied to a business outcome.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "marketing.campaigns.budget",
+          "statement": "Allocate a campaign budget across channels and calculate expected cost per result.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "marketing.campaigns.brief",
+          "statement": "Draft a campaign brief covering audience, message, channels, timeline and success measures.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marketing.search-paid",
+      "name": "Search and Paid Media",
+      "description": "Understand paid search and social buying, quality and bidding basics.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "marketing.channels"
+      ],
+      "objectives": [
+        {
+          "id": "marketing.search-paid.auction",
+          "statement": "Explain how relevance, bids and quality signals influence paid ad placement and cost.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "marketing.search-paid.keywords",
+          "statement": "Group keywords by intent and match type to avoid wasted spend.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "marketing.search-paid.optimise",
+          "statement": "Diagnose a poorly performing paid campaign from click, cost and conversion data.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marketing.conversion",
+      "name": "Conversion and Landing Experience",
+      "description": "Improve how traffic turns into outcomes.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "marketing.campaigns"
+      ],
+      "objectives": [
+        {
+          "id": "marketing.conversion.cro",
+          "statement": "Describe the elements of a landing page that affect conversion, such as clarity, trust and friction.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "marketing.conversion.rate",
+          "statement": "Calculate conversion rate, cost per acquisition and return on ad spend from campaign data.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "marketing.conversion.funnelfix",
+          "statement": "Analyse funnel drop-off data to prioritise the step most worth fixing.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marketing.measurement",
+      "name": "Measurement and Attribution",
+      "description": "Choose metrics, read dashboards and avoid misleading conclusions.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "marketing.campaigns"
+      ],
+      "objectives": [
+        {
+          "id": "marketing.measurement.kpi",
+          "statement": "Select leading and lagging KPIs that match a stated campaign objective.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "marketing.measurement.attribution",
+          "statement": "Compare attribution approaches and explain how each changes the credit given to channels.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "marketing.measurement.report",
+          "statement": "Evaluate a performance report for vanity metrics, missing context and unsupported claims.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marketing.experiments",
+      "name": "Testing and Experimentation",
+      "description": "Design fair tests and interpret results with care.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "marketing.measurement"
+      ],
+      "objectives": [
+        {
+          "id": "marketing.experiments.design",
+          "statement": "Design an A/B test with a single hypothesis, success metric and sensible sample and duration.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "marketing.experiments.interpret",
+          "statement": "Evaluate whether a test result is reliable enough to act on, considering sample size and noise.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        }
+      ]
+    }
+  ]
+}

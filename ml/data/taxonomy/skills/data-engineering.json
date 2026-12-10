@@ -1,0 +1,375 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "data-engineering",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Apache Airflow documentation",
+      "url": "https://airflow.apache.org/docs/apache-airflow/stable/"
+    },
+    {
+      "title": "dbt documentation",
+      "url": "https://docs.getdbt.com/docs/introduction"
+    },
+    {
+      "title": "Apache Spark documentation",
+      "url": "https://spark.apache.org/docs/latest/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "data-engineering.pipeline-basics",
+      "name": "Pipeline fundamentals",
+      "description": "Batch versus streaming, ETL versus ELT, sources, staging and destinations.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "data-engineering.pipeline-basics.etl-elt",
+          "statement": "Contrast ETL and ELT and the order in which extract, transform and load occur.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "data-engineering.pipeline-basics.batch-stream",
+          "statement": "Choose batch or streaming processing for a described latency requirement.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-engineering.pipeline-basics.staging",
+          "statement": "Explain why intermediate staging storage is used during processing.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-engineering.data-modelling",
+      "name": "Data modelling and grain",
+      "description": "Defining table grain, keys, schemas and partitioning for analytical storage.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "data-engineering.pipeline-basics"
+      ],
+      "objectives": [
+        {
+          "id": "data-engineering.data-modelling.grain",
+          "statement": "Define the grain of a table and explain why it must be set before building a pipeline.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-engineering.data-modelling.partitioning",
+          "statement": "Choose a partition key for a large event table and predict its effect on query cost.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-engineering.data-modelling.keys-dedupe",
+          "statement": "Design a key or deduplication rule so that reloaded records do not double count.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-engineering.orchestration",
+      "name": "Workflow orchestration and DAGs",
+      "description": "Scheduling tasks, dependencies and executors in a directed acyclic graph.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "data-engineering.pipeline-basics"
+      ],
+      "objectives": [
+        {
+          "id": "data-engineering.orchestration.dag-rules",
+          "statement": "Explain why a DAG must not contain cycles and order tasks by dependencies.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "data-engineering.orchestration.scheduler-executor",
+          "statement": "Distinguish the scheduler, which decides what runs, from the executor and workers that run tasks.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "data-engineering.orchestration.retries-lookback",
+          "statement": "Configure retries and lookback windows for late-arriving data.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-engineering.data-quality",
+      "name": "Data quality and validation",
+      "description": "Checks for completeness, uniqueness, validity and freshness, with explicit failure policy.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "data-engineering.pipeline-basics"
+      ],
+      "objectives": [
+        {
+          "id": "data-engineering.data-quality.checks",
+          "statement": "Choose checks such as uniqueness and not-null for an identifier column.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-engineering.data-quality.failure-policy",
+          "statement": "Decide whether a pipeline should halt, quarantine or warn when a small invalid subset appears.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-engineering.data-quality.schema-validation",
+          "statement": "Assess how a changed upstream type, such as numeric text becoming mixed text, should be handled at ingestion.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-engineering.schema-evolution",
+      "name": "Schema evolution and migrations",
+      "description": "Handling added, renamed and removed columns without breaking consumers.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "data-engineering.data-quality"
+      ],
+      "objectives": [
+        {
+          "id": "data-engineering.schema-evolution.additive-change",
+          "statement": "Assess the impact of a new nullable column on downstream jobs.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-engineering.schema-evolution.renames",
+          "statement": "Plan a controlled column rename using a transition period or compatibility view.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-engineering.schema-evolution.consumer-impact",
+          "statement": "Evaluate which consumers a breaking schema change affects.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-engineering.backfills-idempotency",
+      "name": "Idempotency and backfills",
+      "description": "Re-running pipelines safely and reconciling historical reloads with current loads.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "data-engineering.orchestration",
+        "data-engineering.data-modelling"
+      ],
+      "objectives": [
+        {
+          "id": "data-engineering.backfills-idempotency.idempotent",
+          "statement": "Explain why a rerun should produce the same result and how overwrite or merge achieves it.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-engineering.backfills-idempotency.backfill-conflict",
+          "statement": "Analyse a backfill that shares a destination with the regular load and coordinate them.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-engineering.backfills-idempotency.failure-recovery",
+          "statement": "Design a recovery plan for a partially failed load.",
+          "cognitive": "create",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-engineering.lineage-governance",
+      "name": "Lineage, reproducibility and governance",
+      "description": "Metadata that reproduces datasets and access controls on raw personal data.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "data-engineering.data-quality"
+      ],
+      "objectives": [
+        {
+          "id": "data-engineering.lineage-governance.reproduce",
+          "statement": "Identify the metadata needed to reproduce a dataset for an audit.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-engineering.lineage-governance.access",
+          "statement": "Explain why access to raw personal data should be restricted and logged.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "data-engineering.lineage-governance.retention",
+          "statement": "Choose a retention and masking approach for sensitive columns.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

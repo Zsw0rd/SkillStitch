@@ -1,0 +1,443 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "mobile",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Android Developers: App fundamentals",
+      "url": "https://developer.android.com/guide/components/fundamentals"
+    },
+    {
+      "title": "Apple Human Interface Guidelines",
+      "url": "https://developer.apple.com/design/human-interface-guidelines/"
+    },
+    {
+      "title": "React Native Documentation",
+      "url": "https://reactnative.dev/docs/getting-started"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "mobile.lifecycle",
+      "name": "App lifecycle",
+      "description": "States an app moves through and what to do in each.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "mobile.lifecycle.lifecycle-states",
+          "statement": "Identify the foreground, background and terminated states and the events that move between them.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "mobile.lifecycle.state-saving",
+          "statement": "Decide what data to save and restore across backgrounding, rotation and process death.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "mobile.lifecycle.lifecycle-bugs",
+          "statement": "Diagnose bugs such as leaks or lost input caused by mishandled lifecycle events.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile.navigation-ui",
+      "name": "Navigation and UI structure",
+      "description": "Screens, stacks and platform conventions.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "mobile.lifecycle"
+      ],
+      "objectives": [
+        {
+          "id": "mobile.navigation-ui.navigation-patterns",
+          "statement": "Choose tabs, stack or modal navigation for a described flow.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.navigation-ui.back-behaviour",
+          "statement": "Predict back-navigation and state behaviour for a given navigation structure.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.navigation-ui.platform-conventions",
+          "statement": "Judge when to follow platform conventions versus custom UI.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile.responsive-touch",
+      "name": "Responsive layout and touch",
+      "description": "Adapting to screens and touch input.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "mobile.navigation-ui"
+      ],
+      "objectives": [
+        {
+          "id": "mobile.responsive-touch.screen-adaptation",
+          "statement": "Adapt layouts for different screen sizes, orientations and font scaling.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "mobile.responsive-touch.touch-targets",
+          "statement": "Apply guidance on touch target size and gesture alternatives.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "mobile.responsive-touch.safe-areas",
+          "statement": "Handle safe areas, keyboard overlap and notches.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile.permissions-privacy",
+      "name": "Permissions and privacy",
+      "description": "Requesting and handling sensitive access.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "mobile.lifecycle"
+      ],
+      "objectives": [
+        {
+          "id": "mobile.permissions-privacy.runtime-permissions",
+          "statement": "Request permissions in context and handle denial, including permanent denial.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.permissions-privacy.least-privilege",
+          "statement": "Justify requesting only the minimum permissions needed and evaluate over-broad requests.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.permissions-privacy.data-privacy",
+          "statement": "Evaluate how an app collects, stores and discloses personal data.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.permissions-privacy.secure-storage",
+          "statement": "Choose secure storage for tokens and secrets versus ordinary preferences.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile.local-storage-offline",
+      "name": "Local storage and offline",
+      "description": "Persisting data and working without a connection.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "mobile.lifecycle"
+      ],
+      "objectives": [
+        {
+          "id": "mobile.local-storage-offline.storage-choice",
+          "statement": "Choose between preferences, a local database and files for given data.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.local-storage-offline.offline-first",
+          "statement": "Design behaviour for offline use including queuing writes and showing cached data.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.local-storage-offline.sync-conflicts",
+          "statement": "Analyse conflicts when offline edits are synchronised and choose a resolution strategy.",
+          "cognitive": "analyze",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile.networking-errors",
+      "name": "Networking and error handling",
+      "description": "Mobile network realities.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "mobile.lifecycle"
+      ],
+      "objectives": [
+        {
+          "id": "mobile.networking-errors.network-failures",
+          "statement": "Handle timeouts, lost connectivity and server errors with clear user feedback.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.networking-errors.background-work",
+          "statement": "Choose appropriate mechanisms for background and long-running tasks.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.networking-errors.retry-battery",
+          "statement": "Evaluate retry and polling approaches for their effect on battery and data use.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile.performance-accessibility",
+      "name": "Performance and accessibility",
+      "description": "Smooth, usable apps.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "mobile.navigation-ui",
+        "mobile.responsive-touch"
+      ],
+      "objectives": [
+        {
+          "id": "mobile.performance-accessibility.main-thread",
+          "statement": "Explain why long work must stay off the main thread and the symptoms when it does not.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.performance-accessibility.screen-readers",
+          "statement": "Provide labels and roles so screen readers can operate an app.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "mobile.performance-accessibility.list-performance",
+          "statement": "Diagnose scrolling jank and memory use in long lists.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mobile.mobile-testing-release",
+      "name": "Testing and release",
+      "description": "Verifying and shipping mobile apps.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "mobile.lifecycle",
+        "mobile.networking-errors"
+      ],
+      "objectives": [
+        {
+          "id": "mobile.mobile-testing-release.device-matrix",
+          "statement": "Plan testing across OS versions, devices and conditions.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.mobile-testing-release.automated-ui",
+          "statement": "Choose between unit, UI and manual tests for mobile features.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "mobile.mobile-testing-release.staged-rollout",
+          "statement": "Use staged rollouts, crash reports and version gating to release safely.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

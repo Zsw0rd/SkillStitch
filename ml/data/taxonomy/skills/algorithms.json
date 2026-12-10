@@ -1,0 +1,472 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "algorithms",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Algorithms, 4th Edition (Sedgewick and Wayne)",
+      "url": "https://algs4.cs.princeton.edu/home/"
+    },
+    {
+      "title": "OpenDSA Interactive Data Structures and Algorithms",
+      "url": "https://opendsa-server.cs.vt.edu/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "algorithms.complexity",
+      "name": "Complexity analysis",
+      "description": "Big-O reasoning about time and space.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "algorithms.complexity.big-o",
+          "statement": "Explain Big-O notation and rank common growth rates such as O(1), O(log n), O(n), O(n log n) and O(n^2).",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "algorithms.complexity.analyze-code",
+          "statement": "Determine the time complexity of loops, nested loops and halving loops in a code fragment.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical",
+            "code_output"
+          ]
+        },
+        {
+          "id": "algorithms.complexity.space-tradeoffs",
+          "statement": "Evaluate time versus space trade-offs between two approaches to the same problem.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms.arrays-lists",
+      "name": "Arrays and linked lists",
+      "description": "Sequential structures and their costs.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "algorithms.complexity"
+      ],
+      "objectives": [
+        {
+          "id": "algorithms.arrays-lists.array-ops",
+          "statement": "Compare costs of access, insertion and deletion in arrays versus linked lists.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "algorithms.arrays-lists.pointer-ops",
+          "statement": "Trace pointer updates when inserting, deleting or reversing nodes in a linked list.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "debugging"
+          ]
+        },
+        {
+          "id": "algorithms.arrays-lists.two-pointers",
+          "statement": "Apply two-pointer or sliding-window techniques to solve array problems in linear time.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms.stacks-queues",
+      "name": "Stacks and queues",
+      "description": "LIFO and FIFO structures and their uses.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "algorithms.arrays-lists"
+      ],
+      "objectives": [
+        {
+          "id": "algorithms.stacks-queues.lifo-fifo",
+          "statement": "Predict the order of elements removed from a stack, queue or deque after a sequence of operations.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "algorithms.stacks-queues.use-cases",
+          "statement": "Choose a stack or queue for tasks such as bracket matching, undo history or scheduling.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "code_output"
+          ]
+        },
+        {
+          "id": "algorithms.stacks-queues.implementation",
+          "statement": "Describe how stacks and queues are implemented with arrays or linked lists and the cost of each operation.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms.hashing",
+      "name": "Hash tables and sets",
+      "description": "Key-based lookup, collisions and counting.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "algorithms.arrays-lists"
+      ],
+      "objectives": [
+        {
+          "id": "algorithms.hashing.hash-basics",
+          "statement": "Explain how a hash table stores keys and why average lookup is O(1).",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "algorithms.hashing.collisions",
+          "statement": "Explain collisions and how chaining or open addressing resolve them.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "algorithms.hashing.hash-patterns",
+          "statement": "Use a hash map or set to solve counting, duplicate detection and two-sum style problems efficiently.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "code_output",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms.sorting",
+      "name": "Sorting",
+      "description": "Comparison sorts and their properties.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "algorithms.complexity",
+        "algorithms.arrays-lists"
+      ],
+      "objectives": [
+        {
+          "id": "algorithms.sorting.trace-sorts",
+          "statement": "Trace bubble, insertion, selection, merge and quick sort to show the array after given steps.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "algorithms.sorting.sort-complexity",
+          "statement": "State the best, average and worst case complexity of common sorts and explain why.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "algorithms.sorting.stability",
+          "statement": "Explain stability and in-place sorting and when each property matters.",
+          "cognitive": "understand",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "code_output"
+          ]
+        },
+        {
+          "id": "algorithms.sorting.sort-choice",
+          "statement": "Choose a sorting algorithm for given data size, ordering and memory constraints.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms.searching",
+      "name": "Searching",
+      "description": "Linear and binary search and search by halving.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "algorithms.complexity",
+        "algorithms.arrays-lists"
+      ],
+      "objectives": [
+        {
+          "id": "algorithms.searching.binary-search",
+          "statement": "Trace binary search on a sorted array and calculate the number of comparisons.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "numerical"
+          ]
+        },
+        {
+          "id": "algorithms.searching.preconditions",
+          "statement": "Explain why binary search requires sorted data and identify bugs in its bounds or midpoint updates.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "debugging"
+          ]
+        },
+        {
+          "id": "algorithms.searching.search-on-answer",
+          "statement": "Apply binary search to a monotonic condition rather than a plain sorted array.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms.trees-graphs",
+      "name": "Trees and graphs",
+      "description": "Hierarchical and network structures and traversals.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "algorithms.stacks-queues",
+        "algorithms.hashing"
+      ],
+      "objectives": [
+        {
+          "id": "algorithms.trees-graphs.tree-traversal",
+          "statement": "Produce preorder, inorder, postorder and level-order traversals of a given tree.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "algorithms.trees-graphs.bst",
+          "statement": "Predict insertion, lookup and balance behaviour in a binary search tree.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "algorithms.trees-graphs.graph-traversal",
+          "statement": "Trace breadth-first and depth-first traversal on a graph and its visit order.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "algorithms.trees-graphs.graph-modeling",
+          "statement": "Model a problem as a graph and choose BFS or DFS, for example for shortest hop count or connectivity.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "algorithms.recursion-dp",
+      "name": "Recursion and dynamic programming",
+      "description": "Problem decomposition, memoisation and bottom-up solutions.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "algorithms.complexity",
+        "algorithms.stacks-queues"
+      ],
+      "objectives": [
+        {
+          "id": "algorithms.recursion-dp.recursion",
+          "statement": "Trace a recursive algorithm and identify its base case and call stack depth.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "algorithms.recursion-dp.memoization",
+          "statement": "Explain how memoisation removes repeated subproblems and calculate the resulting complexity.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "code_output",
+            "numerical"
+          ]
+        },
+        {
+          "id": "algorithms.recursion-dp.dp-formulation",
+          "statement": "Define the state and recurrence for a dynamic programming problem such as Fibonacci, knapsack or coin change.",
+          "cognitive": "create",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "algorithms.recursion-dp.paradigm-choice",
+          "statement": "Decide whether a problem is best solved by greedy, divide and conquer or dynamic programming.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

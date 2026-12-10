@@ -22,6 +22,7 @@ import { useQuestionNavigation } from "@/components/useQuestionNavigation";
 import { PracticeFeedback, type PracticeQuestion } from "./feedback";
 
 interface Props {
+  reportsEnabled?: boolean;
   ownerId: string;
   contextKey: string;
   recentAttempts: {
@@ -42,7 +43,7 @@ const DIFF_TONES: Record<number, string> = {
   5: "bad",
 };
 
-export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillNames, focus }: Props) {
+export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillNames, focus, reportsEnabled = false }: Props) {
   const [stage, setStage] = useState<"start" | "quiz" | "done">(
     "start",
   );
@@ -323,7 +324,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
             </div>
           </div>
 
-          <div ref={questionHeading} role="heading" aria-level={2} tabIndex={-1} className="mb-6 max-w-[65ch] text-[19px] font-semibold leading-8 text-ink outline-none sm:text-[20px]" aria-live="polite" aria-atomic="true">{q.prompt}</div>
+          <div ref={questionHeading} role="heading" aria-level={2} tabIndex={-1} className="mb-6 max-w-[65ch] whitespace-pre-wrap text-[19px] font-semibold leading-8 text-ink outline-none sm:text-[20px]" aria-live="polite" aria-atomic="true">{q.prompt}</div>
           <QuestionOptions
             question={q.prompt}
             options={q.options || []}
@@ -400,7 +401,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
             </Badge>
           </section>
 
-          <PracticeFeedback questions={questions} answers={answers} focused={Boolean(focus)} />
+          <PracticeFeedback questions={questions} answers={answers} focused={Boolean(focus)} reportsEnabled={reportsEnabled} />
 
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={startTest}>

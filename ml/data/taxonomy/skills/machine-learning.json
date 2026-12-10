@@ -1,0 +1,567 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "machine-learning",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "scikit-learn User Guide",
+      "url": "https://scikit-learn.org/stable/user_guide.html"
+    },
+    {
+      "title": "Dive into Deep Learning",
+      "url": "https://d2l.ai/"
+    },
+    {
+      "title": "Google Machine Learning Crash Course",
+      "url": "https://developers.google.com/machine-learning/crash-course"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "machine-learning.foundations",
+      "name": "ML foundations and problem framing",
+      "description": "What machine learning is, learning paradigms, features and labels, and when ML is an appropriate tool.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "machine-learning.foundations.paradigms",
+          "statement": "Distinguish supervised, unsupervised and reinforcement learning by the data and feedback each uses.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "machine-learning.foundations.framing",
+          "statement": "Frame a business question as a classification, regression, clustering or forecasting task.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "machine-learning.foundations.ml-fit",
+          "statement": "Decide whether a problem justifies ML rather than rules, considering data availability and cost of errors.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning.data-prep",
+      "name": "Data preparation and feature engineering",
+      "description": "Cleaning, encoding, scaling and splitting data into train, validation and test sets without leakage.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "machine-learning.foundations"
+      ],
+      "objectives": [
+        {
+          "id": "machine-learning.data-prep.encoding-scaling",
+          "statement": "Choose appropriate encoding and scaling for categorical and numeric features given a model family.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "machine-learning.data-prep.splits",
+          "statement": "Explain the roles of training, validation and test sets and split data correctly for time-ordered data.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "machine-learning.data-prep.leakage",
+          "statement": "Identify data leakage in a described pipeline and describe how to remove it.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        },
+        {
+          "id": "machine-learning.data-prep.missing",
+          "statement": "Compare strategies for handling missing values and predict their effect on a model.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning.regression-classification",
+      "name": "Core supervised models",
+      "description": "Linear and logistic regression, k-NN, decision trees and ensembles such as random forests.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "machine-learning.data-prep"
+      ],
+      "objectives": [
+        {
+          "id": "machine-learning.regression-classification.linear",
+          "statement": "Interpret the coefficients and fitted line of a linear regression model.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "machine-learning.regression-classification.trees-ensembles",
+          "statement": "Explain how decision trees and random forests make predictions and why ensembles reduce variance.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "machine-learning.regression-classification.knn-logistic",
+          "statement": "Predict how k-NN and logistic regression classify a new point from given data.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "machine-learning.regression-classification.model-choice",
+          "statement": "Choose between model families for a dataset based on size, interpretability and non-linearity.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning.evaluation",
+      "name": "Model evaluation and generalisation",
+      "description": "Metrics, cross-validation, overfitting, bias-variance and threshold selection.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "machine-learning.regression-classification"
+      ],
+      "objectives": [
+        {
+          "id": "machine-learning.evaluation.classification-metrics",
+          "statement": "Calculate accuracy, precision, recall and F1 from a confusion matrix.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "machine-learning.evaluation.overfitting",
+          "statement": "Diagnose overfitting or underfitting from training and validation curves.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "machine-learning.evaluation.cross-validation",
+          "statement": "Explain how k-fold cross-validation estimates generalisation and when to use stratified folds.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "machine-learning.evaluation.metric-selection",
+          "statement": "Evaluate which metric best matches a business cost structure such as imbalanced classes.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "machine-learning.evaluation.regularisation",
+          "statement": "Predict how stronger regularisation changes bias, variance and model coefficients.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning.unsupervised",
+      "name": "Unsupervised learning",
+      "description": "Clustering and dimensionality reduction, including k-means and PCA.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "machine-learning.data-prep"
+      ],
+      "objectives": [
+        {
+          "id": "machine-learning.unsupervised.kmeans",
+          "statement": "Trace one k-means iteration, assigning points to centroids and updating the centroids.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical",
+            "code_output"
+          ]
+        },
+        {
+          "id": "machine-learning.unsupervised.pca",
+          "statement": "Explain what principal components capture and interpret explained-variance ratios.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "machine-learning.unsupervised.cluster-validity",
+          "statement": "Evaluate whether a clustering result is meaningful using silhouette scores or domain checks.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning.neural-networks",
+      "name": "Neural networks and training",
+      "description": "Neurons, activations, loss functions, gradient descent and backpropagation.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "machine-learning.regression-classification"
+      ],
+      "objectives": [
+        {
+          "id": "machine-learning.neural-networks.forward-pass",
+          "statement": "Calculate the output of a small feed-forward network for a given input and weights.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "machine-learning.neural-networks.gradient-descent",
+          "statement": "Explain how gradient descent and learning rate affect convergence.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "machine-learning.neural-networks.backprop",
+          "statement": "Explain how the chain rule underlies backpropagation across layers.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "machine-learning.neural-networks.training-diagnosis",
+          "statement": "Diagnose unstable or stalled training from loss curves and adjust hyperparameters.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario",
+            "debugging"
+          ]
+        },
+        {
+          "id": "machine-learning.neural-networks.framework-code",
+          "statement": "Predict the behaviour of Keras-style compile, fit and predict calls.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning.deep-architectures",
+      "name": "CNNs, sequence models and transformers",
+      "description": "Convolutional networks for images, recurrent and transformer models for sequences and language.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "machine-learning.neural-networks"
+      ],
+      "objectives": [
+        {
+          "id": "machine-learning.deep-architectures.cnn",
+          "statement": "Explain how convolution filters, pooling and learned features serve image tasks.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "machine-learning.deep-architectures.image-arrays",
+          "statement": "Calculate output shapes of convolution and pooling layers and describe images as NumPy arrays.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical",
+            "code_output"
+          ]
+        },
+        {
+          "id": "machine-learning.deep-architectures.sequence-text",
+          "statement": "Compare RNNs, transformers and pretrained models such as BERT for text tasks like NER.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "machine-learning.deep-architectures.transfer-learning",
+          "statement": "Evaluate when transfer learning or fine-tuning a pretrained model beats training from scratch.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning.reinforcement",
+      "name": "Reinforcement learning",
+      "description": "Agents, rewards, policies and value learning such as Q-learning.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "machine-learning.foundations"
+      ],
+      "objectives": [
+        {
+          "id": "machine-learning.reinforcement.rl-terms",
+          "statement": "Identify the agent, environment, state, action and reward in a described problem.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "machine-learning.reinforcement.q-learning",
+          "statement": "Apply a Q-learning update to a small table given a reward, learning rate and discount factor.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "machine-learning.reinforcement.exploration",
+          "statement": "Explain how exploration versus exploitation and delayed rewards shape agent behaviour.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning.responsible-ml",
+      "name": "Interpretability and responsible ML",
+      "description": "Explaining model behaviour, bias and fairness, and the limits of automated predictions.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "machine-learning.evaluation"
+      ],
+      "objectives": [
+        {
+          "id": "machine-learning.responsible-ml.explanations",
+          "statement": "Choose a global or local explanation technique to answer a stakeholder question about model behaviour.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "machine-learning.responsible-ml.bias",
+          "statement": "Identify sources of bias in data and evaluation that could cause unequal model performance.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "machine-learning.responsible-ml.risk-evaluation",
+          "statement": "Evaluate whether a deployed model's risks and limits warrant human review or restricted use.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "communication",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Open Textbook: Business Communication for Success",
+      "url": "https://open.lib.umn.edu/businesscommunication/"
+    },
+    {
+      "title": "Plain English Campaign guides",
+      "url": "https://www.plainenglish.co.uk/free-guides.html"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "communication.audience",
+      "name": "Audience and purpose",
+      "description": "Adapt message, depth and tone to who is reading and why.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "communication.audience.identify-audience",
+          "statement": "Explain why a message should be shaped by its audience and purpose.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "communication.audience.plain-language",
+          "statement": "Rewrite jargon-heavy text in plain language for a mixed audience.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "communication.audience.channel",
+          "statement": "Choose a suitable channel for a message based on complexity, urgency and audience.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communication.clear-writing",
+      "name": "Clear written messages",
+      "description": "Structure emails and updates so the reader can act.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "communication.audience"
+      ],
+      "objectives": [
+        {
+          "id": "communication.clear-writing.structure",
+          "statement": "Draft a message that leads with the request or conclusion and gives needed context after.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "communication.clear-writing.facts-assumptions",
+          "statement": "Separate facts from assumptions in an update.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "communication.clear-writing.neutral-tone",
+          "statement": "Revise a message that attributes intent to a colleague without evidence into neutral, factual wording.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communication.listening",
+      "name": "Active listening",
+      "description": "Check understanding and show attention.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "communication.listening.active-vs-hearing",
+          "statement": "Distinguish active listening from simply hearing speech.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "communication.listening.paraphrase",
+          "statement": "Use paraphrasing and clarifying questions to confirm understanding of an ambiguous request.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "communication.listening.attention-cues",
+          "statement": "Identify listening behaviours that show attention across cultures and remote settings.",
+          "cognitive": "remember",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communication.feedback",
+      "name": "Giving and receiving feedback",
+      "description": "Deliver feedback that is specific and usable, and respond to it constructively.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "communication.listening"
+      ],
+      "objectives": [
+        {
+          "id": "communication.feedback.specific-feedback",
+          "statement": "Write feedback that describes observed behaviour, its impact and a suggested change.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "communication.feedback.receive",
+          "statement": "Respond to critical feedback by clarifying, acknowledging and agreeing next steps.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "communication.feedback.evaluate-feedback",
+          "statement": "Evaluate draft feedback for vagueness, personalisation and actionability.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communication.meetings",
+      "name": "Meetings and notes",
+      "description": "Run meetings that end with recorded decisions and owners.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "communication.clear-writing"
+      ],
+      "objectives": [
+        {
+          "id": "communication.meetings.agenda",
+          "statement": "Prepare an agenda with purpose, timings and required decisions.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "communication.meetings.notes",
+          "statement": "Write meeting notes that record decisions, actions, owners and dates.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "communication.meetings.follow-up",
+          "statement": "Diagnose why apparent agreement produced no action and choose a follow-up.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "communication.collaboration",
+      "name": "Remote and cross-team collaboration",
+      "description": "Coordinate across time zones, roles and disagreements.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "communication.clear-writing"
+      ],
+      "objectives": [
+        {
+          "id": "communication.collaboration.time-zones",
+          "statement": "Schedule across time zones by stating times with zones and allowing for working hours.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "communication.collaboration.working-agreements",
+          "statement": "Explain what a working agreement records and why teams use one.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "communication.collaboration.disagreement",
+          "statement": "Resolve a disagreement over competing interpretations by surfacing assumptions and agreeing evidence.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "communication.collaboration.role-clarity",
+          "statement": "Evaluate whether team members share the same understanding of a role and decide how to align them.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

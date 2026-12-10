@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle, XCircle } from "lucide-react";
+import { ReportQuestionButton } from "@/components/learning/ReportQuestionButton";
 import { focusedPracticeHref } from "@/lib/focusedPractice";
 
 export type PracticeQuestion = {
@@ -10,7 +11,8 @@ export type PracticeQuestion = {
   skill_id?: string; source_url?: string; correct_index?: number; selected_index?: number; explanation?: string; selected_feedback?: string;
 };
 
-export function PracticeFeedback({ questions, answers, focused }: {
+export function PracticeFeedback({ questions, answers, focused, reportsEnabled = false }: {
+  reportsEnabled?: boolean;
   questions: PracticeQuestion[];
   answers: Record<string, number>;
   focused: boolean;
@@ -55,7 +57,7 @@ export function PracticeFeedback({ questions, answers, focused }: {
             {correct ? <CheckCircle className="h-4 w-4" aria-hidden="true" /> : <XCircle className="h-4 w-4" aria-hidden="true" />}
             <span>{correct ? "Correct" : "Review this answer"} · {question.skill_name}</span>
           </p>
-          <h3 className="mt-2 max-w-[65ch] text-[16px] font-semibold leading-7">{question.prompt}</h3>
+          <h3 className="mt-2 max-w-[65ch] whitespace-pre-wrap text-[16px] font-semibold leading-7">{question.prompt}</h3>
           <dl className="mt-3 space-y-1.5 leading-6">
             <div><dt className="inline font-semibold">Your answer</dt> <dd className="inline">{question.options[selected] || "Unanswered"}</dd></div>
             {!correct && <div><dt className="inline font-semibold">Correct answer</dt> <dd className="inline">{question.options[correctIndex]}</dd></div>}
@@ -63,6 +65,7 @@ export function PracticeFeedback({ questions, answers, focused }: {
           {question.selected_feedback && <p className="mt-3 max-w-[65ch] rounded-xl bg-paper-soft p-3.5 leading-6">{question.selected_feedback}</p>}
           {question.explanation && <p className="mt-3 max-w-[65ch] leading-6">{question.explanation}</p>}
           {question.source_url?.startsWith("https://") && <a href={question.source_url} target="_blank" rel="noopener noreferrer" className="section-link mt-3">Review the concept <span className="sr-only">(opens in a new tab)</span></a>}
+          {reportsEnabled && <ReportQuestionButton questionId={question.id} />}
         </li>)}
       </ul>
     </> : <p className="mt-3 text-sm text-muted">Question-level feedback is unavailable for this result.</p>}

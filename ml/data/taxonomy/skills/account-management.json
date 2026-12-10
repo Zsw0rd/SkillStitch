@@ -1,0 +1,279 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "account-management",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Harvard Business Review: account management articles",
+      "url": "https://hbr.org/topic/subject/sales"
+    },
+    {
+      "title": "Project Management Institute: stakeholder engagement",
+      "url": "https://www.pmi.org/learning/library"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "account-management.stakeholders",
+      "name": "Stakeholder Mapping",
+      "description": "Identify and engage the people who shape account decisions.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "account-management.stakeholders.map",
+          "statement": "Map stakeholders by role, influence and interest in an account.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "account-management.stakeholders.engage",
+          "statement": "Analyse gaps in stakeholder coverage and plan engagement for each key person.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "account-management.account-plans",
+      "name": "Account Planning",
+      "description": "Build plans that link customer goals to actions.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "account-management.stakeholders"
+      ],
+      "objectives": [
+        {
+          "id": "account-management.account-plans.goals",
+          "statement": "Describe the contents of an account plan: goals, stakeholders, opportunities, risks and actions.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "account-management.account-plans.build",
+          "statement": "Draft an account plan with prioritised objectives, owners and dates.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "account-management.health",
+      "name": "Relationship Health and Risk",
+      "description": "Spot and respond to early warning signs.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "account-management.stakeholders"
+      ],
+      "objectives": [
+        {
+          "id": "account-management.health.signals",
+          "statement": "Identify relationship health signals such as sponsor changes, low usage or slow responses.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "account-management.health.risk",
+          "statement": "Rank account risks by likelihood and impact and propose mitigations.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "account-management.commitments",
+      "name": "Commitments and Expectation Management",
+      "description": "Make, track and honour promises.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "account-management.commitments.track",
+          "statement": "Record and follow up commitments made to a customer with clear owners and dates.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "account-management.commitments.reset",
+          "statement": "Reset expectations when a commitment cannot be met, preserving trust.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "account-management.value-reviews",
+      "name": "Value Reviews and Reporting",
+      "description": "Show the value delivered.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "account-management.account-plans"
+      ],
+      "objectives": [
+        {
+          "id": "account-management.value-reviews.evidence",
+          "statement": "Select evidence that demonstrates delivered value to a customer sponsor.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "account-management.value-reviews.review",
+          "statement": "Prepare a business review agenda and summary tailored to executive stakeholders.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "account-management.renewals",
+      "name": "Renewals and Expansion",
+      "description": "Plan renewals and growth opportunities.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "account-management.health"
+      ],
+      "objectives": [
+        {
+          "id": "account-management.renewals.timeline",
+          "statement": "Plan renewal activities backwards from the contract date.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "account-management.renewals.expand",
+          "statement": "Evaluate expansion opportunities against customer needs and relationship health.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "account-management.crm",
+      "name": "CRM and Record Keeping",
+      "description": "Keep reliable account records.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "account-management.crm.records",
+          "statement": "Record activities, contacts and next steps in a CRM accurately and promptly.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "account-management.crm.data",
+          "statement": "Identify and correct data quality problems that distort account decisions.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

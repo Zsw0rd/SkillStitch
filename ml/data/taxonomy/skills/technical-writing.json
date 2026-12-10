@@ -1,0 +1,330 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "technical-writing",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Google Developer Documentation Style Guide",
+      "url": "https://developers.google.com/style"
+    },
+    {
+      "title": "Write the Docs: Documentation Guide",
+      "url": "https://www.writethedocs.org/guide/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "technical-writing.audience-task",
+      "name": "Audience and task analysis",
+      "description": "Define readers, prerequisites and goals.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "technical-writing.audience-task.reader",
+          "statement": "Identify the intended reader, their knowledge and their goal for a document.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "technical-writing.audience-task.prerequisites",
+          "statement": "State prerequisites a reader needs before starting a procedure.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "technical-writing.audience-task.doc-types",
+          "statement": "Choose between tutorial, how-to, reference and explanation for a reader's need.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technical-writing.procedures",
+      "name": "Writing procedures",
+      "description": "Write steps that can be followed exactly.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "technical-writing.audience-task"
+      ],
+      "objectives": [
+        {
+          "id": "technical-writing.procedures.ordered-steps",
+          "statement": "Write numbered steps that each contain one action and a visible result.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "technical-writing.procedures.list-choice",
+          "statement": "Choose numbered or bulleted lists according to sequence.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "technical-writing.procedures.test-procedure",
+          "statement": "Test a procedure with a relevant reader and revise from where they failed.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technical-writing.language-style",
+      "name": "Language and style",
+      "description": "Use precise, consistent words.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "technical-writing.language-style.active-voice",
+          "statement": "Rewrite passive or vague sentences in active voice with specific verbs.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "technical-writing.language-style.terminology",
+          "statement": "Use one consistent name for each feature.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "technical-writing.language-style.concise",
+          "statement": "Remove filler without losing required conditions or warnings.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technical-writing.examples-reference",
+      "name": "Examples and API reference",
+      "description": "Document interfaces with accurate examples.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "technical-writing.language-style"
+      ],
+      "objectives": [
+        {
+          "id": "technical-writing.examples-reference.code-examples",
+          "statement": "Write an example that runs as shown and explains its inputs and outputs.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "technical-writing.examples-reference.errors",
+          "statement": "Document an error response with cause and fix.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "technical-writing.examples-reference.placeholders",
+          "statement": "Use clearly marked placeholder credentials and never real secrets.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "technical-writing.examples-reference.reference-structure",
+          "statement": "Design a consistent reference structure for a set of endpoints.",
+          "cognitive": "create",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technical-writing.troubleshooting-visuals",
+      "name": "Troubleshooting and visuals",
+      "description": "Help readers diagnose problems and use images well.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "technical-writing.procedures"
+      ],
+      "objectives": [
+        {
+          "id": "technical-writing.troubleshooting-visuals.symptom-cause-fix",
+          "statement": "Structure troubleshooting content as symptom, cause and fix.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "technical-writing.troubleshooting-visuals.screenshots",
+          "statement": "Judge when screenshots help and why text must carry essential instructions.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "technical-writing.troubleshooting-visuals.sensitive-info",
+          "statement": "Handle a screenshot that exposes a real token or personal data.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "technical-writing.review-maintenance",
+      "name": "Review, accessibility and versioning",
+      "description": "Keep documentation accurate and usable.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "technical-writing.procedures"
+      ],
+      "objectives": [
+        {
+          "id": "technical-writing.review-maintenance.review-cycle",
+          "statement": "Explain what follows a first draft: technical, editorial and reader review.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "technical-writing.review-maintenance.accessible-docs",
+          "statement": "Apply accessible headings, link text and alternative text.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "technical-writing.review-maintenance.versioning",
+          "statement": "Decide how to document version differences and deprecations.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

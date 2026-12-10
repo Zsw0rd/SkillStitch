@@ -1,0 +1,401 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "visualization",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Fundamentals of Data Visualization (Claus Wilke)",
+      "url": "https://clauswilke.com/dataviz/"
+    },
+    {
+      "title": "ggplot2 documentation",
+      "url": "https://ggplot2.tidyverse.org/"
+    },
+    {
+      "title": "Matplotlib user guide",
+      "url": "https://matplotlib.org/stable/users/index.html"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "visualization.chart-selection",
+      "name": "Choosing the right chart",
+      "description": "Matching chart types to the question: comparison, distribution, relationship, composition and trend.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "visualization.chart-selection.match-question",
+          "statement": "Choose a chart type that fits a stated analytical question.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.chart-selection.proportions",
+          "statement": "Decide when pie, donut, waffle or stacked bar charts suit proportions, and when they do not.",
+          "cognitive": "evaluate",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.chart-selection.trends",
+          "statement": "Select a line or area chart for ordered time data and justify the choice.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visualization.grammar-of-graphics",
+      "name": "Grammar of graphics and plotting code",
+      "description": "Mapping data to aesthetics, geoms, scales and facets in ggplot2-style code.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "visualization.chart-selection"
+      ],
+      "objectives": [
+        {
+          "id": "visualization.grammar-of-graphics.aesthetics",
+          "statement": "Predict which variables map to x, y, colour and group in an aes() specification.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output"
+          ]
+        },
+        {
+          "id": "visualization.grammar-of-graphics.geoms",
+          "statement": "Choose the geom that draws one mark per observation or uses precomputed counts directly.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "code_output",
+            "mcq"
+          ]
+        },
+        {
+          "id": "visualization.grammar-of-graphics.code-debug",
+          "statement": "Debug plotting code that mislabels categories or orders factors incorrectly.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "debugging"
+          ]
+        },
+        {
+          "id": "visualization.grammar-of-graphics.facets-layers",
+          "statement": "Explain how layers, facets and scales combine to build a multi-panel figure.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visualization.distributions",
+      "name": "Visualising distributions and relationships",
+      "description": "Histograms, density plots, box plots, scatter plots and ECDFs.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "visualization.chart-selection"
+      ],
+      "objectives": [
+        {
+          "id": "visualization.distributions.histograms",
+          "statement": "Interpret a histogram and explain what a bin represents and how bin width changes appearance.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.distributions.scatter",
+          "statement": "Describe the relationship shown in a scatter plot, including outliers and clusters.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.distributions.compare-groups",
+          "statement": "Choose between overlaid density, box plot and faceted histograms for comparing groups.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visualization.visual-encoding",
+      "name": "Colour, scales and axes",
+      "description": "Perceptual encoding, colour palettes, axis choices and accessibility of colour.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "visualization.chart-selection"
+      ],
+      "objectives": [
+        {
+          "id": "visualization.visual-encoding.palettes",
+          "statement": "Choose sequential, diverging or categorical palettes that suit the data type.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.visual-encoding.colour-vision",
+          "statement": "Repair a chart that depends on red-green contrast for readers with colour-vision deficiency.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.visual-encoding.axes-labels",
+          "statement": "Write axis labels and units that make dual-axis and logarithmic charts unambiguous.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.visual-encoding.axis-baselines",
+          "statement": "Predict how truncated axes and aspect ratios change a chart's perceived message.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visualization.integrity",
+      "name": "Honest and unmisleading visualisation",
+      "description": "Avoiding deceptive scales, cherry-picking and unexplained missing data.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "visualization.visual-encoding"
+      ],
+      "objectives": [
+        {
+          "id": "visualization.integrity.deceptive",
+          "statement": "Identify manipulations such as truncated axes or dropped data that make a chart deceptive.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.integrity.missing-gaps",
+          "statement": "Explain how a line chart should show missing periods and what must be annotated.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.integrity.outlier-handling",
+          "statement": "Decide how to display confirmed errors and outliers without hiding the decision.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visualization.design-for-layout",
+      "name": "Layout and annotation",
+      "description": "Titles, annotations, labels and fitting figures to the medium.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "visualization.visual-encoding"
+      ],
+      "objectives": [
+        {
+          "id": "visualization.design-for-layout.labelling",
+          "statement": "Improve a cluttered figure by direct labelling, ordering and removing chart junk.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.design-for-layout.medium-fit",
+          "statement": "Adapt a figure with long category names to a narrow static page.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.design-for-layout.annotation",
+          "statement": "Add annotations that state the takeaway without altering the data shown.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visualization.dashboards",
+      "name": "Dashboards and interactive views",
+      "description": "Combining multiple views with filters, consistent denominators and clear context.",
+      "levels": [
+        3,
+        5
+      ],
+      "prerequisites": [
+        "visualization.integrity",
+        "visualization.design-for-layout"
+      ],
+      "objectives": [
+        {
+          "id": "visualization.dashboards.denominators",
+          "statement": "Detect when a filter changes a dashboard's denominator without updating titles or units.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "visualization.dashboards.dashboard-design",
+          "statement": "Design a dashboard layout that prioritises the metrics a stakeholder needs.",
+          "cognitive": "create",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "practical"
+          ]
+        },
+        {
+          "id": "visualization.dashboards.interactivity",
+          "statement": "Evaluate when interaction such as tooltips and linked filters aids rather than obscures understanding.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

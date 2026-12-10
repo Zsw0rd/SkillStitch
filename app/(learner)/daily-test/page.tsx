@@ -3,6 +3,7 @@ import { getLearnerSession } from "@/lib/supabase/learner";
 import { DailyTestClient } from "./ui";
 import { loadCareerRequirements } from "@/lib/careerRequirements";
 import { hasKnowledgeCoverage } from "@/lib/careerCatalog";
+import { learningFlags } from "@/lib/learningEngine/flags";
 import { isoDate } from "@/lib/date";
 import { assessmentContextKey } from "@/lib/assessmentContext";
 
@@ -27,7 +28,7 @@ export default async function DailyTestPage() {
 
   return (
     <div className="max-w-4xl mx-auto">
-      <DailyTestClient ownerId={user.id} contextKey={assessmentContextKey(profile)} existingAttempt={existing} coverage={{covered, total: requirements.length}} />
+      <DailyTestClient ownerId={user.id} contextKey={assessmentContextKey(profile)} existingAttempt={existing} coverage={{covered, total: requirements.length}} reportsEnabled={learningFlags().reports} />
     </div>
   );
 }

@@ -1,11 +1,11 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminClient } from "./supabase/admin";
-import type { gradeAssessment } from "./assessments";
 import { LearningError } from "./localMl";
 import { persistAssessmentOnce } from "./submissions";
-import { persistCloudSubmission } from "./cloudSubmissions";
+import { persistCloudSubmission, type CommitGrade } from "./cloudSubmissions";
 
-export type VerifiedGrade = ReturnType<typeof gradeAssessment>;
+/** gradeAssessment output; `evidence` is server-only and never stored in p_grade or returned to clients. */
+export type VerifiedGrade = CommitGrade;
 
 /** Call only after authenticating the user and decrypting/grading their assessment.
  * The RPC accepts computed scores only from service_role, never a browser client.

@@ -1,0 +1,452 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "cloud",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+      "url": "https://csrc.nist.gov/pubs/sp/800/145/final"
+    },
+    {
+      "title": "AWS Well-Architected Framework",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+    },
+    {
+      "title": "Azure Architecture Center",
+      "url": "https://learn.microsoft.com/en-us/azure/architecture/"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "cloud.cloud-models",
+      "name": "Cloud service and deployment models",
+      "description": "IaaS, PaaS, SaaS and public, private and hybrid clouds.",
+      "levels": [
+        1,
+        3
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "cloud.cloud-models.essential-characteristics",
+          "statement": "Describe NIST cloud characteristics such as on-demand self-service, elasticity and metered service.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "cloud.cloud-models.service-models",
+          "statement": "Classify offerings as IaaS, PaaS or SaaS and decide which fits a need.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "cloud.cloud-models.deployment-models",
+          "statement": "Compare public, private, hybrid and multi-cloud deployments.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud.shared-responsibility",
+      "name": "Shared responsibility and security",
+      "description": "Who secures what.",
+      "levels": [
+        1,
+        5
+      ],
+      "prerequisites": [
+        "cloud.cloud-models"
+      ],
+      "objectives": [
+        {
+          "id": "cloud.shared-responsibility.responsibility-split",
+          "statement": "Assign security responsibilities between provider and customer for each service model.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "cloud.shared-responsibility.iam-least-privilege",
+          "statement": "Apply least privilege with roles and policies instead of shared or root credentials.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "mcq"
+          ]
+        },
+        {
+          "id": "cloud.shared-responsibility.data-protection",
+          "statement": "Choose encryption and access controls for data at rest and in transit.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "cloud.shared-responsibility.misconfiguration-risk",
+          "statement": "Identify common cloud misconfigurations such as public storage and over-broad access.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud.compute-storage",
+      "name": "Compute, storage and networking services",
+      "description": "Core building blocks.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [
+        "cloud.cloud-models"
+      ],
+      "objectives": [
+        {
+          "id": "cloud.compute-storage.compute-options",
+          "statement": "Choose between virtual machines, containers and serverless functions for a workload.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "cloud.compute-storage.storage-types",
+          "statement": "Distinguish object, block and file storage and select one for a use case.",
+          "cognitive": "apply",
+          "levels": [
+            1,
+            3
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "cloud.compute-storage.virtual-networks",
+          "statement": "Explain virtual networks, subnets and security groups and how they limit reachability.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud.availability-resilience",
+      "name": "Availability and resilience",
+      "description": "Designing for failure.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "cloud.compute-storage"
+      ],
+      "objectives": [
+        {
+          "id": "cloud.availability-resilience.regions-zones",
+          "statement": "Explain regions and availability zones and what each protects against.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "cloud.availability-resilience.availability-math",
+          "statement": "Calculate availability of components in series and in parallel.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "cloud.availability-resilience.redundancy-design",
+          "statement": "Design redundancy to remove single points of failure and justify its cost.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud.backup-recovery",
+      "name": "Backups and disaster recovery",
+      "description": "Protecting and restoring data.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "cloud.availability-resilience"
+      ],
+      "objectives": [
+        {
+          "id": "cloud.backup-recovery.rpo-rto",
+          "statement": "Define RPO and RTO and relate them to backup frequency and recovery time.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "numerical"
+          ]
+        },
+        {
+          "id": "cloud.backup-recovery.backup-strategy",
+          "statement": "Choose backup type, frequency and retention for a given requirement.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "cloud.backup-recovery.dr-patterns",
+          "statement": "Compare backup-and-restore, pilot light and active-active disaster recovery.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "cloud.backup-recovery.restore-testing",
+          "statement": "Justify regular restore testing and the risk of untested backups.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud.scalability-elasticity",
+      "name": "Scalability and elasticity",
+      "description": "Matching capacity to demand.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "cloud.compute-storage"
+      ],
+      "objectives": [
+        {
+          "id": "cloud.scalability-elasticity.scaling-types",
+          "statement": "Distinguish vertical and horizontal scaling and scaling out from scaling up.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "cloud.scalability-elasticity.autoscaling",
+          "statement": "Choose metrics and thresholds for autoscaling and recognise lag or flapping.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "cloud.scalability-elasticity.stateless-design",
+          "statement": "Explain why stateless services scale more easily and how to externalise state.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud.monitoring-ops",
+      "name": "Monitoring and operations",
+      "description": "Observing running systems.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "cloud.compute-storage"
+      ],
+      "objectives": [
+        {
+          "id": "cloud.monitoring-ops.metrics-logs-alerts",
+          "statement": "Choose metrics, logs and alerts that reveal user-facing problems.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "mcq",
+            "scenario"
+          ]
+        },
+        {
+          "id": "cloud.monitoring-ops.alert-design",
+          "statement": "Design actionable alerts that avoid noise and flag symptoms rather than causes.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "cloud.monitoring-ops.incident-response",
+          "statement": "Describe how monitoring data guides triage and recovery in an incident.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cloud.cost-management",
+      "name": "Cost management",
+      "description": "Understanding and controlling spend.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "cloud.cloud-models",
+        "cloud.compute-storage"
+      ],
+      "objectives": [
+        {
+          "id": "cloud.cost-management.pricing-models",
+          "statement": "Compare on-demand, reserved and spot pricing models.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "cloud.cost-management.cost-estimate",
+          "statement": "Estimate monthly cost from usage of compute, storage and data transfer.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "cloud.cost-management.cost-optimization",
+          "statement": "Identify waste such as idle resources and propose right-sizing and budgeting controls.",
+          "cognitive": "evaluate",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}

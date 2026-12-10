@@ -1,0 +1,341 @@
+{
+  "version": "2026.12-taxonomy-1",
+  "topic": "product",
+  "status": "machine_drafted",
+  "sources": [
+    {
+      "title": "Product Management Open Resources: Atlassian Agile Coach",
+      "url": "https://www.atlassian.com/agile/product-management"
+    },
+    {
+      "title": "GOV.UK Service Manual: Agile delivery",
+      "url": "https://www.gov.uk/service-manual/agile-delivery"
+    }
+  ],
+  "subskills": [
+    {
+      "id": "product.problem-discovery",
+      "name": "User problem discovery",
+      "description": "Establish who has which problem and how much it matters before building.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "product.problem-discovery.define-problem",
+          "statement": "Explain what discovery should establish before a team commits to a solution.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "product.problem-discovery.sources",
+          "statement": "Choose discovery sources, such as support staff and usage data, that give evidence on a problem.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "product.problem-discovery.problem-statement",
+          "statement": "Draft a problem statement that names the user, need and current pain without prescribing a solution.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product.vision-strategy",
+      "name": "Vision and strategy",
+      "description": "Link product direction to outcomes.",
+      "levels": [
+        1,
+        4
+      ],
+      "prerequisites": [],
+      "objectives": [
+        {
+          "id": "product.vision-strategy.vision",
+          "statement": "Explain what a product vision clarifies for a team.",
+          "cognitive": "understand",
+          "levels": [
+            1,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "product.vision-strategy.connect-outcomes",
+          "statement": "Trace a proposed decision to a user problem and a business outcome.",
+          "cognitive": "analyze",
+          "levels": [
+            2,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "product.vision-strategy.tradeoffs",
+          "statement": "Evaluate a strategic trade-off between competing goals and state what is being given up.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product.prioritization",
+      "name": "Prioritisation",
+      "description": "Rank work using value, effort, risk and opportunity cost.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "product.problem-discovery"
+      ],
+      "objectives": [
+        {
+          "id": "product.prioritization.criteria",
+          "statement": "Describe common prioritisation criteria such as impact, reach, confidence and effort.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "product.prioritization.score",
+          "statement": "Calculate a simple prioritisation score from given reach, impact, confidence and effort values.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            3
+          ],
+          "assessable_by": [
+            "numerical"
+          ]
+        },
+        {
+          "id": "product.prioritization.opportunity-cost",
+          "statement": "Analyse the opportunity cost of building a feature instead of fixing a severe onboarding blocker.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "product.prioritization.defend",
+          "statement": "Evaluate a ranked backlog and justify an ordering to sceptical stakeholders.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product.hypotheses-experiments",
+      "name": "Hypotheses and experiments",
+      "description": "Test risky assumptions with the smallest useful experiment.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "product.problem-discovery"
+      ],
+      "objectives": [
+        {
+          "id": "product.hypotheses-experiments.hypothesis",
+          "statement": "Write a falsifiable hypothesis with a target user, change and expected measurable effect.",
+          "cognitive": "apply",
+          "levels": [
+            2,
+            3
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "product.hypotheses-experiments.mvp",
+          "statement": "Choose a minimum test that tests the riskiest assumption cheaply.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "product.hypotheses-experiments.guardrails",
+          "statement": "Choose guardrail metrics that detect harm from an experiment.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        },
+        {
+          "id": "product.hypotheses-experiments.interpret",
+          "statement": "Interpret experiment results including noise, segments and limits before deciding to ship.",
+          "cognitive": "evaluate",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product.metrics",
+      "name": "Metrics and outcomes",
+      "description": "Select metrics that show whether users and the business benefit.",
+      "levels": [
+        2,
+        5
+      ],
+      "prerequisites": [
+        "product.vision-strategy"
+      ],
+      "objectives": [
+        {
+          "id": "product.metrics.outcome-vs-output",
+          "statement": "Distinguish outputs such as features shipped from outcomes such as changed user behaviour.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "product.metrics.segment",
+          "statement": "Segment a completion metric by user group to find where an average hides a problem.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "numerical"
+          ]
+        },
+        {
+          "id": "product.metrics.adoption-plan",
+          "statement": "Design an adoption and outcome measurement plan for a new feature before launch.",
+          "cognitive": "create",
+          "levels": [
+            4,
+            5
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "product.roadmaps",
+      "name": "Roadmaps and communication",
+      "description": "Communicate direction and uncertainty without false promises.",
+      "levels": [
+        2,
+        4
+      ],
+      "prerequisites": [
+        "product.prioritization"
+      ],
+      "objectives": [
+        {
+          "id": "product.roadmaps.purpose",
+          "statement": "Explain what a roadmap communicates and what it should not promise.",
+          "cognitive": "understand",
+          "levels": [
+            2,
+            2
+          ],
+          "assessable_by": [
+            "mcq"
+          ]
+        },
+        {
+          "id": "product.roadmaps.theme-roadmap",
+          "statement": "Draft a theme-based roadmap that shows problems and outcomes rather than fixed dates.",
+          "cognitive": "apply",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario",
+            "practical"
+          ]
+        },
+        {
+          "id": "product.roadmaps.stakeholder-pushback",
+          "statement": "Respond to a stakeholder request to insert a feature by referring to evidence and trade-offs.",
+          "cognitive": "analyze",
+          "levels": [
+            3,
+            4
+          ],
+          "assessable_by": [
+            "scenario"
+          ]
+        }
+      ]
+    }
+  ]
+}
