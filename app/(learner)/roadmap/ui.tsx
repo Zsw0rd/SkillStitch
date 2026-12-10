@@ -88,8 +88,10 @@ export function RoadmapClient({
   initialViewMode = "tree",
   initialSkillId,
   masteryOn = false,
+  adaptiveChecks = false,
 }: {
   masteryOn?: boolean;
+  adaptiveChecks?: boolean;
   ownerId: string;
   contextKey: string;
   role: any;
@@ -647,6 +649,7 @@ export function RoadmapClient({
           roleName={role?.name || "Target Role"}
           focusSkillRequest={focusSkillRequest}
           recommendedSkillId={nextSkill?.skill_id}
+          adaptiveChecks={adaptiveChecks}
           onGenerateResources={generateCourses}
           generatingResources={generatingCourses}
           skills={visibleSkills}
@@ -661,6 +664,7 @@ export function RoadmapClient({
       {role && visibleSkills.length > 0 && viewMode === "list" && (
         <RoadmapClassicView
           masteryOn={masteryOn}
+          adaptiveChecks={adaptiveChecks}
           skills={visibleSkills}
           expanded={expanded}
           latestAssessmentByCourse={latestAssessmentByCourse}
@@ -890,6 +894,7 @@ export function RoadmapClient({
 
 function RoadmapClassicView(_: {
   masteryOn?: boolean;
+  adaptiveChecks?: boolean;
   skills: SkillNode[];
   expanded: string | null;
   latestAssessmentByCourse: Map<string, CourseAssessment>;
@@ -973,6 +978,7 @@ function RoadmapClassicView(_: {
                   <div className="px-5 pb-6 sm:px-6">
                     <SkillDetailPanel
                       masteryOn={_.masteryOn}
+                      adaptiveChecks={_.adaptiveChecks}
                       skill={skill}
                       latestAssessmentByCourse={latestAssessmentByCourse}
                       onOpenSkillAssessment={onOpenSkillAssessment}
@@ -991,6 +997,7 @@ function RoadmapClassicView(_: {
 
 function SkillDetailPanel(_: {
   masteryOn?: boolean;
+  adaptiveChecks?: boolean;
   skill: SkillNode;
   latestAssessmentByCourse: Map<string, CourseAssessment>;
   onOpenSkillAssessment: (skillName: string, skillId: string) => void;
@@ -1023,6 +1030,7 @@ function SkillDetailPanel(_: {
         </div>
         <div className="flex shrink-0 flex-wrap gap-2">
           {skill.assessable === false && <Link href="/careers" className="secondary-link">Open practical career activity ↗</Link>}
+          {_.adaptiveChecks && skill.assessable !== false && <Link href={`/skill-check/${skill.skill_id}`} className="secondary-link">Adaptive skill check</Link>}
           <Button
             disabled={skill.assessable === false}
             onClick={() => onOpenSkillAssessment(skill.name, skill.skill_id)}

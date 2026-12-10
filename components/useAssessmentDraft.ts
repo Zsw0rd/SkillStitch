@@ -5,6 +5,8 @@ import { type AssessmentDraft, type AssessmentPurpose, type DraftSlot, bindAsses
 
 export type ResumedAssessment = {
   purpose: AssessmentPurpose; expires_at: number; difficulty: number; skill_id?: string;
+  /** Not secret: the sealed session id, so question reports after a resume carry it. */
+  session_id?: string;
   questions: { id: string; prompt: string; options: string[]; difficulty: number; skill_name: string }[];
   target?: { skillId: string; skillName: string; course?: { id: string; title: string } };
 };

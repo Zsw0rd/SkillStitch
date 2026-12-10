@@ -1,4 +1,4 @@
-# Test results (2026-12-10, branch learning-engine-v2, uncommitted working tree)
+# Test results (2026-12-10, branch learning-engine-v2)
 
 All of these were run in this session. The "Not run" section lists what wasn't.
 
@@ -10,6 +10,8 @@ All of these were run in this session. The "Not run" section lists what wasn't.
 | Production build | `npx next build` | success; `/skill-check/[skillId]` 3.4 kB |
 | Python ML suite | `pytest ml/tests -m "not offline_training"` | **255 passed**, 5 deselected (opt-in training tests) |
 | DB migration + tests | PGlite (PostgreSQL 19 WASM) via the `test-database.py` order | PASS, including the re-run; 5 + 4 deliberate mutations all caught |
+| DB on real Postgres | `python scripts/test-database.py --allow-test-database` against a disposable `postgres:17` Docker container on loopback | **PASS** (all migrations, re-apply, every SQL test, all concurrency checks) |
+| V2 cross-connection concurrency | same run, `check_learning_engine_v2_concurrency` | **PASS**: 12-way v2 replay (one ledger row, one attempt, no duplicate evidence, schedule not re-advanced), 12-way distinct v2 commits (24 exposures, 12 attempts, exact XP, schedule capped at 5), 8-way adaptive CAS in two waves (exactly one winner each) |
 | Taxonomy | `python -m ml.taxonomy validate` | ok: 55 topics, 401 subskills, 1,181 objectives |
 | Content pipeline | `pytest ml/tests/test_content_pipeline.py` | 10 passed |
 
@@ -37,8 +39,8 @@ supabase/tests/learning_engine_v2.sql.
 | Retired questions keep historical grading | by construction: sealed tokens carry keys; exposures store question_version; approved items are append-only |
 
 ## Not run or not established
-- A real PostgreSQL / Supabase run of `scripts/test-database.py`. There was no
-  local Postgres or Docker, so cross-connection concurrency is untested.
+- A run against real Supabase (staging). The real-Postgres run used plain
+  `postgres:17` with the repo's auth fixture; pg_cron scheduling is not simulated.
 - Playwright UX suite (`npm run test:ux`) and live browser checks of the new UI.
 - Load/performance tests of the new endpoints.
 - Any educational-measurement validation. The ability model uses authored

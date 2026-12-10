@@ -1,6 +1,6 @@
 # Handoff: Learning Intelligence Engine V2
 
-**Date:** 2026-12-10 · **Branch:** `learning-engine-v2` (local, uncommitted, not pushed) · **Base:** `main` @ `5316552`
+**Date:** 2026-12-10 · **Branch:** `learning-engine-v2` (local, committed, not pushed) · **Base:** `main` @ `5316552`
 
 Nothing is deployed, nothing is applied to any Supabase database, and every new
 runtime path is behind an env flag that defaults to off. With the flags off, request
@@ -38,7 +38,10 @@ payloads and DB calls match pre-V2 behaviour, except for the always-on changes l
 - `.venv-ml/Scripts/python.exe -m pytest ml/tests -m "not offline_training"`: 255 passed
 - DB migration and tests: PASS in PGlite (PostgreSQL 19 WASM, single connection)
 
-**Not run:** real Postgres `scripts/test-database.py`, Playwright `npm run test:ux`, load tests, any educational-measurement validation.
+- Real Postgres: `scripts/test-database.py` PASS on `postgres:17` (Docker, loopback), including new V2
+  cross-connection checks (12-way v2 replay, 12-way distinct v2 commits, 8-way adaptive CAS).
+
+**Not run:** Supabase staging, Playwright `npm run test:ux`, load tests, any educational-measurement validation.
 
 ## Flags (env, default off)
 `LEARNING_V2_EXPOSURE`, `LEARNING_V2_SELECTION`, `LEARNING_V2_REPORTS`,
@@ -46,24 +49,19 @@ payloads and DB calls match pre-V2 behaviour, except for the always-on changes l
 `LEARNING_V2_DAILY_LENGTH` (10–15), and `ML_GENERATED_QUESTIONS=1` (ML service).
 
 ## Next steps (in order)
-1. Commit the work, excluding files that were untracked before V2:
-   `git add -A ':!SkillStitch_Project_Report.docx' ':!supabase/.temp' ':!verify' ':!.claude' && git commit`
-2. Run `python scripts/test-database.py --allow-test-database` on a real disposable database.
-3. **Needs owner authorisation:** apply the migration to staging, then roll out flags per RELEASE_CHECKLIST.
-4. Revise the 29 `needs_review` pilot items as new versions (mostly difficulty relabels and weak scenario distractors).
-5. Add difficulty calibration anchors to the generator prompt, then scale generation:
+Done in the second session: commit, real-Postgres DB run, and all of the old step 7 follow-ups
+(see TASK_REGISTRY "Follow-ups done").
+1. **Needs owner authorisation:** apply the migration to Supabase staging, then roll out flags per RELEASE_CHECKLIST.
+2. Revise the 29 `needs_review` pilot items as new versions (mostly difficulty relabels and weak scenario distractors).
+3. Add difficulty calibration anchors to the generator prompt, then scale generation:
    - L4–5 for all topics first.
    - Then the 8 empty subskills (listed in CONTENT_GENERATION.md).
    - Budget: about 10k agent tokens per approved item.
-6. Human review:
+4. Human review:
    - the taxonomy (`machine_drafted`);
    - the 1,600 low-margin mappings;
    - a sample of the generated items.
-7. Smaller follow-ups:
-   - wire the V2 profile into daily slots (they currently use legacy-score lanes);
-   - return `session_id` from `resumeAssessment`;
-   - allow `/skill-check/*` in `signInDestination`;
-   - add a roadmap entry point to adaptive checks.
+5. Playwright `npm run test:ux` with V2 flags on.
 
 ## Risks and caveats
 - Ability estimates use **authored** difficulty, which is not calibrated. Do not present them as validated measurements.

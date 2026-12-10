@@ -11,8 +11,9 @@ export type PracticeQuestion = {
   skill_id?: string; source_url?: string; correct_index?: number; selected_index?: number; explanation?: string; selected_feedback?: string;
 };
 
-export function PracticeFeedback({ questions, answers, focused, reportsEnabled = false }: {
+export function PracticeFeedback({ questions, answers, focused, reportsEnabled = false, sessionId }: {
   reportsEnabled?: boolean;
+  sessionId?: string;
   questions: PracticeQuestion[];
   answers: Record<string, number>;
   focused: boolean;
@@ -65,7 +66,7 @@ export function PracticeFeedback({ questions, answers, focused, reportsEnabled =
           {question.selected_feedback && <p className="mt-3 max-w-[65ch] rounded-xl bg-paper-soft p-3.5 leading-6">{question.selected_feedback}</p>}
           {question.explanation && <p className="mt-3 max-w-[65ch] leading-6">{question.explanation}</p>}
           {question.source_url?.startsWith("https://") && <a href={question.source_url} target="_blank" rel="noopener noreferrer" className="section-link mt-3">Review the concept <span className="sr-only">(opens in a new tab)</span></a>}
-          {reportsEnabled && <ReportQuestionButton questionId={question.id} />}
+          {reportsEnabled && <ReportQuestionButton questionId={question.id} sessionId={sessionId} />}
         </li>)}
       </ul>
     </> : <p className="mt-3 text-sm text-muted">Question-level feedback is unavailable for this result.</p>}

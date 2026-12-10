@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildDailySlots, dailyLength } from "../lib/dailyBlueprint";
+import { buildDailySlots, dailyLength, profileRecommendations } from "../lib/dailyBlueprint";
+import type { LearningProfileResult, SkillSummary } from "../lib/learningProfile";
 import { loadDueReviews, loadRecentMisses } from "../lib/learningEvidence";
 import type { LearningSkill } from "../lib/localMl";
 
@@ -77,6 +78,24 @@ test("plan recommendations take precedence over legacy scores", () => {
   const rec = (id: string, lane: any, priority: number) => ({ id, name: id, lane, priority, reason: "", prerequisiteFor: [], blockedBy: [] });
   const r = buildDailySlots({ enabled: true, skills, recommendations: [rec("e", "build", 50), rec("d", "met", -1), rec("a", "met", -1)], length: 10, isObjective })!;
   assert.deepEqual(r.slots.find(s => s.kind === "weakness")!.skill_ids, ["e"]);
+});
+
+test("V2 profile lanes feed the slots; unavailable or plan-less profiles fall back to legacy lanes", () => {
+  assert.equal(profileRecommendations(null), undefined);
+  assert.equal(profileRecommendations({ available: false }), undefined);
+  const summary = (skillId: string, plan: SkillSummary["plan"]) => ({ skillId, plan }) as SkillSummary;
+  assert.equal(profileRecommendations({ available: true, version: "t", skills: [summary("a", null)] }), undefined);
+  // Legacy scores say "a" is the weakest; the V2 profile says only "d" (legacy 90) still needs building.
+  const profile: LearningProfileResult = { available: true, version: "t", skills: [
+    summary("a", { lane: "maintain", priority: 5, reason: "x" }),
+    summary("d", { lane: "build", priority: 80, reason: "x" }),
+    summary("e", null),
+  ] };
+  const recommendations = profileRecommendations(profile)!;
+  assert.deepEqual(recommendations, [{ id: "a", lane: "maintain", priority: 5 }, { id: "d", lane: "build", priority: 80 }]);
+  const r = buildDailySlots({ enabled: true, skills, recommendations, length: 10, isObjective })!;
+  assert.deepEqual(r.slots.find(slot => slot.kind === "weakness")?.skill_ids, ["d"]);
+  assert.deepEqual(r.slots.find(slot => slot.kind === "challenge")?.skill_ids, ["a"]);
 });
 
 test("slot counts never exceed length and total at most 4 slots", () => {

@@ -3,6 +3,7 @@ import { getLearnerSession } from "@/lib/supabase/learner";
 import { RoadmapClient } from "./ui";
 import { learningFlags } from "@/lib/learningEngine/flags";
 import { assessmentContextKey } from "@/lib/assessmentContext";
+import { adaptiveEnabled, isDemoClient } from "@/lib/adaptiveSession";
 
 export default async function RoadmapPage({ searchParams }: { searchParams: Promise<{ skill?: string }> }) {
   const requested = await searchParams;
@@ -17,7 +18,7 @@ export default async function RoadmapPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="atlas-roadmap-page">
-      <RoadmapClient ownerId={user.id} contextKey={assessmentContextKey(profile)} role={role ? {...role, trackName: role.name, name: profile.custom_target_role || role.name} : null} preferences={profile} initialSkillId={typeof requested.skill === "string" ? requested.skill : undefined} masteryOn={learningFlags().mastery === "on"} initialViewMode={profile.roadmap_view_mode || "tree"} />
+      <RoadmapClient ownerId={user.id} contextKey={assessmentContextKey(profile)} role={role ? {...role, trackName: role.name, name: profile.custom_target_role || role.name} : null} preferences={profile} initialSkillId={typeof requested.skill === "string" ? requested.skill : undefined} masteryOn={learningFlags().mastery === "on"} adaptiveChecks={adaptiveEnabled() && !isDemoClient(supabase)} initialViewMode={profile.roadmap_view_mode || "tree"} />
     </div>
   );
 }

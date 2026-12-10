@@ -54,6 +54,13 @@ test("return paths respect onboarding and the database staff role", () => {
   assert.equal(signInDestination({ role: "mentor", onboarded: true, next: "/admin/users" }), "/admin/mentor");
   assert.equal(signInDestination({ role: "mentor", onboarded: true, next: "/admin/mentor/chat" }), "/admin/mentor/chat");
   assert.equal(signInDestination({ role: "super_admin", onboarded: true, next: "/profile" }), "/admin/dashboard");
+  // Adaptive skill checks are dynamic learner pages; only a UUID id is accepted.
+  const check = "/skill-check/3f2504e0-4f89-41d3-9a0c-0305e82c3301";
+  assert.equal(safeNextPath(check), check);
+  assert.equal(signInDestination({ onboarded: true, next: check }), check);
+  assert.equal(signInDestination({ onboarded: false, next: check }), "/onboarding");
+  assert.equal(signInDestination({ role: "admin", onboarded: true, next: check }), "/admin/dashboard");
+  for (const bad of ["/skill-check/", "/skill-check/not-a-uuid", `${check}/extra`]) assert.equal(safeNextPath(bad), "/dashboard");
 });
 
 test("Google metadata supplies display fields, never a staff role or an unverified email", () => {

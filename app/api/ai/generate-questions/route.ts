@@ -6,7 +6,8 @@ import { assessmentResponseSchema, callLocalMl, LearningError } from "@/lib/loca
 import { createAssessment } from "@/lib/assessments";
 import { learningFlags } from "@/lib/learningEngine/flags";
 import { learningEvidenceClient, loadDueReviews, loadExposureHistory, loadRecentMisses, recordServedExposures } from "@/lib/learningEvidence";
-import { buildDailySlots, dailyLength } from "@/lib/dailyBlueprint";
+import { buildDailySlots, dailyLength, profileRecommendations } from "@/lib/dailyBlueprint";
+import { loadLearningProfile, type ProfileClient } from "@/lib/learningProfile";
 
 async function handlePOST() {
   const supabase = await createClient();
@@ -27,7 +28,11 @@ async function handlePOST() {
     const difficulty = context.difficulty;
     // Flag off: 10 questions, no slots, identical request to before.
     const length = dailyLength(flags.selection);
-    const blueprint = buildDailySlots({ enabled: flags.selection, skills: context.skills, misses, dueReviews, length });
+    // With mastery fully on, slot lanes follow the V2 profile; otherwise (or if it cannot load) legacy-score lanes.
+    const profile = flags.selection && flags.mastery === "on"
+      ? await loadLearningProfile(supabase as unknown as ProfileClient, user.id, context, now) : null;
+    const recommendations = profileRecommendations(profile);
+    const blueprint = buildDailySlots({ enabled: flags.selection, skills: context.skills, misses, dueReviews, length, ...(recommendations ? { recommendations } : {}) });
     // D5: daily may bring recent items back only when nothing fresh remains (revision slot).
     const result = await callLocalMl("/assessment", { role: context.role, skills: context.skills, count: length, difficulty, ...(blueprint?.slots.length ? { slots: blueprint.slots } : {}), ...(history ? { ...history, allow_revision: true } : {}) }, assessmentResponseSchema);
     const allowed = new Set(context.skills.map((s) => s.id));

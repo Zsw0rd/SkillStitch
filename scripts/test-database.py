@@ -18,6 +18,71 @@ from psycopg.types.json import Jsonb
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def check_learning_engine_v2_concurrency(uri, skill):
+    """V2 grading and adaptive CAS across independent connections (PGlite covered one connection only)."""
+    replay_user, distinct_user, session_user = (str(uuid4()) for _ in range(3))
+    with psycopg.connect(uri, autocommit=True) as db:
+        for user in (replay_user, distinct_user, session_user):
+            db.execute("insert into auth.users(id) values(%s)", (user,))
+
+    def commit_v2(user, submission):
+        grade = {"assessmentId": submission, "metadata": {"purpose": "practice", "difficulty": 2},
+                 "correct": 1, "total": 2, "score": 50,
+                 "review": [{"id": "v2c-q1", "selected_index": 1, "correct_index": 1, "is_correct": True},
+                            {"id": "v2c-q2", "selected_index": 0, "correct_index": 2, "is_correct": False}],
+                 "skills": [{"skill_id": skill, "skill_name": "Synthetic", "correct": 1, "total": 2, "score": 50}]}
+        evidence = [{"question_id": "v2c-q1", "skill_id": skill, "difficulty": 2, "selected_index": 1,
+                     "is_correct": True, "review_key": "v2c-obj-1"},
+                    {"question_id": "v2c-q2", "skill_id": skill, "difficulty": 3, "selected_index": 0,
+                     "is_correct": False, "review_key": "v2c-obj-2"}]
+        with psycopg.connect(uri, autocommit=True) as connection:
+            return connection.execute("select public.vf_commit_assessment_v2(%s,%s,%s,%s,%s)",
+                                      (submission, user, Jsonb(grade), Jsonb({"v2c-q1": 1, "v2c-q2": 0}),
+                                       Jsonb(evidence))).fetchone()[0]
+
+    shared = str(uuid4())
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        replay = list(pool.map(lambda _: commit_v2(replay_user, shared), range(12)))
+        distinct = list(pool.map(lambda _: commit_v2(distinct_user, str(uuid4())), range(12)))
+    assert all(result == replay[0] for result in replay), "Concurrent v2 replay returned differing results"
+    with psycopg.connect(uri, autocommit=True) as db:
+        def one(sql, *args):
+            return db.execute(sql, args).fetchone()[0]
+        assert one("select count(*) from public.vf_submission_ledger where user_id=%s and status='completed'", replay_user) == 1
+        assert one("select count(*) from public.practice_attempts where user_id=%s", replay_user) == 1, "v2 replay awarded twice"
+        assert one("select count(*) from public.question_exposures where user_id=%s and answered_at is not null", replay_user) == 2, \
+            "v2 replay recorded duplicate evidence"
+        # A replay that re-ran the schedule update would advance the correct key past step 0.
+        assert db.execute("select review_key, step from public.user_review_schedule where user_id=%s order by review_key",
+                          (replay_user,)).fetchall() == [("v2c-obj-1", 0), ("v2c-obj-2", 0)], "v2 replay advanced the review schedule"
+        assert one("select count(*) from public.vf_submission_ledger where user_id=%s and status='completed'", distinct_user) == 12
+        assert one("select count(*) from public.practice_attempts where user_id=%s", distinct_user) == 12, "Concurrent v2 commits lost attempts"
+        assert one("select count(*) from public.question_exposures where user_id=%s and answered_at is not null", distinct_user) == 24, \
+            "Concurrent v2 commits lost evidence"
+        # 12 serialized commits: the correct key goes 0 then +1 per commit, capped at 5; the wrong key stays at 0.
+        assert db.execute("select review_key, step from public.user_review_schedule where user_id=%s order by review_key",
+                          (distinct_user,)).fetchall() == [("v2c-obj-1", 5), ("v2c-obj-2", 0)], "Concurrent v2 commits lost schedule updates"
+        assert sorted(result["xp_total"] for result in distinct) == [33 * n for n in range(1, 13)], "Concurrent v2 commits lost XP"
+        session = one("insert into public.assessment_sessions(user_id, skill_id, purpose, state, expires_at) "
+                      "values(%s,%s,'adaptive','{}',now() + interval '1 day') returning id", session_user, skill)
+
+    def advance(args):
+        attempt, expected = args
+        with psycopg.connect(uri, autocommit=True) as connection:
+            return connection.execute("select public.vf_advance_assessment_session(%s,%s,%s,%s)",
+                                      (session, session_user, expected, Jsonb({"attempt": attempt}))).fetchone()[0]
+
+    for expected in (0, 1):
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            wins = list(pool.map(advance, [(n, expected) for n in range(8)]))
+        assert sum(wins) == 1, "Concurrent adaptive advance did not elect exactly one winner"
+        with psycopg.connect(uri, autocommit=True) as db:
+            assert db.execute("select step from public.assessment_sessions where id=%s", (session,)).fetchone()[0] == expected + 1
+    with psycopg.connect(uri, autocommit=True) as db:
+        db.execute("delete from auth.users where id = any(%s::uuid[])", ([replay_user, distinct_user, session_user],))
+    print("PASS 12-way v2 replay, 12-way distinct v2 commits (evidence, schedule, XP) and 8-way adaptive CAS (two waves)")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--allow-test-database", action="store_true", required=True)
@@ -104,6 +169,7 @@ def main():
             assert db.execute("select xp from public.user_stats where user_id=%s", (user,)).fetchone()[0] == count * 33
             assert db.execute("select count(*) from public.vf_submission_ledger where user_id=%s and status='completed'", (user,)).fetchone()[0] == count
     assert sorted(result["xp_total"] for result in distinct) == [33*n for n in range(1, 13)], "Concurrent distinct submissions lost progress"
+    check_learning_engine_v2_concurrency(uri, skill)
     def consume(user, operation="resume"):
         with psycopg.connect(uri, autocommit=True) as connection:
             return connection.execute("select public.vf_consume_operation_budget(%s,%s)", (user, operation)).fetchone()[0]

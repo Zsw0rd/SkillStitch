@@ -66,6 +66,7 @@ export function resumeAssessment(userId: string, token: string, purpose: Metadat
     throw new LearningError("Your learning direction has changed, or this older assessment cannot be restored. Please start another assessment.", 409);
   const { metadata } = session;
   return {
+    session_id: session.id,
     expires_at: session.expiresAt,
     purpose: metadata.purpose,
     difficulty: metadata.difficulty,

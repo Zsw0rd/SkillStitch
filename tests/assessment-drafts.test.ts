@@ -33,6 +33,8 @@ test("reload restores original sealed assessment and selections without persisti
   const restored = resumeAssessment(owner, read.draft!.token, "practice", context);
   assert.deepEqual(restored.questions, created.questions);
   assert.equal(restored.expires_at, created.expires_at);
+  // Reports filed after a reload must name the same sealed session as before it.
+  assert.equal(restored.session_id, created.session_id);
   assert.ok(!("correct_index" in restored.questions[0])); assert.ok(!("explanation" in restored.questions[0]));
   const submission = { assessment_token: read.draft!.token, answers: [{ question_id: "sql-one", selected_index: read.draft!.answers["sql-one"] }] };
   const before = gradeAssessment(owner, submission, "practice"), after = gradeAssessment(owner, submission, "practice");

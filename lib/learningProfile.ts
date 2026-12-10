@@ -28,7 +28,7 @@ export type SkillSummary = {
   };
   subskills: { id: string; name: string; confidence: ConfidenceState; knowledgeScore: number | null; scoreRange: [number, number] | null }[];
   retention: { retentionRate: number | null; reviewsDue: number; reviewsObserved: number };
-  plan: { lane: PlanLane; reason: string } | null;
+  plan: { lane: PlanLane; priority: number; reason: string } | null;
 };
 export type LearningProfileResult = { available: false } | { available: true; version: string; skills: SkillSummary[] };
 
@@ -103,7 +103,7 @@ export function buildLearningProfile(
         knowledge: { ...summarize(k), effectiveEvidence: Math.round(k.effectiveEvidence * 10) / 10, independentQuestions: k.independentQuestions, distinctObjectives: k.distinctObjectives, usesLegacyPrior: k.usesLegacyPrior },
         subskills: Object.entries(profile.subskills).map(([id, e]) => ({ id, name: names.get(id) ?? id, ...summarize(e) })),
         retention: profile.retention,
-        plan: rec ? { lane: rec.lane, reason: rec.reason } : null,
+        plan: rec ? { lane: rec.lane, priority: rec.priority, reason: rec.reason } : null,
       };
     }),
   };

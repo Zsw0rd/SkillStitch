@@ -7,6 +7,7 @@ import { LearningError } from "@/lib/localMl";
 import { readBoundedText, RequestBodyError } from "@/lib/requestBody";
 import { withApiTelemetry } from "@/lib/apiOperations";
 import { isProAssessment, requireProAccess } from "@/lib/subscriptionEntitlements";
+import { learningFlags } from "@/lib/learningEngine/flags";
 
 const inputSchema = z.object({
   purpose: z.enum(["daily", "practice", "course", "skill"]),
@@ -21,7 +22,9 @@ async function handlePOST(request: Request) {
     const input = inputSchema.safeParse(JSON.parse(await readBoundedText(request, 310000)));
     if (!input.success) return NextResponse.json({ error: "Invalid assessment draft." }, { status: 400 });
     const context = await getLearningContext(client, user.id);
-    const session = resumeAssessment(user.id, input.data.assessment_token, input.data.purpose, context.assessmentContext);
+    const { session_id, ...session } = resumeAssessment(user.id, input.data.assessment_token, input.data.purpose, context.assessmentContext);
+    // Same rule as the start routes: the id is only exposed when V2 evidence or reports use it.
+    const flags = learningFlags();
     if (isProAssessment(session.purpose, session.difficulty, session.skill_id)) {
       const denied = await requireProAccess(client, user);
       if (denied) return denied;
@@ -38,7 +41,7 @@ async function handlePOST(request: Request) {
         target.course = { id: course.id, title: course.title };
       }
     }
-    return NextResponse.json({ ...session, ...(target ? { target } : {}) });
+    return NextResponse.json({ ...session, ...(flags.exposure || flags.reports ? { session_id } : {}), ...(target ? { target } : {}) });
   } catch (error) {
     const status = error instanceof LearningError || error instanceof RequestBodyError ? error.status : error instanceof SyntaxError ? 400 : 503;
     return NextResponse.json({ error: error instanceof LearningError ? error.message : "Your assessment could not be restored. Try again shortly." }, { status });

@@ -23,6 +23,12 @@ export const LEARNER_PATHS = new Set([
   "/interview-prep",
   "/performance",
 ]);
+// Dynamic learner pages the exact-match set cannot list. Kept strict (UUID only) because
+// these paths are accepted as post-login `next` destinations.
+const DYNAMIC_LEARNER_PATH = /^\/skill-check\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+export function isLearnerPath(pathname: string) {
+  return LEARNER_PATHS.has(pathname) || DYNAMIC_LEARNER_PATH.test(pathname);
+}
 const STAFF_PATHS = new Set([
   "/admin/dashboard",
   "/admin/users",
@@ -49,7 +55,7 @@ export function safeNextPath(value: unknown, fallback = "/dashboard") {
     const url = new URL(value, "https://skillstitch.invalid");
     if (
       url.origin !== "https://skillstitch.invalid" ||
-      (url.pathname !== "/pricing" && !LEARNER_PATHS.has(url.pathname) && !STAFF_PATHS.has(url.pathname))
+      (url.pathname !== "/pricing" && !isLearnerPath(url.pathname) && !STAFF_PATHS.has(url.pathname))
     )
       return fallback;
     return url.pathname + url.search;
@@ -80,7 +86,7 @@ export function signInDestination({
   if (role === "admin" || role === "super_admin")
     return STAFF_PATHS.has(pathname) ? requested : "/admin/dashboard";
   if (!onboarded) return "/onboarding";
-  return LEARNER_PATHS.has(pathname) && pathname !== "/onboarding"
+  return isLearnerPath(pathname) && pathname !== "/onboarding"
     ? requested
     : "/dashboard";
 }

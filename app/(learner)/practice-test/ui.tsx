@@ -50,6 +50,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
   const [loading, setLoading] = useState(false);
   const [questions, setQuestions] = useState<PracticeQuestion[]>([]);
   const [assessmentToken, setAssessmentToken] = useState("");
+  const [sessionId, setSessionId] = useState<string | undefined>();
   const [index, setIndex] = useState(0);
   const { questionHeading, moveQuestion } = useQuestionNavigation(index, setIndex);
   const startHeading = useRef<HTMLHeadingElement>(null);
@@ -62,7 +63,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
     computeAdaptiveDifficulty(recentAttempts),
   );
   const draft = useAssessmentDraft({ ownerId, contextKey, slot: focus ? "focused-practice" : "practice", focusSkillId: focus?.id, onRestore: (session, saved) => {
-    setQuestions(session.questions); setAssessmentToken(saved.token); setAnswers(saved.answers);
+    setQuestions(session.questions); setAssessmentToken(saved.token); setSessionId(session.session_id); setAnswers(saved.answers);
     setIndex(saved.index); setDifficulty(session.difficulty); setStage("quiz"); setSubmissionError(null);
   } });
   const { persist: persistDraft, expiresAt } = draft;
@@ -113,6 +114,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
 
       setQuestions(qs);
       setAssessmentToken(data.assessment_token);
+      setSessionId(data.session_id);
       draft.setExpiresAt(data.expires_at);
       setDifficulty(data.difficulty || 1);
       setStage("quiz");
@@ -183,6 +185,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
     setStage("start");
     setQuestions([]);
     setAssessmentToken("");
+    setSessionId(undefined);
     setAnswers({});
     setResult(null);
     setIndex(0);
@@ -401,7 +404,7 @@ export function PracticeTestClient({ ownerId, contextKey, recentAttempts, skillN
             </Badge>
           </section>
 
-          <PracticeFeedback questions={questions} answers={answers} focused={Boolean(focus)} reportsEnabled={reportsEnabled} />
+          <PracticeFeedback questions={questions} answers={answers} focused={Boolean(focus)} reportsEnabled={reportsEnabled} sessionId={sessionId} />
 
           <div className="flex flex-wrap items-center gap-3">
             <Button onClick={startTest}>

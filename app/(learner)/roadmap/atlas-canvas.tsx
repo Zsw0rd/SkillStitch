@@ -27,6 +27,8 @@ type Props = {
   generatingResources: boolean;
   focusSkillRequest?: number;
   recommendedSkillId?: string | null;
+  /** LEARNING_V2_ADAPTIVE: link to the ability-targeted skill check. */
+  adaptiveChecks?: boolean;
 };
 
 function skillIcon(name: string) {
@@ -58,7 +60,7 @@ function safeResourceUrl(url: string | null) {
   return url && /^https?:\/\//i.test(url) ? url : null;
 }
 
-export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessmentByCourse, onSelectSkill, onOpenSkillAssessment, onOpenCourseAssessment, onGenerateResources, generatingResources, focusSkillRequest = 0, recommendedSkillId = null }: Props) {
+export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessmentByCourse, onSelectSkill, onOpenSkillAssessment, onOpenCourseAssessment, onGenerateResources, generatingResources, focusSkillRequest = 0, recommendedSkillId = null, adaptiveChecks = false }: Props) {
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(true);
@@ -344,6 +346,7 @@ export function LearningAtlas({ roleName, skills, selectedSkillId, latestAssessm
           <button className="atlas-secondary-action" disabled={skill.assessable === false} onClick={() => void launchAssessment()}><ClipboardCheck size={17} /><span>{skill.assessable === false ? "Knowledge check pending" : "Take knowledge assessment"}</span></button>
           {courseUrl ? <a className="atlas-primary-action" href={courseUrl} target="_blank" rel="noopener noreferrer" onClick={() => setVisited(ids => new Set(ids).add(course!.id))}>Open resource<ExternalLink size={16} /></a> : <button className="atlas-primary-action" disabled={generatingResources || !!course || skill.assessable === false} onClick={onGenerateResources}>{generatingResources ? "Finding resources…" : course ? "No resource link" : skill.assessable === false ? "Resources pending" : "Find resources"}<ChevronRight size={16} /></button>}
         </div>
+        {adaptiveChecks && skill.assessable !== false && <Link href={`/skill-check/${skill.skill_id}`} className="mt-2 inline-flex min-h-9 items-center gap-1 text-[13px] font-semibold text-forest underline-offset-4 hover:underline">Try an adaptive skill check<ChevronRight size={14} aria-hidden="true" /></Link>}
       </div>
 
       {showResources && <div className="atlas-resource-overlay" onClick={event => { if (event.target === event.currentTarget) setShowResources(false); }}>

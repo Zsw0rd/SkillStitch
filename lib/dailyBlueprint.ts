@@ -2,7 +2,7 @@
 // and plan lanes into the ML service `slots`. Flag gating is the caller's job via `enabled`.
 import { planDailyBlueprint } from "./learningEngine/daily";
 import type { DailySlotKind, PlanLane, PlanRecommendation } from "./learningEngine/types";
-import { taxonomyIndex } from "./learningProfile";
+import { taxonomyIndex, type LearningProfileResult } from "./learningProfile";
 import type { LearningSkill } from "./localMl";
 
 export const DAILY_LENGTH_DEFAULT = 10;
@@ -38,12 +38,23 @@ export type BuildDailySlotsInput = {
   enabled: boolean;
   skills: LearningSkill[];
   /** Canonical plan output; when absent, lanes come from legacy scores. */
-  recommendations?: PlanRecommendation[];
+  recommendations?: Pick<PlanRecommendation, "id" | "lane" | "priority">[];
   misses?: RecentMiss[];
   dueReviews?: DueReview[];
   length: number;
   isObjective?: (key: string) => boolean;
 };
+/**
+ * Lanes from the V2 mastery profile, for LEARNING_V2_MASTERY=on only (shadow must not change
+ * what learners are served). Undefined when the profile is unavailable or has no plan, so
+ * buildDailySlots falls back to legacy-score lanes.
+ */
+export function profileRecommendations(profile: LearningProfileResult | null): Pick<PlanRecommendation, "id" | "lane" | "priority">[] | undefined {
+  if (!profile?.available) return undefined;
+  const recs = profile.skills.flatMap(s => s.plan ? [{ id: s.skillId, lane: s.plan.lane, priority: s.plan.priority }] : []);
+  return recs.length ? recs : undefined;
+}
+
 export type DailySlotsResult = { slots: DailySlot[]; blueprint: Record<DailySlotKind, number>; shortfall: number };
 
 export function buildDailySlots(input: BuildDailySlotsInput): DailySlotsResult | null {

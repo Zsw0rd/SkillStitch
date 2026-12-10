@@ -39,6 +39,7 @@ export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage
   );
   const [questions, setQuestions] = useState<Question[]>([]);
   const [assessmentToken, setAssessmentToken] = useState("");
+  const [sessionId, setSessionId] = useState<string | undefined>();
   const [index, setIndex] = useState(0);
   const { questionHeading, moveQuestion } = useQuestionNavigation(index, setIndex);
   const startHeading = useRef<HTMLHeadingElement>(null);
@@ -49,7 +50,7 @@ export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage
   const [difficultyLabel, setDifficultyLabel] = useState("Easy");
   const draft = useAssessmentDraft({ ownerId, contextKey, slot: "daily", disabled: !!existingAttempt?.completed_at,
     onRestore: (session, saved) => {
-      setQuestions(session.questions); setAssessmentToken(saved.token); setAnswers(saved.answers);
+      setQuestions(session.questions); setAssessmentToken(saved.token); setSessionId(session.session_id); setAnswers(saved.answers);
       setIndex(saved.index); setDifficulty(session.difficulty);
       setDifficultyLabel(["", "Easy", "Moderate", "Intermediate", "Hard", "Expert"][session.difficulty] || "Easy");
       setStage("quiz"); setSubmissionError(null);
@@ -61,7 +62,7 @@ export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage
   }, [stage, assessmentToken, expiresAt, index, answers, persistDraft]);
 
   function discardDraft() {
-    draft.discard(); setStage("start"); setQuestions([]); setAssessmentToken(""); setAnswers({});
+    draft.discard(); setStage("start"); setQuestions([]); setAssessmentToken(""); setSessionId(undefined); setAnswers({});
     setIndex(0); setResult(null); setSubmissionError(null);
   }
 
@@ -119,6 +120,7 @@ export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage
       setSubmissionError(null);
       setQuestions(data.questions);
       setAssessmentToken(data.assessment_token);
+      setSessionId(data.session_id);
       draft.setExpiresAt(data.expires_at);
       setDifficulty(data.difficulty || 1);
       setDifficultyLabel(data.difficultyLabel || "Easy");
@@ -394,7 +396,7 @@ export function DailyTestClient({ ownerId, contextKey, existingAttempt, coverage
                         {question.explanation}
                       </p>
                     )}
-                    {reportsEnabled && <ReportQuestionButton questionId={question.id} />}
+                    {reportsEnabled && <ReportQuestionButton questionId={question.id} sessionId={sessionId} />}
                   </li>
                 );
               })}

@@ -32,14 +32,20 @@ tier that did or should do the work. Update this file whenever a task changes st
 | LE-C8 | Shadow comparison report: legacy score vs V2 estimate on real data | ⏳ needs production data and authorisation |
 | LE-C9 | Serve approved generated items behind `ML_GENERATED_QUESTIONS=1` | ✅ 48 exported |
 
+## Follow-ups done (2026-12-10, second session)
+| Task | Status |
+|---|---|
+| Real-Postgres run of `test-database.py` (postgres:17, Docker) plus new V2 cross-connection checks | ✅ |
+| `resumeAssessment` returns `session_id`; daily and practice report buttons carry it (exposed only when exposure or reports flag is on) | ✅ |
+| `/skill-check/<uuid>` accepted by `safeNextPath` and `signInDestination` | ✅ |
+| Roadmap links to adaptive checks (atlas dock and list view) when `adaptiveEnabled()` and not demo | ✅ |
+| Daily slots use V2 profile lanes when `LEARNING_V2_SELECTION=1` and `LEARNING_V2_MASTERY=on`; legacy lanes otherwise | ✅ |
+
 ## Next (ordered)
-1. Real-Postgres DB test run and staging migration (needs owner authorisation).
+1. Staging migration on Supabase (needs owner authorisation), then flag rollout per RELEASE_CHECKLIST.
 2. Revise the 29 `needs_review` pilot items (difficulty relabel, scenario distractors) as new versions.
 3. Add difficulty calibration anchors to the generator prompt, then scale generation topic by topic.
    Start with L4–5 everywhere and the 8 empty subskills (CONTENT_GENERATION.md).
 4. Human review: taxonomy (machine_drafted), the 1,600 low-margin mappings, a sample of generated items.
 5. Shadow-mode comparison (LE-C8) once exposure data exists.
-6. Wire `loadLearningProfile` recommendations into daily slots (currently legacy-score lanes).
-7. Return `session_id` from `resumeAssessment` so reports after a resume carry it.
-8. Allow `/skill-check/*` as a post-login `next` destination (`signInDestination`).
-9. Add an entry point to adaptive checks in the roadmap UI when the flag is on.
+6. Playwright `npm run test:ux` with V2 flags on, including the new roadmap link and report-after-resume.

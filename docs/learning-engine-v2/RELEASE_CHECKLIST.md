@@ -5,10 +5,10 @@ authorisation. All flags default to off, and with them off the request payloads
 and database calls match the pre-V2 code (asserted in tests).
 
 ## 1. Before any rollout
-- [ ] Run `python scripts/test-database.py --allow-test-database` against a real
-      disposable PostgreSQL/Supabase test database. So far the V2 migration has
-      been tested only in PGlite (PostgreSQL 19 WASM, single connection), so
-      concurrency across connections has not been tested.
+- [x] Run `python scripts/test-database.py --allow-test-database` against a real
+      disposable PostgreSQL database. Done 2026-12-10 on `postgres:17` (Docker,
+      loopback), including V2 cross-connection concurrency checks. Not yet run
+      on a Supabase instance.
 - [ ] Apply `supabase/migrations/20261210120000_learning_engine_v2.sql` to staging, then
       run `scripts/check-production.mjs`-style verification on staging.
 - [ ] Rebuild the ML artifacts only if serving generated items:
