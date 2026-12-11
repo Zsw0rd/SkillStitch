@@ -9,8 +9,18 @@ and database calls match the pre-V2 code (asserted in tests).
       disposable PostgreSQL database. Done 2026-12-10 on `postgres:17` (Docker,
       loopback), including V2 cross-connection concurrency checks. Not yet run
       on a Supabase instance.
-- [ ] Apply `supabase/migrations/20261210120000_learning_engine_v2.sql` to staging, then
-      run `scripts/check-production.mjs`-style verification on staging.
+- [x] Applied `supabase/migrations/20261210120000_learning_engine_v2.sql` to **production**
+      on 2026-12-11. The owner chose no Supabase branch.
+      - Rehearsal: a copy of production's `public` schema and data in Postgres 17.
+        Existing tables were unchanged by fingerprint, the V2 SQL tests and
+        concurrency checks passed, and re-applying was a no-op.
+      - Production: applied with `node scripts/database.mjs upgrade --apply`
+        (verify-full TLS), and `verify` passed.
+      - Afterwards: the fingerprint of all 50 existing tables was unchanged; the
+        4 new tables have RLS on; the grants match the tests; the six
+        `check-production.mjs` public checks were OK.
+      - Backups: `skillstitch-backups/prod-*-20261211-predv2.*`, outside the repo.
+      - App code is **not** deployed to production. The V2 flags are unset (off).
 - [ ] Rebuild the ML artifacts only if serving generated items:
       `python -m ml.content_pipeline export-serving` (the output is committed).
 - [x] Agent review of generated items (independent reviewer + blind solver per
@@ -23,8 +33,7 @@ and database calls match the pre-V2 code (asserted in tests).
       spot-check (D20, SIGNOFF.md §2).
 - [ ] Optional human spot-check of ~50 served labels and ~50 provisional
       generated items.
-- [ ] Product sign-off on D17 (the adaptive result is a V2 estimate, not a
-      percent-correct score).
+- [x] Product sign-off on D17 (approved by the owner, 2026-12-11).
 
 ## 2. Rollout order (one flag at a time; watch errors and latency for each)
 | Step | Env flag(s) | Requires | Observe |

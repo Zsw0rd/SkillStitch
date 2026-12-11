@@ -50,9 +50,16 @@ supabase/tests/learning_engine_v2.sql.
 | Re-map (D20) | `pytest` 261 passed (adds the labelled-map serving test). Blind pilot: 99% agreement at confidence ≥ 0.8. Spot-check: 49/50 served labels correct |
 | Round 3 and re-map recheck | tsc 0 errors, `npm test` 427/427, lint clean; 253 approved items, 1,590 served objectives |
 
+## Production migration (2026-12-11)
+| Step | Result |
+|---|---|
+| Rehearsal on a copy of production `public` schema and data (Postgres 17) | applied; 50 existing tables unchanged by fingerprint; `learning_engine_v2.sql` tests and V2 concurrency checks pass; re-run is a no-op |
+| Production `database.mjs upgrade --apply` then `verify` | applied, verified, re-run no-op; 14 releases recorded |
+| Production after apply | 50 existing tables unchanged by fingerprint; 4 new tables with RLS on; grants: service_role only for v2 grading; no browser access to sessions or exposure writes |
+| `check-production.mjs --live` | 6/6 OK |
+
 ## Not run or not established
-- A run against real Supabase (staging). The real-Postgres run used plain
-  `postgres:17` with the repo's auth fixture; pg_cron scheduling is not simulated.
+- pg_cron scheduling is not simulated in the local runs.
 - Playwright UX suite (`npm run test:ux`) and live browser checks of the new UI.
 - Load/performance tests of the new endpoints.
 - Any educational-measurement validation. The ability model uses authored

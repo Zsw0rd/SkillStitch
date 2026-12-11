@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-11 · **Branch:** `learning-engine-v2` (local, committed, not pushed) · **Base:** `main` @ `5316552`
 
-Nothing is deployed, nothing is applied to any Supabase database, and every new
+Nothing is deployed. The V2 migration **is applied to production Supabase** (2026-12-11, additive, verified), and every new
 runtime path is behind an env flag that defaults to off. With the flags off, request
 payloads and DB calls match pre-V2 behaviour, except for the always-on changes listed under "Risks and caveats".
 
@@ -60,10 +60,10 @@ Done in the third session (2026-12-10/11):
 - bank re-mapped by blind model labels, with 1,590 objectives served (D20).
 
 See SIGNOFF.md and TASK_REGISTRY "Agent sign-off pass".
-1. **Needs owner authorisation:** the only Supabase project, `duklscnzisneioiwgfao`,
-   appears to be production. Apply the migration there (schema backup first, flags off)
-   or create a staging project first. Then roll out flags per RELEASE_CHECKLIST.
-2. Product sign-off on D17.
+1. Done 2026-12-11: the V2 migration is applied to production (data unchanged, verified; see
+   RELEASE_CHECKLIST). The code is on GitHub branch `learning-engine-v2` (preview only). Merging to
+   `main` and deploying needs the owner's go-ahead. Then roll out flags per RELEASE_CHECKLIST.
+2. D17 approved by the owner (2026-12-11).
 3. Use the 1,268 "no fit" bank questions to decide taxonomy additions or retirements (D20).
 4. Scale generation topic by topic with the PROMPTS.md loop
    (about 10k agent tokens per approved item). Six items are still in `needs_review`.
