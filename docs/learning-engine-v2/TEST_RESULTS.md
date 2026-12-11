@@ -44,9 +44,11 @@ supabase/tests/learning_engine_v2.sql.
 | `npx tsc --noEmit` | 0 errors |
 | `npm test` | 427/427 |
 | `next lint` | clean |
-| `pytest ml/tests -m "not offline_training"` | 260 passed (adds question-map gate, check-drafts and level-gate tests) |
+| `pytest ml/tests -m "not offline_training"` | 260 passed, then 261 (adds question-map gate, check-drafts and level-gate tests) |
 | `python -m ml.taxonomy validate` | ok (55 topics, 401 subskills, 1,181 objectives) |
 | Content pipeline | 240 approved; round-2 blind solver agreed on 131/132 keys (SIGNOFF.md §3) |
+| Re-map (D20) | `pytest` 261 passed (adds the labelled-map serving test). Blind pilot: 99% agreement at confidence ≥ 0.8. Spot-check: 49/50 served labels correct |
+| Round 3 and re-map recheck | tsc 0 errors, `npm test` 427/427, lint clean; 253 approved items, 1,590 served objectives |
 
 ## Not run or not established
 - A run against real Supabase (staging). The real-Postgres run used plain

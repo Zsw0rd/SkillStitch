@@ -17,9 +17,12 @@ and database calls match the pre-V2 code (asserted in tests).
       batch; SIGNOFF.md §3). Human spot-check still recommended for scenario
       topics (`machine_reviewed_provisional`).
 - [x] Taxonomy signed off as `machine_reviewed` after fixes (SIGNOFF.md §1).
-- [ ] Question-to-objective map: **not signed off** (58% wrong in a 260-row
-      sample). Only reviewed rows are served (D18). Re-map and re-sample before
-      widening (SIGNOFF.md §2).
+- [x] Question-to-objective map: the embedding map failed (58% wrong, D18).
+      The bank was re-mapped by model labels. 1,590 objectives are served: 237
+      reviewed plus 1,353 labels at confidence ≥ 0.8, with 49/50 correct in a
+      spot-check (D20, SIGNOFF.md §2).
+- [ ] Optional human spot-check of ~50 served labels and ~50 provisional
+      generated items.
 - [ ] Product sign-off on D17 (the adaptive result is a V2 estimate, not a
       percent-correct score).
 

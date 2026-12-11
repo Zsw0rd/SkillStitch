@@ -1,0 +1,12 @@
+{
+  "batch_id": "financial-analysis-20261211090029-845d",
+  "topic": "financial-analysis",
+  "objectives": [
+    "financial-analysis.cash-flow.reconcile",
+    "financial-analysis.leverage.risk"
+  ],
+  "n": 2,
+  "generator_label": "claude-sonnet-subagent:LE-C7-revise3",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-11T09:00:29Z"
+}

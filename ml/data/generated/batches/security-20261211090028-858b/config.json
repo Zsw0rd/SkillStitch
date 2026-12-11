@@ -1,0 +1,11 @@
+{
+  "batch_id": "security-20261211090028-858b",
+  "topic": "security",
+  "objectives": [
+    "security.sessions-web.cookie-flags"
+  ],
+  "n": 1,
+  "generator_label": "claude-sonnet-subagent:LE-C7-revise3",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-11T09:00:28Z"
+}

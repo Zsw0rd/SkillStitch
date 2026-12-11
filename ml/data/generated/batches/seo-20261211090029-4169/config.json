@@ -1,0 +1,12 @@
+{
+  "batch_id": "seo-20261211090029-4169",
+  "topic": "seo",
+  "objectives": [
+    "seo.links-authority.value",
+    "seo.technical.priority"
+  ],
+  "n": 3,
+  "generator_label": "claude-sonnet-subagent:LE-C7-revise3",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-11T09:00:29Z"
+}

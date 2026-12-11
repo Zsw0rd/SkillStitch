@@ -1,0 +1,26 @@
+{
+  "accepted": 1,
+  "batch_flags": [],
+  "batch_id": "accessibility-20261211090029-676d",
+  "correct_index_distribution": {
+    "3": 1
+  },
+  "difficulty_distribution": {
+    "4": 1
+  },
+  "duplicate_stats": {},
+  "items": [
+    {
+      "id": "gen-accessibility-21e910991d753bac",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    }
+  ],
+  "needs_review": {},
+  "needs_review_total": 0,
+  "newly_appended": 1,
+  "rejected": {},
+  "rejected_total": 0,
+  "total_drafts": 1
+}

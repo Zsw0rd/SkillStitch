@@ -2,6 +2,7 @@
 
     python -m ml.taxonomy_map build      # writes ml/data/taxonomy/question-map.json
     python -m ml.taxonomy_map coverage   # per-subskill question counts and gaps
+    python -m ml.taxonomy_map merge-labels <labels.jsonl>...   # writes question-map-labelled.json
 
 Method: the serving retriever (ONNX, already shipped) embeds every objective as a
 query ("<subskill name>: <statement>") and every question uses its existing
@@ -25,6 +26,7 @@ from ml.taxonomy import load_all, validate_all
 ROOT = Path(__file__).resolve().parent
 CLOUD = ROOT / "artifacts/cloud"
 MAP_PATH = ROOT / "data/taxonomy/question-map.json"
+LABELLED_PATH = ROOT / "data/taxonomy/question-map-labelled.json"
 MIN_MARGIN = 0.03
 MIN_SIMILARITY = 0.35
 
@@ -111,6 +113,48 @@ def coverage() -> dict:
     return {"mapped": len(payload["rows"]), "flagged_for_review": flagged, "empty_subskills": empty, "topics": report}
 
 
+def merge_labels(paths, labeller: str, path: Path = LABELLED_PATH) -> dict:
+    """Validate blind model labels ({id, objective_id|null, confidence}) and write the labelled map.
+
+    A label is kept only if the question exists and the objective belongs to the question's own
+    topic. ml/service.py serves labels at confidence >= 0.8 below the reviewed rows (DECISIONS D20).
+    """
+    docs = load_all()
+    _, questions = load_learning_content()
+    topic_of = {}
+    for question in questions:
+        topics = question["topics"] if isinstance(question["topics"], list) else []
+        topic_of[question["id"]] = next((t for t in topics if t in docs), None)
+    objective_topic = {obj["id"]: (topic, sub["id"]) for topic, doc in docs.items() for sub in doc["subskills"] for obj in sub["objectives"]}
+    rows, problems = {}, Counter()
+    for label_path in paths:
+        for line in Path(label_path).read_text(encoding="utf8").splitlines():
+            if not line.strip():
+                continue
+            label = json.loads(line)
+            qid, objective = label.get("id"), label.get("objective_id")
+            if qid not in topic_of:
+                problems["unknown_question"] += 1
+                continue
+            if qid in rows:
+                problems["duplicate"] += 1
+                continue
+            if objective is not None and objective_topic.get(objective, (None,))[0] != topic_of[qid]:
+                problems["objective_outside_topic"] += 1
+                continue
+            try:
+                confidence = round(min(1.0, max(0.0, float(label.get("confidence", 0)))), 2)
+            except (TypeError, ValueError):
+                problems["bad_confidence"] += 1
+                continue
+            rows[qid] = {"objective_id": objective, "subskill_id": objective_topic[objective][1] if objective else None, "confidence": confidence}
+    payload = {"version": "2026.12-question-map-labelled-1", "method": "blind per-question model labels against the topic taxonomy; objective_id null = no fitting objective",
+               "labeller": labeller, "serve_min_confidence": 0.8, "rows": dict(sorted(rows.items()))}
+    path.write_text(json.dumps(payload, indent=1, sort_keys=True) + "\n", encoding="utf8")
+    served = sum(1 for row in rows.values() if row["objective_id"] and row["confidence"] >= 0.8)
+    return {"labelled": len(rows), "null": sum(1 for row in rows.values() if not row["objective_id"]), "served": served, "problems": dict(problems)}
+
+
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
     if command == "build":
@@ -120,6 +164,8 @@ if __name__ == "__main__":
     elif command == "coverage":
         report = coverage()
         print(json.dumps({k: v for k, v in report.items() if k != "topics"}, indent=1))
+    elif command == "merge-labels" and len(sys.argv) > 2:
+        print(json.dumps(merge_labels(sys.argv[2:], labeller="claude-sonnet-subagent:LE-map-1")))
     else:
         print(__doc__)
         sys.exit(2)

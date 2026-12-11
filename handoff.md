@@ -9,7 +9,7 @@ payloads and DB calls match pre-V2 behaviour, except for the always-on changes l
 ## Start here
 0. `docs/learning-engine-v2/SIGNOFF.md`: what the agent review signed off and what it did not (2026-12-11).
 1. `docs/learning-engine-v2/README.md`: audit findings and architecture.
-2. `docs/learning-engine-v2/DECISIONS.md`: binding decisions D1–D19. Do not re-litigate them without adding a new entry.
+2. `docs/learning-engine-v2/DECISIONS.md`: binding decisions D1–D20. Do not re-litigate them without adding a new entry.
 3. `docs/learning-engine-v2/TASK_REGISTRY.md`: done and next tasks (ordered list at the bottom).
 4. `docs/learning-engine-v2/RELEASE_CHECKLIST.md`: flag rollout order and rollback.
 5. Also: `DATA_CONTRACTS.md`, `ADAPTIVE.md`, `CONTENT_GENERATION.md`, `QUALITY_REPORT.md`, `TEST_RESULTS.md` (same folder).
@@ -19,7 +19,7 @@ payloads and DB calls match pre-V2 behaviour, except for the always-on changes l
 |---|---|---|
 | Pure engine (mastery, adaptive, repetition, daily, plan, flags) | done | `lib/learningEngine/*` |
 | Taxonomy (55 topics, 401 subskills, 1,181 objectives) | signed off as `machine_reviewed` (agent, not human; SIGNOFF.md) | `ml/data/taxonomy/skills/*.json`, `ml/taxonomy.py` |
-| Question → objective map (3,711 rows) | **not signed off**; only 260 reviewed rows served (D18) | `ml/data/taxonomy/question-map.json`, `question-map-reviewed.json`, `ml/taxonomy_map.py` |
+| Question → objective map (3,711 rows) | embedding map failed (D18); re-mapped by model labels, 1,590 served (D20) | `ml/data/taxonomy/question-map.json`, `question-map-reviewed.json`, `question-map-labelled.json`, `ml/taxonomy_map.py` |
 | ML selection (exclusions, per-skill difficulty, slots, `/assessment/pool`, generated serving) | done | `ml/service.py`, `ml/generated_serving.py` |
 | DB migration (exposures, review schedule, reports, adaptive sessions, commit v2) | written, tested in PGlite only | `supabase/migrations/20261210120000_learning_engine_v2.sql`, `supabase/tests/learning_engine_v2.sql` |
 | Exposure tracking and evidence commits | done, flag-gated | `lib/learningEvidence.ts`, `lib/cloudSubmissions.ts`, `lib/assessments.ts` |
@@ -28,7 +28,7 @@ payloads and DB calls match pre-V2 behaviour, except for the always-on changes l
 | Canonical plan (roadmap, dashboard, Sage) | done, **not** flag-gated | `lib/learningPlan.ts`, `lib/gapLogic.ts` |
 | Mastery profile API and UI, question reports | done, flag-gated | `lib/learningProfile.ts`, `components/learning/*`, `app/api/learning/profile`, `app/api/questions/report` |
 | Admin content-quality page | done | `app/admin/content-quality/`, `lib/contentQuality.ts` |
-| Offline content pipeline | done; 240 approved items, agent-signed-off for flagged serving | `ml/content_pipeline/*`, `ml/data/generated/PROMPTS.md`, `docs/learning-engine-v2/SIGNOFF.md` |
+| Offline content pipeline | done; 253 approved items, agent-signed-off for flagged serving | `ml/content_pipeline/*`, `ml/data/generated/PROMPTS.md`, `docs/learning-engine-v2/SIGNOFF.md` |
 | Pilot content (Python and SQL, L3–5) | 48 approved, 29 need revision | `ml/data/generated/approved.jsonl`, `batches/*` |
 
 ## Verified in this session
@@ -56,16 +56,17 @@ Done in the third session (2026-12-10/11):
 - mapping review, which did not pass, so only reviewed rows are served;
 - pilot revisions;
 - PROMPTS.md anchors and the level gate;
-- wave-1 generation across 7 topics, with one revision round, for 240 approved items.
+- wave-1 generation across 7 topics, with up to three revision rounds, for 253 approved items;
+- bank re-mapped by blind model labels, with 1,590 objectives served (D20).
 
 See SIGNOFF.md and TASK_REGISTRY "Agent sign-off pass".
 1. **Needs owner authorisation:** the only Supabase project, `duklscnzisneioiwgfao`,
    appears to be production. Apply the migration there (schema backup first, flags off)
    or create a staging project first. Then roll out flags per RELEASE_CHECKLIST.
 2. Product sign-off on D17.
-3. Re-map the bank with "no fit" allowed, evaluated on `question-map-reviewed.json` (D18).
-4. Revise the 19 remaining `needs_review` items, then scale topic by topic with the PROMPTS.md loop
-   (about 10k agent tokens per approved item).
+3. Use the 1,268 "no fit" bank questions to decide taxonomy additions or retirements (D20).
+4. Scale generation topic by topic with the PROMPTS.md loop
+   (about 10k agent tokens per approved item). Six items are still in `needs_review`.
 5. Human spot-check of `machine_reviewed_provisional` items (brand and events first).
 6. Playwright `npm run test:ux` with V2 flags on.
 

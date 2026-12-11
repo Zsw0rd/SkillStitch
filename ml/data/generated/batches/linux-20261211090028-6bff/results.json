@@ -1,0 +1,34 @@
+{
+  "accepted": 2,
+  "batch_flags": [],
+  "batch_id": "linux-20261211090028-6bff",
+  "correct_index_distribution": {
+    "1": 1,
+    "2": 1
+  },
+  "difficulty_distribution": {
+    "3": 1,
+    "4": 1
+  },
+  "duplicate_stats": {},
+  "items": [
+    {
+      "id": "gen-linux-a95ab5f089e50cdb",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-f9063a529790e774",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    }
+  ],
+  "needs_review": {},
+  "needs_review_total": 0,
+  "newly_appended": 2,
+  "rejected": {},
+  "rejected_total": 0,
+  "total_drafts": 2
+}

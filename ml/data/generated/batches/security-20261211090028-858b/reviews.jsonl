@@ -1,0 +1,1 @@
+{"comment": "Lax plus CSRF tokens is the only option meeting both stated constraints; distractors are real misconceptions.", "flags": [], "id": "gen-security-6d434d6c80c04495", "reviewer": "claude-sonnet-subagent:LE-C7-review", "verdict": "approve"}

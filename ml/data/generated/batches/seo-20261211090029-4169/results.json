@@ -1,0 +1,44 @@
+{
+  "accepted": 2,
+  "batch_flags": [],
+  "batch_id": "seo-20261211090029-4169",
+  "correct_index_distribution": {
+    "0": 2,
+    "1": 1
+  },
+  "difficulty_distribution": {
+    "2": 1,
+    "4": 1
+  },
+  "duplicate_stats": {},
+  "items": [
+    {
+      "id": "gen-seo-a79f6670111d8643",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-0f8c1cd1f83f2ebd",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-d8aa415cf7bd1167",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    }
+  ],
+  "needs_review": {
+    "review_revise": 1
+  },
+  "needs_review_total": 1,
+  "newly_appended": 2,
+  "rejected": {},
+  "rejected_total": 0,
+  "total_drafts": 3
+}

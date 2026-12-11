@@ -33,26 +33,51 @@ from ml.focused_practice import authored_focused_questions
 _QUESTION_MAP = None
 
 
-def _load_question_map(root: Path = ROOT, env=None) -> dict:
-    """question id -> {subskill_id, objective_id}, reviewed rows only.
+LABEL_MIN_CONFIDENCE = 0.8
 
-    The automatic embedding map (question-map.json) failed its sign-off review: 58% of a
-    260-row sample mapped to the wrong objective, including 28% of rows it did not flag
-    (docs/learning-engine-v2/SIGNOFF.md). Only reviewed rows (question-map-reviewed.json,
-    corrections applied, a null objective meaning no fit) are served, so other bank
-    questions count as skill-level evidence only. ML_QUESTION_MAP_UNREVIEWED=1 restores the
-    raw map for offline evaluation; never enable it for learners.
-    """
-    env = os.environ if env is None else env
-    name = "question-map.json" if env.get("ML_QUESTION_MAP_UNREVIEWED") == "1" else "question-map-reviewed.json"
+
+def _read_map_rows(path: Path) -> dict:
     try:
-        rows = json.loads((root / "data/taxonomy" / name).read_text(encoding="utf8")).get("rows", {})
+        rows = json.loads(path.read_text(encoding="utf8")).get("rows", {})
     except (OSError, ValueError, AttributeError):
         return {}
-    if not isinstance(rows, dict):
-        return {}
-    return {qid: {"subskill_id": row.get("subskill_id"), "objective_id": row.get("objective_id")}
-            for qid, row in rows.items() if isinstance(row, dict) and row.get("objective_id")}
+    return rows if isinstance(rows, dict) else {}
+
+
+def _load_question_map(root: Path = ROOT, env=None) -> dict:
+    """question id -> {subskill_id, objective_id} for evidence attribution (DECISIONS D18, D20).
+
+    The automatic embedding map (question-map.json) failed its sign-off review (58% wrong in a
+    260-row sample; docs/learning-engine-v2/SIGNOFF.md), so it is never served by default.
+    Served rows come from two sources:
+    1. question-map-reviewed.json: the 260 reviewed rows with corrections applied. These take
+       precedence, and a null objective there means "no fit" and blocks any other label.
+    2. question-map-labelled.json: independent model labels of the rest of the bank, served only
+       at confidence >= LABEL_MIN_CONFIDENCE (99% agreement with the reviewed rows in the pilot).
+    Every other bank question is skill-level evidence only. ML_QUESTION_MAP_UNREVIEWED=1 restores
+    the raw embedding map for offline evaluation; never enable it for learners.
+    """
+    env = os.environ if env is None else env
+    folder = root / "data/taxonomy"
+    if env.get("ML_QUESTION_MAP_UNREVIEWED") == "1":
+        return {qid: {"subskill_id": row.get("subskill_id"), "objective_id": row.get("objective_id")}
+                for qid, row in _read_map_rows(folder / "question-map.json").items()
+                if isinstance(row, dict) and row.get("objective_id")}
+    reviewed = {qid: row for qid, row in _read_map_rows(folder / "question-map-reviewed.json").items() if isinstance(row, dict)}
+    served = {}
+    for qid, row in _read_map_rows(folder / "question-map-labelled.json").items():
+        if qid in reviewed or not isinstance(row, dict) or not row.get("objective_id"):
+            continue
+        try:
+            confident = float(row.get("confidence", 0)) >= LABEL_MIN_CONFIDENCE
+        except (TypeError, ValueError):
+            confident = False
+        if confident:
+            served[qid] = {"subskill_id": row.get("subskill_id"), "objective_id": row["objective_id"]}
+    for qid, row in reviewed.items():
+        if row.get("objective_id"):
+            served[qid] = {"subskill_id": row.get("subskill_id"), "objective_id": row["objective_id"]}
+    return served
 
 
 def _question_map() -> dict:

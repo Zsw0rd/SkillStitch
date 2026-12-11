@@ -1,0 +1,1 @@
+{"comment": "Key correct; L4 acceptable as a single well-known gotcha. Note the prompt itself says the script 'forgets to remove aria-hidden', echoing the key slightly.", "flags": [], "id": "gen-accessibility-21e910991d753bac", "reviewer": "claude-sonnet-subagent:LE-C7-review", "verdict": "approve"}

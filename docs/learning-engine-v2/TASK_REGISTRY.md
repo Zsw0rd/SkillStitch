@@ -49,16 +49,18 @@ tier that did or should do the work. Update this file whenever a task changes st
 | PROMPTS.md anchors, `check-drafts`, objective level gate (D19) | ✅ |
 | Pilot revisions plus wave 1 across 7 topics, with one revision round each: 240 approved | ✅ SIGNOFF.md §3 |
 | `export-serving` (240 rows) and content coverage re-exported | ✅ |
+| Round 3 on the 19 leftover items: 13 approved, giving 253 in total; serving re-exported (253) | ✅ |
+| Bank re-mapped by blind model labels; 1,590 served objectives (D20) | ✅ SIGNOFF.md §2 |
 
 ## Next (ordered)
 1. Supabase migration. The only project, `duklscnzisneioiwgfao`, appears to be
    production, so it needs explicit owner authorisation, or a separate staging
    project. Then roll out flags per RELEASE_CHECKLIST.
 2. Product sign-off on D17.
-3. Re-map the bank with a method that allows "no fit", evaluated against
-   `question-map-reviewed.json` (D18).
-4. Revise the 19 remaining `needs_review` items, then keep scaling topic by
-   topic (L4–5 first) with the PROMPTS.md loop.
+3. Use the 1,268 "no fit" bank questions to decide on taxonomy additions or
+   retirements. Label new bank questions with `merge-labels` (D20).
+4. Keep scaling generation topic by topic (L4–5 first) with the PROMPTS.md
+   loop. Six items are still in `needs_review` after round 3.
 5. Human spot-check of the `machine_reviewed_provisional` items, brand and
    events first.
 6. Id-alias migration for the 5 deferred taxonomy moves.

@@ -1,0 +1,36 @@
+{
+  "accepted": 0,
+  "batch_flags": [],
+  "batch_id": "financial-analysis-20261211090029-845d",
+  "correct_index_distribution": {
+    "2": 2
+  },
+  "difficulty_distribution": {},
+  "duplicate_stats": {},
+  "items": [
+    {
+      "id": "gen-financial-analysis-7853ee573b4bd729",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-d20199cafc21e601",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    }
+  ],
+  "needs_review": {
+    "review_revise": 2
+  },
+  "needs_review_total": 2,
+  "newly_appended": 0,
+  "rejected": {},
+  "rejected_total": 0,
+  "total_drafts": 2
+}

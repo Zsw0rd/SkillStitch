@@ -23,9 +23,9 @@
   ],
   "approved": [
    6,
-   25,
-   112,
-   86,
+   26,
+   118,
+   92,
    11
   ],
   "machine_verified": [
@@ -37,9 +37,9 @@
   ],
   "machine_reviewed_provisional": [
    6,
-   20,
-   76,
-   46,
+   21,
+   82,
+   52,
    1
   ],
   "human_reviewed": [
@@ -53,8 +53,8 @@
   "bank_eligible": 3673,
   "bank_excluded": 38,
   "bank_unmapped": 0,
-  "bank_objective_served": 237,
-  "approved_generated": 240
+  "bank_objective_served": 1589,
+  "approved_generated": 253
  },
  "empty_subskills": [],
  "topics": {
@@ -70,7 +70,7 @@
     3,
     6,
     16,
-    1,
+    2,
     0
    ],
    "machine_verified": [
@@ -84,7 +84,7 @@
     3,
     6,
     15,
-    1,
+    2,
     0
    ],
    "human_reviewed": [
@@ -342,7 +342,7 @@
       0,
       0,
       3,
-      0,
+      1,
       0
      ],
      "machine_verified": [
@@ -356,7 +356,7 @@
       0,
       0,
       3,
-      0,
+      1,
       0
      ],
      "human_reviewed": [
@@ -3042,8 +3042,8 @@
    "approved": [
     0,
     3,
-    11,
-    4,
+    14,
+    6,
     0
    ],
    "machine_verified": [
@@ -3056,8 +3056,8 @@
    "machine_reviewed_provisional": [
     0,
     1,
-    10,
-    4,
+    13,
+    6,
     0
    ],
    "human_reviewed": [
@@ -3120,7 +3120,7 @@
       0,
       0,
       0,
-      1,
+      2,
       0
      ],
      "machine_verified": [
@@ -3134,7 +3134,7 @@
       0,
       0,
       0,
-      1,
+      2,
       0
      ],
      "human_reviewed": [
@@ -3158,7 +3158,7 @@
      "approved": [
       0,
       0,
-      2,
+      4,
       1,
       0
      ],
@@ -3172,7 +3172,7 @@
      "machine_reviewed_provisional": [
       0,
       0,
-      2,
+      4,
       1,
       0
      ],
@@ -3275,7 +3275,7 @@
      "approved": [
       0,
       0,
-      1,
+      2,
       0,
       0
      ],
@@ -3289,7 +3289,7 @@
      "machine_reviewed_provisional": [
       0,
       0,
-      1,
+      2,
       0,
       0
      ],
@@ -3315,7 +3315,7 @@
       0,
       0,
       2,
-      0,
+      1,
       0
      ],
      "machine_verified": [
@@ -3329,7 +3329,7 @@
       0,
       0,
       2,
-      0,
+      1,
       0
      ],
      "human_reviewed": [
@@ -6250,7 +6250,7 @@
    "approved": [
     0,
     1,
-    15,
+    16,
     3,
     0
    ],
@@ -6264,7 +6264,7 @@
    "machine_reviewed_provisional": [
     0,
     1,
-    14,
+    15,
     1,
     0
    ],
@@ -6522,7 +6522,7 @@
      "approved": [
       0,
       1,
-      4,
+      5,
       0,
       0
      ],
@@ -6536,7 +6536,7 @@
      "machine_reviewed_provisional": [
       0,
       1,
-      4,
+      5,
       0,
       0
      ],
@@ -8441,8 +8441,8 @@
    "approved": [
     1,
     4,
+    13,
     12,
-    11,
     0
    ],
    "machine_verified": [
@@ -8455,8 +8455,8 @@
    "machine_reviewed_provisional": [
     1,
     4,
+    13,
     12,
-    11,
     0
    ],
    "human_reviewed": [
@@ -8519,7 +8519,7 @@
       0,
       0,
       1,
-      1,
+      2,
       0
      ],
      "machine_verified": [
@@ -8533,7 +8533,7 @@
       0,
       0,
       1,
-      1,
+      2,
       0
      ],
      "human_reviewed": [
@@ -8713,7 +8713,7 @@
      "approved": [
       0,
       0,
-      0,
+      1,
       4,
       0
      ],
@@ -8727,7 +8727,7 @@
      "machine_reviewed_provisional": [
       0,
       0,
-      0,
+      1,
       4,
       0
      ],
@@ -14153,7 +14153,7 @@
     2,
     6,
     9,
-    9,
+    10,
     0
    ],
    "machine_verified": [
@@ -14167,7 +14167,7 @@
     2,
     6,
     9,
-    9,
+    10,
     0
    ],
    "human_reviewed": [
@@ -14347,7 +14347,7 @@
       0,
       0,
       1,
-      2,
+      3,
       0
      ],
      "machine_verified": [
@@ -14361,7 +14361,7 @@
       0,
       0,
       1,
-      2,
+      3,
       0
      ],
      "human_reviewed": [
@@ -14464,9 +14464,9 @@
    ],
    "approved": [
     0,
-    1,
+    2,
     11,
-    6,
+    7,
     1
    ],
    "machine_verified": [
@@ -14478,9 +14478,9 @@
    ],
    "machine_reviewed_provisional": [
     0,
-    1,
+    2,
     9,
-    6,
+    7,
     1
    ],
    "human_reviewed": [
@@ -14699,7 +14699,7 @@
       0,
       0,
       0,
-      0,
+      1,
       1
      ],
      "machine_verified": [
@@ -14713,7 +14713,7 @@
       0,
       0,
       0,
-      0,
+      1,
       1
      ],
      "human_reviewed": [
@@ -14736,7 +14736,7 @@
      ],
      "approved": [
       0,
-      1,
+      2,
       3,
       0,
       0
@@ -14750,7 +14750,7 @@
      ],
      "machine_reviewed_provisional": [
       0,
-      1,
+      2,
       3,
       0,
       0
@@ -15169,7 +15169,7 @@
    "approved": [
     0,
     1,
-    12,
+    13,
     19,
     3
    ],
@@ -15183,7 +15183,7 @@
    "machine_reviewed_provisional": [
     0,
     1,
-    2,
+    3,
     4,
     0
    ],
@@ -15441,7 +15441,7 @@
      "approved": [
       0,
       0,
-      1,
+      2,
       1,
       1
      ],
@@ -15455,7 +15455,7 @@
      "machine_reviewed_provisional": [
       0,
       0,
-      1,
+      2,
       0,
       0
      ],

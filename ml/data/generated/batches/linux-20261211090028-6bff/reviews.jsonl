@@ -1,0 +1,2 @@
+{"comment": "Traced: rc=0, test false -> status 1, && skips echo, end 1. Good L3.", "flags": [], "id": "gen-linux-a95ab5f089e50cdb", "reviewer": "claude-sonnet-subagent:LE-C7-review", "verdict": "approve"}
+{"comment": "Traced: 10.0.0.1 gets 3 hits via 4040/1404/404, prints 10.0.0.1. Good L4 gotcha.", "flags": [], "id": "gen-linux-f9063a529790e774", "reviewer": "claude-sonnet-subagent:LE-C7-review", "verdict": "approve"}

@@ -68,7 +68,7 @@ export function ContentQualityView({ coverage }: { coverage: Coverage }) {
         <CardHeader><h2 className="text-lg font-semibold">Release targets</h2></CardHeader>
         <CardContent className="space-y-2 pt-3 text-sm">
           <p>Approved generated items: <strong>{approved}</strong> of the beta target of {coverage.release_targets.beta_approved_min.toLocaleString()}–{coverage.release_targets.beta_approved_max.toLocaleString()}. {coverage.release_targets.note}</p>
-          <p>Eligible bank questions (reported separately, quality exclusions removed): <strong>{totals.bank_eligible}</strong> ({totals.bank.map((n, i) => `L${i + 1} ${n}`).join(", ")}). Excluded: {totals.bank_excluded}. Mapping needs review: {totals.mapping_review_flags}. Subskill placement uses the unreviewed map as an estimate; only {totals.bank_objective_served ?? 0} bank questions carry a reviewed objective as evidence.</p>
+          <p>Eligible bank questions (reported separately, quality exclusions removed): <strong>{totals.bank_eligible}</strong> ({totals.bank.map((n, i) => `L${i + 1} ${n}`).join(", ")}). Excluded: {totals.bank_excluded}. Mapping needs review: {totals.mapping_review_flags}. Subskill placement uses the unreviewed embedding map as an estimate; {totals.bank_objective_served ?? 0} bank questions carry a served objective (reviewed, or model-labelled at confidence 0.8 or higher) as evidence.</p>
           <p className="flex flex-wrap gap-2">
             <Badge tone="good">machine_verified {sum(totals.machine_verified)}: executed or deterministically checked</Badge>
             <Badge tone="warn">machine_reviewed_provisional {sum(totals.machine_reviewed_provisional)}: model-reviewed, no execution</Badge>

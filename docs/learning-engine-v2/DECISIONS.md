@@ -153,3 +153,12 @@ then re-sample. Use the reviewed rows as the labelled evaluation set.
 `finalize` and `check-drafts` flag `difficulty_outside_objective_levels` when a
 draft's difficulty is outside its taxonomy objective's `levels`. The flag forces
 `needs_review`. Reviewers caught this by hand in the first revision round.
+
+## D20. Confident model labels are served below reviewed rows (extends D18)
+`question-map-labelled.json` holds blind model labels for every unreviewed
+bank question. The service serves a label only when its confidence is ≥ 0.8 and
+the question has no reviewed row. A reviewed `null` ("no fit") blocks any label.
+In the pilot, labels at that threshold agreed with the review 99% of the time.
+In a 50-row spot-check, 49 were correct. Lower-confidence and "no fit" questions
+stay skill-level evidence. New bank questions are labelled with the same brief
+(`merge-labels`) before they count at objective level.

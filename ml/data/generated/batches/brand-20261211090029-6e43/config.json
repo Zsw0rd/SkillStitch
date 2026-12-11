@@ -1,0 +1,16 @@
+{
+  "batch_id": "brand-20261211090029-6e43",
+  "topic": "brand",
+  "objectives": [
+    "brand.architecture.extension",
+    "brand.audience.gap",
+    "brand.guidelines.review",
+    "brand.measurement.interpret",
+    "brand.positioning.competitors",
+    "brand.positioning.credible"
+  ],
+  "n": 8,
+  "generator_label": "claude-sonnet-subagent:LE-C7-revise3",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-11T09:00:29Z"
+}

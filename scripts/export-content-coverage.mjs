@@ -16,9 +16,12 @@ const bump = (row, field, level) => { if (level >= 1 && level <= 5) row[field][l
 
 const taxonomy = read("lib/generated/taxonomy-index.json");
 const map = read("ml/data/taxonomy/question-map.json").rows;
-// Placement above uses the raw embedding map as a planning estimate only. Serving uses
-// reviewed rows only (DECISIONS D18), counted separately as bank_objective_served.
+// Placement above uses the raw embedding map as a planning estimate only. Serving uses reviewed
+// rows first (a null there blocks other labels), then model labels at confidence >= 0.8
+// (DECISIONS D18, D20; same rule as ml/service._load_question_map), counted as bank_objective_served.
 const reviewed = read("ml/data/taxonomy/question-map-reviewed.json").rows;
+const labelled = read("ml/data/taxonomy/question-map-labelled.json").rows;
+const servedObjective = (id) => (id in reviewed ? reviewed[id]?.objective_id : (labelled[id]?.confidence >= 0.8 ? labelled[id]?.objective_id : null)) || null;
 const bank = [...read("ml/data/questions.json"), ...read("ml/data/careers/questions.json"), ...read("ml/data/lessons/questions.json")];
 const excluded = new Set([...read("ml/data/question-quality.json").excluded.map((row) => row.id), ...read("ml/data/lessons/question-exclusions.json").map((row) => row.id)]);
 const approved = readFileSync(root + "ml/data/generated/approved.jsonl", "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line));
@@ -43,7 +46,7 @@ let bankEligible = 0, bankExcluded = 0, bankUnmapped = 0, bankObjectiveServed = 
 const totals = blank();
 for (const question of bank) {
   if (excluded.has(question.id)) { bankExcluded += 1; continue; }
-  if (reviewed[question.id]?.objective_id) bankObjectiveServed += 1;
+  if (servedObjective(question.id)) bankObjectiveServed += 1;
   const mapped = map[question.id];
   const level = Math.round(Number(question.difficulty));
   const placed = mapped && place(mapped.subskill_id, (row) => { bump(row, "bank", level); if (mapped.review) row.mapping_review_flags += 1; });
