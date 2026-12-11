@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "electronics",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "All About Circuits Textbook",
@@ -219,7 +219,7 @@
       "description": "Resistors, capacitors, diodes, tolerance ranges and measured values.",
       "levels": [
         1,
-        4
+        3
       ],
       "prerequisites": [
         "electronics.quantities-ohm"

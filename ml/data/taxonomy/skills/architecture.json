@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "architecture",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Software Architecture Guide (Martin Fowler)",
@@ -117,7 +117,7 @@
       "name": "Cohesion and coupling",
       "description": "Design quality of modules.",
       "levels": [
-        1,
+        2,
         5
       ],
       "prerequisites": [
@@ -244,7 +244,7 @@
           "cognitive": "understand",
           "levels": [
             3,
-            5
+            4
           ],
           "assessable_by": [
             "mcq",

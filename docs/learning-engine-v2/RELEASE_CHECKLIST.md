@@ -13,10 +13,13 @@ and database calls match the pre-V2 code (asserted in tests).
       run `scripts/check-production.mjs`-style verification on staging.
 - [ ] Rebuild the ML artifacts only if serving generated items:
       `python -m ml.content_pipeline export-serving` (the output is committed).
-- [ ] Human spot-check of the 48 approved generated items (they are machine
-      verified, not human reviewed).
-- [ ] Spot-check the taxonomy (`status: machine_drafted`) and the 1,600
-      low-margin question mappings (`review: true` in `question-map.json`).
+- [x] Agent review of generated items (independent reviewer + blind solver per
+      batch; SIGNOFF.md §3). Human spot-check still recommended for scenario
+      topics (`machine_reviewed_provisional`).
+- [x] Taxonomy signed off as `machine_reviewed` after fixes (SIGNOFF.md §1).
+- [ ] Question-to-objective map: **not signed off** (58% wrong in a 260-row
+      sample). Only reviewed rows are served (D18). Re-map and re-sample before
+      widening (SIGNOFF.md §2).
 - [ ] Product sign-off on D17 (the adaptive result is a V2 estimate, not a
       percent-correct score).
 

@@ -1,0 +1,20 @@
+{
+  "batch_id": "security-20261210125850-1523",
+  "topic": "security",
+  "objectives": [
+    "security.authz-least-privilege.broken-access",
+    "security.authz-least-privilege.rbac",
+    "security.cia-fundamentals.defence-depth",
+    "security.cia-fundamentals.threat-risk",
+    "security.crypto-basics.key-management",
+    "security.injection-input.code-review",
+    "security.injection-input.context-encoding",
+    "security.ops-response.incident-plan",
+    "security.sessions-web.cookie-flags",
+    "security.sessions-web.stolen-session"
+  ],
+  "n": 17,
+  "generator_label": "claude-sonnet-subagent:LE-C7-revise2",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T12:58:50Z"
+}

@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "events",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "HSE: Event safety guidance",
@@ -168,7 +168,7 @@
       "description": "Manage risk before, during and after.",
       "levels": [
         2,
-        5
+        4
       ],
       "prerequisites": [
         "events.venue-capacity"
@@ -203,8 +203,8 @@
           "statement": "Turn a risk such as bad weather into a contingency with a trigger and decision owner.",
           "cognitive": "evaluate",
           "levels": [
-            4,
-            5
+            3,
+            4
           ],
           "assessable_by": [
             "scenario"

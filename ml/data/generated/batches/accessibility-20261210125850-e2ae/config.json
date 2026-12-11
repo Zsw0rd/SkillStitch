@@ -1,0 +1,21 @@
+{
+  "batch_id": "accessibility-20261210125850-e2ae",
+  "topic": "accessibility",
+  "objectives": [
+    "accessibility.aria-names.aria-states",
+    "accessibility.aria-names.first-rule-aria",
+    "accessibility.forms-errors.error-messages",
+    "accessibility.foundations.conformance",
+    "accessibility.foundations.user-needs",
+    "accessibility.keyboard-focus.modal-focus",
+    "accessibility.testing-process.record-issue",
+    "accessibility.testing-process.shift-left",
+    "accessibility.testing-process.test-plan",
+    "accessibility.visual-design.contrast",
+    "accessibility.visual-design.resize-reflow"
+  ],
+  "n": 21,
+  "generator_label": "claude-sonnet-subagent:LE-C7-revise2",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T12:58:50Z"
+}

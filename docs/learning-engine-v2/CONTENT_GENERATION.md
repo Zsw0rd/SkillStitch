@@ -63,7 +63,25 @@ and blind solve (~90k). That makes roughly 10k tokens per approved item, so
 10k items cost on the order of 100M tokens. Use haiku generators for L1–2 items
 and benchmark them before committing to scale.
 
+## Prompts, gates and revision rounds (2026-12-10/11)
+- `ml/data/generated/PROMPTS.md` holds the difficulty anchors (L1–L5 with pilot
+  examples), the item rules, and the briefs for generator, reviser, blind
+  solver and reviewer. If the trick fits in one short phrase, the item is L4 at
+  most.
+- `python -m ml.content_pipeline check-drafts <file> [--topic]` runs the
+  schema, quality, deterministic and level gates on a drafts file without
+  touching any batch. Generators and revisers run it until it exits 0.
+- `finalize` and `check-drafts` flag `difficulty_outside_objective_levels`
+  (D19).
+- Revisions follow the versioning rules in DATA_CONTRACTS.md. If prompt and
+  options are unchanged, the id is kept at version + 1. Otherwise the item gets
+  a new id with the same `family_id` at version 1. Each revision round is its
+  own batch (`LE-C7-revise2`).
+- Results by topic are in SIGNOFF.md §3.
+
 ## Serving status
-Approved items live in `ml/data/generated/approved.jsonl` and are **not served
-yet**. Serving needs embedding vectors for each item and loading behind
-`ML_GENERATED_QUESTIONS=1` (task LE-C9).
+`python -m ml.content_pipeline export-serving` writes `serving.json` and
+`serving-vectors.npz` from approved, eligible items. `ml/generated_serving.py`
+checks a content hash and appends them to the bank only when
+`ML_GENERATED_QUESTIONS=1` (D12). The flag is off by default. Re-export after
+every finalize round you intend to serve.

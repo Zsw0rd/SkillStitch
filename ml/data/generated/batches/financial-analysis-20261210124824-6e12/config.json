@@ -1,0 +1,28 @@
+{
+  "batch_id": "financial-analysis-20261210124824-6e12",
+  "topic": "financial-analysis",
+  "objectives": [
+    "financial-analysis.statements.read",
+    "financial-analysis.statements.common-size",
+    "financial-analysis.margins.margins",
+    "financial-analysis.margins.returns",
+    "financial-analysis.margins.drivers",
+    "financial-analysis.liquidity.ratios",
+    "financial-analysis.liquidity.cycle",
+    "financial-analysis.liquidity.interpret",
+    "financial-analysis.leverage.ratios",
+    "financial-analysis.leverage.risk",
+    "financial-analysis.cash-flow.reconcile",
+    "financial-analysis.cash-flow.free",
+    "financial-analysis.variance.calc",
+    "financial-analysis.variance.explain",
+    "financial-analysis.budgets.build",
+    "financial-analysis.budgets.scenarios",
+    "financial-analysis.recommendation.benchmark",
+    "financial-analysis.recommendation.recommend"
+  ],
+  "n": 30,
+  "generator_label": "claude-sonnet-subagent:LE-C7-gen",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T12:48:24Z"
+}

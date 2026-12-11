@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "accounting",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "OpenStax: Principles of Accounting, Volume 1",
@@ -144,7 +144,7 @@
       "description": "Capitalise and depreciate assets.",
       "levels": [
         3,
-        5
+        4
       ],
       "prerequisites": [
         "accounting.double-entry"
@@ -168,7 +168,7 @@
           "cognitive": "apply",
           "levels": [
             3,
-            5
+            4
           ],
           "assessable_by": [
             "numerical"
@@ -178,11 +178,11 @@
     },
     {
       "id": "accounting.inventory",
-      "name": "Receivables, Payables and Inventory",
+      "name": "Receivables and Inventory",
       "description": "Everyday working capital accounting.",
       "levels": [
-        2,
-        5
+        3,
+        4
       ],
       "prerequisites": [
         "accounting.double-entry"
@@ -206,7 +206,7 @@
           "cognitive": "apply",
           "levels": [
             3,
-            5
+            4
           ],
           "assessable_by": [
             "numerical"
@@ -257,7 +257,7 @@
       "name": "Financial Statements",
       "description": "Prepare and read the main statements.",
       "levels": [
-        2,
+        3,
         5
       ],
       "prerequisites": [

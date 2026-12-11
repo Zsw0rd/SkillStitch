@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "algorithms",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Algorithms, 4th Edition (Sedgewick and Wayne)",
@@ -225,7 +225,7 @@
       "name": "Sorting",
       "description": "Comparison sorts and their properties.",
       "levels": [
-        1,
+        2,
         5
       ],
       "prerequisites": [
@@ -238,7 +238,7 @@
           "statement": "Trace bubble, insertion, selection, merge and quick sort to show the array after given steps.",
           "cognitive": "apply",
           "levels": [
-            1,
+            2,
             3
           ],
           "assessable_by": [
@@ -444,7 +444,7 @@
         {
           "id": "algorithms.recursion-dp.dp-formulation",
           "statement": "Define the state and recurrence for a dynamic programming problem such as Fibonacci, knapsack or coin change.",
-          "cognitive": "create",
+          "cognitive": "understand",
           "levels": [
             4,
             5

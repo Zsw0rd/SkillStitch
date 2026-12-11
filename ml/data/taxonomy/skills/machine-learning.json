@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "machine-learning",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "scikit-learn User Guide",
@@ -200,7 +200,7 @@
       "name": "Model evaluation and generalisation",
       "description": "Metrics, cross-validation, overfitting, bias-variance and threshold selection.",
       "levels": [
-        1,
+        2,
         5
       ],
       "prerequisites": [
@@ -212,7 +212,7 @@
           "statement": "Calculate accuracy, precision, recall and F1 from a confusion matrix.",
           "cognitive": "apply",
           "levels": [
-            1,
+            2,
             3
           ],
           "assessable_by": [
@@ -276,7 +276,7 @@
       "name": "Unsupervised learning",
       "description": "Clustering and dimensionality reduction, including k-means and PCA.",
       "levels": [
-        1,
+        2,
         4
       ],
       "prerequisites": [

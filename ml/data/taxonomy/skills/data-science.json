@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "data-science",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Think Stats (Allen Downey)",
@@ -70,7 +70,7 @@
       "name": "Data collection and sampling",
       "description": "Sources, surveys, sampling methods and biases in how data is gathered.",
       "levels": [
-        1,
+        2,
         4
       ],
       "prerequisites": [
@@ -436,7 +436,7 @@
         },
         {
           "id": "data-science.communication-ethics.project-tradeoffs",
-          "statement": "Evaluate whether a projected workflow improvement is supported by measured outcomes such as rework.",
+          "statement": "Evaluate whether a claimed improvement is supported by measured outcomes rather than projections.",
           "cognitive": "evaluate",
           "levels": [
             4,

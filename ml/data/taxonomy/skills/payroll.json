@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "payroll",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "American Payroll Association",
@@ -180,7 +180,7 @@
       "name": "Reconciliation and Review",
       "description": "Verify payroll output before and after payment.",
       "levels": [
-        2,
+        3,
         5
       ],
       "prerequisites": [

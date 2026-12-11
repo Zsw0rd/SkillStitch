@@ -1,0 +1,33 @@
+{
+  "batch_id": "seo-20261210124824-3e0c",
+  "topic": "seo",
+  "objectives": [
+    "seo.crawl-index.basics",
+    "seo.crawl-index.robots",
+    "seo.crawl-index.diagnose",
+    "seo.intent.intent",
+    "seo.intent.research",
+    "seo.intent.mapping",
+    "seo.on-page.title",
+    "seo.on-page.headings",
+    "seo.on-page.quality",
+    "seo.site-structure.urls",
+    "seo.site-structure.internal",
+    "seo.site-structure.canonical",
+    "seo.structured-data.purpose",
+    "seo.structured-data.choose",
+    "seo.structured-data.validate",
+    "seo.technical.cwv",
+    "seo.technical.mobile",
+    "seo.technical.priority",
+    "seo.links-authority.value",
+    "seo.links-authority.risk",
+    "seo.measurement.metrics",
+    "seo.measurement.opportunity",
+    "seo.measurement.report"
+  ],
+  "n": 30,
+  "generator_label": "claude-sonnet-subagent:LE-C7-gen",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T12:48:24Z"
+}

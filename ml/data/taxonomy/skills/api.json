@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "api",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "MDN: HTTP",
@@ -382,7 +382,7 @@
           "cognitive": "understand",
           "levels": [
             3,
-            5
+            4
           ],
           "assessable_by": [
             "mcq",

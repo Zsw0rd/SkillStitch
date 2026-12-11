@@ -1,0 +1,16 @@
+{"answer_index": 0, "confidence": 0.9, "id": "gen-sql-b771bb0a59b4e818", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 2, "confidence": 0.97, "id": "gen-sql-ac6258a6a97e2f81", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 1, "confidence": 0.95, "id": "gen-sql-7beefaeeeff036e4", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 0, "confidence": 0.97, "id": "gen-sql-2c7e8312d811c38f", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 2, "confidence": 0.97, "id": "gen-sql-9ac4d9247a056743", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 1, "confidence": 0.97, "id": "gen-sql-f492651adfc189d1", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 3, "confidence": 0.97, "id": "gen-sql-d925386757c12df6", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 1, "confidence": 0.97, "id": "gen-sql-93ee264b879fe7c4", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 3, "confidence": 0.97, "id": "gen-sql-d10082b9fb997844", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 3, "confidence": 0.95, "id": "gen-sql-9bebd521fc83bb6f", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 0, "confidence": 0.97, "id": "gen-sql-fdf11f1edf7a0a16", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 1, "confidence": 0.95, "id": "gen-sql-6e5a7310f99f05d9", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 0, "confidence": 0.97, "id": "gen-sql-27d6511cb2666faa", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 2, "confidence": 0.9, "id": "gen-sql-c365bbe6e19ebfad", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 3, "confidence": 0.95, "id": "gen-sql-2b1bfa359cdb2eef", "solver": "claude-haiku-subagent:LE-C7-blind"}
+{"answer_index": 1, "confidence": 0.95, "id": "gen-sql-7f4812662354f045", "solver": "claude-haiku-subagent:LE-C7-blind"}

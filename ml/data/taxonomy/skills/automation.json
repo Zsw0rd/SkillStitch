@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "automation",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "IEC 61131-3 programming languages for PLCs",
@@ -104,7 +104,7 @@
         },
         {
           "id": "automation.plc-scan.scan-time",
-          "statement": "Choose the timing metric to check as logic complexity and communications load grow.",
+          "statement": "Identify scan time as the metric to monitor as logic and communications load grow, and explain why it affects response.",
           "cognitive": "apply",
           "levels": [
             2,

@@ -1,0 +1,21 @@
+{
+  "batch_id": "brand-20261210125850-ccea",
+  "topic": "brand",
+  "objectives": [
+    "brand.architecture.extension",
+    "brand.architecture.models",
+    "brand.audience.gap",
+    "brand.guidelines.review",
+    "brand.identity.accessibility",
+    "brand.measurement.interpret",
+    "brand.measurement.metrics",
+    "brand.positioning.competitors",
+    "brand.positioning.credible",
+    "brand.positioning.statement",
+    "brand.promise.proof"
+  ],
+  "n": 22,
+  "generator_label": "claude-sonnet-subagent:LE-C7-revise2",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T12:58:50Z"
+}

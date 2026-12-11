@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "data-engineering",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Apache Airflow documentation",
@@ -71,7 +71,7 @@
       "name": "Data modelling and grain",
       "description": "Defining table grain, keys, schemas and partitioning for analytical storage.",
       "levels": [
-        1,
+        2,
         4
       ],
       "prerequisites": [

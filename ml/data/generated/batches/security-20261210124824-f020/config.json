@@ -1,0 +1,33 @@
+{
+  "batch_id": "security-20261210124824-f020",
+  "topic": "security",
+  "objectives": [
+    "security.cia-fundamentals.cia",
+    "security.cia-fundamentals.threat-risk",
+    "security.cia-fundamentals.defence-depth",
+    "security.authn.factors",
+    "security.authn.password-storage",
+    "security.authn.brute-force",
+    "security.authn.authn-vs-authz",
+    "security.authz-least-privilege.least-privilege",
+    "security.authz-least-privilege.broken-access",
+    "security.authz-least-privilege.rbac",
+    "security.injection-input.parameterised",
+    "security.injection-input.context-encoding",
+    "security.injection-input.code-review",
+    "security.sessions-web.session-lifecycle",
+    "security.sessions-web.cookie-flags",
+    "security.sessions-web.stolen-session",
+    "security.crypto-basics.primitives",
+    "security.crypto-basics.tls",
+    "security.crypto-basics.key-management",
+    "security.ops-response.secure-logging",
+    "security.ops-response.patching",
+    "security.ops-response.backup-restore",
+    "security.ops-response.incident-plan"
+  ],
+  "n": 30,
+  "generator_label": "claude-sonnet-subagent:LE-C7-gen",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T12:48:24Z"
+}

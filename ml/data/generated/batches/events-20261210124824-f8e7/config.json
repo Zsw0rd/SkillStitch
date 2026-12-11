@@ -1,0 +1,26 @@
+{
+  "batch_id": "events-20261210124824-f8e7",
+  "topic": "events",
+  "objectives": [
+    "events.objectives-planning.objectives",
+    "events.objectives-planning.proportion",
+    "events.venue-capacity.capacity",
+    "events.venue-capacity.layout",
+    "events.run-sheet.run-sheet",
+    "events.run-sheet.overrun",
+    "events.suppliers-budget.supplier-brief",
+    "events.suppliers-budget.commitments",
+    "events.safety-risk.phases",
+    "events.safety-risk.site-induction",
+    "events.safety-risk.contingency",
+    "events.safety-risk.emergency-plan",
+    "events.attendees-data.access-needs",
+    "events.attendees-data.registration-data",
+    "events.debrief.comms-plan",
+    "events.debrief.debrief"
+  ],
+  "n": 30,
+  "generator_label": "claude-sonnet-subagent:LE-C7-gen",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T12:48:24Z"
+}

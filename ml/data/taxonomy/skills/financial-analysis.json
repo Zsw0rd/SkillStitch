@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "financial-analysis",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "OpenStax: Principles of Accounting, Volume 2",
@@ -194,7 +194,7 @@
       "name": "Cash Flow Analysis",
       "description": "Link profit to cash.",
       "levels": [
-        2,
+        3,
         5
       ],
       "prerequisites": [
@@ -272,7 +272,7 @@
       "name": "Budgeting and Forecasting",
       "description": "Build and test plans.",
       "levels": [
-        2,
+        3,
         5
       ],
       "prerequisites": [

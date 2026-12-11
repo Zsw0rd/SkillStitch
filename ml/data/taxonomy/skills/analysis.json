@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "analysis",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "IIBA Business Analysis Body of Knowledge (BABOK)",
@@ -333,7 +333,7 @@
         {
           "id": "analysis.delivery-followthrough.acceptance",
           "statement": "Define acceptance criteria and owners that make a selected solution's follow-through concrete.",
-          "cognitive": "create",
+          "cognitive": "understand",
           "levels": [
             3,
             4

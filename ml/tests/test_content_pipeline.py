@@ -135,3 +135,24 @@ def test_missing_taxonomy_never_approved(root):
     bid, _ = run_batch(root)
     res = batches.finalize(bid, {}, bank=[])
     assert res["accepted"] == 0 and res["needs_review"].get("taxonomy_missing") == 1
+
+
+def test_check_drafts_reports_gate_failures_without_touching_batches(root):
+    good = make()
+    wrong_key = make(prompt="What does this other snippet print when it runs?", correct_index=1)
+    off_taxonomy = make(prompt="What does this third snippet print when it runs?", objective_id="python.basics.nope")
+    res = batches.check_drafts(jsonl(root / "d.jsonl", [good, wrong_key, off_taxonomy]), taxonomy_index=TAX)
+    assert res["rows"] == 3 and res["ok"] == 1
+    by_line = {p["line"]: p["issues"] for p in res["problems"]}
+    assert any(i.startswith("deterministic_failed:python") for i in by_line[2])
+    assert any("not under subskill" in i for i in by_line[3])
+    assert not (root / "batches").exists()
+
+
+def test_difficulty_outside_objective_levels_needs_review(root):
+    levels = {"python.basics.sums": (1, 2)}
+    assert schema.level_flags(make(difficulty=2), levels) == []
+    assert schema.level_flags(make(difficulty=4), levels) == ["difficulty_outside_objective_levels"]
+    bid, iid = run_batch(root, item=make(difficulty=4))
+    res = batches.finalize(bid, TAX, bank=[], levels=levels)
+    assert res["needs_review_total"] == 1 and res["accepted"] == 0

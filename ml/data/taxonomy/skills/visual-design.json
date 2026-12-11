@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "visual-design",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Material Design 3 Foundations",
@@ -178,7 +178,7 @@
       "name": "Colour and contrast",
       "description": "Use colour with purpose and sufficient contrast.",
       "levels": [
-        1,
+        2,
         5
       ],
       "prerequisites": [],

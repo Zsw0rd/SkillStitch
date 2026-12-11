@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "sql",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "PostgreSQL Documentation: SQL Language",
@@ -377,7 +377,7 @@
       "description": "INSERT, UPDATE, DELETE, constraints and transactions.",
       "levels": [
         2,
-        5
+        4
       ],
       "prerequisites": [
         "sql.relational-basics",
@@ -416,7 +416,7 @@
           "cognitive": "understand",
           "levels": [
             3,
-            5
+            4
           ],
           "assessable_by": [
             "mcq",
@@ -470,7 +470,7 @@
           "cognitive": "understand",
           "levels": [
             3,
-            5
+            4
           ],
           "assessable_by": [
             "mcq",

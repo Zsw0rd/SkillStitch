@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "python",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Python Tutorial",
@@ -148,7 +148,7 @@
       "description": "Defining and calling functions, arguments, scope and return values.",
       "levels": [
         1,
-        5
+        4
       ],
       "prerequisites": [
         "python.fundamentals",
@@ -200,7 +200,7 @@
           "cognitive": "apply",
           "levels": [
             3,
-            5
+            4
           ],
           "assessable_by": [
             "code_output"
@@ -211,8 +211,8 @@
           "statement": "Trace a recursive function and identify its base case and recursive case.",
           "cognitive": "analyze",
           "levels": [
-            3,
-            5
+            2,
+            4
           ],
           "assessable_by": [
             "code_output",
@@ -304,7 +304,7 @@
       "description": "String methods, slicing, formatting and basic text processing.",
       "levels": [
         1,
-        4
+        3
       ],
       "prerequisites": [
         "python.fundamentals"

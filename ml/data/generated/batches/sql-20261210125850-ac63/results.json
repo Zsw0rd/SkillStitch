@@ -1,0 +1,37 @@
+{
+  "accepted": 1,
+  "batch_flags": [],
+  "batch_id": "sql-20261210125850-ac63",
+  "correct_index_distribution": {
+    "0": 1,
+    "2": 1
+  },
+  "difficulty_distribution": {
+    "3": 1
+  },
+  "duplicate_stats": {},
+  "items": [
+    {
+      "id": "gen-sql-ca9d8c0b498506be",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-sql-737becb4860bfc2a",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    }
+  ],
+  "needs_review": {
+    "review_revise": 1
+  },
+  "needs_review_total": 1,
+  "newly_appended": 1,
+  "rejected": {},
+  "rejected_total": 0,
+  "total_drafts": 2
+}

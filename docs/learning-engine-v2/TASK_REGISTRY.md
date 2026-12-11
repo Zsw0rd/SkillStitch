@@ -41,11 +41,27 @@ tier that did or should do the work. Update this file whenever a task changes st
 | Roadmap links to adaptive checks (atlas dock and list view) when `adaptiveEnabled()` and not demo | ✅ |
 | Daily slots use V2 profile lanes when `LEARNING_V2_SELECTION=1` and `LEARNING_V2_MASTERY=on`; legacy lanes otherwise | ✅ |
 
+## Agent sign-off pass (2026-12-10/11)
+| Task | Status |
+|---|---|
+| Taxonomy review and id-stable fixes, marked `machine_reviewed` | ✅ SIGNOFF.md §1 |
+| Question-map review (260 rows): not signed off; service serves reviewed rows only (D18) | ✅ SIGNOFF.md §2 |
+| PROMPTS.md anchors, `check-drafts`, objective level gate (D19) | ✅ |
+| Pilot revisions plus wave 1 across 7 topics, with one revision round each: 240 approved | ✅ SIGNOFF.md §3 |
+| `export-serving` (240 rows) and content coverage re-exported | ✅ |
+
 ## Next (ordered)
-1. Staging migration on Supabase (needs owner authorisation), then flag rollout per RELEASE_CHECKLIST.
-2. Revise the 29 `needs_review` pilot items (difficulty relabel, scenario distractors) as new versions.
-3. Add difficulty calibration anchors to the generator prompt, then scale generation topic by topic.
-   Start with L4–5 everywhere and the 8 empty subskills (CONTENT_GENERATION.md).
-4. Human review: taxonomy (machine_drafted), the 1,600 low-margin mappings, a sample of generated items.
-5. Shadow-mode comparison (LE-C8) once exposure data exists.
-6. Playwright `npm run test:ux` with V2 flags on, including the new roadmap link and report-after-resume.
+1. Supabase migration. The only project, `duklscnzisneioiwgfao`, appears to be
+   production, so it needs explicit owner authorisation, or a separate staging
+   project. Then roll out flags per RELEASE_CHECKLIST.
+2. Product sign-off on D17.
+3. Re-map the bank with a method that allows "no fit", evaluated against
+   `question-map-reviewed.json` (D18).
+4. Revise the 19 remaining `needs_review` items, then keep scaling topic by
+   topic (L4–5 first) with the PROMPTS.md loop.
+5. Human spot-check of the `machine_reviewed_provisional` items, brand and
+   events first.
+6. Id-alias migration for the 5 deferred taxonomy moves.
+7. Shadow-mode comparison (LE-C8) once exposure data exists. Calibrate
+   generated difficulty against it.
+8. Playwright `npm run test:ux` with the V2 flags on.

@@ -1,0 +1,28 @@
+{
+  "batch_id": "brand-20261210124824-e1aa",
+  "topic": "brand",
+  "objectives": [
+    "brand.fundamentals.concept",
+    "brand.fundamentals.equity",
+    "brand.audience.perception",
+    "brand.audience.gap",
+    "brand.positioning.statement",
+    "brand.positioning.competitors",
+    "brand.positioning.credible",
+    "brand.promise.promise",
+    "brand.promise.proof",
+    "brand.identity.voice",
+    "brand.identity.visual",
+    "brand.identity.accessibility",
+    "brand.guidelines.guidelines",
+    "brand.guidelines.review",
+    "brand.architecture.models",
+    "brand.architecture.extension",
+    "brand.measurement.metrics",
+    "brand.measurement.interpret"
+  ],
+  "n": 30,
+  "generator_label": "claude-sonnet-subagent:LE-C7-gen",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T12:48:24Z"
+}

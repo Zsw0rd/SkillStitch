@@ -1,0 +1,116 @@
+{
+  "accepted": 11,
+  "batch_flags": [],
+  "batch_id": "seo-20261210125952-7d05",
+  "correct_index_distribution": {
+    "0": 4,
+    "1": 3,
+    "2": 3,
+    "3": 4
+  },
+  "difficulty_distribution": {
+    "3": 9,
+    "4": 2
+  },
+  "duplicate_stats": {},
+  "items": [
+    {
+      "id": "gen-seo-a68ad9c47ecf5372",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-seo-23086e7ff246d440",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-d539805df9d5d1e8",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-5aca7368cac8d455",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-seo-6f791b550b04e679",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-732351e2386f348b",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-754aacf87bde41f0",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-96bad5ef8b7410f5",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-9875c41e06da9bef",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-a9f66377ed77f48c",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-seo-7de8af12a2b1e0b8",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-3afa753afaacd5af",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-ffcb352f9dc85522",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-seo-f0fe0eab7675c524",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    }
+  ],
+  "needs_review": {
+    "review_revise": 3
+  },
+  "needs_review_total": 3,
+  "newly_appended": 11,
+  "rejected": {},
+  "rejected_total": 0,
+  "total_drafts": 14
+}

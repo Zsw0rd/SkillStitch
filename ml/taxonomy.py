@@ -21,7 +21,9 @@ VERSION = "2026.12-taxonomy-1"
 SLUG = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 COGNITIVE = {"remember", "understand", "apply", "analyze", "evaluate", "create"}
 ASSESSABLE = {"mcq", "code_output", "debugging", "numerical", "scenario", "practical"}
-STATUS = {"machine_drafted", "human_reviewed"}
+# machine_reviewed: drafted by a model, then reviewed and signed off for beta by an independent
+# agent pass (docs/learning-engine-v2/SIGNOFF.md). Not a substitute for human_reviewed.
+STATUS = {"machine_drafted", "machine_reviewed", "human_reviewed"}
 
 
 def catalogue_topics() -> set[str]:

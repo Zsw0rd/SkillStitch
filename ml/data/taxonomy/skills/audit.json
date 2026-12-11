@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "audit",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "IAASB: International Standards on Auditing",
@@ -54,7 +54,7 @@
       "name": "Independence and Professional Skepticism",
       "description": "Ethical foundations.",
       "levels": [
-        1,
+        2,
         4
       ],
       "prerequisites": [

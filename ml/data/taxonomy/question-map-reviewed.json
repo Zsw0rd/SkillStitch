@@ -1,0 +1,2197 @@
+{
+ "version": "2026.12-question-map-reviewed-1",
+ "method": "independent agent review of a stratified sample (220 low-margin + 40 control rows); corrections applied; objective_id null = no fitting objective",
+ "reviewed_at": "2026-12-10",
+ "rows": {
+  "3e5c8d9dc8ec04a6ffe04be3": {
+   "verdict": "wrong",
+   "objective_id": "data-science.communication-ethics.ethics",
+   "subskill_id": "data-science.communication-ethics",
+   "was_objective_id": "data-science.data-collection.collection-bias",
+   "notes": [
+    "bad_question",
+    "trivia with a weak \"neither of these\" option; bias in published audits matches ethics"
+   ]
+  },
+  "54dc7c2d1924c49479c4d0a8": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "python.modules-files.stdlib",
+   "notes": [
+    "bad_question",
+    "opinion statement, not assessable skill; no fit"
+   ]
+  },
+  "615440d6bb7d310dbcdf300c": {
+   "verdict": "correct",
+   "objective_id": "machine-learning.deep-architectures.sequence-text",
+   "subskill_id": "machine-learning.deep-architectures",
+   "notes": [
+    "NER acronym recall; best available",
+    "level_mismatch"
+   ]
+  },
+  "6d08fe5ac923e58f097147cb": {
+   "verdict": "wrong",
+   "objective_id": "web.html.document-structure",
+   "subskill_id": "web.html",
+   "was_objective_id": "web.browser-security-performance.rendering",
+   "notes": [
+    "bad_question",
+    "T/F premise ambiguous (SPA vs multi-page); rendering unrelated"
+   ]
+  },
+  "8317dcff3cbd4b03d8020c96": {
+   "verdict": "correct",
+   "objective_id": "machine-learning.deep-architectures.transfer-learning",
+   "subskill_id": "machine-learning.deep-architectures",
+   "notes": [
+    "stem is a statement with true/false; answer is false; weak but answerable",
+    "level_mismatch"
+   ]
+  },
+  "b3566f7a99322306716833db": {
+   "verdict": "correct",
+   "objective_id": "machine-learning.neural-networks.framework-code",
+   "subskill_id": "machine-learning.neural-networks",
+   "notes": []
+  },
+  "b8a3fa66e28768db944ce585": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "python.data-structures.list-ops",
+   "notes": [
+    "feature selection is ML; nothing in python taxonomy fits (bad topic placement)"
+   ]
+  },
+  "career-012492b7ffc41b8740ff": {
+   "verdict": "wrong",
+   "objective_id": "product.hypotheses-experiments.mvp",
+   "subskill_id": "product.hypotheses-experiments",
+   "was_objective_id": "product.vision-strategy.vision",
+   "notes": [
+    "proportionate evidence and reversible tests; vision unrelated"
+   ]
+  },
+  "career-021e4703751992180e48": {
+   "verdict": "wrong",
+   "objective_id": "events.venue-capacity.capacity",
+   "subskill_id": "events.venue-capacity",
+   "was_objective_id": "events.attendees-data.registration-data",
+   "notes": [
+    "attendance limit arithmetic, not registration data minimisation"
+   ]
+  },
+  "career-022bd52b51a29da6aa76": {
+   "verdict": "wrong",
+   "objective_id": "communication.collaboration.disagreement",
+   "subskill_id": "communication.collaboration",
+   "was_objective_id": "communication.listening.paraphrase",
+   "notes": [
+    "competing interpretations of a requirement"
+   ]
+  },
+  "career-0255bc8a3e8ce8b32def": {
+   "verdict": "wrong",
+   "objective_id": "linux.scripting.variables-conditions",
+   "subskill_id": "linux.scripting",
+   "was_objective_id": "linux.shell-basics.help-docs",
+   "notes": [
+    "cron-vs-interactive PATH/env difference; help-docs unrelated"
+   ]
+  },
+  "career-04550cbd7abf43be2cf5": {
+   "verdict": "acceptable",
+   "objective_id": "payroll.pay-basics.terms",
+   "subskill_id": "payroll.pay-basics",
+   "was_objective_id": "payroll.pay-basics.calc",
+   "notes": [
+    "net vs gross definition"
+   ]
+  },
+  "career-04590198d45ffb7461d3": {
+   "verdict": "wrong",
+   "objective_id": "sales.solution.benefits",
+   "subskill_id": "sales.solution",
+   "was_objective_id": "sales.research.research",
+   "notes": [
+    "demonstration connects capability to need; research unrelated"
+   ]
+  },
+  "career-0bffe306a86d4d0066fa": {
+   "verdict": "wrong",
+   "objective_id": "api.status-codes.code-choice",
+   "subskill_id": "api.status-codes",
+   "was_objective_id": "api.http-basics.message-anatomy",
+   "notes": [
+    "redirect status code choice, not message anatomy"
+   ]
+  },
+  "career-0c12127343893c51723e": {
+   "verdict": "correct",
+   "objective_id": "payroll.pay-basics.terms",
+   "subskill_id": "payroll.pay-basics",
+   "notes": [
+    "accounting-definition question; terms is closest available"
+   ]
+  },
+  "career-0c2e752cb796a41036f4": {
+   "verdict": "correct",
+   "objective_id": "marketing.experiments.interpret",
+   "subskill_id": "marketing.experiments",
+   "notes": [
+    "level_mismatch"
+   ]
+  },
+  "career-0ce3b8df0680a11029bd": {
+   "verdict": "wrong",
+   "objective_id": "quality.pdca-corrective.effectiveness",
+   "subskill_id": "quality.pdca-corrective",
+   "was_objective_id": "quality.inspection-sampling.measurement-system",
+   "notes": [
+    "small trial to test an improvement; not measurement systems"
+   ]
+  },
+  "career-0dffc10e2faf2ffa2816": {
+   "verdict": "correct",
+   "objective_id": "electronics.dividers-kirchhoff.kcl-kvl",
+   "subskill_id": "electronics.dividers-kirchhoff",
+   "notes": [
+    "open circuit: best available (KCL no current)"
+   ]
+  },
+  "career-115396d56088b9916629": {
+   "verdict": "wrong",
+   "objective_id": "testing.test-reliability.determinism",
+   "subskill_id": "testing.test-reliability",
+   "was_objective_id": "testing.unit-testing.assertions",
+   "notes": [
+    "isolated test environment; weak fit"
+   ]
+  },
+  "career-129c5fb5ea791c2e900f": {
+   "verdict": "correct",
+   "objective_id": "cloud.availability-resilience.redundancy-design",
+   "subskill_id": "cloud.availability-resilience",
+   "notes": []
+  },
+  "career-1584ade210df21600444": {
+   "verdict": "wrong",
+   "objective_id": "security.authz-least-privilege.broken-access",
+   "subskill_id": "security.authz-least-privilege",
+   "was_objective_id": "security.sessions-web.session-lifecycle",
+   "notes": [
+    "object-level authorization (IDOR), not session lifecycle"
+   ]
+  },
+  "career-164052edd9f176b70d0d": {
+   "verdict": "correct",
+   "objective_id": "security.injection-input.context-encoding",
+   "subskill_id": "security.injection-input",
+   "notes": []
+  },
+  "career-1952385226ed9ba5a3a9": {
+   "verdict": "correct",
+   "objective_id": "procurement.ethics.fair",
+   "subskill_id": "procurement.ethics",
+   "notes": [
+    "level_mismatch"
+   ]
+  },
+  "career-1b31c52a618329a9731a": {
+   "verdict": "wrong",
+   "objective_id": "security.cia-fundamentals.cia",
+   "subskill_id": "security.cia-fundamentals",
+   "was_objective_id": "security.crypto-basics.tls",
+   "notes": [
+    "definition of confidentiality, not TLS"
+   ]
+  },
+  "career-1d229346865cb1a15905": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "ux.accessibility.inclusive-design",
+   "notes": [
+    "affordance concept; no UX objective covers it",
+    "level_mismatch"
+   ]
+  },
+  "career-20215c35ab37131bd857": {
+   "verdict": "wrong",
+   "objective_id": "technical-writing.language-style.active-voice",
+   "subskill_id": "technical-writing.language-style",
+   "was_objective_id": "technical-writing.procedures.test-procedure",
+   "notes": [
+    "explicit actors in text; test-procedure unrelated"
+   ]
+  },
+  "career-219e874a602cbf427c60": {
+   "verdict": "wrong",
+   "objective_id": "payroll.approvals.fraud",
+   "subskill_id": "payroll.approvals",
+   "was_objective_id": "payroll.corrections.underpay",
+   "notes": [
+    "bank-detail change red flag"
+   ]
+  },
+  "career-25d7fcc0806d6ff0e4b9": {
+   "verdict": "correct",
+   "objective_id": "technical-writing.examples-reference.errors",
+   "subskill_id": "technical-writing.examples-reference",
+   "notes": []
+  },
+  "career-27b1e00585c0ed270815": {
+   "verdict": "correct",
+   "objective_id": "financial-analysis.liquidity.ratios",
+   "subskill_id": "financial-analysis.liquidity",
+   "notes": []
+  },
+  "career-27d50ace05c14b26d5ac": {
+   "verdict": "wrong",
+   "objective_id": "technical-writing.audience-task.reader",
+   "subskill_id": "technical-writing.audience-task",
+   "was_objective_id": "technical-writing.review-maintenance.versioning",
+   "notes": [
+    "audience/task/knowledge; versioning unrelated",
+    "level_mismatch"
+   ]
+  },
+  "career-2ae72948b3cfddfed082": {
+   "verdict": "wrong",
+   "objective_id": "financial-analysis.recommendation.benchmark",
+   "subskill_id": "financial-analysis.recommendation",
+   "was_objective_id": "financial-analysis.variance.explain",
+   "notes": [
+    "context-aware ratio comparison, not variance analysis"
+   ]
+  },
+  "career-2d41adfb4ec5c093c20d": {
+   "verdict": "wrong",
+   "objective_id": "api.reliability.caching",
+   "subskill_id": "api.reliability",
+   "was_objective_id": "api.resource-design.versioning-evolution",
+   "notes": [
+    "optimistic concurrency via ETag/If-Match; versioning-evolution is API versioning"
+   ]
+  },
+  "career-2d7eb467c1baaf9f5e8d": {
+   "verdict": "correct",
+   "objective_id": "communication.audience.plain-language",
+   "subskill_id": "communication.audience",
+   "notes": []
+  },
+  "career-2e10e150c4c8cec2bb42": {
+   "verdict": "wrong",
+   "objective_id": "success.support.reply",
+   "subskill_id": "success.support",
+   "was_objective_id": "success.retention.expansion",
+   "notes": [
+    "knowledge-base content quality; expansion unrelated",
+    "level_mismatch"
+   ]
+  },
+  "career-2f9ba9c83d376daff444": {
+   "verdict": "wrong",
+   "objective_id": "hr-operations.escalation.escalate",
+   "subskill_id": "hr-operations.escalation",
+   "was_objective_id": "hr-operations.service.communicate",
+   "notes": [
+    "sensitive concern needs escalation path; confidentiality.breach also plausible"
+   ]
+  },
+  "career-3077152679a89e4b2215": {
+   "verdict": "wrong",
+   "objective_id": "linux.logs-troubleshooting.systematic-diagnosis",
+   "subskill_id": "linux.logs-troubleshooting",
+   "was_objective_id": "linux.processes.resource-troubleshooting",
+   "notes": [
+    "check status and logs first; not resource troubleshooting"
+   ]
+  },
+  "career-31277db509ee664bdec4": {
+   "verdict": "correct",
+   "objective_id": "hospitality.service-recovery.complete-recovery",
+   "subskill_id": "hospitality.service-recovery",
+   "notes": []
+  },
+  "career-35c9aec8c96261218cd3": {
+   "verdict": "acceptable",
+   "objective_id": "react.state.state-structure",
+   "subskill_id": "react.state",
+   "was_objective_id": "react.state.batching-functional",
+   "notes": [
+    "state model for pending/empty/data/failure"
+   ]
+  },
+  "career-36baae6e6d4b0c443e21": {
+   "verdict": "wrong",
+   "objective_id": "hospitality.reservations-arrivals.handover",
+   "subskill_id": "hospitality.reservations-arrivals",
+   "was_objective_id": "hospitality.reservations-arrivals.check-in",
+   "notes": [
+    "documenting commitments for later shifts = handover"
+   ]
+  },
+  "career-389b6fb1b50a2c198019": {
+   "verdict": "acceptable",
+   "objective_id": "success.escalation.comms",
+   "subskill_id": "success.escalation",
+   "was_objective_id": "success.escalation.when",
+   "notes": [
+    "incident update contents"
+   ]
+  },
+  "career-3da2609e5bfeb6dd1bee": {
+   "verdict": "correct",
+   "objective_id": "data-engineering.data-modelling.keys-dedupe",
+   "subskill_id": "data-engineering.data-modelling",
+   "notes": []
+  },
+  "career-413e61b2bd4adfb35ffc": {
+   "verdict": "correct",
+   "objective_id": "procurement.matching.resolve",
+   "subskill_id": "procurement.matching",
+   "notes": [
+    "duplicate invoice check; matching.match also plausible",
+    "level_mismatch"
+   ]
+  },
+  "career-43d0ce776d684ab7949e": {
+   "verdict": "acceptable",
+   "objective_id": "accessibility.testing-process.test-plan",
+   "subskill_id": "accessibility.testing-process",
+   "was_objective_id": "accessibility.testing-process.shift-left",
+   "notes": [
+    "involving users beyond checklists fits test planning; shift-left is about timing"
+   ]
+  },
+  "career-46735f1a87bd209ad12c": {
+   "verdict": "wrong",
+   "objective_id": "account-management.value-reviews.evidence",
+   "subskill_id": "account-management.value-reviews",
+   "was_objective_id": "account-management.commitments.track",
+   "notes": [
+    "customer-defined success criteria; commitments.track is about follow-up of promises"
+   ]
+  },
+  "career-46b3eb64d5dfd0bef7f7": {
+   "verdict": "wrong",
+   "objective_id": "brand.fundamentals.equity",
+   "subskill_id": "brand.fundamentals",
+   "was_objective_id": "brand.promise.proof",
+   "notes": [
+    "awareness vs trust/associations"
+   ]
+  },
+  "career-46e9de891daaecf39cf0": {
+   "verdict": "wrong",
+   "objective_id": "architecture.architectural-styles.monolith-vs-services",
+   "subskill_id": "architecture.architectural-styles",
+   "was_objective_id": "architecture.documenting-decisions.diagrams",
+   "notes": [
+    "modular monolith as start; diagrams unrelated"
+   ]
+  },
+  "career-4b2055a219da59251c05": {
+   "verdict": "wrong",
+   "objective_id": "testing.test-design.negative-tests",
+   "subskill_id": "testing.test-design",
+   "was_objective_id": "testing.fundamentals.verification-validation",
+   "notes": [
+    "denied-caller negative test"
+   ]
+  },
+  "career-4e352b42e616d71e5507": {
+   "verdict": "wrong",
+   "objective_id": "automation.logic-programming.sequence-design",
+   "subskill_id": "automation.logic-programming",
+   "was_objective_id": "automation.microcontroller-io.debounce",
+   "notes": [
+    "restart/recovery state rules; debounce unrelated; weak fit"
+   ]
+  },
+  "career-4ee1d4cc998a57593d08": {
+   "verdict": "wrong",
+   "objective_id": "sales.process.hygiene",
+   "subskill_id": "sales.process",
+   "was_objective_id": "sales.ethics.followup",
+   "notes": [
+    "forecast hygiene / buyer-confirmed next steps; not ethical follow-up"
+   ]
+  },
+  "career-51d44445afca382b7c2d": {
+   "verdict": "correct",
+   "objective_id": "recruiting.requirements.analysis",
+   "subskill_id": "recruiting.requirements",
+   "notes": []
+  },
+  "career-53a0319f512a2b9429ee": {
+   "verdict": "wrong",
+   "objective_id": "brand.audience.gap",
+   "subskill_id": "brand.audience",
+   "was_objective_id": "brand.fundamentals.concept",
+   "notes": [
+    "identity vs perception is the intended-vs-perceived gap"
+   ]
+  },
+  "career-53f6afc9087eec7bb190": {
+   "verdict": "wrong",
+   "objective_id": "analysis.elicitation.observe-vs-ask",
+   "subskill_id": "analysis.elicitation",
+   "was_objective_id": "analysis.requirements-quality.traceability",
+   "notes": [
+    "process map has no exact objective (gap); traceability wrong"
+   ]
+  },
+  "career-542b2193a1d793d9715f": {
+   "verdict": "correct",
+   "objective_id": "learning-design.accessible-learning.barriers",
+   "subskill_id": "learning-design.accessible-learning",
+   "notes": []
+  },
+  "career-5547b0eb169ab48c5cc4": {
+   "verdict": "wrong",
+   "objective_id": "accounting.double-entry.journal",
+   "subskill_id": "accounting.double-entry",
+   "was_objective_id": "accounting.statements.link",
+   "notes": [
+    "audit trail/source documents; no exact objective (gap); statements.link wrong",
+    "level_mismatch"
+   ]
+  },
+  "career-593110127266d46a0177": {
+   "verdict": "wrong",
+   "objective_id": "manufacturing.maintenance-safety.safe-practice",
+   "subskill_id": "manufacturing.maintenance-safety",
+   "was_objective_id": "manufacturing.standard-work.document-control",
+   "notes": [
+    "stop and escalate on hazard; document-control wrong focus"
+   ]
+  },
+  "career-5a7c4c8ba47c31f0915e": {
+   "verdict": "wrong",
+   "objective_id": "visual-design.spacing-layout.responsive",
+   "subskill_id": "visual-design.spacing-layout",
+   "was_objective_id": "visual-design.colour-contrast.brand-conflict",
+   "notes": [
+    "print vs narrow-phone constraints; not brand colour conflict"
+   ]
+  },
+  "career-5cba4ed438126ce34291": {
+   "verdict": "correct",
+   "objective_id": "marketing.conversion.rate",
+   "subskill_id": "marketing.conversion",
+   "notes": []
+  },
+  "career-5da6d486511f0673f496": {
+   "verdict": "correct",
+   "objective_id": "containers.secrets-security.secrets-handling",
+   "subskill_id": "containers.secrets-security",
+   "notes": []
+  },
+  "career-5e46d2f96c6937b89ddb": {
+   "verdict": "wrong",
+   "objective_id": "cloud.compute-storage.compute-options",
+   "subskill_id": "cloud.compute-storage",
+   "was_objective_id": "cloud.backup-recovery.restore-testing",
+   "notes": [
+    "cold start is a serverless/compute concept",
+    "level_mismatch"
+   ]
+  },
+  "career-609bfe97ed8699a7c4f2": {
+   "verdict": "wrong",
+   "objective_id": "ml-operations.monitoring.health-vs-quality",
+   "subskill_id": "ml-operations.monitoring",
+   "was_objective_id": "ml-operations.deployment.canary",
+   "notes": [
+    "actionable alerts; no alert-design objective in this taxonomy, canary wrong"
+   ]
+  },
+  "career-64f973af1367f87ccbaf": {
+   "verdict": "correct",
+   "objective_id": "quality.quality-systems.audit-findings",
+   "subskill_id": "quality.quality-systems",
+   "notes": []
+  },
+  "career-64f9ddd77f62b3febec8": {
+   "verdict": "wrong",
+   "objective_id": "content.governance.ownership",
+   "subskill_id": "content.governance",
+   "was_objective_id": "content.audience.research",
+   "notes": [
+    "maintenance triggers and ownership, not audience research"
+   ]
+  },
+  "career-66191c0db9bf3a519a19": {
+   "verdict": "wrong",
+   "objective_id": "sql.aggregation.aggregate-functions",
+   "subskill_id": "sql.aggregation",
+   "was_objective_id": "sql.relational-basics.datatypes-null",
+   "notes": [
+    "COUNT(*) vs COUNT(col) NULL effect"
+   ]
+  },
+  "career-6684d924454f7aaab3a1": {
+   "verdict": "correct",
+   "objective_id": "technical-writing.audience-task.doc-types",
+   "subskill_id": "technical-writing.audience-task",
+   "notes": []
+  },
+  "career-698b681435bcbae9b2d1": {
+   "verdict": "acceptable",
+   "objective_id": "cad.views-documentation.scale-layout",
+   "subskill_id": "cad.views-documentation",
+   "was_objective_id": "cad.views-documentation.print-scaling",
+   "notes": [
+    "plot scale arithmetic; print-scaling is about reduced prints and stated dims"
+   ]
+  },
+  "career-74df8ebbea356dab133d": {
+   "verdict": "wrong",
+   "objective_id": "ux.task-flows.map-flow",
+   "subskill_id": "ux.task-flows",
+   "was_objective_id": "ux.usability-testing.prioritise-findings",
+   "notes": [
+    "alternative path for unavailable state; not findings prioritisation",
+    "level_mismatch"
+   ]
+  },
+  "career-771a2835766fe6681849": {
+   "verdict": "wrong",
+   "objective_id": "accessibility.aria-names.accessible-name",
+   "subskill_id": "accessibility.aria-names",
+   "was_objective_id": "accessibility.structure-semantics.landmarks",
+   "notes": [
+    "link-text purpose has no exact objective (gap); landmarks is unrelated"
+   ]
+  },
+  "career-7910f91b7d48256c2665": {
+   "verdict": "acceptable",
+   "objective_id": "cloud.cost-management.cost-optimization",
+   "subskill_id": "cloud.cost-management",
+   "was_objective_id": "cloud.cost-management.cost-estimate",
+   "notes": [
+    "cost-spike control/attribution rather than estimating"
+   ]
+  },
+  "career-7a549b2a4590274ed4e1": {
+   "verdict": "acceptable",
+   "objective_id": "mobile.local-storage-offline.storage-choice",
+   "subskill_id": "mobile.local-storage-offline",
+   "was_objective_id": "mobile.local-storage-offline.sync-conflicts",
+   "notes": [
+    "local schema versioning/migration, not sync conflicts",
+    "level_mismatch"
+   ]
+  },
+  "career-7bac675d6e7c7b1106f3": {
+   "verdict": "acceptable",
+   "objective_id": "networking.tcp-udp.tcp-vs-udp",
+   "subskill_id": "networking.tcp-udp",
+   "was_objective_id": "networking.tcp-udp.tcp-reliability",
+   "notes": [
+    "TCP vs other transports",
+    "level_mismatch"
+   ]
+  },
+  "career-7d43f82fc55e47073284": {
+   "verdict": "wrong",
+   "objective_id": "spreadsheets.core-functions.blanks-text",
+   "subskill_id": "spreadsheets.core-functions",
+   "was_objective_id": "spreadsheets.cells-ranges.formula-start",
+   "notes": [
+    "how blanks affect averages"
+   ]
+  },
+  "career-7facd2e1a18f441d4872": {
+   "verdict": "wrong",
+   "objective_id": "quality.concepts.operational-definition",
+   "subskill_id": "quality.concepts",
+   "was_objective_id": "quality.data-collection.check-sheet",
+   "notes": [
+    "comparable definitions/denominators; weak fit"
+   ]
+  },
+  "career-80c05dd935b5d1289b0f": {
+   "verdict": "acceptable",
+   "objective_id": "sales.objections.respond",
+   "subskill_id": "sales.objections",
+   "was_objective_id": "sales.discovery.listening",
+   "notes": [
+    "clarify an unclear concern; listening is also defensible"
+   ]
+  },
+  "career-83b885664559bf9f552c": {
+   "verdict": "correct",
+   "objective_id": "customer-research.interviewing.leading-questions",
+   "subskill_id": "customer-research.interviewing",
+   "notes": []
+  },
+  "career-855cce98acb572defc11": {
+   "verdict": "correct",
+   "objective_id": "learning-design.transfer-evaluation.kirkpatrick",
+   "subskill_id": "learning-design.transfer-evaluation",
+   "notes": []
+  },
+  "career-85a32751118f3b64ecd0": {
+   "verdict": "wrong",
+   "objective_id": "financial-analysis.recommendation.benchmark",
+   "subskill_id": "financial-analysis.recommendation",
+   "was_objective_id": "financial-analysis.statements.read",
+   "notes": [
+    "comparing debt ratios needs consistent definitions; leverage.ratios also plausible; statements.read wrong"
+   ]
+  },
+  "career-8c8bb27edcd2c54bdc00": {
+   "verdict": "correct",
+   "objective_id": "algorithms.recursion-dp.recursion",
+   "subskill_id": "algorithms.recursion-dp",
+   "notes": []
+  },
+  "career-91a621cae49329be16bc": {
+   "verdict": "acceptable",
+   "objective_id": "containers.ci-cd.image-tagging",
+   "subskill_id": "containers.ci-cd",
+   "was_objective_id": "containers.health-rollback.rollback",
+   "notes": [
+    "immutable artifact identity is tagging; rollback also defensible"
+   ]
+  },
+  "career-91bace6dfa94cb124c80": {
+   "verdict": "correct",
+   "objective_id": "react.hooks-reuse.memoization",
+   "subskill_id": "react.hooks-reuse",
+   "notes": [
+    "stale closure in memoized callback"
+   ]
+  },
+  "career-952bcbbd14a4dcf7e2c9": {
+   "verdict": "wrong",
+   "objective_id": "supply-chain.capacity-bottlenecks.relieve",
+   "subskill_id": "supply-chain.capacity-bottlenecks",
+   "was_objective_id": "supply-chain.lean-jit.jit-risk",
+   "notes": [
+    "local optimisation shifting problems; weak fit, no systems-view objective, jit-risk wrong",
+    "level_mismatch"
+   ]
+  },
+  "career-9691a1fdb478e4953910": {
+   "verdict": "wrong",
+   "objective_id": "projects.stakeholders.identify",
+   "subskill_id": "projects.stakeholders",
+   "was_objective_id": "projects.scope.breakdown",
+   "notes": [
+    "RACI roles; scope.breakdown unrelated"
+   ]
+  },
+  "career-97eae7a9845aa8656070": {
+   "verdict": "correct",
+   "objective_id": "spreadsheets.data-prep.dates-locales",
+   "subskill_id": "spreadsheets.data-prep",
+   "notes": []
+  },
+  "career-9a070b7255934d41faa6": {
+   "verdict": "correct",
+   "objective_id": "spreadsheets.model-integrity.assumptions",
+   "subskill_id": "spreadsheets.model-integrity",
+   "notes": []
+  },
+  "career-9d2431f610a2566694f1": {
+   "verdict": "acceptable",
+   "objective_id": "marketing.search-paid.optimise",
+   "subskill_id": "marketing.search-paid",
+   "was_objective_id": "marketing.conversion.rate",
+   "notes": [
+    "CTR is not conversion rate; paid-ad click data fits search-paid"
+   ]
+  },
+  "career-9e482b2e73f78b01ece3": {
+   "verdict": "wrong",
+   "objective_id": "projects.risk.risk-record",
+   "subskill_id": "projects.risk",
+   "was_objective_id": "projects.scheduling.compress",
+   "notes": [
+    "risk missing owner/response is a risk record gap"
+   ]
+  },
+  "career-a30fa0ff0377420a3267": {
+   "verdict": "wrong",
+   "objective_id": "hr-operations.records.accuracy",
+   "subskill_id": "hr-operations.records",
+   "was_objective_id": "hr-operations.service.communicate",
+   "notes": [
+    "correcting an incorrect record"
+   ]
+  },
+  "career-a6434d2fb279e6df3283": {
+   "verdict": "correct",
+   "objective_id": "audit.documentation.workpapers",
+   "subskill_id": "audit.documentation",
+   "notes": [
+    "scope/limitations documentation; reporting.opinion also plausible"
+   ]
+  },
+  "career-a6a10131d387cc1e53a0": {
+   "verdict": "correct",
+   "objective_id": "containers.ports-volumes.volumes",
+   "subskill_id": "containers.ports-volumes",
+   "notes": []
+  },
+  "career-a8443620f6644e440e88": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "security.authn.password-storage",
+   "notes": [
+    "phishing/social engineering; not covered by taxonomy, password-storage wrong"
+   ]
+  },
+  "career-aa62ceae560749456923": {
+   "verdict": "correct",
+   "objective_id": "react.state.batching-functional",
+   "subskill_id": "react.state",
+   "notes": []
+  },
+  "career-aaa0a89c04b42165088d": {
+   "verdict": "correct",
+   "objective_id": "security.authz-least-privilege.broken-access",
+   "subskill_id": "security.authz-least-privilege",
+   "notes": []
+  },
+  "career-ac47c2bb175ab9b69a79": {
+   "verdict": "wrong",
+   "objective_id": "research.reporting-replication.uncertainty",
+   "subskill_id": "research.reporting-replication",
+   "was_objective_id": "research.bias-confounding.confounders",
+   "notes": [
+    "outcome switching disclosure; confounders wrong"
+   ]
+  },
+  "career-adf6ecf6aabdd07880f8": {
+   "verdict": "wrong",
+   "objective_id": "recruiting.compliance.fairness",
+   "subskill_id": "recruiting.compliance",
+   "was_objective_id": "recruiting.communication.experience",
+   "notes": [
+    "assessment adjustment request"
+   ]
+  },
+  "career-af66c619a56993951ce1": {
+   "verdict": "wrong",
+   "objective_id": "accessibility.forms-errors.labels",
+   "subskill_id": "accessibility.forms-errors",
+   "was_objective_id": "accessibility.visual-design.colour-only",
+   "notes": [
+    "placeholder vs visible label is forms labels, not colour-only"
+   ]
+  },
+  "career-b023c0d60de723462ace": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "research.sampling.sample-size",
+   "notes": [
+    "research ethics/safeguards; no objective in research taxonomy"
+   ]
+  },
+  "career-b07ee3d2190ad63d11db": {
+   "verdict": "acceptable",
+   "objective_id": "api.reliability.rate-limits",
+   "subskill_id": "api.reliability",
+   "was_objective_id": "api.reliability.caching",
+   "notes": [
+    "429 is rate-limits objective, sibling in same subskill",
+    "level_mismatch"
+   ]
+  },
+  "career-b81a6e94991f9a4734f8": {
+   "verdict": "acceptable",
+   "objective_id": "mobile.networking-errors.network-failures",
+   "subskill_id": "mobile.networking-errors",
+   "was_objective_id": "mobile.networking-errors.retry-battery",
+   "notes": [
+    "duplicate effects on retry/idempotency; retry-battery is about battery/data cost"
+   ]
+  },
+  "career-b8c3cc7eab1c8062b067": {
+   "verdict": "correct",
+   "objective_id": "procurement.ethics.conflicts",
+   "subskill_id": "procurement.ethics",
+   "notes": []
+  },
+  "career-b95f00726468f2bbdcac": {
+   "verdict": "wrong",
+   "objective_id": "brand.positioning.statement",
+   "subskill_id": "brand.positioning",
+   "was_objective_id": "brand.audience.gap",
+   "notes": [
+    "target audience before messaging; audience.gap is perception measurement",
+    "level_mismatch"
+   ]
+  },
+  "career-ba35e73262dacf6c749f": {
+   "verdict": "correct",
+   "objective_id": "procurement.supplier-risk.kpis",
+   "subskill_id": "procurement.supplier-risk",
+   "notes": []
+  },
+  "career-bb440f1ce7e2450cc071": {
+   "verdict": "wrong",
+   "objective_id": "architecture.data-and-state.consistency",
+   "subskill_id": "architecture.data-and-state",
+   "was_objective_id": "architecture.caching-queues.caching-strategy",
+   "notes": [
+    "dual-write commit/publish gap is a consistency problem, not caching"
+   ]
+  },
+  "career-c0c85bf2e28cfea7abfb": {
+   "verdict": "wrong",
+   "objective_id": "hr-operations.onboarding.checklist",
+   "subskill_id": "hr-operations.onboarding",
+   "was_objective_id": "hr-operations.service.communicate",
+   "notes": [
+    "joiner checklist completion"
+   ]
+  },
+  "career-c1d73b40a1ebc7d70a0a": {
+   "verdict": "wrong",
+   "objective_id": "visual-design.hierarchy.emphasis",
+   "subskill_id": "visual-design.hierarchy",
+   "was_objective_id": "visual-design.spacing-layout.grid",
+   "notes": [
+    "selective emphasis, not grid"
+   ]
+  },
+  "career-ca17b243839733a1d549": {
+   "verdict": "wrong",
+   "objective_id": "cloud.monitoring-ops.metrics-logs-alerts",
+   "subskill_id": "cloud.monitoring-ops",
+   "was_objective_id": "cloud.scalability-elasticity.autoscaling",
+   "notes": [
+    "targeted measurement of a slow path; autoscaling wrong"
+   ]
+  },
+  "career-cbd11215d599e0cf74ca": {
+   "verdict": "correct",
+   "objective_id": "automation.safety-functions.safety-vs-control",
+   "subskill_id": "automation.safety-functions",
+   "notes": []
+  },
+  "career-ce46b68a300ebe7b1cf6": {
+   "verdict": "wrong",
+   "objective_id": "ml-operations.release-testing.release-gate",
+   "subskill_id": "ml-operations.release-testing",
+   "was_objective_id": "ml-operations.training-serving.bundled-preprocessing",
+   "notes": [
+    "evaluation criteria tied to product goal; weak fit, bundled-preprocessing unrelated"
+   ]
+  },
+  "career-ce49e31f0308965c08f7": {
+   "verdict": "acceptable",
+   "objective_id": "success.outcomes.goals",
+   "subskill_id": "success.outcomes",
+   "was_objective_id": "success.outcomes.review",
+   "notes": [
+    "focus plan on blocked outcome; adoption.signals also plausible"
+   ]
+  },
+  "career-d1cf9395bf30dcee8614": {
+   "verdict": "correct",
+   "objective_id": "payroll.reconciliation.gl",
+   "subskill_id": "payroll.reconciliation",
+   "notes": [
+    "employee-level completeness check; reconciliation is best available"
+   ]
+  },
+  "career-d4e7a4bc2df648d45e33": {
+   "verdict": "correct",
+   "objective_id": "architecture.caching-queues.caching-strategy",
+   "subskill_id": "architecture.caching-queues",
+   "notes": []
+  },
+  "career-d65776541be708cbdafa": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "security.authz-least-privilege.least-privilege",
+   "notes": [
+    "data minimisation/privacy; no matching objective, least-privilege is about access"
+   ]
+  },
+  "career-d8ca8663a03a179a63c5": {
+   "verdict": "wrong",
+   "objective_id": "audit.assertions.assertions",
+   "subskill_id": "audit.assertions",
+   "was_objective_id": "audit.sampling.project",
+   "notes": [
+    "accuracy is an assertion; sampling.project unrelated",
+    "level_mismatch"
+   ]
+  },
+  "career-daa4225050fb2064334b": {
+   "verdict": "wrong",
+   "objective_id": "algorithms.complexity.analyze-code",
+   "subskill_id": "algorithms.complexity",
+   "was_objective_id": "algorithms.arrays-lists.pointer-ops",
+   "notes": [
+    "loop complexity; linked-list pointer-ops unrelated"
+   ]
+  },
+  "career-dc6e62435ca167c0f919": {
+   "verdict": "wrong",
+   "objective_id": "product.hypotheses-experiments.guardrails",
+   "subskill_id": "product.hypotheses-experiments",
+   "was_objective_id": "product.problem-discovery.define-problem",
+   "notes": [
+    "engagement up but failed tasks up = guardrail metrics"
+   ]
+  },
+  "career-dd4e4725b1955b954f16": {
+   "verdict": "wrong",
+   "objective_id": "cad.sketch-constraints.design-intent",
+   "subskill_id": "cad.sketch-constraints",
+   "was_objective_id": "cad.dimensioning.centerlines",
+   "notes": [
+    "geometric constraint concept is sketch constraints, not centerlines"
+   ]
+  },
+  "career-df3f5eaaf796d2d594e9": {
+   "verdict": "acceptable",
+   "objective_id": "manufacturing.flow-capacity.bottleneck-rate",
+   "subskill_id": "manufacturing.flow-capacity",
+   "was_objective_id": "manufacturing.flow-capacity.improve-bottleneck",
+   "notes": [
+    "definition of bottleneck"
+   ]
+  },
+  "career-e4598e78c38d517a62ee": {
+   "verdict": "wrong",
+   "objective_id": "account-management.commitments.track",
+   "subskill_id": "account-management.commitments",
+   "was_objective_id": "account-management.crm.data",
+   "notes": [
+    "escalation with owner/evidence/update path; crm.data is data quality; taxonomy has no escalation objective"
+   ]
+  },
+  "career-e8b9b68fc0a7dc33b22d": {
+   "verdict": "wrong",
+   "objective_id": "mobile.networking-errors.network-failures",
+   "subskill_id": "mobile.networking-errors",
+   "was_objective_id": "mobile.lifecycle.lifecycle-bugs",
+   "notes": [
+    "loading vs empty state UX; lifecycle-bugs unrelated, weak fit",
+    "level_mismatch"
+   ]
+  },
+  "career-eaff4d169d9b17cf1392": {
+   "verdict": "wrong",
+   "objective_id": "algorithms.complexity.big-o",
+   "subskill_id": "algorithms.complexity",
+   "was_objective_id": "algorithms.trees-graphs.graph-traversal",
+   "notes": [
+    "pure Big-O linear growth; graph traversal is incidental wording",
+    "level_mismatch"
+   ]
+  },
+  "career-eb3a449b3f74ac92e9de": {
+   "verdict": "wrong",
+   "objective_id": "customer-research.ethics-consent.data-handling",
+   "subskill_id": "customer-research.ethics-consent",
+   "was_objective_id": "customer-research.participants.screener",
+   "notes": [
+    "data minimisation, not screeners",
+    "level_mismatch"
+   ]
+  },
+  "career-f07d49410d22090657c1": {
+   "verdict": "wrong",
+   "objective_id": "data-engineering.data-quality.checks",
+   "subskill_id": "data-engineering.data-quality",
+   "was_objective_id": "data-engineering.data-modelling.keys-dedupe",
+   "notes": [
+    "uniqueness validation is a data-quality check"
+   ]
+  },
+  "career-f28354b23916d03ec50d": {
+   "verdict": "wrong",
+   "objective_id": "automation.simulation-testing.test-case",
+   "subskill_id": "automation.simulation-testing",
+   "was_objective_id": "automation.microcontroller-io.serial-output",
+   "notes": [
+    "testing a stuck sensor in simulation; serial-output unrelated"
+   ]
+  },
+  "career-f3b2f3e16e208a79cbf3": {
+   "verdict": "wrong",
+   "objective_id": "events.safety-risk.emergency-plan",
+   "subskill_id": "events.safety-risk",
+   "was_objective_id": "events.objectives-planning.objectives",
+   "notes": [
+    "emergency planning exercise"
+   ]
+  },
+  "career-f480fde666795b85b763": {
+   "verdict": "acceptable",
+   "objective_id": "api.validation-pagination.input-validation",
+   "subskill_id": "api.validation-pagination",
+   "was_objective_id": "api.validation-pagination.pagination",
+   "notes": [
+    "parameterised queries/SQL injection; no exact objective, pagination is wrong"
+   ]
+  },
+  "career-f59916ee59f8f12020cd": {
+   "verdict": "correct",
+   "objective_id": "accessibility.visual-design.resize-reflow",
+   "subskill_id": "accessibility.visual-design",
+   "notes": []
+  },
+  "career-f6cd2a6ff19fc2d7d1af": {
+   "verdict": "wrong",
+   "objective_id": "quality.data-collection.check-sheet",
+   "subskill_id": "quality.data-collection",
+   "was_objective_id": "quality.concepts.operational-definition",
+   "notes": [
+    "defective-unit rate arithmetic; weak fit, operational-definition wrong"
+   ]
+  },
+  "career-f7ca370342c69a995221": {
+   "verdict": "wrong",
+   "objective_id": "api.status-codes.code-choice",
+   "subskill_id": "api.status-codes",
+   "was_objective_id": "api.resource-design.json-payloads",
+   "notes": [
+    "201 Created is status-code choice, not JSON payloads"
+   ]
+  },
+  "career-f99383fed7bf1b045f5a": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "api.reliability.retries",
+   "notes": [
+    "atomic DB transaction; nothing in api taxonomy fits (retries is not atomicity)"
+   ]
+  },
+  "career-f9fde0ef6c28e47c2648": {
+   "verdict": "correct",
+   "objective_id": "ml-operations.training-serving.batch-online",
+   "subskill_id": "ml-operations.training-serving",
+   "notes": []
+  },
+  "career-faf9974f15e50b81f31d": {
+   "verdict": "correct",
+   "objective_id": "inventory.stock-records.locations",
+   "subskill_id": "inventory.stock-records",
+   "notes": [
+    "SKU identity; stock-records is the right subskill, no exact objective"
+   ]
+  },
+  "career-fd4f88a9707b5b696e43": {
+   "verdict": "wrong",
+   "objective_id": "manufacturing.lean-waste.value-stream",
+   "subskill_id": "manufacturing.lean-waste",
+   "was_objective_id": "manufacturing.flow-capacity.improve-bottleneck",
+   "notes": [
+    "batch size and waiting; not bottleneck improvement"
+   ]
+  },
+  "career-fdab17835971226c5cea": {
+   "verdict": "wrong",
+   "objective_id": "networking.tcp-udp.tcp-vs-udp",
+   "subskill_id": "networking.tcp-udp",
+   "was_objective_id": "networking.routing.default-gateway",
+   "notes": [
+    "duplicate of other UDP question; default-gateway unrelated"
+   ]
+  },
+  "e136d31b4cd5687b52a15c71": {
+   "verdict": "correct",
+   "objective_id": "web.html.forms",
+   "subskill_id": "web.html",
+   "notes": [
+    "true/false stem arguable (\"mandatory\" for hidden inputs) but answerable"
+   ]
+  },
+  "fb8898fad31f2250938b762d": {
+   "verdict": "correct",
+   "objective_id": "visualization.integrity.deceptive",
+   "subskill_id": "visualization.integrity",
+   "notes": [
+    "weak T/F stem with trivial answer"
+   ]
+  },
+  "lesson-0275aabe54e1bdeeb12a": {
+   "verdict": "wrong",
+   "objective_id": "spreadsheets.cells-ranges.reference-types",
+   "subskill_id": "spreadsheets.cells-ranges",
+   "was_objective_id": "spreadsheets.logic-conditionals.conditional-aggregates",
+   "notes": [
+    "relative reference when copying formula"
+   ]
+  },
+  "lesson-056f98a1077e58666089": {
+   "verdict": "acceptable",
+   "objective_id": "projects.risk.risk-record",
+   "subskill_id": "projects.risk",
+   "was_objective_id": "projects.risk.responses",
+   "notes": [
+    "revisit risks through project; responses is level 4-5",
+    "level_mismatch"
+   ]
+  },
+  "lesson-09f7c0e2469cdd64bac2": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "hospitality.occupancy-metrics.interpret",
+   "notes": [
+    "restaurant site analysis; no matching objective (occupancy metrics wrong)"
+   ]
+  },
+  "lesson-0beaa548ddd56145080f": {
+   "verdict": "wrong",
+   "objective_id": "react.rendering-lists.key-bugs",
+   "subskill_id": "react.rendering-lists",
+   "was_objective_id": "react.hooks-reuse.context-refs",
+   "notes": [
+    "key-based identity reset; context-refs unrelated"
+   ]
+  },
+  "lesson-0e224a5838d321fcc929": {
+   "verdict": "wrong",
+   "objective_id": "machine-learning.foundations.framing",
+   "subskill_id": "machine-learning.foundations",
+   "was_objective_id": "machine-learning.deep-architectures.image-arrays",
+   "notes": [
+    "univariate time series; image-arrays wrong, weak fit"
+   ]
+  },
+  "lesson-1293c1be29597ab62971": {
+   "verdict": "wrong",
+   "objective_id": "cad.coordinates-units.coordinate-entry",
+   "subskill_id": "cad.coordinates-units",
+   "was_objective_id": "cad.dimensioning.centerlines",
+   "notes": [
+    "Cartesian coordinates, not centerlines"
+   ]
+  },
+  "lesson-1975b0c6adca76f2ee47": {
+   "verdict": "correct",
+   "objective_id": "account-management.stakeholders.engage",
+   "subskill_id": "account-management.stakeholders",
+   "notes": []
+  },
+  "lesson-1ac115cd0ee4d19ef5cc": {
+   "verdict": "wrong",
+   "objective_id": "visualization.grammar-of-graphics.aesthetics",
+   "subskill_id": "visualization.grammar-of-graphics",
+   "was_objective_id": "visualization.chart-selection.match-question",
+   "notes": [
+    "size aesthetic mapping, not chart choice"
+   ]
+  },
+  "lesson-1da4ca74316158758a22": {
+   "verdict": "correct",
+   "objective_id": "cad.dimensioning.dimension-types",
+   "subskill_id": "cad.dimensioning",
+   "notes": []
+  },
+  "lesson-1eecb65783580c8694cc": {
+   "verdict": "wrong",
+   "objective_id": "customer-research.synthesis.cluster",
+   "subskill_id": "customer-research.synthesis",
+   "was_objective_id": "customer-research.observation.say-do-gap",
+   "notes": [
+    "acting on converging observations; weak fit, not say-do gap"
+   ]
+  },
+  "lesson-225bab966fca5cf42fdf": {
+   "verdict": "correct",
+   "objective_id": "accounting.statements.prepare",
+   "subskill_id": "accounting.statements",
+   "notes": []
+  },
+  "lesson-22714bdc979822ac0691": {
+   "verdict": "wrong",
+   "objective_id": "content.briefs.structure",
+   "subskill_id": "content.briefs",
+   "was_objective_id": "content.governance.ownership",
+   "notes": [
+    "put the most important information first"
+   ]
+  },
+  "lesson-2538599dd13cb91f4976": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "hr-operations.escalation.metrics",
+   "notes": [
+    "predictive vs descriptive analytics; no HR objective covers it, metrics interpretation is loose"
+   ]
+  },
+  "lesson-25ef5cf3dc918cde4bf3": {
+   "verdict": "correct",
+   "objective_id": "events.objectives-planning.proportion",
+   "subskill_id": "events.objectives-planning",
+   "notes": []
+  },
+  "lesson-26fe387c6bc346bb7a51": {
+   "verdict": "correct",
+   "objective_id": "architecture.architectural-styles.style-fit",
+   "subskill_id": "architecture.architectural-styles",
+   "notes": [
+    "web-queue-worker; style-fit is level 4-5 vs d3 but within one level"
+   ]
+  },
+  "lesson-29a96211bb3b579d556c": {
+   "verdict": "wrong",
+   "objective_id": "product.vision-strategy.connect-outcomes",
+   "subskill_id": "product.vision-strategy",
+   "was_objective_id": "product.problem-discovery.define-problem",
+   "notes": [
+    "reassess priority against goals; weak fit, not define-problem"
+   ]
+  },
+  "lesson-2cc1921ad20181092a55": {
+   "verdict": "correct",
+   "objective_id": "manufacturing.lean-waste.pull-jit",
+   "subskill_id": "manufacturing.lean-waste",
+   "notes": []
+  },
+  "lesson-2d00f406e4e567ad4fed": {
+   "verdict": "wrong",
+   "objective_id": "ux.usability-testing.record-observations",
+   "subskill_id": "ux.usability-testing",
+   "was_objective_id": "ux.accessibility.keyboard-focus",
+   "notes": [
+    "classifying task outcome (completion with help)"
+   ]
+  },
+  "lesson-2eea6eee8dfbffeb1e1c": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "web.html.accessibility-basics",
+   "notes": [
+    "editor tooling trivia; nothing fits, accessibility-basics wrong"
+   ]
+  },
+  "lesson-2f433f79d184b121567b": {
+   "verdict": "correct",
+   "objective_id": "learning-design.assessment-alignment.match-activity",
+   "subskill_id": "learning-design.assessment-alignment",
+   "notes": []
+  },
+  "lesson-33e5d564cb9e6051419f": {
+   "verdict": "correct",
+   "objective_id": "git.basics.commit-workflow",
+   "subskill_id": "git.basics",
+   "notes": [
+    "generic version-control concept; best available"
+   ]
+  },
+  "lesson-37270dbfd1e9ce168c42": {
+   "verdict": "acceptable",
+   "objective_id": "marketing.audience.segment",
+   "subskill_id": "marketing.audience",
+   "was_objective_id": "marketing.audience.research",
+   "notes": [
+    "selecting the target segment in a send tool"
+   ]
+  },
+  "lesson-3aca3d841ba596fd0326": {
+   "verdict": "wrong",
+   "objective_id": "recruiting.compliance.fairness",
+   "subskill_id": "recruiting.compliance",
+   "was_objective_id": "recruiting.interviews.scoring",
+   "notes": [
+    "inclusive assessment adjustment, not interview scoring"
+   ]
+  },
+  "lesson-3b200ac0f08f79097f0e": {
+   "verdict": "wrong",
+   "objective_id": "linux.scripting.variables-conditions",
+   "subskill_id": "linux.scripting",
+   "was_objective_id": "linux.shell-basics.navigation",
+   "notes": [
+    "quoting of filenames with spaces"
+   ]
+  },
+  "lesson-3b5b7450eeb676750bfc": {
+   "verdict": "acceptable",
+   "objective_id": "visualization.distributions.scatter",
+   "subskill_id": "visualization.distributions",
+   "was_objective_id": "visualization.distributions.compare-groups",
+   "notes": [
+    "pairwise relationships overview, not group comparison"
+   ]
+  },
+  "lesson-3be5745ef0bb3889a2d8": {
+   "verdict": "correct",
+   "objective_id": "git.branching.branch-model",
+   "subskill_id": "git.branching",
+   "notes": []
+  },
+  "lesson-3d3f35f4b3973adb55c5": {
+   "verdict": "wrong",
+   "objective_id": "sql.select-filter.select-columns",
+   "subskill_id": "sql.select-filter",
+   "was_objective_id": "sql.joins.self-join",
+   "notes": [
+    "projecting a column; self-join clearly wrong",
+    "level_mismatch"
+   ]
+  },
+  "lesson-3df0a4a2dea035e31d80": {
+   "verdict": "wrong",
+   "objective_id": "automation.microcontroller-io.pin-config",
+   "subskill_id": "automation.microcontroller-io",
+   "was_objective_id": "automation.logic-programming.seal-in",
+   "notes": [
+    "pull-down input reading; seal-in unrelated"
+   ]
+  },
+  "lesson-400bd132120e4230e7b6": {
+   "verdict": "correct",
+   "objective_id": "data-engineering.orchestration.dag-rules",
+   "subskill_id": "data-engineering.orchestration",
+   "notes": []
+  },
+  "lesson-40a4986435041a4116da": {
+   "verdict": "correct",
+   "objective_id": "networking.ip-addressing.subnet-design",
+   "subskill_id": "networking.ip-addressing",
+   "notes": [
+    "cloud/virtual-network subnet question; subnet-design is level 3-5 vs d1",
+    "level_mismatch"
+   ]
+  },
+  "lesson-42daef43908c78c8c33d": {
+   "verdict": "wrong",
+   "objective_id": "cad.dimensioning.dimension-types",
+   "subskill_id": "cad.dimensioning",
+   "was_objective_id": "cad.dimensioning.centerlines",
+   "notes": [
+    "bad_question",
+    "context-free UI-hover question; centerlines unrelated"
+   ]
+  },
+  "lesson-431a43f7c52cd3950b70": {
+   "verdict": "wrong",
+   "objective_id": "networking.tcp-udp.tcp-vs-udp",
+   "subskill_id": "networking.tcp-udp",
+   "was_objective_id": "networking.routing.default-gateway",
+   "notes": [
+    "UDP lacks delivery guarantee; default-gateway unrelated"
+   ]
+  },
+  "lesson-4466dcc8fe030c98c3c2": {
+   "verdict": "correct",
+   "objective_id": "accessibility.keyboard-focus.keyboard-access",
+   "subskill_id": "accessibility.keyboard-focus",
+   "notes": [
+    "skip link = keyboard bypass"
+   ]
+  },
+  "lesson-48fe3a8e5f9d1d7a2804": {
+   "verdict": "correct",
+   "objective_id": "manufacturing.lean-waste.pull-jit",
+   "subskill_id": "manufacturing.lean-waste",
+   "notes": []
+  },
+  "lesson-49f0e526c4eabd4c454e": {
+   "verdict": "wrong",
+   "objective_id": "sales.ethics.ethics",
+   "subskill_id": "sales.ethics",
+   "was_objective_id": "sales.process.hygiene",
+   "notes": [
+    "channel stuffing is a misleading/unethical sales practice"
+   ]
+  },
+  "lesson-542908ff27be8325ea2b": {
+   "verdict": "wrong",
+   "objective_id": "supply-chain.flows-mapping.value-stream",
+   "subskill_id": "supply-chain.flows-mapping",
+   "was_objective_id": "supply-chain.supplier-lead-time.total-cost",
+   "notes": [
+    "end-to-end lead time vs touch time; not supplier cost"
+   ]
+  },
+  "lesson-54d9790ecc0788e8cfb4": {
+   "verdict": "correct",
+   "objective_id": "algorithms.hashing.hash-patterns",
+   "subskill_id": "algorithms.hashing",
+   "notes": [
+    "really Python Counter API knowledge; hash-patterns is best fit in this topic"
+   ]
+  },
+  "lesson-54eed8fb720993c30763": {
+   "verdict": "wrong",
+   "objective_id": "supply-chain.flows-mapping.value-stream",
+   "subskill_id": "supply-chain.flows-mapping",
+   "was_objective_id": "supply-chain.capacity-bottlenecks.gap",
+   "notes": [
+    "VSM whole-stream view of piling work"
+   ]
+  },
+  "lesson-554b61f8d94fa7bba63a": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "hospitality.safety-access.food-costs",
+   "notes": [
+    "business growth-strategy question; nothing in hospitality taxonomy fits (food-costs wrong)"
+   ]
+  },
+  "lesson-59bc57c972a93f112e2c": {
+   "verdict": "wrong",
+   "objective_id": "machine-learning.data-prep.missing",
+   "subskill_id": "machine-learning.data-prep",
+   "was_objective_id": "machine-learning.unsupervised.cluster-validity",
+   "notes": [
+    "disguised missing value string; not cluster validity"
+   ]
+  },
+  "lesson-5af9c6d16511823df3f6": {
+   "verdict": "correct",
+   "objective_id": "machine-learning.deep-architectures.sequence-text",
+   "subskill_id": "machine-learning.deep-architectures",
+   "notes": [
+    "perplexity for language models; best available"
+   ]
+  },
+  "lesson-5c73fb8dd99a364501d4": {
+   "verdict": "wrong",
+   "objective_id": "communication.collaboration.role-clarity",
+   "subskill_id": "communication.collaboration",
+   "was_objective_id": "communication.meetings.agenda",
+   "notes": [
+    "role expectation mismatch, not agenda"
+   ]
+  },
+  "lesson-5d09ac484f3996e039ac": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "machine-learning.responsible-ml.risk-evaluation",
+   "notes": [
+    "fitness function (evolutionary search); nothing in ML taxonomy fits; context-dependent stem",
+    "level_mismatch"
+   ]
+  },
+  "lesson-5f1847eac82867b72ee1": {
+   "verdict": "wrong",
+   "objective_id": "architecture.requirements-qualities.tradeoffs",
+   "subskill_id": "architecture.requirements-qualities",
+   "was_objective_id": "architecture.reliability-scalability.scaling",
+   "notes": [
+    "recovery time vs cost tradeoff driven by priorities"
+   ]
+  },
+  "lesson-60a25ce9b72d46b8b809": {
+   "verdict": "acceptable",
+   "objective_id": "content.plain-language.accessible",
+   "subskill_id": "content.plain-language",
+   "was_objective_id": "content.plain-language.principles",
+   "notes": [
+    "descriptive headings; principles is a loose fit"
+   ]
+  },
+  "lesson-61233f047e9a673256c2": {
+   "verdict": "acceptable",
+   "objective_id": "research.evidence-hypotheses.hypothesis",
+   "subskill_id": "research.evidence-hypotheses",
+   "was_objective_id": "research.evidence-hypotheses.empirical",
+   "notes": [
+    "deductive reasoning from hypothesis to prediction"
+   ]
+  },
+  "lesson-65272d378977f2fa1d37": {
+   "verdict": "wrong",
+   "objective_id": "git.remotes.pull-requests",
+   "subskill_id": "git.remotes",
+   "was_objective_id": "git.branching.switching",
+   "notes": [
+    "pull request purpose, not branch switching"
+   ]
+  },
+  "lesson-6684abf4277ff826e1c7": {
+   "verdict": "wrong",
+   "objective_id": "payroll.pay-basics.terms",
+   "subskill_id": "payroll.pay-basics",
+   "was_objective_id": "payroll.deductions.apply",
+   "notes": [
+    "gross pay definition"
+   ]
+  },
+  "lesson-6f18fe5e23510df9632f": {
+   "verdict": "wrong",
+   "objective_id": "ux.prototyping.fidelity",
+   "subskill_id": "ux.prototyping",
+   "was_objective_id": "ux.usability-testing.prioritise-findings",
+   "notes": [
+    "test riskiest assumptions first; weak fit",
+    "level_mismatch"
+   ]
+  },
+  "lesson-726e5f7338d4ec9c6ead": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "python.fundamentals.types",
+   "notes": [
+    "pandas row filtering; python taxonomy has no pandas objective"
+   ]
+  },
+  "lesson-72a7c31f58d358c63b06": {
+   "verdict": "wrong",
+   "objective_id": "seo.on-page.quality",
+   "subskill_id": "seo.on-page",
+   "was_objective_id": "seo.technical.mobile",
+   "notes": [
+    "trust/helpful content, not mobile"
+   ]
+  },
+  "lesson-7493e0c249f98eab44a9": {
+   "verdict": "acceptable",
+   "objective_id": "electronics.series-parallel.series",
+   "subskill_id": "electronics.series-parallel",
+   "was_objective_id": "electronics.series-parallel.parallel",
+   "notes": [
+    "series equivalent, not parallel"
+   ]
+  },
+  "lesson-79f609b2317be6d1d8fb": {
+   "verdict": "wrong",
+   "objective_id": "learning-design.feedback.actionable",
+   "subskill_id": "learning-design.feedback",
+   "was_objective_id": "learning-design.assessment-alignment.rubrics",
+   "notes": [
+    "practice plus targeted feedback, not rubrics",
+    "level_mismatch"
+   ]
+  },
+  "lesson-79f7027ab422f92661df": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "web.dom-events.dom-debugging",
+   "notes": [
+    "app state reset on logout; no matching objective"
+   ]
+  },
+  "lesson-7acfeb789c29ad363223": {
+   "verdict": "wrong",
+   "objective_id": "electronics.power-energy.power",
+   "subskill_id": "electronics.power-energy",
+   "was_objective_id": "electronics.quantities-ohm.ohms-law",
+   "notes": [
+    "dissipation = V^2/R, power objective"
+   ]
+  },
+  "lesson-7b4525a03078d9e0683a": {
+   "verdict": "wrong",
+   "objective_id": "ml-operations.versioning.registry",
+   "subskill_id": "ml-operations.versioning",
+   "was_objective_id": "ml-operations.training-serving.bundled-preprocessing",
+   "notes": [
+    "model registry alias resolution"
+   ]
+  },
+  "lesson-7b82b215a02a9f7f7f4e": {
+   "verdict": "acceptable",
+   "objective_id": "visualization.visual-encoding.axes-labels",
+   "subskill_id": "visualization.visual-encoding",
+   "was_objective_id": "visualization.visual-encoding.axis-baselines",
+   "notes": [
+    "second-axis label and unit"
+   ]
+  },
+  "lesson-7fc04b10d2ebcba5c405": {
+   "verdict": "wrong",
+   "objective_id": "visualization.chart-selection.match-question",
+   "subskill_id": "visualization.chart-selection",
+   "was_objective_id": "visualization.grammar-of-graphics.geoms",
+   "notes": [
+    "bar chart for comparing categories, not geoms"
+   ]
+  },
+  "lesson-83292f6fffe6e24fe85c": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "web.javascript-basics.arrays-objects",
+   "notes": [
+    "REST route design belongs to the api taxonomy; nothing in web fits"
+   ]
+  },
+  "lesson-8448350cc77b2fa06f4a": {
+   "verdict": "wrong",
+   "objective_id": "seo.on-page.quality",
+   "subskill_id": "seo.on-page",
+   "was_objective_id": "seo.technical.priority",
+   "notes": [
+    "people-first content, not technical priority",
+    "level_mismatch"
+   ]
+  },
+  "lesson-8580143974c463f189d8": {
+   "verdict": "correct",
+   "objective_id": "linux.scripting.safe-scripts",
+   "subskill_id": "linux.scripting",
+   "notes": []
+  },
+  "lesson-8584b614dc54a0354dfe": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "machine-learning.deep-architectures.sequence-text",
+   "notes": [
+    "bad_question",
+    "\"here\" refers to missing context; Netron model inspection not in taxonomy",
+    "level_mismatch"
+   ]
+  },
+  "lesson-85c2bdb367a64ba24348": {
+   "verdict": "correct",
+   "objective_id": "accounting.equation.classify",
+   "subskill_id": "accounting.equation",
+   "notes": []
+  },
+  "lesson-86eafedaf37100fe2e68": {
+   "verdict": "correct",
+   "objective_id": "mobile.permissions-privacy.runtime-permissions",
+   "subskill_id": "mobile.permissions-privacy",
+   "notes": []
+  },
+  "lesson-8e1adf638aa0c13100ad": {
+   "verdict": "wrong",
+   "objective_id": "git.merging.conflicts",
+   "subskill_id": "git.merging",
+   "was_objective_id": "git.undoing.reflog",
+   "notes": [
+    "conflict resolution, not reflog"
+   ]
+  },
+  "lesson-915a5e114d8b9d61f189": {
+   "verdict": "acceptable",
+   "objective_id": "automation.control-basics.signals",
+   "subskill_id": "automation.control-basics",
+   "was_objective_id": "automation.control-basics.components",
+   "notes": [
+    "discrete vs analog signal"
+   ]
+  },
+  "lesson-92f99d091884a817cfe1": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "success.feedback.route",
+   "notes": [
+    "personalised service from customer history; nothing fits (feedback.route wrong)",
+    "level_mismatch"
+   ]
+  },
+  "lesson-94b9e192933de077ee4a": {
+   "verdict": "wrong",
+   "objective_id": "account-management.crm.records",
+   "subskill_id": "account-management.crm",
+   "was_objective_id": "account-management.account-plans.goals",
+   "notes": [
+    "account hierarchy modelling is CRM record structure, not account plan goals"
+   ]
+  },
+  "lesson-9564c5e973a9ea94d5ed": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "payroll.deductions.types",
+   "notes": [
+    "generic accounting liability definition; nothing in payroll fits, deductions.types wrong"
+   ]
+  },
+  "lesson-95da5618770ea7416c7e": {
+   "verdict": "correct",
+   "objective_id": "visual-design.consistency-systems.tokens",
+   "subskill_id": "visual-design.consistency-systems",
+   "notes": []
+  },
+  "lesson-973c39a00ad09d661de2": {
+   "verdict": "acceptable",
+   "objective_id": "analysis.requirements-quality.traceability",
+   "subskill_id": "analysis.requirements-quality",
+   "was_objective_id": "analysis.requirements-quality.prioritise",
+   "notes": [
+    "shared requirements record, not prioritisation",
+    "level_mismatch"
+   ]
+  },
+  "lesson-974b9bc44b563910634a": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "brand.audience.gap",
+   "notes": [
+    "customer segmentation by region; no segmentation objective in brand taxonomy",
+    "level_mismatch"
+   ]
+  },
+  "lesson-9ce5b0af835f72f9ff62": {
+   "verdict": "wrong",
+   "objective_id": "web.dom-events.event-handling",
+   "subskill_id": "web.dom-events",
+   "was_objective_id": "web.dom-events.dom-debugging",
+   "notes": [
+    "addEventListener, not debugging",
+    "level_mismatch"
+   ]
+  },
+  "lesson-a59abe8166a5b3c8530e": {
+   "verdict": "wrong",
+   "objective_id": "audit.controls.test",
+   "subskill_id": "audit.controls",
+   "was_objective_id": "audit.assertions.assertions",
+   "notes": [
+    "operating effectiveness of control, not assertions"
+   ]
+  },
+  "lesson-a99ccd651079fb0b723e": {
+   "verdict": "correct",
+   "objective_id": "supply-chain.lean-jit.jit-elements",
+   "subskill_id": "supply-chain.lean-jit",
+   "notes": []
+  },
+  "lesson-a99d6ae76fdec779dc86": {
+   "verdict": "wrong",
+   "objective_id": "git.remotes.fetch-pull",
+   "subskill_id": "git.remotes",
+   "was_objective_id": "git.basics.commit-quality",
+   "notes": [
+    "local vs shared remote state; commit-quality unrelated"
+   ]
+  },
+  "lesson-a9ae634cebb8f6b5ae21": {
+   "verdict": "wrong",
+   "objective_id": "data-science.communication-ethics.ethics",
+   "subskill_id": "data-science.communication-ethics",
+   "was_objective_id": "data-science.inference.confounding",
+   "notes": [
+    "informed consent/privacy; confounding unrelated",
+    "level_mismatch"
+   ]
+  },
+  "lesson-ab8d778440586a5e6b24": {
+   "verdict": "acceptable",
+   "objective_id": "research.evidence-hypotheses.hypothesis",
+   "subskill_id": "research.evidence-hypotheses",
+   "was_objective_id": "research.evidence-hypotheses.empirical",
+   "notes": [
+    "falsifiable hypothesis"
+   ]
+  },
+  "lesson-ae49799c056cf5875666": {
+   "verdict": "acceptable",
+   "objective_id": "electronics.series-parallel.parallel",
+   "subskill_id": "electronics.series-parallel",
+   "was_objective_id": "electronics.series-parallel.series",
+   "notes": [
+    "common voltage across parallel branches"
+   ]
+  },
+  "lesson-af358b3e7ef496586345": {
+   "verdict": "correct",
+   "objective_id": "analysis.problem-definition.clarify-request",
+   "subskill_id": "analysis.problem-definition",
+   "notes": []
+  },
+  "lesson-b45f102b6dee945e2c1c": {
+   "verdict": "wrong",
+   "objective_id": "marketing.audience.needs",
+   "subskill_id": "marketing.audience",
+   "was_objective_id": "marketing.campaigns.brief",
+   "notes": [
+    "content useful to audience; not campaign brief"
+   ]
+  },
+  "lesson-b70315c5091edbb7b9f0": {
+   "verdict": "correct",
+   "objective_id": "events.safety-risk.emergency-plan",
+   "subskill_id": "events.safety-risk",
+   "notes": []
+  },
+  "lesson-b80ceaa66c6f6608f5a2": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "quality.quality-systems.audit-findings",
+   "notes": [
+    "cost-of-quality categories; no objective covers it"
+   ]
+  },
+  "lesson-b921051dac1b58fc3b97": {
+   "verdict": "correct",
+   "objective_id": "technical-writing.language-style.terminology",
+   "subskill_id": "technical-writing.language-style",
+   "notes": []
+  },
+  "lesson-ba298aa7fc042d798310": {
+   "verdict": "correct",
+   "objective_id": "ux.ux-foundations.research-phases",
+   "subskill_id": "ux.ux-foundations",
+   "notes": [
+    "alpha research needs; research-phases is best fit"
+   ]
+  },
+  "lesson-ba9265f343f21334a0f7": {
+   "verdict": "correct",
+   "objective_id": "visual-design.typography.interface-type",
+   "subskill_id": "visual-design.typography",
+   "notes": [
+    "Carbon design-system-specific trivia; interface-type best available"
+   ]
+  },
+  "lesson-bb58631b2821ac4ce71f": {
+   "verdict": "correct",
+   "objective_id": "inventory.reorder-safety.safety-stock",
+   "subskill_id": "inventory.reorder-safety",
+   "notes": []
+  },
+  "lesson-bb69d19dcfab0cafa947": {
+   "verdict": "correct",
+   "objective_id": "containers.ci-cd.pipeline-stages",
+   "subskill_id": "containers.ci-cd",
+   "notes": []
+  },
+  "lesson-bcbe92b8f0bee0f460b2": {
+   "verdict": "wrong",
+   "objective_id": "projects.risk.responses",
+   "subskill_id": "projects.risk",
+   "was_objective_id": "projects.scheduling.critical-path",
+   "notes": [
+    "single-point-of-dependency mitigation, not critical path"
+   ]
+  },
+  "lesson-be8e83179a66cc79d51c": {
+   "verdict": "wrong",
+   "objective_id": "ml-operations.monitoring.data-drift",
+   "subskill_id": "ml-operations.monitoring",
+   "was_objective_id": "ml-operations.training-serving.skew",
+   "notes": [
+    "inputs evolving in production = drift monitoring, not training-serving skew"
+   ]
+  },
+  "lesson-c0145e7ead6ae45eeb98": {
+   "verdict": "correct",
+   "objective_id": "sql.select-filter.order-limit",
+   "subskill_id": "sql.select-filter",
+   "notes": []
+  },
+  "lesson-c0f41f527cee00596398": {
+   "verdict": "correct",
+   "objective_id": "security.sessions-web.session-lifecycle",
+   "subskill_id": "security.sessions-web",
+   "notes": [
+    "reauthentication on sensitive change; session lifecycle best available"
+   ]
+  },
+  "lesson-c0fc6d366e37314670a7": {
+   "verdict": "correct",
+   "objective_id": "procurement.sourcing.market",
+   "subskill_id": "procurement.sourcing",
+   "notes": []
+  },
+  "lesson-c21fa78d1ddf1767ec14": {
+   "verdict": "correct",
+   "objective_id": "data-engineering.orchestration.dag-rules",
+   "subskill_id": "data-engineering.orchestration",
+   "notes": []
+  },
+  "lesson-c5a2da28195590a836a3": {
+   "verdict": "correct",
+   "objective_id": "inventory.flow-fifo.classify-wip",
+   "subskill_id": "inventory.flow-fifo",
+   "notes": []
+  },
+  "lesson-ca475b4c43f8bd61045e": {
+   "verdict": "wrong",
+   "objective_id": "communication.collaboration.role-clarity",
+   "subskill_id": "communication.collaboration",
+   "was_objective_id": "communication.meetings.notes",
+   "notes": [
+    "accountable owner is role clarity, not meeting notes"
+   ]
+  },
+  "lesson-cba06b59a20ef2632db3": {
+   "verdict": "correct",
+   "objective_id": "accounting.equation.classify",
+   "subskill_id": "accounting.equation",
+   "notes": []
+  },
+  "lesson-cbad6e908c16a74345e5": {
+   "verdict": "wrong",
+   "objective_id": "product.problem-discovery.define-problem",
+   "subskill_id": "product.problem-discovery",
+   "was_objective_id": "product.metrics.outcome-vs-output",
+   "notes": [
+    "what discovery should establish; not outcome-vs-output"
+   ]
+  },
+  "lesson-cd0bf83adcb8ec4cf761": {
+   "verdict": "wrong",
+   "objective_id": "seo.crawl-index.diagnose",
+   "subskill_id": "seo.crawl-index",
+   "was_objective_id": "seo.technical.mobile",
+   "notes": [
+    "Search Console URL Inspection is index diagnosis"
+   ]
+  },
+  "lesson-d0fdb5abf6bbc4143045": {
+   "verdict": "wrong",
+   "objective_id": "content.plain-language.accessible",
+   "subskill_id": "content.plain-language",
+   "was_objective_id": "content.performance.measure",
+   "notes": [
+    "meaningful link text, not performance measurement"
+   ]
+  },
+  "lesson-d4e3139764740401355c": {
+   "verdict": "wrong",
+   "objective_id": "inventory.flow-fifo.rotation",
+   "subskill_id": "inventory.flow-fifo",
+   "was_objective_id": "inventory.counts-accuracy.count-priority",
+   "notes": [
+    "FIFO sequencing, not count priority"
+   ]
+  },
+  "lesson-d74f0b0f74a12e34295a": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "mobile.lifecycle.lifecycle-states",
+   "notes": [
+    "separation of concerns (architecture); nothing in mobile taxonomy fits"
+   ]
+  },
+  "lesson-d768ad896e9728d48454": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "data-science.modelling-workflow.eda",
+   "notes": [
+    "bad_question",
+    "depends on an unseen \"historical configuration\"; Azure ML compute_target, nothing in taxonomy fits"
+   ]
+  },
+  "lesson-db4d4771499aebfb1ea0": {
+   "verdict": "wrong",
+   "objective_id": "audit.controls.test",
+   "subskill_id": "audit.controls",
+   "was_objective_id": "audit.independence.skepticism",
+   "notes": [
+    "operating effectiveness over period, not skepticism"
+   ]
+  },
+  "lesson-dc85bfedf8f379bde19e": {
+   "verdict": "acceptable",
+   "objective_id": "testing.test-reliability.flaky-causes",
+   "subskill_id": "testing.test-reliability",
+   "was_objective_id": "testing.unit-testing.assertions",
+   "notes": [
+    "auto-retrying (web-first) assertion avoids timing flake; framework-specific"
+   ]
+  },
+  "lesson-e56c5622cf4b27dbcfec": {
+   "verdict": "wrong",
+   "objective_id": "customer-research.ethics-consent.consent",
+   "subskill_id": "customer-research.ethics-consent",
+   "was_objective_id": "customer-research.research-questions.method-choice",
+   "notes": [
+    "informed consent; question stem is vague"
+   ]
+  },
+  "lesson-e5b71a835766cbe989cb": {
+   "verdict": "wrong",
+   "objective_id": null,
+   "subskill_id": null,
+   "was_objective_id": "testing.fundamentals.terminology",
+   "notes": [
+    "pytest file naming convention; no matching objective, terminology wrong"
+   ]
+  },
+  "lesson-e670f2a43eb3ac56bca1": {
+   "verdict": "acceptable",
+   "objective_id": "mobile.lifecycle.lifecycle-states",
+   "subskill_id": "mobile.lifecycle",
+   "was_objective_id": "mobile.lifecycle.state-saving",
+   "notes": [
+    "Activity role; not state saving"
+   ]
+  },
+  "lesson-e6f3fa6103dd34c9f88a": {
+   "verdict": "wrong",
+   "objective_id": "analysis.options-evaluation.assumption-sensitivity",
+   "subskill_id": "analysis.options-evaluation",
+   "was_objective_id": "analysis.requirements-quality.traceability",
+   "notes": [
+    "reassess when context assumption changes; not traceability"
+   ]
+  },
+  "lesson-edb802ebe5506341f906": {
+   "verdict": "wrong",
+   "objective_id": "spreadsheets.core-functions.count-variants",
+   "subskill_id": "spreadsheets.core-functions",
+   "was_objective_id": "spreadsheets.cells-ranges.formula-start",
+   "notes": [
+    "COUNTA vs COUNT, not formula start",
+    "level_mismatch"
+   ]
+  },
+  "lesson-ee89558c3e0bdb69a017": {
+   "verdict": "correct",
+   "objective_id": "data-engineering.orchestration.dag-rules",
+   "subskill_id": "data-engineering.orchestration",
+   "notes": []
+  },
+  "lesson-f0bfc1fa9702ca833b90": {
+   "verdict": "wrong",
+   "objective_id": "data-engineering.orchestration.dag-rules",
+   "subskill_id": "data-engineering.orchestration",
+   "was_objective_id": "data-engineering.pipeline-basics.etl-elt",
+   "notes": [
+    "upstream/downstream dependency terms, not ETL/ELT"
+   ]
+  },
+  "lesson-f1cd53bdb4b82e96c360": {
+   "verdict": "wrong",
+   "objective_id": "seo.crawl-index.basics",
+   "subskill_id": "seo.crawl-index",
+   "was_objective_id": "seo.on-page.title",
+   "notes": [
+    "crawling stage, not titles"
+   ]
+  },
+  "lesson-f271af74d237b5f9a987": {
+   "verdict": "wrong",
+   "objective_id": "architecture.cohesion-coupling.coupling-forms",
+   "subskill_id": "architecture.cohesion-coupling",
+   "was_objective_id": "architecture.components-interfaces.decomposition",
+   "notes": [
+    "forced redeploy = tight coupling"
+   ]
+  },
+  "lesson-f83cdb7fa49a90aa3b7a": {
+   "verdict": "correct",
+   "objective_id": "machine-learning.evaluation.classification-metrics",
+   "subskill_id": "machine-learning.evaluation",
+   "notes": []
+  },
+  "lesson-f8a836fa497443374510": {
+   "verdict": "correct",
+   "objective_id": "recruiting.selection.compare",
+   "subskill_id": "recruiting.selection",
+   "notes": [
+    "generic stages question; best available",
+    "level_mismatch"
+   ]
+  },
+  "lesson-f8d4b0e4e4b9485ae7b1": {
+   "verdict": "wrong",
+   "objective_id": "data-science.cleaning.pandas-wrangling",
+   "subskill_id": "data-science.cleaning",
+   "was_objective_id": "data-science.inference.hypothesis",
+   "notes": [
+    "pandas dropna behaviour, not hypothesis testing"
+   ]
+  },
+  "lesson-fb7974996411d4b678bc": {
+   "verdict": "wrong",
+   "objective_id": "financial-analysis.recommendation.benchmark",
+   "subskill_id": "financial-analysis.recommendation",
+   "was_objective_id": "financial-analysis.margins.returns",
+   "notes": [
+    "ratio interpretation via trend and industry context, not ROA/ROE"
+   ]
+  },
+  "lesson-fbfc72e5b7438f3a1e44": {
+   "verdict": "acceptable",
+   "objective_id": "accounting.statements.link",
+   "subskill_id": "accounting.statements",
+   "was_objective_id": "accounting.statements.prepare",
+   "notes": [
+    "how net income flows to retained earnings is statement linkage"
+   ]
+  },
+  "lesson-fc4e61443141e2241c4c": {
+   "verdict": "wrong",
+   "objective_id": "learning-design.feedback.actionable",
+   "subskill_id": "learning-design.feedback",
+   "was_objective_id": "learning-design.objectives.level-fit",
+   "notes": [
+    "assessment evidence driving targeted feedback/instruction; level-fit unrelated"
+   ]
+  },
+  "lesson-fd4a87433a5c41e7ca6d": {
+   "verdict": "correct",
+   "objective_id": "linux.scripting.safe-scripts",
+   "subskill_id": "linux.scripting",
+   "notes": []
+  },
+  "lesson-ff5bb5705d6a386a7188": {
+   "verdict": "wrong",
+   "objective_id": "financial-analysis.statements.common-size",
+   "subskill_id": "financial-analysis.statements",
+   "was_objective_id": "financial-analysis.margins.drivers",
+   "notes": [
+    "horizontal vs vertical analysis; weak fit but margin drivers is wrong",
+    "level_mismatch"
+   ]
+  },
+  "voidfill-git-q3": {
+   "verdict": "wrong",
+   "objective_id": "git.basics.commit-workflow",
+   "subskill_id": "git.basics",
+   "was_objective_id": "git.history.bisect",
+   "notes": [
+    "what a commit records; bisect unrelated",
+    "level_mismatch"
+   ]
+  },
+  "voidfill-python-q6": {
+   "verdict": "correct",
+   "objective_id": "python.data-structures.comprehensions",
+   "subskill_id": "python.data-structures",
+   "notes": []
+  },
+  "voidfill-sql-q10": {
+   "verdict": "correct",
+   "objective_id": "sql.joins.row-multiplication",
+   "subskill_id": "sql.joins",
+   "notes": [
+    "WHERE on outer table column filters NULL-extended rows"
+   ]
+  },
+  "voidfill-sql-q4": {
+   "verdict": "wrong",
+   "objective_id": "sql.select-filter.order-limit",
+   "subskill_id": "sql.select-filter",
+   "was_objective_id": "sql.joins.join-choice",
+   "notes": [
+    "ORDER BY DESC; join-choice unrelated",
+    "level_mismatch"
+   ]
+  },
+  "voidfill-sql-q7": {
+   "verdict": "wrong",
+   "objective_id": "sql.select-filter.null-logic",
+   "subskill_id": "sql.select-filter",
+   "was_objective_id": "sql.data-modification.unsafe-updates",
+   "notes": [
+    "IS NULL test; unsafe-updates unrelated"
+   ]
+  }
+ }
+}

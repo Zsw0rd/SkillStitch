@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "git",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Pro Git book",
@@ -233,7 +233,7 @@
       "name": "Remotes and collaboration",
       "description": "Clone, fetch, pull, push and pull requests.",
       "levels": [
-        1,
+        2,
         5
       ],
       "prerequisites": [
@@ -383,7 +383,7 @@
         {
           "id": "git.hygiene.secrets",
           "statement": "Explain the response required when a credential has been committed to a repository.",
-          "cognitive": "evaluate",
+          "cognitive": "understand",
           "levels": [
             3,
             4

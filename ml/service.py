@@ -33,15 +33,33 @@ from ml.focused_practice import authored_focused_questions
 _QUESTION_MAP = None
 
 
+def _load_question_map(root: Path = ROOT, env=None) -> dict:
+    """question id -> {subskill_id, objective_id}, reviewed rows only.
+
+    The automatic embedding map (question-map.json) failed its sign-off review: 58% of a
+    260-row sample mapped to the wrong objective, including 28% of rows it did not flag
+    (docs/learning-engine-v2/SIGNOFF.md). Only reviewed rows (question-map-reviewed.json,
+    corrections applied, a null objective meaning no fit) are served, so other bank
+    questions count as skill-level evidence only. ML_QUESTION_MAP_UNREVIEWED=1 restores the
+    raw map for offline evaluation; never enable it for learners.
+    """
+    env = os.environ if env is None else env
+    name = "question-map.json" if env.get("ML_QUESTION_MAP_UNREVIEWED") == "1" else "question-map-reviewed.json"
+    try:
+        rows = json.loads((root / "data/taxonomy" / name).read_text(encoding="utf8")).get("rows", {})
+    except (OSError, ValueError, AttributeError):
+        return {}
+    if not isinstance(rows, dict):
+        return {}
+    return {qid: {"subskill_id": row.get("subskill_id"), "objective_id": row.get("objective_id")}
+            for qid, row in rows.items() if isinstance(row, dict) and row.get("objective_id")}
+
+
 def _question_map() -> dict:
-    """question id -> {subskill_id, objective_id}; loaded once, absence tolerated."""
+    """Loaded once; absence tolerated."""
     global _QUESTION_MAP
     if _QUESTION_MAP is None:
-        try:
-            rows = json.loads((ROOT / "data/taxonomy/question-map.json").read_text(encoding="utf8")).get("rows", {})
-            _QUESTION_MAP = rows if isinstance(rows, dict) else {}
-        except (OSError, ValueError, AttributeError):
-            _QUESTION_MAP = {}
+        _QUESTION_MAP = _load_question_map()
     return _QUESTION_MAP
 
 

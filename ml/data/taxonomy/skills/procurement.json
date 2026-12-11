@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "procurement",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "CIPS: Chartered Institute of Procurement & Supply",
@@ -260,7 +260,7 @@
       "name": "Ethics and Compliance",
       "description": "Act with integrity.",
       "levels": [
-        1,
+        2,
         4
       ],
       "prerequisites": [],

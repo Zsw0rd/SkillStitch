@@ -1,0 +1,24 @@
+{
+  "batch_id": "linux-20261210130047-0a7a",
+  "topic": "linux",
+  "objectives": [
+    "linux.filesystem.links",
+    "linux.logs-troubleshooting.reading-logs",
+    "linux.logs-troubleshooting.systematic-diagnosis",
+    "linux.packages-users.ssh-basics",
+    "linux.packages-users.user-management",
+    "linux.permissions.permission-debugging",
+    "linux.permissions.sudo-least-privilege",
+    "linux.processes.resource-troubleshooting",
+    "linux.processes.services",
+    "linux.processes.signals-jobs",
+    "linux.scripting.loops-exit-codes",
+    "linux.scripting.safe-scripts",
+    "linux.text-pipes.pipeline-building",
+    "linux.text-pipes.text-tools"
+  ],
+  "n": 15,
+  "generator_label": "claude-sonnet-subagent:LE-C7-revise2",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T13:00:47Z"
+}

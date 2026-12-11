@@ -1,0 +1,122 @@
+{
+  "accepted": 13,
+  "batch_flags": [],
+  "batch_id": "linux-20261210130047-0a7a",
+  "correct_index_distribution": {
+    "0": 2,
+    "1": 4,
+    "2": 5,
+    "3": 4
+  },
+  "difficulty_distribution": {
+    "2": 1,
+    "3": 10,
+    "4": 2
+  },
+  "duplicate_stats": {},
+  "items": [
+    {
+      "id": "gen-linux-018fd6917e34dd3f",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-969d4a3384ed4398",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-0a2614b471d11ee1",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-159b3b6ee474201b",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-31610aae82a8f2c6",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-0b33cea3cabccab0",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-65d66c1f17c8a3b0",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-4079ade169fd31a9",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-492fcb36ba1dfa99",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-a0acb95fb7deb4f2",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-7fa0bbda0aba061b",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-linux-9e1958d694404934",
+      "provenance": null,
+      "reasons": [
+        "blind_disagree"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-linux-bc08df146d937fca",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-cb8c71779fd7b17f",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-linux-f66fab5ac51d5cb8",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    }
+  ],
+  "needs_review": {
+    "blind_disagree": 1,
+    "review_revise": 1
+  },
+  "needs_review_total": 2,
+  "newly_appended": 13,
+  "rejected": {},
+  "rejected_total": 0,
+  "total_drafts": 15
+}

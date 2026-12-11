@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "testing",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "ISTQB Foundation Level Syllabus",
@@ -118,7 +118,7 @@
       "name": "Test case design",
       "description": "Deriving effective test cases.",
       "levels": [
-        1,
+        2,
         5
       ],
       "prerequisites": [

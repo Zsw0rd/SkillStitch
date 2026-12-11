@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "brand",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "American Marketing Association: Branding",
@@ -55,7 +55,7 @@
       "name": "Audience and Brand Research",
       "description": "Understand who the brand serves and how it is perceived.",
       "levels": [
-        1,
+        2,
         4
       ],
       "prerequisites": [
@@ -185,7 +185,7 @@
         4
       ],
       "prerequisites": [
-        "brand.positioning"
+        "brand.fundamentals"
       ],
       "objectives": [
         {

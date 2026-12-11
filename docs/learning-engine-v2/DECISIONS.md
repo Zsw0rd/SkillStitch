@@ -136,3 +136,20 @@ pull strong learners down and weak learners up. Adaptive grades carry
 restores `user_skill_scores` and roadmap progress after v1 and patches the
 ledger result. The V2 estimate is the result of record for adaptive checks. The
 v1 fallback is never used for adaptive grades. GET restore never commits.
+
+## D18. Only reviewed question mappings are served (supersedes part of D14)
+The 2026-12-10 sign-off review of `question-map.json` found 58% of a 260-row
+stratified sample mapped to the wrong objective. That included 28% of rows the
+margin flag had not marked for review. A wrong mapping credits evidence to, and
+schedules review for, the wrong subskill. The ML service therefore serves
+`objective_id`/`subskill_id` only from `question-map-reviewed.json`: the reviewed
+rows, with corrections applied, where `null` means no objective fits. Every other bank
+question is skill-level evidence only. Generated items keep their authored
+objectives. `ML_QUESTION_MAP_UNREVIEWED=1` restores the raw map for offline
+evaluation only. To widen coverage, re-map with a method that allows "no fit",
+then re-sample. Use the reviewed rows as the labelled evaluation set.
+
+## D19. Generated difficulty must sit inside the objective's level range
+`finalize` and `check-drafts` flag `difficulty_outside_objective_levels` when a
+draft's difficulty is outside its taxonomy objective's `levels`. The flag forces
+`needs_review`. Reviewers caught this by hand in the first revision round.

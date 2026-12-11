@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "manufacturing",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Lean Enterprise Institute: Lean Lexicon",
@@ -117,7 +117,7 @@
     {
       "id": "manufacturing.lean-waste",
       "name": "Lean principles and waste",
-      "description": "Value, the seven wastes, JIT, pull systems and value stream thinking.",
+      "description": "Value, the seven or eight wastes, JIT, pull systems and value stream thinking.",
       "levels": [
         1,
         4
@@ -281,7 +281,7 @@
         },
         {
           "id": "manufacturing.standard-work.time-study",
-          "statement": "Judge the limitation of a time study based on only the fastest observed cycle.",
+          "statement": "Explain why a time study needs repeated, representative observations rather than the fastest cycle.",
           "cognitive": "evaluate",
           "levels": [
             3,
@@ -371,7 +371,7 @@
       "objectives": [
         {
           "id": "manufacturing.continuous-improvement.kaizen-cycle",
-          "statement": "Explain what follows after a process change removes one delay.",
+          "statement": "Explain why a PDCA cycle continues after a change: verify the result, standardise it and look for the next constraint.",
           "cognitive": "understand",
           "levels": [
             2,

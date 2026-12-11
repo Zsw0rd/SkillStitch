@@ -1,0 +1,116 @@
+{
+  "accepted": 7,
+  "batch_flags": [],
+  "batch_id": "python-20261210124824-c9bd",
+  "correct_index_distribution": {
+    "0": 3,
+    "1": 4,
+    "2": 3,
+    "3": 3
+  },
+  "difficulty_distribution": {
+    "3": 5,
+    "4": 2
+  },
+  "duplicate_stats": {},
+  "items": [
+    {
+      "id": "gen-python-c554100ab59725de",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-97cadc0f9a35fc91",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-2c65c0f38a106562",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-python-4aea95a49e10907a",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-python-9d9f06a61d1bd248",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-python-1ef3015ead158117",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-5a8650d506518ef0",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-31434c8e74f15477",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-3a2470785df74c0a",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-27395e6ff3530c83",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-python-af23ca03065a8f5a",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-f1e8bf1a92ac4129",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-python-bc2916e2a6800091",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    }
+  ],
+  "needs_review": {
+    "review_revise": 6
+  },
+  "needs_review_total": 6,
+  "newly_appended": 7,
+  "rejected": {},
+  "rejected_total": 0,
+  "total_drafts": 13
+}

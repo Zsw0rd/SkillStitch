@@ -1,0 +1,60 @@
+{
+  "accepted": 6,
+  "batch_flags": [],
+  "batch_id": "python-20261210125850-0727",
+  "correct_index_distribution": {
+    "0": 1,
+    "1": 1,
+    "2": 2,
+    "3": 2
+  },
+  "difficulty_distribution": {
+    "3": 2,
+    "4": 4
+  },
+  "duplicate_stats": {},
+  "items": [
+    {
+      "id": "gen-python-8bcef8c24114dd7f",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-2c65c0f38a106562",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-4aea95a49e10907a",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-9d9f06a61d1bd248",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-bc2916e2a6800091",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-python-8df9c1bc3ab55176",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    }
+  ],
+  "needs_review": {},
+  "needs_review_total": 0,
+  "newly_appended": 6,
+  "rejected": {},
+  "rejected_total": 0,
+  "total_drafts": 6
+}

@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "hospitality",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "ICO: Guide to UK GDPR",
@@ -214,7 +214,7 @@
       "description": "Protect guest information.",
       "levels": [
         2,
-        4
+        3
       ],
       "prerequisites": [
         "hospitality.reservations-arrivals"

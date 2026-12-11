@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "seo",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Google Search Central: SEO Starter Guide",
@@ -238,7 +238,7 @@
         },
         {
           "id": "seo.structured-data.choose",
-          "statement": "Select an appropriate schema type for a given page, such as article, product or FAQ.",
+          "statement": "Select an appropriate schema type for a given page, such as Article, Product or Organization, and recognise that rich-result eligibility depends on the type and is not guaranteed.",
           "cognitive": "apply",
           "levels": [
             2,

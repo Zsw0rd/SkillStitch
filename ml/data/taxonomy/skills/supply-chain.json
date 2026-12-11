@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "supply-chain",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "ASCM Supply Chain Resources",
@@ -285,7 +285,7 @@
         },
         {
           "id": "supply-chain.risk-resilience.service-vs-stock",
-          "statement": "Review a service target that improves while obsolete stock rises sharply and recommend action.",
+          "statement": "Evaluate a service-level target against inventory cost and obsolescence risk and recommend an action.",
           "cognitive": "evaluate",
           "levels": [
             4,

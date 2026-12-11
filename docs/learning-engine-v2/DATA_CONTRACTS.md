@@ -9,7 +9,7 @@ DECISIONS.md. TypeScript types: `lib/learningEngine/types.ts`.
 {
   "version": "2026.12-taxonomy-1",
   "topic": "python",
-  "status": "machine_drafted",           // machine_drafted | human_reviewed
+  "status": "machine_reviewed",          // machine_drafted | machine_reviewed | human_reviewed
   "sources": [{"title": "Python Tutorial", "url": "https://docs.python.org/3/tutorial/"}],
   "subskills": [
     {

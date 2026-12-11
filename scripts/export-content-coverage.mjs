@@ -16,6 +16,9 @@ const bump = (row, field, level) => { if (level >= 1 && level <= 5) row[field][l
 
 const taxonomy = read("lib/generated/taxonomy-index.json");
 const map = read("ml/data/taxonomy/question-map.json").rows;
+// Placement above uses the raw embedding map as a planning estimate only. Serving uses
+// reviewed rows only (DECISIONS D18), counted separately as bank_objective_served.
+const reviewed = read("ml/data/taxonomy/question-map-reviewed.json").rows;
 const bank = [...read("ml/data/questions.json"), ...read("ml/data/careers/questions.json"), ...read("ml/data/lessons/questions.json")];
 const excluded = new Set([...read("ml/data/question-quality.json").excluded.map((row) => row.id), ...read("ml/data/lessons/question-exclusions.json").map((row) => row.id)]);
 const approved = readFileSync(root + "ml/data/generated/approved.jsonl", "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line));
@@ -36,10 +39,11 @@ const place = (subskillId, apply) => {
   return true;
 };
 
-let bankEligible = 0, bankExcluded = 0, bankUnmapped = 0;
+let bankEligible = 0, bankExcluded = 0, bankUnmapped = 0, bankObjectiveServed = 0;
 const totals = blank();
 for (const question of bank) {
   if (excluded.has(question.id)) { bankExcluded += 1; continue; }
+  if (reviewed[question.id]?.objective_id) bankObjectiveServed += 1;
   const mapped = map[question.id];
   const level = Math.round(Number(question.difficulty));
   const placed = mapped && place(mapped.subskill_id, (row) => { bump(row, "bank", level); if (mapped.review) row.mapping_review_flags += 1; });
@@ -64,7 +68,7 @@ const output = {
   taxonomy_version: taxonomy.version,
   levels: levelKeys,
   release_targets: { beta_approved_min: 8000, beta_approved_max: 10000, note: "Generated items count only once approved; the bank is reported separately." },
-  totals: { ...totals, bank_eligible: bankEligible, bank_excluded: bankExcluded, bank_unmapped: bankUnmapped, approved_generated: approvedCounted },
+  totals: { ...totals, bank_eligible: bankEligible, bank_excluded: bankExcluded, bank_unmapped: bankUnmapped, bank_objective_served: bankObjectiveServed, approved_generated: approvedCounted },
   empty_subskills: emptySubskills,
   topics,
 };

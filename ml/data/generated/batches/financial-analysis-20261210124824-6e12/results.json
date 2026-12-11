@@ -1,0 +1,244 @@
+{
+  "accepted": 12,
+  "batch_flags": [],
+  "batch_id": "financial-analysis-20261210124824-6e12",
+  "correct_index_distribution": {
+    "0": 8,
+    "1": 8,
+    "2": 8,
+    "3": 6
+  },
+  "difficulty_distribution": {
+    "2": 2,
+    "3": 2,
+    "4": 6,
+    "5": 2
+  },
+  "duplicate_stats": {},
+  "items": [
+    {
+      "id": "gen-financial-analysis-cb66a6f7bffa6ae1",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-financial-analysis-0727b36ffc6d5c43",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-financial-analysis-abc12c94c36ff2fc",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-financial-analysis-acc24196cadad978",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-53d129363a57c617",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-1767292753241b07",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-082710badadc31a3",
+      "provenance": "machine_reviewed_provisional",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-financial-analysis-b59a59c5005f16f9",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-87725d20a715ff37",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-3ac942d52a21e10f",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-255e3eea95080825",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-648d4f869f1cb14e",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-2b44b84b4a04ab54",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-49276f3d98438c43",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-financial-analysis-b984b45c1613fed2",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-financial-analysis-ef231bcb1ead53e5",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-78ea4421e6a220fe",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-financial-analysis-b3b597f474aa2225",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-financial-analysis-501c6b2afff63ce6",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-166efb6fbd7d30f6",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-9b52ffb20895ade5",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-d20199cafc21e601",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-17d641e2723c2e1b",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-cb9c9336c5c254d5",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-a734a06fefdb5ce3",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-c03dd1711e536643",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-financial-analysis-1f58bba627cdfe44",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-financial-analysis-09d015cc68cdea0b",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    },
+    {
+      "id": "gen-financial-analysis-053ed577e9521bfa",
+      "provenance": null,
+      "reasons": [
+        "review_revise"
+      ],
+      "status": "needs_review"
+    },
+    {
+      "id": "gen-financial-analysis-41930ec1f29cb9c1",
+      "provenance": "machine_verified",
+      "reasons": [],
+      "status": "approved"
+    }
+  ],
+  "needs_review": {
+    "review_revise": 18
+  },
+  "needs_review_total": 18,
+  "newly_appended": 12,
+  "rejected": {},
+  "rejected_total": 0,
+  "total_drafts": 30
+}

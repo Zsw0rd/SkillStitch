@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "quality",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "ASQ Quality Resources",
@@ -29,7 +29,7 @@
       "objectives": [
         {
           "id": "quality.concepts.quality-definition",
-          "statement": "State the definition of quality used in the course, such as fitness for use or conformance to requirements.",
+          "statement": "State a standard definition of quality, such as fitness for use or conformance to requirements.",
           "cognitive": "remember",
           "levels": [
             1,
@@ -175,7 +175,7 @@
       "description": "Pareto charts, histograms, fishbone diagrams and scatter diagrams.",
       "levels": [
         1,
-        4
+        3
       ],
       "prerequisites": [
         "quality.data-collection"
@@ -262,7 +262,7 @@
         },
         {
           "id": "quality.control-charts.signal-investigation",
-          "statement": "Investigate a chart signal that follows a change in sample selection before reacting to the process.",
+          "statement": "Distinguish a signal caused by a change in sampling or measurement from a real process shift before reacting.",
           "cognitive": "analyze",
           "levels": [
             3,

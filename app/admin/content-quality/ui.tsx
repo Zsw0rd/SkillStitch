@@ -8,7 +8,7 @@ type Row = { bank: number[]; approved: number[]; machine_verified: number[]; mac
 type Coverage = {
   taxonomy_version: string;
   release_targets: { beta_approved_min: number; beta_approved_max: number; note: string };
-  totals: Row & { bank_eligible: number; bank_excluded: number; bank_unmapped: number; approved_generated: number };
+  totals: Row & { bank_eligible: number; bank_excluded: number; bank_unmapped: number; bank_objective_served?: number; approved_generated: number };
   empty_subskills: { topic: string; id: string; name: string }[];
   topics: Record<string, Row & { subskills: Record<string, Row & { name: string }> }>;
 };
@@ -68,7 +68,7 @@ export function ContentQualityView({ coverage }: { coverage: Coverage }) {
         <CardHeader><h2 className="text-lg font-semibold">Release targets</h2></CardHeader>
         <CardContent className="space-y-2 pt-3 text-sm">
           <p>Approved generated items: <strong>{approved}</strong> of the beta target of {coverage.release_targets.beta_approved_min.toLocaleString()}–{coverage.release_targets.beta_approved_max.toLocaleString()}. {coverage.release_targets.note}</p>
-          <p>Eligible bank questions (reported separately, quality exclusions removed): <strong>{totals.bank_eligible}</strong> ({totals.bank.map((n, i) => `L${i + 1} ${n}`).join(", ")}). Excluded: {totals.bank_excluded}. Mapping needs review: {totals.mapping_review_flags}.</p>
+          <p>Eligible bank questions (reported separately, quality exclusions removed): <strong>{totals.bank_eligible}</strong> ({totals.bank.map((n, i) => `L${i + 1} ${n}`).join(", ")}). Excluded: {totals.bank_excluded}. Mapping needs review: {totals.mapping_review_flags}. Subskill placement uses the unreviewed map as an estimate; only {totals.bank_objective_served ?? 0} bank questions carry a reviewed objective as evidence.</p>
           <p className="flex flex-wrap gap-2">
             <Badge tone="good">machine_verified {sum(totals.machine_verified)}: executed or deterministically checked</Badge>
             <Badge tone="warn">machine_reviewed_provisional {sum(totals.machine_reviewed_provisional)}: model-reviewed, no execution</Badge>

@@ -183,7 +183,8 @@ def _approved_rows() -> list[dict]:
     return _read_jsonl(DATA_ROOT / "approved.jsonl")[0]
 
 
-def finalize(batch_id: str, taxonomy_index: dict | None = None, bank: list[dict] | None = None) -> dict:
+def finalize(batch_id: str, taxonomy_index: dict | None = None, bank: list[dict] | None = None,
+             levels: dict | None = None) -> dict:
     d = _dir(batch_id)
     config = _config(batch_id)
     drafts, _ = _read_jsonl(d / "drafts.jsonl")
@@ -191,6 +192,7 @@ def finalize(batch_id: str, taxonomy_index: dict | None = None, bank: list[dict]
     reviews, _ = _read_jsonl(d / "reviews.jsonl")
     taxonomy_index = schema.build_taxonomy_index() if taxonomy_index is None else taxonomy_index
     bank = load_bank() if bank is None else bank
+    levels = schema.objective_levels() if levels is None else levels
     approved = _approved_rows()
     approved_keys = {(r["id"], r["version"]) for r in approved}
     index = dedupe.DedupeIndex().add_many(bank).add_many(approved)
@@ -220,7 +222,7 @@ def finalize(batch_id: str, taxonomy_index: dict | None = None, bank: list[dict]
             continue
         soft = ["taxonomy_missing"] if "taxonomy_missing" in errors else []
         valid_for_stats.append(item)
-        flags = quality.item_flags(item)
+        flags = quality.item_flags(item) + schema.level_flags(item, levels)
         dup = index.check(item)
         if dup["exact"]:
             dup_stats["exact"] += 1
@@ -320,6 +322,34 @@ def _summarise(batch_id, outcomes, drafts, valid, dup_stats, new_approved, prior
         "batch_flags": quality.batch_flags(valid),
         "items": outcomes,
     }
+
+
+def check_drafts(path, topic: str | None = None, taxonomy_index: dict | None = None, levels: dict | None = None) -> dict:
+    """Generator self-check: the schema, quality and deterministic gates that finalize applies,
+    without touching any batch. Content-derived ids are filled in exactly as ingest-drafts does."""
+    taxonomy_index = schema.build_taxonomy_index() if taxonomy_index is None else taxonomy_index
+    levels = schema.objective_levels() if levels is None else levels
+    rows, bad = _read_input(path)
+    items, problems = [], []
+    for n, row in enumerate(rows, 1):
+        row = dict(row)
+        t = row.get("topic", topic)
+        opts, prompt = row.get("options"), row.get("prompt")
+        if "id" not in row and isinstance(t, str) and isinstance(opts, list) and isinstance(prompt, str) and all(isinstance(o, str) for o in opts):
+            row["id"] = schema.make_item_id(t, prompt, opts)
+        errors = schema.validate_item(row, taxonomy_index)
+        issues = list(errors)
+        if not schema.hard_errors(errors):
+            issues += ["quality:" + f for f in quality.item_flags(row) + schema.level_flags(row, levels)]
+            det = verify.verify_item(row)
+            if det is not None and not det["passed"]:
+                issues.append(f"deterministic_failed:{det['kind']}: got {det['output']!r}")
+            items.append(row)
+        if issues:
+            problems.append({"line": n, "id": row.get("id"), "issues": issues})
+    return {"rows": len(rows), "unparseable": bad, "ok": len(rows) - len(problems), "problems": problems,
+            "batch_flags": quality.batch_flags(items),
+            "correct_index_distribution": dict(sorted(Counter(i["correct_index"] for i in items).items()))}
 
 
 def report() -> dict:

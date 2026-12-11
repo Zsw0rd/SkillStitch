@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "ml-operations",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Google Cloud: MLOps continuous delivery and automation pipelines",
@@ -205,7 +205,7 @@
         {
           "id": "ml-operations.release-testing.pipeline-ci",
           "statement": "Describe what ML pipeline continuous integration should test, including data and schema checks.",
-          "cognitive": "apply",
+          "cognitive": "understand",
           "levels": [
             2,
             4
@@ -278,7 +278,7 @@
         5
       ],
       "prerequisites": [
-        "ml-operations.deployment"
+        "ml-operations.lifecycle"
       ],
       "objectives": [
         {

@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "cloud",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
@@ -335,7 +335,7 @@
         {
           "id": "cloud.scalability-elasticity.stateless-design",
           "statement": "Explain why stateless services scale more easily and how to externalise state.",
-          "cognitive": "evaluate",
+          "cognitive": "understand",
           "levels": [
             3,
             5
@@ -386,7 +386,7 @@
         {
           "id": "cloud.monitoring-ops.incident-response",
           "statement": "Describe how monitoring data guides triage and recovery in an incident.",
-          "cognitive": "apply",
+          "cognitive": "understand",
           "levels": [
             3,
             5

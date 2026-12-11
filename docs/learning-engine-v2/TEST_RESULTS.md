@@ -38,6 +38,16 @@ supabase/tests/learning_engine_v2.sql.
 | Adding resources does not reduce knowledge mastery | by construction: knowledge uses only answer evidence (mastery.ts); curriculumCompletion is separate |
 | Retired questions keep historical grading | by construction: sealed tokens carry keys; exposures store question_version; approved items are append-only |
 
+## Agent sign-off pass (2026-12-11)
+| Check | Result |
+|---|---|
+| `npx tsc --noEmit` | 0 errors |
+| `npm test` | 427/427 |
+| `next lint` | clean |
+| `pytest ml/tests -m "not offline_training"` | 260 passed (adds question-map gate, check-drafts and level-gate tests) |
+| `python -m ml.taxonomy validate` | ok (55 topics, 401 subskills, 1,181 objectives) |
+| Content pipeline | 240 approved; round-2 blind solver agreed on 131/132 keys (SIGNOFF.md §3) |
+
 ## Not run or not established
 - A run against real Supabase (staging). The real-Postgres run used plain
   `postgres:17` with the repo's auth fixture; pg_cron scheduling is not simulated.

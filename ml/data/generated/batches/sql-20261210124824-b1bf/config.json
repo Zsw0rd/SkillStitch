@@ -1,0 +1,22 @@
+{
+  "batch_id": "sql-20261210124824-b1bf",
+  "topic": "sql",
+  "objectives": [
+    "sql.aggregation.grouping-errors",
+    "sql.aggregation.having-vs-where",
+    "sql.data-modification.transactions",
+    "sql.design-performance.indexes",
+    "sql.joins.outer-join",
+    "sql.joins.row-multiplication",
+    "sql.joins.self-join",
+    "sql.select-filter.null-logic",
+    "sql.subqueries-ctes.exists",
+    "sql.subqueries-ctes.subqueries",
+    "sql.window-functions.ranking",
+    "sql.window-functions.window-vs-group"
+  ],
+  "n": 16,
+  "generator_label": "claude-sonnet-subagent:LE-C7-revise",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T12:48:24Z"
+}

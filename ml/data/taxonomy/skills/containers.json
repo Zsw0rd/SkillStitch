@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "containers",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Docker Documentation",
@@ -273,7 +273,7 @@
           "cognitive": "understand",
           "levels": [
             3,
-            5
+            4
           ],
           "assessable_by": [
             "mcq",

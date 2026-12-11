@@ -1,0 +1,14 @@
+{
+  "batch_id": "python-20261210125850-0727",
+  "topic": "python",
+  "objectives": [
+    "python.control-flow.off-by-one",
+    "python.functions.arguments",
+    "python.functions.recursion",
+    "python.oop-basics.design-choice"
+  ],
+  "n": 6,
+  "generator_label": "claude-sonnet-subagent:LE-C7-revise2",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T12:58:50Z"
+}

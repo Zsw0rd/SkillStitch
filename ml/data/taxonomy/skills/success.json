@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "success",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Customer Success Association",
@@ -217,7 +217,7 @@
         {
           "id": "success.retention.churn",
           "statement": "Calculate customer and revenue churn and retention rates.",
-          "cognitive": "understand",
+          "cognitive": "apply",
           "levels": [
             2,
             3

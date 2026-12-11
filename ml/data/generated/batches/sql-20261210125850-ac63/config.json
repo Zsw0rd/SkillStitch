@@ -1,0 +1,12 @@
+{
+  "batch_id": "sql-20261210125850-ac63",
+  "topic": "sql",
+  "objectives": [
+    "sql.data-modification.transactions",
+    "sql.window-functions.window-vs-group"
+  ],
+  "n": 2,
+  "generator_label": "claude-sonnet-subagent:LE-C7-revise2",
+  "model_tier": "unspecified",
+  "created_at": "2026-12-10T12:58:50Z"
+}

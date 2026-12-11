@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "hr-operations",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "SHRM: HR topics and tools",
@@ -128,7 +128,7 @@
       "description": "Triage, resolve and track employee queries.",
       "levels": [
         1,
-        4
+        3
       ],
       "prerequisites": [],
       "objectives": [
@@ -213,7 +213,7 @@
       "description": "Process employee changes accurately.",
       "levels": [
         2,
-        4
+        3
       ],
       "prerequisites": [
         "hr-operations.records"

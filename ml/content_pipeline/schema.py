@@ -138,5 +138,28 @@ def validate_item(item, taxonomy_index: dict | None) -> list[str]:
     return errors
 
 
+def objective_levels(taxonomy_dir: Path | None = None) -> dict[str, tuple[int, int]]:
+    """{objective_id: (min_level, max_level)} from the taxonomy files."""
+    out: dict[str, tuple[int, int]] = {}
+    directory = Path(taxonomy_dir) if taxonomy_dir else TAXONOMY_DIR
+    for path in sorted(directory.glob("*.json")) if directory.is_dir() else []:
+        try:
+            doc = json.loads(path.read_text(encoding="utf8"))
+            for s in doc["subskills"]:
+                for o in s["objectives"]:
+                    lo, hi = o["levels"]
+                    out[o["id"]] = (int(lo), int(hi))
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return out
+
+
+def level_flags(item: dict, levels: dict[str, tuple[int, int]]) -> list[str]:
+    """A difficulty outside the objective's taxonomy range forces needs_review (pilot finding)."""
+    rng = levels.get(item.get("objective_id"))
+    d = item.get("difficulty")
+    return ["difficulty_outside_objective_levels"] if rng and isinstance(d, int) and not rng[0] <= d <= rng[1] else []
+
+
 def hard_errors(errors: list[str]) -> list[str]:
     return [e for e in errors if e not in SOFT]

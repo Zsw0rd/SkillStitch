@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "projects",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "PMI Project Management Resources",
@@ -89,7 +89,7 @@
         {
           "id": "projects.change-control.scope-creep",
           "statement": "Identify signs of uncontrolled scope creep in a project update.",
-          "cognitive": "remember",
+          "cognitive": "apply",
           "levels": [
             2,
             3

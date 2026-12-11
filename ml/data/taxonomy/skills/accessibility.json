@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "accessibility",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "WCAG 2.2 (W3C)",
@@ -124,7 +124,7 @@
       "description": "Headings, landmarks, lists, tables and meaningful HTML.",
       "levels": [
         1,
-        4
+        3
       ],
       "prerequisites": [
         "accessibility.foundations"
@@ -226,7 +226,7 @@
       "name": "Colour, contrast and responsive text",
       "description": "Contrast ratios, colour-only cues, text resizing and reflow.",
       "levels": [
-        1,
+        2,
         4
       ],
       "prerequisites": [
@@ -311,7 +311,7 @@
         },
         {
           "id": "accessibility.forms-errors.timing",
-          "statement": "Choose a treatment for a timer when a form has no essential time requirement.",
+          "statement": "Choose how a non-essential time limit must be handled (turn off, adjust or extend) so users who need more time can complete a form.",
           "cognitive": "apply",
           "levels": [
             2,

@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "product",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "Product Management Open Resources: Atlassian Agile Coach",
@@ -139,7 +139,7 @@
           "statement": "Calculate a simple prioritisation score from given reach, impact, confidence and effort values.",
           "cognitive": "apply",
           "levels": [
-            3,
+            2,
             3
           ],
           "assessable_by": [

@@ -1,4 +1,4 @@
-"""python -m ml.content_pipeline {create|ingest-drafts|blind-packet|ingest-blind|ingest-reviews|finalize|report|export-serving}"""
+"""python -m ml.content_pipeline {create|ingest-drafts|blind-packet|ingest-blind|ingest-reviews|finalize|report|check-drafts|export-serving}"""
 from __future__ import annotations
 
 import argparse
@@ -23,6 +23,9 @@ def main(argv=None) -> int:
     for name in ("blind-packet", "finalize"):
         sub.add_parser(name).add_argument("batch_id")
     sub.add_parser("report")
+    k = sub.add_parser("check-drafts", help="self-check a drafts file against the finalize gates")
+    k.add_argument("path")
+    k.add_argument("--topic")
     sub.add_parser("export-serving")
     a = p.parse_args(argv)
     try:
@@ -39,6 +42,10 @@ def main(argv=None) -> int:
         elif a.cmd == "finalize":
             res = batches.finalize(a.batch_id)
             print(json.dumps({k: v for k, v in res.items() if k != "items"}, indent=2))
+        elif a.cmd == "check-drafts":
+            res = batches.check_drafts(a.path, a.topic)
+            print(json.dumps(res, indent=2))
+            return 0 if not res["problems"] and not res["unparseable"] else 2
         elif a.cmd == "export-serving":
             from pathlib import Path
             from ml.generated_serving import export_serving

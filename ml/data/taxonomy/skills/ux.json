@@ -1,7 +1,7 @@
 {
   "version": "2026.12-taxonomy-1",
   "topic": "ux",
-  "status": "machine_drafted",
+  "status": "machine_reviewed",
   "sources": [
     {
       "title": "NN/g: Usability 101",
@@ -41,7 +41,7 @@
         },
         {
           "id": "ux.ux-foundations.research-phases",
-          "statement": "Match discovery, alpha and beta research to the questions each phase answers.",
+          "statement": "Match research methods to project phases (discovery, concept and prototype testing, live evaluation) and the questions each answers.",
           "cognitive": "understand",
           "levels": [
             1,
@@ -165,7 +165,7 @@
         4
       ],
       "prerequisites": [
-        "ux.task-flows"
+        "ux.ux-foundations"
       ],
       "objectives": [
         {
